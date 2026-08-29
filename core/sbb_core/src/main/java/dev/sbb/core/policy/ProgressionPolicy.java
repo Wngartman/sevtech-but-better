@@ -63,6 +63,8 @@ public final class ProgressionPolicy {
 
     public static AccessDecision canCompleteMilestone(Milestone requested, Set<Milestone> completed,
                                                        boolean protectedHearthPlaced) {
+        AccessDecision causal = MilestoneDependencyPolicy.canComplete(requested, completed);
+        if (!causal.allowed()) return causal;
         if (requested != Milestone.FIRST_COOKED_MEAL) return AccessDecision.allow();
         if (!completed.contains(Milestone.CUTTING_EDGE)) {
             return AccessDecision.deny("Shape a cutting edge before the first cooked-meal milestone can advance.");

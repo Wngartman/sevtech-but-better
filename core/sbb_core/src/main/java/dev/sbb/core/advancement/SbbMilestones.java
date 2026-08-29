@@ -76,7 +76,26 @@ public final class SbbMilestones {
         SbbCore.LOGGER.info("Completed team milestone {} actor={} team={} global_new={} team_new={} revision={}", milestone.id(),
                 onlineActor == null ? actorId == null ? "system" : actorId : onlineActor.getGameProfile().getName(),
                 teamId, globalChanged, teamChanged, data.model().revision());
+        completeDerivedMilestones(server, milestone, actorId, teamId, onlineActor);
         return true;
+    }
+
+    /**
+     * Convergence nodes are consequences of authored physical proof, never independent quest rewards.
+     * Keeping the derivation beside milestone recording makes item transfer, offline completion, and
+     * quest-layout changes unable to skip the same causal contract.
+     */
+    private static void completeDerivedMilestones(MinecraftServer server, Milestone completed,
+                                                  @Nullable UUID actorId, @Nullable UUID teamId,
+                                                  @Nullable ServerPlayer onlineActor) {
+        if (completed == Milestone.FOOD_FROM_WATER
+                || completed == Milestone.FOOD_FROM_FORAGE
+                || completed == Milestone.FOOD_FROM_HUNT) {
+            complete(server, Milestone.FOOD_FROM_LAND, actorId, teamId, onlineActor);
+        }
+        if (completed == Milestone.COPPER_PROOF || completed == Milestone.PROPER_BED) {
+            complete(server, Milestone.COPPER_DAWN, actorId, teamId, onlineActor);
+        }
     }
 
     public static void replayTo(ServerPlayer player) {

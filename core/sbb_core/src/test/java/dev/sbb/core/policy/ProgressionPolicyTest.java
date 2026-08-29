@@ -63,8 +63,10 @@ class ProgressionPolicyTest {
     void suppliedCookedItemCannotSkipCuttingEdgeOrProtectedHearth() {
         assertFalse(ProgressionPolicy.canCompleteMilestone(Milestone.FIRST_COOKED_MEAL, Set.of(), false).allowed());
         assertFalse(ProgressionPolicy.canCompleteMilestone(Milestone.FIRST_COOKED_MEAL,
-                Set.of(Milestone.CUTTING_EDGE), false).allowed());
+                Set.of(Milestone.FIRE_BY_DESIGN, Milestone.FOOD_FROM_LAND), false).allowed());
+        assertFalse(ProgressionPolicy.canCompleteMilestone(Milestone.FIRST_COOKED_MEAL,
+                Set.of(Milestone.FIRE_BY_DESIGN, Milestone.FOOD_FROM_LAND, Milestone.CUTTING_EDGE), false).allowed());
         assertTrue(ProgressionPolicy.canCompleteMilestone(Milestone.FIRST_COOKED_MEAL,
-                Set.of(Milestone.CUTTING_EDGE), true).allowed());
+                Set.of(Milestone.FIRE_BY_DESIGN, Milestone.FOOD_FROM_LAND, Milestone.CUTTING_EDGE), true).allowed());
     }
 }
