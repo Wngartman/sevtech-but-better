@@ -1,0 +1,4 @@
+{
+  "textures":{"particle":"minecraft:block/stripped_oak_log","end":"minecraft:block/oak_log_top","side":"minecraft:block/stripped_oak_log"},
+  "elements":[{"from":[1,0,1],"to":[15,16,15],"faces":{"up":{"texture":"#end"},"down":{"texture":"#end"},"north":{"texture":"#side"},"south":{"texture":"#side"},"west":{"texture":"#side"},"east":{"texture":"#side"}}}]
+}

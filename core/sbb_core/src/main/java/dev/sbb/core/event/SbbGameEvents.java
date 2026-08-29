@@ -34,7 +34,6 @@ import dev.sbb.core.state.SbbStateService;
 import dev.sbb.core.state.SbbWorldData;
 import dev.sbb.core.world.FishTrapBlockEntity;
 import dev.sbb.core.world.PitKilnBlockEntity;
-import dev.sbb.core.world.ProcessingStumpBlock;
 import dev.sbb.core.world.SpawnResourceSeeder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -484,25 +483,6 @@ public final class SbbGameEvents {
 
     private static boolean handlePrimitiveWorldInteraction(PlayerInteractEvent.RightClickBlock event, ServerPlayer player,
                                                             ServerLevel level, BlockPos pos, BlockState state, ItemStack held) {
-        if (player.isShiftKeyDown() && held.is(SbbItems.PRIMITIVE_AXE.get()) && state.is(BlockTags.LOGS)) {
-            level.setBlock(pos, SbbBlocks.PROCESSING_STUMP.get().defaultBlockState(), Block.UPDATE_ALL);
-            ItemTransfer.damageOne(held);
-            consumeInteraction(event);
-            return true;
-        }
-        if (state.is(SbbBlocks.PROCESSING_STUMP.get()) && held.is(SbbItems.PRIMITIVE_AXE.get())) {
-            int cuts = state.getValue(ProcessingStumpBlock.CUTS);
-            ItemTransfer.damageOne(held);
-            if (cuts < 2) {
-                level.setBlock(pos, state.setValue(ProcessingStumpBlock.CUTS, cuts + 1), Block.UPDATE_ALL);
-            } else {
-                level.removeBlock(pos, false);
-                ItemTransfer.giveOrDrop(player, new ItemStack(SbbItems.WOOD_BILLET.get(), 2));
-                ItemTransfer.giveOrDrop(player, new ItemStack(SbbItems.BARK.get()));
-            }
-            consumeInteraction(event);
-            return true;
-        }
         if (held.is(SbbItems.LOOSE_STONE.get()) && (state.is(Blocks.DIRT) || state.is(Blocks.COARSE_DIRT)) && hasAdjacentWater(level, pos)) {
             if (!player.getAbilities().instabuild) held.shrink(1);
             level.setBlock(pos, Blocks.MUD.defaultBlockState(), Block.UPDATE_ALL);

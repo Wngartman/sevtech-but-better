@@ -1,7 +1,10 @@
 package dev.sbb.core.registry;
 
 import dev.sbb.core.SbbCore;
+import dev.sbb.core.state.Milestone;
 import dev.sbb.core.world.FishTrapBlock;
+import dev.sbb.core.world.FellingLogBlock;
+import dev.sbb.core.world.KnappingSurfaceBlock;
 import dev.sbb.core.world.PitKilnBlock;
 import dev.sbb.core.world.ProcessingStumpBlock;
 import dev.sbb.core.world.GroundResourceBlock;
@@ -17,27 +20,33 @@ public final class SbbBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(SbbCore.MOD_ID);
 
     public static final DeferredBlock<ProcessingStumpBlock> PROCESSING_STUMP = BLOCKS.register("processing_stump",
-            () -> new ProcessingStumpBlock(BlockBehaviour.Properties.of().strength(1.2F).sound(SoundType.WOOD)));
+            () -> new ProcessingStumpBlock(BlockBehaviour.Properties.of().strength(1.2F).sound(SoundType.WOOD).noOcclusion()));
+    public static final DeferredBlock<KnappingSurfaceBlock> KNAPPING_SURFACE = BLOCKS.register("knapping_surface",
+            () -> new KnappingSurfaceBlock(BlockBehaviour.Properties.of().noCollission().noOcclusion()
+                    .strength(0.25F).sound(SoundType.STONE).pushReaction(PushReaction.DESTROY)));
+    public static final DeferredBlock<FellingLogBlock> FELLING_LOG = BLOCKS.register("felling_log",
+            () -> new FellingLogBlock(BlockBehaviour.Properties.of().strength(1.5F).sound(SoundType.WOOD).noOcclusion()));
     public static final DeferredBlock<PitKilnBlock> PIT_KILN = BLOCKS.register("pit_kiln",
             () -> new PitKilnBlock(BlockBehaviour.Properties.of().strength(1.5F).sound(SoundType.GRAVEL)));
     public static final DeferredBlock<FishTrapBlock> FISH_TRAP = BLOCKS.register("fish_trap",
             () -> new FishTrapBlock(BlockBehaviour.Properties.of().strength(0.8F).sound(SoundType.BAMBOO_WOOD).noOcclusion()));
     public static final DeferredBlock<GroundResourceBlock> LOOSE_STONE = groundResource("loose_stone",
-            "sbb_core:loose_stone", 1, GroundResourceBlock.Profile.PEBBLES, SoundType.STONE);
+            "sbb_core:loose_stone", 1, GroundResourceBlock.Profile.PEBBLES, SoundType.STONE, Milestone.READ_THE_LAND);
     public static final DeferredBlock<GroundResourceBlock> LOOSE_FLINT = groundResource("loose_flint",
-            "sbb_core:loose_flint", 1, GroundResourceBlock.Profile.FLINT, SoundType.STONE);
+            "sbb_core:loose_flint", 1, GroundResourceBlock.Profile.FLINT, SoundType.STONE, Milestone.READ_THE_LAND);
     public static final DeferredBlock<GroundResourceBlock> FALLEN_BRANCH = groundResource("fallen_branch",
-            "minecraft:stick", 2, GroundResourceBlock.Profile.BRANCH, SoundType.WOOD);
+            "minecraft:stick", 2, GroundResourceBlock.Profile.BRANCH, SoundType.WOOD, Milestone.FALLEN_WOOD);
     public static final DeferredBlock<GroundResourceBlock> FIBER_TUFT = groundResource("fiber_tuft",
-            "sbb_core:plant_fiber", 2, GroundResourceBlock.Profile.TUFT, SoundType.GRASS);
+            "sbb_core:plant_fiber", 2, GroundResourceBlock.Profile.TUFT, SoundType.GRASS, Milestone.FIBERS_OF_LIFE);
     public static final DeferredBlock<GroundResourceBlock> CLAY_LUMP = groundResource("clay_lump",
-            "minecraft:clay_ball", 2, GroundResourceBlock.Profile.LUMP, SoundType.GRAVEL);
+            "minecraft:clay_ball", 2, GroundResourceBlock.Profile.LUMP, SoundType.GRAVEL, Milestone.READ_THE_LAND);
 
     private static DeferredBlock<GroundResourceBlock> groundResource(String name, String pickupItem, int count,
-                                                                      GroundResourceBlock.Profile profile, SoundType sound) {
+                                                                      GroundResourceBlock.Profile profile, SoundType sound,
+                                                                      Milestone milestone) {
         return BLOCKS.register(name, () -> new GroundResourceBlock(BlockBehaviour.Properties.of()
                 .noCollission().noOcclusion().instabreak().sound(sound).pushReaction(PushReaction.DESTROY),
-                ResourceLocation.parse(pickupItem), count, profile));
+                ResourceLocation.parse(pickupItem), count, profile, milestone));
     }
 
     private SbbBlocks() {}

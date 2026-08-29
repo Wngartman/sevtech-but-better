@@ -1,1 +1,1 @@
-{"variants":{"":{"model":"sbb_core:block/processing_stump"},"cuts=1":{"model":"sbb_core:block/processing_stump"},"cuts=2":{"model":"sbb_core:block/processing_stump"}}}
+{"variants":{"cuts=0":{"model":"sbb_core:block/processing_stump_0"},"cuts=1":{"model":"sbb_core:block/processing_stump_1"},"cuts=2":{"model":"sbb_core:block/processing_stump_2"}}}

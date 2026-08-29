@@ -2,6 +2,7 @@ package dev.sbb.core.registry;
 
 import dev.sbb.core.SbbCore;
 import dev.sbb.core.world.FishTrapBlockEntity;
+import dev.sbb.core.world.FellingLogBlockEntity;
 import dev.sbb.core.world.PitKilnBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -18,6 +19,9 @@ public final class SbbBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FishTrapBlockEntity>> FISH_TRAP =
             BLOCK_ENTITIES.register("fish_trap", () -> BlockEntityType.Builder.of(FishTrapBlockEntity::new,
                     SbbBlocks.FISH_TRAP.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FellingLogBlockEntity>> FELLING_LOG =
+            BLOCK_ENTITIES.register("felling_log", () -> BlockEntityType.Builder.of(FellingLogBlockEntity::new,
+                    SbbBlocks.FELLING_LOG.get()).build(null));
 
     private SbbBlockEntities() {}
 }

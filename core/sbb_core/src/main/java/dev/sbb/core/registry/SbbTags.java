@@ -15,6 +15,10 @@ public final class SbbTags {
         public static final TagKey<Block> ADMITTED_LOGS = TagKey.create(Registries.BLOCK,
                 ResourceLocation.fromNamespaceAndPath(SbbCore.MOD_ID, "admitted_logs"));
 
+        /** Extension point for modded tree canopies used by the bounded deliberate-felling classifier. */
+        public static final TagKey<Block> ADMITTED_CANOPIES = TagKey.create(Registries.BLOCK,
+                ResourceLocation.fromNamespaceAndPath(SbbCore.MOD_ID, "admitted_canopies"));
+
         private Blocks() {}
     }
 

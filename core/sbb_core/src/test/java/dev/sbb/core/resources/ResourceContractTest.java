@@ -15,6 +15,7 @@ import java.util.zip.GZIPInputStream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ResourceContractTest {
@@ -23,7 +24,7 @@ class ResourceContractTest {
     private static final Set<String> ADVANCEMENTS = Set.of(
             "read_the_land", "cutting_edge", "food_from_water", "first_cooked_meal", "hungry_night",
             "place_to_return", "stranger_at_gate", "fire_in_earth", "charcoal", "home_not_hole",
-            "echoes_beneath_soil", "copper_proof"
+            "echoes_beneath_soil", "copper_proof", "hatchet", "first_tree", "working_stump", "wood_products"
     );
 
     @Test
@@ -63,6 +64,34 @@ class ResourceContractTest {
         JsonObject tag = json("data/sbb_core/tags/block/admitted_logs.json");
         assertTrue(tag.getAsJsonArray("values").asList().stream()
                 .anyMatch(value -> "#minecraft:logs".equals(value.getAsString())));
+        assertTrue(tag.getAsJsonArray("values").asList().stream()
+                .anyMatch(value -> "sbb_core:felling_log".equals(value.getAsString())));
+        assertTrue(json("data/sbb_core/tags/block/admitted_canopies.json").getAsJsonArray("values").asList().stream()
+                .anyMatch(value -> "#minecraft:leaves".equals(value.getAsString())));
+    }
+
+    @Test
+    void shapingAndWoodProcessesHaveVisibleRecoverableWorldContracts() {
+        JsonObject knapping = json("assets/sbb_core/blockstates/knapping_surface.json").getAsJsonObject("variants");
+        assertEquals(Set.of("strikes=0", "strikes=1", "strikes=2"), knapping.keySet());
+        assertEquals("sbb_core:loose_flint", json("data/sbb_core/loot_table/blocks/knapping_surface.json")
+                .getAsJsonArray("pools").get(0).getAsJsonObject().getAsJsonArray("entries")
+                .get(0).getAsJsonObject().get("name").getAsString());
+        assertEquals(Set.of("stage=0", "stage=1", "stage=2", "stage=3"),
+                json("assets/sbb_core/blockstates/felling_log.json").getAsJsonObject("variants").keySet());
+        assertTrue(json("data/sbb_core/loot_table/blocks/felling_log.json").getAsJsonArray("pools").isEmpty(),
+                "notched-log recovery is dynamic and must not duplicate via static loot");
+        assertEquals(Set.of("cuts=0", "cuts=1", "cuts=2"),
+                json("assets/sbb_core/blockstates/processing_stump.json").getAsJsonObject("variants").keySet());
+        for (String model : List.of("knapping_surface_0", "knapping_surface_1", "knapping_surface_2",
+                "felling_log_0", "felling_log_1", "felling_log_2", "felling_log_3",
+                "processing_stump_0", "processing_stump_1", "processing_stump_2")) {
+            assertNotNull(json("assets/sbb_core/models/block/" + model + ".json"), model);
+        }
+        assertNotNull(json("assets/sbb_core/models/item/firewood.json"));
+        assertTrue(json("assets/sbb_core/lang/en_us.json").has("item.sbb_core.firewood"));
+        assertNull(ResourceContractTest.class.getClassLoader().getResourceAsStream("data/sbb_core/recipe/sharp_flake.json"),
+                "a recipe-grid sharp flake would bypass the world workpiece");
     }
 
     @Test

@@ -1,4 +1,4 @@
-# `sbb_core` 0.0.1-prealpha
+# `sbb_core` 0.0.2-prealpha
 
 Server-authoritative NeoForge core for the Hungry Night vertical slice.
 
@@ -16,8 +16,8 @@ Pinned toolchain: Minecraft 1.21.1, NeoForge 21.1.249, ModDevGradle 2.0.144, Gra
 Normal play does not require `/sbb stage grant`.
 
 1. Small pickup blocks for loose stone, loose flint, fallen branches, fiber tufts, and optional clay lumps are injected as sparse, biome-filtered placed features. Empty-hand use collects them; breaking uses explicit loot tables. On the first login, a persisted, deterministic safety plan non-destructively attempts to place stone, flint, branch, and fiber on empty supported positions within 18 blocks of shared spawn, while clay remains site-dependent. The older finite sneak-forage transformations remain as fallback routes across dirt, sand, snow, gravel, stone, leaves, and water-adjacent ground.
-2. Strike loose flint twice against natural Overworld stone or a processing stump. Progress is deterministic and personal; the second strike yields a sharp flake and completes `cutting_edge`.
-3. Bare-hand log mining is stopped at break-speed, left-click, harvest, and final-break hooks for both `#minecraft:logs` and the `sbb_core:admitted_logs` extension tag. Survival/adventure players receive zero progress, no drop, and a rate-limited action-bar/wood-hit hint. Creative players bypass it; the explicit debug bypass is permission level 2 while holding a debug stick. Use the 2x2 inventory grid for fiber -> cordage -> hafted knife/primitive axe. Sneak-use the primitive axe on a log to make a stump, then make three deliberate stump cuts for worked billets and bark.
+2. Use loose flint on the dry top of a sturdy block to place a thin, visible knapping workpiece. It persists its world state, returns the original flint if broken early, rejects empty-hand/flint clicks, and needs exactly three deterministic strikes with a reusable loose-stone percussor. The final visible strike yields one sharp flake and completes `cutting_edge`; there is no recipe-grid fallback.
+3. Bare-hand log mining is stopped at break-speed, left-click, harvest, and final-break hooks for both `#minecraft:logs` and the `sbb_core:admitted_logs` extension tag. Survival/adventure players receive zero progress, no drop, and a rate-limited action-bar/wood-hit hint. Creative players bypass it; the explicit debug bypass is permission level 2 while holding a debug stick. Crafting the primitive axe records `hatchet`. Sneak-use it at the grounded base of a bounded, canopied tree to snapshot up to 64 connected admitted logs without loading chunks. Four to nine size-scaled strikes deepen a persistent visible notch; completion recovers each unchanged upper log once, leaves the base as a processing stump, and records `first_tree` plus `working_stump`. Three further stump cuts yield two worked billets, one bark sheet, and two split firewood, then record `wood_products`.
 4. The protected campfire recipe is exactly stick + worked billet + plant fiber + loose stone. Vanilla campfire and vanilla campfire-fish recipes are false-overridden. Its craft proof is persistent and actor-scoped; the matching placement records the exact dimension/coordinates in shared state and a marker on that campfire block entity. Only a lit, recorded, marked hearth applies the small server-side `hearth_warmth` effect.
 5. Two independent early food paths are present: a deterministic fish trap catches cod after 60 seconds beside horizontal water, and finite forage yields edible wild roots across the ground types above. A third path replaces common passive-animal meat drops with a carcass, which must be cut using a flake or knife. Only consuming authored `cooked_meat` or `prepared_fish`, after `cutting_edge` and protected-hearth placement, completes `first_cooked_meal`.
 6. A bedroll sets a forced respawn position but cannot skip time. `hungry_night` requires continuous Overworld presence from nightfall to dawn; death/respawn, logout, dimension change, a long tick gap, or a server restart fails that attempt closed.
@@ -44,7 +44,7 @@ All commands require permission level 2.
 
 Canonical advancement IDs are:
 
-`sbb_core:read_the_land`, `sbb_core:cutting_edge`, `sbb_core:food_from_water`, `sbb_core:first_cooked_meal`, `sbb_core:hungry_night`, `sbb_core:place_to_return`, `sbb_core:stranger_at_gate`, `sbb_core:fire_in_earth`, `sbb_core:charcoal`, `sbb_core:home_not_hole`, `sbb_core:echoes_beneath_soil`, and `sbb_core:copper_proof`.
+`sbb_core:read_the_land`, `sbb_core:cutting_edge`, `sbb_core:hatchet`, `sbb_core:first_tree`, `sbb_core:working_stump`, `sbb_core:wood_products`, `sbb_core:food_from_water`, `sbb_core:first_cooked_meal`, `sbb_core:hungry_night`, `sbb_core:place_to_return`, `sbb_core:stranger_at_gate`, `sbb_core:fire_in_earth`, `sbb_core:charcoal`, `sbb_core:home_not_hole`, `sbb_core:echoes_beneath_soil`, and `sbb_core:copper_proof`.
 
 ## Validation
 
@@ -57,7 +57,7 @@ $env:GRADLE_USER_HOME = "$PWD\.gradle-user-home"
 .\gradlew.bat --stop
 ```
 
-Five NeoForge GameTests are compile-registered in `SbbGameTests`: critical opening gates/food causality/forage, kiln structure, recoverable quarantine, actual bare-hand log speed/harvest hooks, and actual ground-resource pickup blocks. Their original empty structure is deterministically generated at `build/generated/sbbGameTestResources/data/sbb_core/structure/empty.nbt` and packaged as `data/sbb_core/structure/empty.nbt`.
+Seven NeoForge GameTests are compile-registered in `SbbGameTests`: critical opening gates/food causality/forage, kiln structure, recoverable quarantine, actual bare-hand log speed/harvest hooks, actual ground-resource pickup blocks, the three-strike knapping workpiece, and deliberate felling through three-cut stump products. Their original empty structure is deterministically generated at `build/generated/sbbGameTestResources/data/sbb_core/structure/empty.nbt` and packaged as `data/sbb_core/structure/empty.nbt`.
 
 Owner-only integration command (starts a disposable GameTest server; Codex does not run it):
 
@@ -70,6 +70,7 @@ $env:GRADLE_USER_HOME = "$PWD\.gradle-user-home"
 
 - This build is compile/unit/resource/package validated only until an owner runs the dedicated GameTest server or a real multiplayer world. Do not treat compiled GameTests as executed GameTests.
 - Data-driven biome modifiers and configured/placed feature JSON are structurally validated and packaged but have not been registry-decoded or observed across real generated biomes. The first-login seeder is source/compile tested only; it never overwrites non-air blocks and retries if the four required resources cannot all be placed in loaded spawn chunks.
+- Knapping, felling, and stump GameTests are compiled but not executed. The felling scanner intentionally requires a grounded base, tagged canopy evidence, and a bounded connected-log cluster; giant/custom trees beyond 64 connected logs fail closed, and pack authors must extend `sbb_core:admitted_logs`/`sbb_core:admitted_canopies` for nonstandard trees. Visual models use lightweight vanilla-texture geometry and still require owner in-game readability acceptance.
 - Player-inventory transfer enforcement scans once per second and moves denied stacks intact into an empty personal ender-storage slot. If storage is full, the stack remains preserved but unusable and a warning is recorded. Hoppers/pipes that keep items entirely outside player inventories are not intercepted in this slice.
 - Protected-hearth provenance verifies the exact authored ingredient multiset, then carries a persistent pending proof on the crafter rather than on the physical item stack. This prevents a found campfire from qualifying by itself, but a crafter can transfer the crafted stack and later spend the pending proof on another campfire; stack-attached provenance is not implemented. Shared first-meal causality still requires at least one successfully recorded authored-hearth placement, while warmth requires the exact recorded live hearth position and block-entity marker.
 - Village ownership is intentionally POI-and-witness scoped, not a per-container deed graph. Prototype village IDs are dimension/chunk based, so crimes and bell restitution across chunk boundaries can mismatch. Stolen-item provenance and `TransferPolicy` laundering are pure-policy/test seams only, not runtime adapters. Loot-table provenance, arbitrary modded substitutes, and non-player automation remain part of the manifest capture backlog.

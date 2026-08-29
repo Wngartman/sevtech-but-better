@@ -5,6 +5,9 @@ import dev.sbb.core.item.BedrollItem;
 import dev.sbb.core.item.CarcassItem;
 import dev.sbb.core.item.FieldJournalItem;
 import dev.sbb.core.item.KnappingStoneItem;
+import dev.sbb.core.item.MilestoneCraftItem;
+import dev.sbb.core.item.PrimitiveAxeItem;
+import dev.sbb.core.state.Milestone;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -17,12 +20,16 @@ public final class SbbItems {
     public static final DeferredItem<Item> LOOSE_STONE = simple("loose_stone");
     public static final DeferredItem<Item> LOOSE_FLINT = ITEMS.register("loose_flint", () -> new KnappingStoneItem(new Item.Properties()));
     public static final DeferredItem<Item> PLANT_FIBER = simple("plant_fiber");
-    public static final DeferredItem<Item> CORDAGE = simple("cordage");
+    public static final DeferredItem<Item> CORDAGE = ITEMS.register("cordage",
+            () -> new MilestoneCraftItem(new Item.Properties(), Milestone.TWIST_AND_BIND));
     public static final DeferredItem<Item> SHARP_FLAKE = simple("sharp_flake");
     public static final DeferredItem<Item> WOOD_BILLET = simple("wood_billet");
     public static final DeferredItem<Item> BARK = simple("bark");
-    public static final DeferredItem<Item> HAFTED_KNIFE = ITEMS.registerSimpleItem("hafted_knife", new Item.Properties().durability(48));
-    public static final DeferredItem<Item> PRIMITIVE_AXE = ITEMS.registerSimpleItem("primitive_axe", new Item.Properties().durability(64));
+    public static final DeferredItem<Item> FIREWOOD = simple("firewood");
+    public static final DeferredItem<Item> HAFTED_KNIFE = ITEMS.register("hafted_knife",
+            () -> new MilestoneCraftItem(new Item.Properties().durability(48), Milestone.PRIMITIVE_KNIFE));
+    public static final DeferredItem<Item> PRIMITIVE_AXE = ITEMS.register("primitive_axe",
+            () -> new PrimitiveAxeItem(new Item.Properties().durability(64)));
     public static final DeferredItem<CarcassItem> CARCASS = ITEMS.register("carcass", () -> new CarcassItem(new Item.Properties().stacksTo(16)));
     public static final DeferredItem<Item> RAW_CUT_MEAT = ITEMS.registerSimpleItem("raw_cut_meat",
             new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.1F).build()));

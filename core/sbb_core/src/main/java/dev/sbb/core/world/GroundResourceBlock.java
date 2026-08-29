@@ -4,6 +4,8 @@ import dev.sbb.core.SbbCore;
 import dev.sbb.core.advancement.SbbMilestones;
 import dev.sbb.core.item.ItemTransfer;
 import dev.sbb.core.state.Milestone;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import org.jetbrains.annotations.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -47,13 +49,16 @@ public final class GroundResourceBlock extends Block {
     private final ResourceLocation pickupItem;
     private final int pickupCount;
     private final Profile profile;
+    private final Milestone pickupMilestone;
 
-    public GroundResourceBlock(Properties properties, ResourceLocation pickupItem, int pickupCount, Profile profile) {
+    public GroundResourceBlock(Properties properties, ResourceLocation pickupItem, int pickupCount, Profile profile,
+                               Milestone pickupMilestone) {
         super(properties);
         if (pickupCount < 1) throw new IllegalArgumentException("ground resource pickup count must be positive");
         this.pickupItem = pickupItem;
         this.pickupCount = pickupCount;
         this.profile = profile;
+        this.pickupMilestone = pickupMilestone;
     }
 
     @Override
@@ -90,7 +95,22 @@ public final class GroundResourceBlock extends Block {
         level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.25F, 1.35F);
         if (player instanceof ServerPlayer serverPlayer) {
             SbbMilestones.complete(serverPlayer.server, Milestone.READ_THE_LAND, serverPlayer);
+            if (pickupMilestone != Milestone.READ_THE_LAND) {
+                SbbMilestones.complete(serverPlayer.server, pickupMilestone, serverPlayer);
+            }
         }
         return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    public void playerDestroy(Level level, Player player, BlockPos pos, BlockState state,
+                              @Nullable BlockEntity blockEntity, ItemStack tool) {
+        super.playerDestroy(level, player, pos, state, blockEntity, tool);
+        if (player instanceof ServerPlayer serverPlayer) {
+            SbbMilestones.complete(serverPlayer.server, Milestone.READ_THE_LAND, serverPlayer);
+            if (pickupMilestone != Milestone.READ_THE_LAND) {
+                SbbMilestones.complete(serverPlayer.server, pickupMilestone, serverPlayer);
+            }
+        }
     }
 }

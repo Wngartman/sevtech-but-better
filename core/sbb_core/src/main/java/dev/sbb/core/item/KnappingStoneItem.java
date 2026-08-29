@@ -1,21 +1,20 @@
 package dev.sbb.core.item;
 
-import dev.sbb.core.advancement.SbbMilestones;
-import dev.sbb.core.registry.SbbItems;
-import dev.sbb.core.state.Milestone;
-import dev.sbb.core.state.SbbStateService;
+import dev.sbb.core.policy.KnappingPolicy;
+import dev.sbb.core.registry.SbbBlocks;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.tags.BlockTags;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
-import dev.sbb.core.registry.SbbBlocks;
+import net.minecraft.world.level.block.Block;
 
 public final class KnappingStoneItem extends Item {
     public KnappingStoneItem(Properties properties) {
@@ -31,25 +30,28 @@ public final class KnappingStoneItem extends Item {
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
-        if (!(context.getPlayer() instanceof ServerPlayer player)) {
-            return InteractionResult.sidedSuccess(context.getLevel().isClientSide);
-        }
-        var surface = context.getLevel().getBlockState(context.getClickedPos());
-        if (!surface.is(BlockTags.BASE_STONE_OVERWORLD) && !surface.is(SbbBlocks.PROCESSING_STUMP.get())) {
-            player.displayClientMessage(Component.translatable("message.sbb_core.knapping.surface"), true);
+        Player player = context.getPlayer();
+        if (player == null) return InteractionResult.FAIL;
+        Level level = context.getLevel();
+        var support = level.getBlockState(context.getClickedPos());
+        var target = context.getClickedPos().above();
+        boolean canPlace = KnappingPolicy.canPlace(
+                context.getClickedFace() == net.minecraft.core.Direction.UP,
+                support.isFaceSturdy(level, context.getClickedPos(), net.minecraft.core.Direction.UP),
+                level.getBlockState(target).isAir(),
+                level.getFluidState(target).isEmpty());
+        if (!canPlace) {
+            if (!level.isClientSide) {
+                player.displayClientMessage(Component.translatable("message.sbb_core.knapping.surface"), true);
+            }
             return InteractionResult.FAIL;
         }
-        String progressKey = "knapping_in_progress";
-        if (!SbbStateService.model(player.server).player(player.getUUID()).observations().contains(progressKey)) {
-            SbbStateService.observe(player.server, player.getUUID(), progressKey);
-            player.displayClientMessage(Component.translatable("message.sbb_core.knapping.first_strike"), true);
-            return InteractionResult.SUCCESS;
-        }
-        SbbStateService.forgetObservation(player.server, player.getUUID(), progressKey);
+        if (level.isClientSide) return InteractionResult.SUCCESS;
+        if (!(player instanceof ServerPlayer serverPlayer)) return InteractionResult.FAIL;
         if (!player.getAbilities().instabuild) context.getItemInHand().shrink(1);
-        ItemTransfer.giveOrDrop(player, new ItemStack(SbbItems.SHARP_FLAKE.get()));
-        SbbMilestones.complete(player.server, Milestone.CUTTING_EDGE, player);
-        player.displayClientMessage(Component.translatable("message.sbb_core.knapping.complete"), true);
-        return InteractionResult.SUCCESS;
+        level.setBlock(target, SbbBlocks.KNAPPING_SURFACE.get().defaultBlockState(), Block.UPDATE_ALL);
+        level.playSound(null, target, SoundEvents.STONE_PLACE, SoundSource.BLOCKS, 0.65F, 1.25F);
+        serverPlayer.displayClientMessage(Component.translatable("message.sbb_core.knapping.placed"), true);
+        return InteractionResult.CONSUME;
     }
 }

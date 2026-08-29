@@ -1,0 +1,6 @@
+{
+  "parent":"sbb_core:first_tree",
+  "display":{"icon":{"id":"sbb_core:primitive_axe"},"title":{"translate":"advancement.sbb_core.working_stump.title"},"description":{"translate":"advancement.sbb_core.working_stump.description"},"frame":"task","show_toast":true,"announce_to_chat":true,"hidden":false},
+  "criteria":{"earned":{"trigger":"sbb_core:milestone","conditions":{"milestone":"working_stump"}}},
+  "requirements":[["earned"]]
+}

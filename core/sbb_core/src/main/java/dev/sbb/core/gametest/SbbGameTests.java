@@ -2,6 +2,8 @@ package dev.sbb.core.gametest;
 
 import dev.sbb.core.SbbCore;
 import dev.sbb.core.policy.ProgressionPolicy;
+import dev.sbb.core.policy.KnappingPolicy;
+import dev.sbb.core.policy.TreeFellingPolicy;
 import dev.sbb.core.policy.AuthoredCraftPolicy;
 import dev.sbb.core.policy.ForagePolicy;
 import dev.sbb.core.policy.AutomaticStagePolicy;
@@ -24,6 +26,8 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -127,6 +131,50 @@ public final class SbbGameTests {
         helper.assertTrue(gatherer.getInventory().countItem(Items.STICK) >= 2, "branch pickup missing");
         helper.assertTrue(gatherer.getInventory().countItem(SbbItems.PLANT_FIBER.get()) >= 2, "fiber pickup missing");
         helper.assertTrue(gatherer.getInventory().countItem(Items.CLAY_BALL) >= 2, "clay pickup missing");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void knappingWorkpieceRequiresThreeWorldStrikes(GameTestHelper helper) {
+        BlockPos workpiece = new BlockPos(1, 1, 1);
+        Player knapper = helper.makeMockPlayer(GameType.SURVIVAL);
+        knapper.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(SbbItems.LOOSE_STONE.get()));
+        helper.setBlock(workpiece, SbbBlocks.KNAPPING_SURFACE.get());
+        for (int strike = 1; strike < KnappingPolicy.REQUIRED_STRIKES; strike++) {
+            helper.useBlock(workpiece, knapper);
+            helper.assertBlockPresent(SbbBlocks.KNAPPING_SURFACE.get(), workpiece);
+        }
+        helper.useBlock(workpiece, knapper);
+        helper.assertBlockPresent(Blocks.AIR, workpiece);
+        helper.assertTrue(knapper.getInventory().countItem(SbbItems.SHARP_FLAKE.get()) == 1,
+                "three placed-workpiece strikes must yield exactly one sharp flake");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void deliberateFellingLeavesAThreeCutWorkingStump(GameTestHelper helper) {
+        BlockPos base = new BlockPos(0, 1, 0);
+        helper.setBlock(base, Blocks.OAK_LOG);
+        helper.setBlock(base.above(), Blocks.OAK_LOG);
+        helper.setBlock(base.above().east(), Blocks.OAK_LOG);
+        helper.setBlock(base.above().east().south(), Blocks.OAK_LEAVES);
+        Player woodworker = helper.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack axe = new ItemStack(SbbItems.PRIMITIVE_AXE.get());
+        woodworker.setItemInHand(InteractionHand.MAIN_HAND, axe);
+        woodworker.setShiftKeyDown(true);
+        helper.useBlock(base, woodworker);
+        helper.assertBlockPresent(SbbBlocks.FELLING_LOG.get(), base);
+        int remaining = TreeFellingPolicy.requiredStrikes(3) - 1;
+        for (int strike = 0; strike < remaining; strike++) helper.useBlock(base, woodworker);
+        helper.assertBlockPresent(SbbBlocks.PROCESSING_STUMP.get(), base);
+        helper.assertTrue(woodworker.getInventory().countItem(Items.OAK_LOG) == 2,
+                "bounded felling must recover each unchanged upper log exactly once");
+        woodworker.setShiftKeyDown(false);
+        for (int cut = 0; cut < 3; cut++) helper.useBlock(base, woodworker);
+        helper.assertBlockPresent(Blocks.AIR, base);
+        helper.assertTrue(woodworker.getInventory().countItem(SbbItems.WOOD_BILLET.get()) == 2, "billets missing");
+        helper.assertTrue(woodworker.getInventory().countItem(SbbItems.BARK.get()) == 1, "bark missing");
+        helper.assertTrue(woodworker.getInventory().countItem(SbbItems.FIREWOOD.get()) == 2, "firewood missing");
         helper.succeed();
     }
 }
