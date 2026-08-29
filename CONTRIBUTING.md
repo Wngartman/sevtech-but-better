@@ -1,6 +1,8 @@
 # Contributing
 
-The project is currently in pre-production. Contributions should improve the design specification, research, architecture spikes, or opening vertical slice—not add unrelated mods.
+The project is at the `0.0.1-prealpha` owner-acceptance gate. Contributions should fix a reproduced opening-slice defect, strengthen validation, or improve a directly relevant design/research record—not add unrelated mods.
+
+No repository-wide reuse license has been selected. Opening a pull request does not grant permission to copy third-party assets or binaries; contributors must have the right to submit every changed file.
 
 ## Required proposal information
 
@@ -33,3 +35,12 @@ A proposal may be rejected when it:
 ## Pull requests
 
 Pull requests should be small, explain their progression effect, include tests where applicable, and update the relevant design document or decision record.
+
+Run these before requesting review:
+
+```powershell
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\tools\RUN_AUTOMATED_TESTS.ps1
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\tools\BUILD_AND_EXPORT.ps1
+```
+
+Minecraft-backed GameTests and manual client evidence must be labeled separately from safe static/unit checks.

@@ -1,0 +1,56 @@
+name: Focused mod candidate
+description: Propose one dependency for one persistent capability
+title: "[Mod candidate]: "
+labels: ["mod-candidate", "needs-triage"]
+body:
+  - type: input
+    id: project
+    attributes:
+      label: Exact project and source URLs
+      placeholder: Official project page and source repository
+    validations:
+      required: true
+  - type: input
+    id: file
+    attributes:
+      label: Exact Minecraft 1.21.1 NeoForge file/version
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Player problem and unique capability
+      description: What understood limitation does this solve that selected systems cannot?
+    validations:
+      required: true
+  - type: textarea
+    id: permanence
+    attributes:
+      label: Reveal stage, immediate reward, and later reuse
+    validations:
+      required: true
+  - type: textarea
+    id: control
+    attributes:
+      label: Configuration and integration control
+      description: Cover recipes, tags, datapacks/APIs, worldgen, loot, trades, machines, and client information surfaces.
+    validations:
+      required: true
+  - type: textarea
+    id: license
+    attributes:
+      label: License, redistribution, dependencies, and maintenance
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Leak, multiplayer, fake-player, and performance risks
+    validations:
+      required: true
+  - type: textarea
+    id: alternative
+    attributes:
+      label: Smaller or custom alternatives considered
+    validations:
+      required: true

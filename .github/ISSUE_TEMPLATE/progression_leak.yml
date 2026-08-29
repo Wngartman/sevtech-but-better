@@ -1,0 +1,57 @@
+name: Progression leak
+description: Report content, information, or automation visible or usable before its intended stage
+title: "[Progression leak]: "
+labels: ["progression-leak", "needs-triage"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Pack version or commit
+    validations:
+      required: true
+  - type: input
+    id: stage
+    attributes:
+      label: Civilization stage and personal expertise
+      placeholder: prologue.foraging; no optional expertise
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Leak surface
+      options:
+        - Acquisition or possession
+        - Crafting or processing
+        - Block/item interaction
+        - Loot, fishing, archaeology, or structure
+        - Village trade or property
+        - EMI, recipe book, tooltip, manual, or Ponder
+        - Automation, fake player, hopper, pipe, or contraption
+        - Multiplayer transfer
+        - Other or uncertain
+    validations:
+      required: true
+  - type: textarea
+    id: path
+    attributes:
+      label: Exact path to the leak
+      description: List every input, location, recipe, machine, transfer, or interaction in order.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected reveal/obtain/use behavior
+    validations:
+      required: true
+  - type: textarea
+    id: multiplayer
+    attributes:
+      label: Multiplayer and automation details
+      description: State who owned or created the item/action and whether reconnect/restart changes it.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs and evidence
+      description: Attach latest.log excerpt, screenshots, recipe IDs, item IDs, or test-world notes without secrets.

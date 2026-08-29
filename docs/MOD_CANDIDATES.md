@@ -1,474 +1,136 @@
 # Mod Candidate Audit
 
-**Snapshot date:** 2026-08-29  
-**Target:** Minecraft 1.21.1 NeoForge
+**Evidence snapshot:** 2026-08-29
 
-This document is a shortlist for prototypes. It is not permission to install every listed mod. A candidate becomes a dependency only after it passes purpose, configuration, staging, multiplayer, performance, licensing, and leak tests.
+**Target:** Minecraft 1.21.1 on NeoForge
 
-## Decision statuses
+**Result:** 44 exact candidates verified; 26 are focused, lesser-known, narrow, or unusual (`†`)
 
-- **Baseline:** expected foundation unless testing exposes a blocker.
-- **Strong candidate:** likely useful; needs integration prototype.
-- **Compare:** one of several alternatives should be selected.
-- **Narrow evaluation:** may provide one unique role; most content could be disabled.
-- **Study only:** useful ideas or code, but likely not a dependency.
-- **Deferred:** do not select during the opening vertical slice.
-- **Reject by default:** inclusion requires unusually strong evidence.
+This is an admission audit, not a shopping list. The exact version links below prove only that an author published a file declaring both Minecraft 1.21.1 and NeoForge. They do **not** prove that the file launches with SBB, works on a dedicated server, survives updates, can be completely staged, or performs acceptably. Those remain `UNKNOWN` until isolated and integrated runtime tests exist.
 
-## 1. Build and pack-development foundation
+Exact source URLs, filenames, published license labels, direct dependency edges, discoverable transitive edges, and redistribution posture are in [DEPENDENCY_LICENSES.md](DEPENDENCY_LICENSES.md). Official evidence URLs and freshness limits are in [RESEARCH_SOURCES.md](RESEARCH_SOURCES.md).
 
-| Candidate | Purpose | Status | Main concerns |
-|---|---|---|---|
-| NeoForge 1.21.1 | Loader and custom core API | Baseline | Freeze exact build after compatibility spike |
-| Packwiz | Git-friendly dependency manifest and exports | Baseline | Distribution metadata and provider rules |
-| KubeJS | Recipes, tags, custom items, integration scripting | Baseline | Not sufficient as sole progression authority |
-| LootJS | Data-driven loot modifications | Baseline | Must remain generated/validated by central policy |
-| EMI | Recipe and item viewer | Strong candidate | Future content must be absent, not merely marked locked |
-| Patchouli | Field-journal prototype | Compare | Dynamic entry evolution and shared archive may require custom UI |
-| Better Advancements | Larger advancement presentation | Narrow evaluation | Presentation only; avoid dependency if vanilla/custom UI suffices |
-| Advancement Plaques | Milestone presentation | Optional polish | Extra dependency; must not overwhelm frequent minor advancements |
+## Evidence and risk notation
 
-### Notes
+- `M`: official Modrinth project/version metadata verified.
+- `D`: behavior stated in official project documentation or description.
+- `S`: behavior or limitation inspected in the project's source at the cited release/commit.
+- `U`: unknown in this research pass; must be tested rather than inferred.
+- Risk signature order is `L/W/T/M/F/X`: loot, worldgen, trades, machines/processes, fake-player/automation, multiplayer transfer/state. `H`, `M`, `L`, `–`, and `?` mean high, medium, low, not applicable, and unknown. These are integration-risk estimates, not defect claims.
 
-KubeJS remains valuable for fast iteration, recipes, tags, and integrations. On the 1.21 line, advanced loot work should be handled through LootJS rather than assuming old KubeJS worldgen/loot behavior. The project’s progression manifest must generate or validate these scripts so they do not become disconnected lists.
+## Actual 0.0.1 candidate
 
-Packwiz should manage the official pack because its metadata works well in Git and supports CurseForge/Modrinth export and hosted pack distribution.
+The current Packwiz runtime is intentionally narrow: eight gameplay/foundation entries plus Rhino as KubeJS's required library, nine third-party entries total. These are Packwiz provider references, not committed/bundled JARs:
 
-## 2. Progression-authority candidates
+| Component | Disposition | Boundary |
+|---|---|---|
+| `sbb_core` | **Installed; sole authority** | Owns civilization state, personal expertise, access policy, primitive/heat/sleep/village proofs, audits/repair, and future-mod denial. |
+| EMI `1.1.24` | **Installed; client information surface** | Must hide future content. Installation is not proof that every recipe/plugin subtype is hidden. |
+| KubeJS `2101.7.2-build.368` + Rhino | **Installed; narrow adapter** | Removes exact vanilla recipes. It does not own stages, saved state, interaction gates, loot authority, or transfer policy. |
+| LootJS `3.7.0` | **Installed; narrow server adapter** | Rewrites exact animal drops; `sbb_core` remains authoritative for classification and transfer policy. |
+| Patchouli `93` | **Installed; presentation prototype** | Sparse field-journal surface only; it cannot become a second saved-state authority. |
+| Jade `15.10.6` | **Installed; tooltip test surface** | Client overlay must disclose only current knowledge; no policy authority. |
+| Better Advancements `0.4.3.21` | **Installed client presentation candidate** | Manual UI acceptance is required; beta channel is explicit. |
+| FerriteCore `7.0.3` and ModernFix `5.27.20` | **Installed foundations** | Performance/bug-fix layers only; no gameplay or progression authority. |
 
-### AStages
+Create and every future-age gameplay candidate are omitted. Farmer's Delight and Cold Sweat are deferred until their complete recipe/loot/trade or temperature-only configuration surfaces can be generated and proved. This keeps the first manual test focused and prevents an unproved automation boundary from becoming part of the save.
 
-**Official project:** https://www.curseforge.com/minecraft/mc-mods/astages
+## Foundation and presentation candidates
 
-Useful capabilities advertised for 1.21.1 include restrictions for recipes, items, loot, mobs, ores, dimensions, screens, structures, regions, and integrations with KubeJS and recipe viewers.
-
-**Advantages**
-
-- Broad enforcement surface.
-- Existing integrations with EMI/JEI/REI, Jade, KubeJS, and In Control.
-- Directly aligned with age-gated packs.
-
-**Questions**
-
-- Can it cleanly represent one shared civilization plus personal optional knowledge?
-- Can `sbb_core` atomically grant a stage and audit all dependent rules?
-- How are fake players, custom machines, reconnects, and world-stage changes handled?
-- Does client information update without stale visibility?
-
-**Status:** Compare in architecture spike.
-
-### ProgressiveStages
-
-**Official project:** https://www.curseforge.com/minecraft/mc-mods/progressivestages
-
-Advertises server-authoritative staged content, an in-game editor, synchronization across resources and recipe viewers, and validation commands.
-
-**Advantages**
-
-- Explicit server authority and validation focus.
-- Concealed progression-map concepts.
-- Potentially reduces hand-authored configuration.
-
-**Questions**
-
-- Can its map model support SBB’s advancement-first presentation and nonlinear branch ordering?
-- Can it integrate custom civilization/team ownership without becoming a second state store?
-- How complete is enforcement for nonstandard machine recipes, fake players, loot, structures, and custom dimensions?
-
-**Status:** Compare in architecture spike.
-
-### Custom-only `sbb_core`
-
-**Advantages**
-
-- Exact shared-world, personal-knowledge, village, story, and postgame semantics.
-- One state authority with no translation layer.
-- Fail-closed classification and custom tests can be designed from the start.
-
-**Costs**
-
-- Largest code and maintenance burden.
-- Must reproduce many common restriction integrations.
-- More work before a playable slice exists.
-
-**Status:** Required comparison branch; custom code is required regardless, but full custom authority is not yet selected.
-
-### Selection rule
-
-Only one system owns canonical progression state. If a third-party staging mod is selected, `sbb_core` must treat it as the authority or a stateless enforcement adapter—not maintain a conflicting duplicate stage database.
-
-## 3. Early survival and settlement
-
-### Cold Sweat
-
-**Official project:** https://www.curseforge.com/minecraft/mc-mods/cold-sweat
-
-**Purpose:** biome/altitude/dimension/block/clothing temperature.
-
-**Required configuration:** disable or neutralize wetness, weather-exposure, wind-like maintenance, and any thirst-adjacent behavior. Normal Overworld travel must remain manageable; temperature should matter mainly in extremes and be solved progressively by clothing, shelter, heating/cooling, and environmental systems.
-
-**Status:** Strong prototype candidate.
-
-### Farmer’s Delight
-
-**Official project:** https://www.curseforge.com/minecraft/mc-mods/farmers-delight
-
-**Purpose:** cooking workstations, knives, meals, crop/food substrate, and a more physical kitchen.
-
-**Integration plan:**
-
-- Rewrite recipes and unlocks.
-- Audit village crop and loot generation.
-- Use the knife/tool concepts without allowing immediate animal processing bypasses.
-- Keep the food roster curated; do not add multiple large food addons by default.
-
-**Status:** Strong candidate.
-
-### Butchercraft
-
-**Official project:** https://www.curseforge.com/minecraft/mc-mods/butchercraft
-
-**Purpose:** animal carcass/butcher-block/meat-hook processing. Its pack-maker support exposes knife and workstation outputs through JSON datapacks and loot tables, which is unusually suitable for an authored pack.
-
-**Integration plan:**
-
-- Replace ordinary animal drops with carcass/processing flow.
-- Permit crude early processing with poor yield.
-- Improve yield, speed, cuts, and preservation through knowledge and better tools.
-- Keep visual/gore presentation within the desired tone.
-- Ensure village livestock ownership and crime hooks apply before carcass conversion.
-
-**Status:** Strong prototype candidate.
-
-### Fisherman’s Trap
-
-**Official project:** https://www.curseforge.com/minecraft/mc-mods/fishermans-trap
-
-**Purpose:** passive fish trapping using bait, suitable for the first stable food route.
-
-**Integration plan:**
-
-- Replace the recipe with fiber/branch/primitive components.
-- Restrict catches to curated vanilla food and early materials.
-- Prevent treasure and progression loot.
-- Require periodic meaningful maintenance, then allow batch servicing through optional expertise.
-- Disable or avoid excessive tiers.
-
-**Status:** Prototype; replace with a small custom block if control is insufficient.
-
-### No Tree Punching Remastered
-
-**Official project:** https://www.curseforge.com/minecraft/mc-mods/no-tree-punching-remastered
-
-**Purpose:** loose stones, flint, and believable early tools.
-
-**Assessment:** the 1.21.1 remake is very new and SBB needs exact rules for branches, bark, cutting edges, tree harvesting, stage visibility, and multiplayer behavior. It may be useful as a reference or temporary prototype, but a custom primitive module is likely cleaner.
-
-**Status:** Study only.
-
-### Custom early systems still required
-
-- Loose-resource placement and spawn guarantees.
-- Tree-punching prevention and staged harvesting.
-- Cutting-edge/knapping interaction.
-- Protected fire and ember persistence.
-- Bedroll and proper-bed gate.
-- Pit kiln and constructed kiln.
-- Early shelter/settlement validation where needed.
-- Forage guarantee by spawn-region class.
-- Animal carcass ownership and decay policy.
-
-## 4. Villages and social systems
-
-### Thief
-
-**Official project:** https://modrinth.com/mod/thief
-
-Thief already uses vanilla villager reputation and witnessed crimes. Its protected actions include crops, hay, containers, job sites, beds, bells, village animals, and claimed-bed use. Reputation levels influence prices, trade refusal, and golem aggression, and the project is configurable.
-
-**Why it fits:** it closely matches the desired rule that villages remain physically open but socially protected.
-
-**Required SBB extensions:**
-
-- Outsider/guest/trusted/allied progression.
-- Hospitality gifts and village-specific contracts.
-- Claimed-block ownership beyond default tags.
-- Stolen-item origin data and laundering detection.
-- Delayed regional reputation spread.
-- Personal versus civilization reputation.
-- Restitution, repair, and negotiated redemption.
-- Stage-aware trades and village benefits.
-- Persistent village specialization and long-term infrastructure projects.
-- Multiplayer anti-grief safeguards and administrator repair tools.
-
-**Status:** Strong foundation candidate.
-
-### MoreJS
-
-**Official project:** https://www.curseforge.com/minecraft/mc-mods/morejs
-
-**Purpose:** KubeJS events for villager/wanderer trades, structures, and related pack-development hooks.
-
-**Assessment:** useful if the exact 1.21.1 build and APIs are stable. It should not replace custom village state, but may reduce glue code for trade generation.
-
-**Status:** Narrow evaluation.
-
-### Guard Villagers and broad village-overhaul mods
-
-Adding a new ambient guard mob or a full kingdom simulator conflicts with the mostly-vanilla ecology and risks allowing a third-party system to define the story. Iron golems plus custom village events may be sufficient.
-
-**Status:** Reject by default; study individual ideas only.
-
-## 5. World generation and discovery
-
-### Vanilla generation
-
-Default. SBB modifies only progression-critical ores, deposits, surface indicators, selected vanilla structures, and sparse lore sites.
-
-### Moderner Beta
-
-**Official project:** https://modrinth.com/mod/moderner-beta
-
-**Purpose:** optional legacy terrain preset, potentially release 1.6.4-style or Beta 1.7.3-style.
-
-**Risks:** current newer branch maturity, interaction with modded features, structure placement, biome tags, ore deposits, spawn guarantees, and dimension generation.
-
-**Gate:** a legacy preset is official only after every required resource, village system, ruin family, and structure can generate and be located reliably.
-
-**Status:** Deferred until the Modern Vanilla slice is stable.
-
-### Structure strategy
-
-Prefer:
-
-1. Reworking vanilla structures.
-2. Small data-driven SBB structures.
-3. Custom code for revisitable/multi-age sites.
-
-Avoid broad dungeon packs that inject uncontrolled loot, mobs, or visual styles.
-
-## 6. Mechanical and technology spine
-
-### Create
-
-**Official project:** https://modrinth.com/mod/create
-
-**Purpose:** Age 2 physical mechanical power, visible processing, workshop design, lifts, rail/transport, and player-readable machines.
-
-**Integration rules:**
-
-- Reveal capability slices, not the whole mod.
-- Rewrite Ponder/EMI visibility by stage.
-- Audit contraptions and deployers as fake-player bypasses.
-- Keep manual and village processes relevant.
-- Disable or delay features that jump directly into later logistics or industry.
-
-**Status:** Strong candidate.
-
-### Modern Industrialization
-
-**Official project:** https://www.curseforge.com/minecraft/mc-mods/modern-industrialization
-
-**Purpose:** leading candidate for the deep industrial/electrical/automation backbone. Its explicit goal of total automation aligns with the causal transition from workshops to factories, provided its native sequence is rewritten around SBB’s civilization arc.
-
-**Why it may be preferable to stacking tech mods:**
-
-- One coherent machine/processing substrate.
-- Long technological depth suitable for Ages 3–4.
-- Modern 1.21.1 NeoForge support.
-- Open-source project and established pack usage.
-
-**Risks:**
-
-- Native tier progression may feel like a conventional tech tree.
-- It can duplicate Create or optional electrical mods.
-- Machine blocks could make industry less physically legible than desired.
-- Resource generation and automation must be fully audited.
-
-**Prototype questions:**
-
-- Which steam/electric/advanced capabilities can be exposed independently?
-- Can native early-game content be removed cleanly and bridged from Create?
-- Can large visible structures and grids remain important?
-- Is its nuclear/late content sufficient, or is one focused supplement needed?
-- Can recipes and machine processes be generated from the central progression policy?
-
-**Status:** Leading Age 3–4 backbone candidate.
-
-### Applied Energistics 2
-
-**Official project:** https://modrinth.com/mod/ae2
-
-**Purpose:** late Age 4 response to an authored storage/logistics problem.
-
-**Rules:**
-
-- No early convenience unlock.
-- The player must first experience physical storage and routing complexity.
-- Reveal basic networking, storage, crafting, spatial/advanced capabilities in separate stages.
-- Audit autocrafting and substitutions as progression-leak vectors.
-- Avoid large convenience addons until the base system proves insufficient.
-
-**Status:** Strong late-game candidate.
-
-## 7. Technology supplements under evaluation
-
-### Immersive Engineering
-
-**Official project:** https://modrinth.com/mod/immersiveengineering
-
-Potential unique roles:
-
-- Visible wires and poles.
-- Large industrial multiblocks.
-- Physical generators and industrial aesthetic.
-- Village/settlement-scale infrastructure.
-
-Concern: substantial overlap with MI processing, power, and materials. Include only if a tightly defined subset gives the industrial age physicality that MI cannot provide.
-
-**Status:** Narrow evaluation.
-
-### PneumaticCraft: Repressurized
-
-**Official project:** https://www.curseforge.com/minecraft/mc-mods/pneumaticcraft-repressurized
-
-Potential unique roles:
-
-- Pressure as an intermediate control/manufacturing system.
-- Sensors, programmable logistics, drones, and assembly.
-- Industrial environmental interactions.
-
-Concerns:
-
-- Overlap with MI/AE2 control and logistics.
-- Powerful armor, mobility, and tools can violate endgame flight rules.
-- Broad content may become its own chapter.
-
-**Status:** Narrow evaluation; only select if it owns a persistent unique role.
-
-### Electrodynamics and Nuclear Science
-
-**Official projects:**
-
-- https://www.curseforge.com/minecraft/mc-mods/electrodynamics
-- https://www.curseforge.com/minecraft/mc-mods/nuclear-science
-
-Potential role: a more focused physical electricity/atomic branch if MI’s capabilities or presentation are insufficient.
-
-Concerns: overlap, custom-license review, recipe control, machine duplication, and whether both together simply create another full tech stack.
-
-**Status:** Compare against MI/IE, not add automatically.
-
-### Mekanism
-
-**Official project:** https://www.curseforge.com/minecraft/mc-mods/mekanism
-
-Potential narrow roles: high-end chemistry, fission/fusion, gases, or extreme processing.
-
-High risks:
-
-- All-in-one progression dominance.
-- Easy ore multiplication and power escalation.
-- Jetpacks and mobility.
-- Digital logistics overlap.
-- Tendency to make other systems obsolete.
-
-**Status:** Reject by default; include only a heavily constrained subset if no smaller implementation can provide the final required capability.
-
-## 8. Space and off-world systems
-
-### Ad Astra
-
-**Official project:** https://www.curseforge.com/minecraft/mc-mods/ad-astra
-
-A 1.21.1 NeoForge port became available on the snapshot date. That makes it a real candidate but not a stable decision. It needs dedicated-server, AE2/tech-stack, dimension, worldgen, vehicle, oxygen, temperature, and save-migration testing over time.
-
-**Status:** Deferred/watch.
-
-### Stellaris
-
-**Official project:** https://modrinth.com/mod/stellaris
-
-An established 1.21.1 NeoForge alternative. Audit:
-
-- Planet generation and visual fit.
-- Ambient mobs and structures.
-- Rocket and suit progression.
-- Resource and machine controllability.
-- Multiplayer and server performance.
-- Ability to assign persistent economic roles to destinations.
-
-**Status:** Deferred/compare.
-
-### Custom space layer
-
-No base mod will determine SBB’s age design. Custom integration is required for:
-
-- Staged launch/orbit/planet access.
-- Ground-to-orbit logistics.
-- Persistent outpost validation.
-- Multi-age ruins and story.
-- Off-world industry roles.
-- Final project components.
-- Flight restrictions.
-
-## 9. Mob difficulty and encounter control
-
-### In Control!
-
-**Official project:** https://www.curseforge.com/minecraft/mc-mods/in-control
-
-**Official docs:** https://mcjty.eu/docs/mods/control-mods/control-mods-20
-
-Its JSON rules can control spawning, attributes, loot, experience, effects, block interactions, and event-driven spawns. It is the strongest current rules-engine candidate for age-aware vanilla encounters.
-
-**Required custom bridge:** resolve civilization age, local players, settlement/structure context, reputation, and event state into rule conditions or precomputed profiles.
-
-**Status:** Strong candidate.
-
-### Improved Mobs
-
-**Official project:** https://modrinth.com/mod/improved-mobs
-
-It deliberately increases difficulty drastically through stats and abilities. That broad approach risks health inflation, unpredictable interactions, and loss of authored age identity.
-
-**Status:** Reject by default.
-
-### Project: New Wind
-
-**Official project:** https://modrinth.com/mod/project-new-wind
-
-Its stated philosophy of tactical behavior rather than pure stat inflation is aligned with SBB, but the project is young and modifies a broader set of survival mechanics. Study behavior ideas and source/license; do not make it a core dependency yet.
-
-**Status:** Study only.
-
-### Custom mob director
-
-Required regardless of In Control selection:
-
-- Stage-aware encounter profiles.
-- Local-player scaling.
-- Equipment and role assignment.
-- Infrastructure-defense events.
-- Join-in-progress safety.
-- Lore guardians and bosses.
-- Postgame trials.
-- Clear transition messaging and administrator controls.
-
-## 10. Mod-admission scorecard
-
-Each candidate receives 0–3 points in each category:
-
-| Category | 0 | 1 | 2 | 3 |
+| Candidate and exact evidence | Unique persistent purpose; reveal → later reuse | Control and information-hiding surface | Leak / performance / maintenance | Decision and best possible wow moment |
 |---|---|---|---|---|
-| Unique purpose | None | Mostly duplicate | Distinct subset | Essential capability |
-| Causal fit | Arbitrary | Weak | Plausible | Directly solves authored problem |
-| Staging control | Uncontrollable | Major gaps | Manageable adapters | Fully data/API controlled |
-| Information hiding | Leaks future | Major work | Mostly controllable | Complete |
-| Persistent relevance | One-use | Short chapter | Several ages | Whole-game role |
-| Multiplayer | Broken/unknown | Major issues | Workable | Designed well |
-| Performance | Unacceptable | Risky | Manageable | Strong |
-| Visual/world fit | Conflicts | Noticeable mismatch | Adaptable | Natural fit |
-| Maintenance/license | Blocker | Significant risk | Manageable | Strong/open/active |
+| † [AStages](https://modrinth.com/mod/astages) [`2.5.2-1.21.1`](https://modrinth.com/mod/astages/version/chHxj2J2), 2026-08-16 release | General restriction adapter; prologue → all ages if it could enforce the canonical manifest. | `D/S`: player and server stages, item/recipe/loot/ore/structure/screen rules, EMI/JEI integration and Java plugin API. Surface includes every registry/viewer plus ownership attribution. | `H/M/?/H/H/H`. Source skips some fake-player item checks and furnace/crafter checks become permissive when the recorded owner is unavailable. Broad mixins/caches increase regression surface. | **Not installed; architecture alternative only.** Custom authority wins provisionally. Wow: the world visibly reinterprets ore, recipes, and structures at one atomic civilization unlock. |
+| † [ProgressiveStages](https://modrinth.com/mod/progressivestages) [`3.0.3`](https://modrinth.com/mod/progressivestages/version/KxB8xxEe), 2026-08-11 release | Authorable progression/enforcement platform; prologue → all ages. | `D/S`: server-authoritative team/server scopes, TOML/datapack stages, API/KubeJS hooks, EMI/JEI hiding, loot/trade/inventory/structure enforcement and validation. Surface is extremely broad. | `H/M/H/H/H/H`. Its own source reports Mekanism pipe and AE2 network transfers uncovered; generic autocraft API uses nearest-player attribution and allows when no player is found. Its own manual release matrix remains essential. | **Not installed; architecture alternative only.** Custom authority wins provisionally. Wow: a hidden advancement-style civilization map reveals only the next causal branches. |
+| [KubeJS](https://modrinth.com/mod/kubejs) runtime [`build.368`](https://modrinth.com/mod/kubejs/version/F2nzeC19); research-latest [`build.374`](https://modrinth.com/mod/kubejs/version/Fw7O9eLd), 2026-08-23 release | Pack scripting and generated integration; prologue → all ages as a thin adapter. | `D`: recipes, tags, items and events. Scripts can remove exposure but are not a complete authority. Client/server scripts and generated recipes are information surfaces. | `M/–/M/H/H/H`. Script ordering, silent API drift, and unclassified mod-specific recipe types are risks; JS reload cost must be measured. | **Installed, pinned to build 368, narrow use.** Wow: one canonical manifest rewrites hundreds of recipes without making scripts a second progression database. |
+| † [LootJS](https://modrinth.com/mod/lootjs) [`3.7.0`](https://modrinth.com/mod/lootjs/version/5AZDyUSn), 2026-04-29 release | Pack-level loot transformation; prologue → every later exploration table. | `D`: KubeJS loot API, server-side. Hidden information includes mob drops, fishing, archaeology, chests and generated rewards. | `H/–/–/–/M/H`. Non-player attribution, another mod's custom loot path, and rule-order conflicts require tests. Depends transitively on KubeJS/Rhino. | **Installed narrowly for exact animal-drop replacement.** Wow: revisiting a ruin after a discovery changes what can physically be recovered without leaking future relics. |
+| [EMI](https://modrinth.com/mod/emi) [`1.1.24`](https://modrinth.com/mod/emi/version/5sIPA1To), 2026-05-13 release | Player-facing recipe viewer; prologue → permanent engineering reference. | `D/S`: plugin/API-driven item and recipe visibility. It is itself the primary information-leak surface; recipes, catalysts, uses, favorites, search and transferred stacks need stage refresh tests. | `–/–/–/M/–/H`. Client cache refresh and third-party recipe plugins are the main risks; profile large recipe sets. | **Installed as a deliberate test surface.** Wow: the player's engineering reference expands cleanly when a capability is discovered, with no greyed-out future catalog. |
+| [Patchouli](https://modrinth.com/mod/patchouli) [`93`](https://modrinth.com/mod/patchouli/version/BIogJv2D), 2026-03-08 release | Data-driven field manual; settlement → potential full-game journal. | `D`: data-driven books/categories/entries. Dynamic shared archive, per-player observations, hidden pages, advancement conditions and server correction need proof. | `L/–/–/–/–/H`. Book loot and copied books can leak content; a static book can conflict with shared archive truth. | **Installed as a sparse presentation prototype only.** Wow: the same first field note grows annotations after each ruin revisit. |
+| † [Better Advancements](https://modrinth.com/mod/better-advancements) [`0.4.3.21`](https://modrinth.com/mod/better-advancements/version/FjTYILOi), 2024-10-27 beta | Larger advancement UI only; prologue → entire campaign presentation. | `D`: client advancement-screen UI; no authority. Hidden branches still depend on server advancement packets and custom policy. | `–/–/–/–/–/M`. Old beta pin and client mixin maintenance demand manual UI tests. | **Installed client-only for acceptance testing.** Wow: a dense civilization history remains navigable without becoming a quest dashboard. |
+| † [Jade](https://modrinth.com/mod/jade) [`15.10.6`](https://modrinth.com/mod/jade/version/eYz2YBGT), 2026-08-06 release | Contextual in-world inspection; prologue → machine diagnostics. | `D/S`: plugin/config API and client overlay. Block/entity names, states, inventories and progress are direct information surfaces; server must decide what may be sent. | `L/M/T/H/–/H`. Provider plugins can disclose hidden IDs, contents or machine states; large overlay updates need profiling. | **Installed as an explicit leak-test surface.** Wow: an earned diagnostic overlay explains a kiln or machine fault without revealing later components. |
+| [FerriteCore](https://modrinth.com/mod/ferrite-core) [`7.0.3`](https://modrinth.com/mod/ferrite-core/version/x7kQWVju), 2026-01-25 release | Memory reduction; startup → all ages. | `D/S`: no intended gameplay or information surface. | `–/–/–/–/–/L`. Core data-structure changes require build/runtime smoke tests after loader updates. | **Installed foundation.** Wow is operational: a large forever world retains more memory headroom for authored systems. |
+| [ModernFix](https://modrinth.com/mod/modernfix) [`5.27.20`](https://modrinth.com/mod/modernfix/version/VsJnrw8k), 2026-07-18 release | Performance/bug-fix foundation; startup → all ages. | `D/S`: configurable mixin set; no intended gameplay authority. | `–/–/–/–/–/M`. Wide mixin reach can conflict with other internals, so exact config and startup logs must remain in the compatibility matrix. | **Installed foundation.** Wow is operational: complex settlements remain responsive instead of forcing design cuts for avoidable overhead. |
 
-A score does not automatically admit a mod; severe progression, licensing, or multiplayer blockers override totals.
+## Primitive survival, society, and discovery
+
+| Candidate and exact evidence | Unique persistent purpose; reveal → later reuse | Control and information-hiding surface | Leak / performance / maintenance | Decision and best possible wow moment |
+|---|---|---|---|---|
+| [Cold Sweat](https://modrinth.com/mod/cold-sweat) [`2.4.2`](https://modrinth.com/mod/cold-sweat/version/a4MuLEBd), 2026-06-22 release | Environmental temperature; prologue extremes → industrial cooling, off-world habitat design. | `D`: extensive configuration and datapack temperature definitions. Must prove wetness/weather chores can be neutralized and all UI/items can be staged. | `L/M/–/M/–/H`. Per-entity thermal work and compat scans need profiling; accidental rain/wetness or unrestricted insulation would violate design. | **Prototype-only watchlist; not installed.** Wow: the first hearth is immediate warmth, while the same heat model later validates reactor and habitat safety. |
+| [Farmer's Delight](https://modrinth.com/mod/farmers-delight) [`1.3.3`](https://modrinth.com/mod/farmers-delight/version/wpkbWnVh), 2026-08-17 release | Physical kitchen/knife/cooking substrate; settlement → civilization food networks. | `D/S`: recipes, tags, loot and datapack assets are rewriteable; knives, blocks, meals, village/world drops and discoverability all need classification. | `H/M/H/M/M/H`. Village crops/loot, knife animal-drop bypass and automation can skip authored carcass/food gates. Recipe volume adds audit cost. | **Watchlist; custom opening first.** Wow: a rough camp kitchen evolves into a rail-supplied regional canteen without discarding early food infrastructure. |
+| † [Butchercraft](https://modrinth.com/mod/butchercraft) [`2.6.5`](https://modrinth.com/mod/butchercraft/version/zv719GLo), 2026-03-18 release | Visible carcass and butchery process; prologue → efficient preservation and industrial food. | `D/S`: official source/project exposes carcasses, hooks/workstations and pack-facing data/loot surfaces. Need exact animal ownership, decay, loot and knife-rule audit. | `H/–/H/M/M/H`. Entity count/rendering, gore tone, duplicate animal drops, dispenser/fake-player slaughter and stolen livestock attribution are risks. | **Strong later prototype; not installed.** Wow: a hunt produces a recoverable carcass that becomes better cuts only after earned tools and knowledge. |
+| † [Butchercraft: Tannery](https://modrinth.com/mod/butchercraft-tannery) [`1.0.3`](https://modrinth.com/mod/butchercraft-tannery/version/gvBK4DPJ), 2026-01-10 release | Focused hide-processing chain; settlement → textiles, belts, seals and later industry. | `D/S`: addon recipes/process blocks; control depth beyond exposed data is `U`. Hide/tooltips/recipes must remain absent before carcass knowledge. | `M/–/M/M/M/H`. Practical dependency on Butchercraft is not declared in metadata; process timing and automation need proof. | **Watchlist; pair-test only.** Wow: the player's first wasted hide becomes a durable machine belt several ages later. |
+| † [Flint Required](https://modrinth.com/mod/flint-required) [`1.5.2`](https://modrinth.com/mod/flint-required/version/73JYL48A), 2026-08-26 release | Lightweight primitive flint set; prologue only unless tools feed later archaeology. | `D`: project advertises flint tools/small primitive items and optional KubeJS. No source URL is published, so interaction/config/API depth is `U`; all items/recipes/tooltips require concealment review. | `M/–/–/–/M/H`. Same-week release, ARR/no source, possible ordinary-recipe feel, and inability to audit internal hooks are major concerns. | **Replaced by custom knapping/hafting proof.** Wow if rehabilitated: the first cutting edge is shaped in-world, not selected from a recipe grid. |
+| † [Thief](https://modrinth.com/mod/thief) [`1.2.4`](https://modrinth.com/mod/thief/version/Zhr0tVOO), 2026-07-30 release | Witnessed village crime using vanilla reputation; prologue → regional law and restitution. | `D/S`: configurable protected actions and source-visible vanilla reputation hooks. SBB still needs ownership, stolen-origin data, hospitality, contracts, laundering and civilization escalation. | `H/–/H/–/M/H`. Hopper theft, indirect block breaking, unwitnessed transfer, teammate laundering and modded containers/trades are gaps to test. | **Strong foundation watchlist; custom crime proof installed instead.** Wow: a teammate can return a stolen heirloom and negotiate restitution without erasing the historical offense. |
+| † [Unsuspicious Block](https://modrinth.com/mod/unsuspicious-block) [`1.5.2`](https://modrinth.com/mod/unsuspicious-block/version/6COX56h1), 2026-08-20 release | Archaeology, loot probability records and discovery documentation; prologue ruin → lifelong archive. | `D/S`: project explicitly centers recorded loot/probability/location/experience. Exact datapack/API and multiplayer archive ownership remain `U`. | `H/H/–/–/–/H`. Generated archaeology can leak rewards or duplicate unique clues; save ownership and shared publication need proof. | **High-interest scouting prototype.** Wow: players annotate a suspicious site, then later machinery reveals a second evidence layer at the same coordinates. |
+| † [MoreJS](https://modrinth.com/mod/morejs) [`0.16.0`](https://modrinth.com/mod/morejs/version/kyNrtsUY), 2025-10-13 release | Focused KubeJS event expansion, especially trades/structures; settlement → pack glue. | `D`: official docs expose extra events; each hook must be generated/validated from central policy. No saved authority. | `M/M/H/M/M/H`. Event cancellation order and modded trade/structure implementations may diverge; adds KubeJS coupling. | **Watchlist; admit only for a proven missing hook.** Wow: village offers change after a repaired bridge because one validated event adapter connects state to trades. |
+| † [Moderner Beta](https://modrinth.com/mod/moderner-beta) [`5.0.0-alpha.3`](https://modrinth.com/mod/moderner-beta/version/rHx449jF), 2026-08-07 alpha | One optional legacy terrain preset; world creation → forever-world identity. | `D/S`: preset/config/docs exist. Worldgen is irreversible once chunks generate; every required feature, biome tag, village, ruin and resource must be located in tests. | `M/H/–/–/–/H`. Alpha build, async generation, structure/ore placement and migration are high-risk. | **Deferred until Modern Vanilla is complete.** Wow: a supported Beta-like continent still contains every authored civilization route and late-game resource. |
+| † [AstikorCarts Redux](https://modrinth.com/mod/astikorcarts-redux) [`1.2.4`](https://modrinth.com/mod/astikorcarts-redux/version/JtPCk233), 2026-08-06 release | Horse-powered carts/plows; settlement → feeder logistics for rail and villages. | `D/S`: focused entities and interactions; recipe/config and inventory transfer need review. Hide until animal handling/road capability. | `L/–/T/M/M/H`. Chunk loading, entity collision, claimed inventory, hopper transfer and multiplayer riding/desync require tests. | **Focused watchlist.** Wow: wagon roads remain the last-mile link between farms and a later rail depot. |
+| † [Small Ships](https://modrinth.com/mod/small-ships) [`2.0.0-b2.1`](https://modrinth.com/mod/small-ships/version/6poGZvvr), 2024-11-26 beta | Vanilla-style cargo/passenger ships; settlement → coastal trade and expedition logistics. | `D`: ships and cannons; no source URL in metadata, so config/API/ownership and cargo controls are `U`. | `L/–/T/M/M/H`. Old beta, entity/chunk performance, cargo bypass, mounted combat and no source audit. | **Watchlist, low confidence.** Wow: a lawful coastal trade route supplies a village before rail reaches it. |
+| † [Exposure](https://modrinth.com/mod/exposure) [`1.9.18`](https://modrinth.com/mod/exposure/version/KZR7AUbh), 2026-06-09 release | Deliberate photography; information age → archive evidence and engineering records. | `D/S`: camera process is documented/source-visible. Photos, film, recipes and image persistence need stage/privacy/storage review. | `L/–/T/M/–/H`. Generated media size, server transfer, malicious/oversized image data and copied evidence need limits. | **Unusual late watchlist.** Wow: a photograph becomes admissible archive evidence for a ruin or certified wonder, not cosmetic clutter. |
+| † [Scannable](https://modrinth.com/mod/scannable) [`1.8.0`](https://modrinth.com/mod/scannable/version/7MQ9BaZJ), 2026-08-23 release | Configurable scanner for targeted discovery; information age → prospecting, maintenance and rescue. | `D/S`: scanner modules/config source. Overlay results are a major information surface; targets, range, energy and recipes need per-stage control. | `–/H/–/M/–/H`. Block scans can reveal ores/structures through walls and large searches can cost ticks/network bandwidth. | **Focused watchlist.** Wow: a late diagnostic scanner finds a failed buried cable only after the player has learned what signals mean. |
+
+## Mechanical and industrial candidates
+
+| Candidate and exact evidence | Unique persistent purpose; reveal → later reuse | Control and information-hiding surface | Leak / performance / maintenance | Decision and best possible wow moment |
+|---|---|---|---|---|
+| [Create](https://modrinth.com/mod/create) [`6.0.10`](https://modrinth.com/mod/create/version/UjX6dr61), 2026-04-21 release | Visible kinetic mechanics, spatial processing and rail; Age 2 → permanent workshops/logistics. | `D/S`: recipes, tags, configs, Ponder and addon APIs. Must hide items, recipes, Ponder scenes, tooltips, advancements, contraption behavior and materials until capability slices. | `H/M/T/H/H/H`. Deployers/contraptions/fake players, mobile inventories, bulk processing, train transfer and large kinetic networks are bypass/performance surfaces. | **Expected future backbone; deliberately not installed yet.** Wow: waterwheel workshops grow into rail-connected industry while old shafts still power local work. |
+| † [Create Big Cannons](https://modrinth.com/mod/create-big-cannons) [`5.11.7`](https://modrinth.com/mod/create-big-cannons/version/bOiDu0LS), 2026-06-22 release | Physically manufactured, loaded and aimed artillery; late mechanics/industry → postgame trials. | `D/S`: Create machinery, recipes/config/source; every munition, propellant, cannon material and Ponder/JEI entry must be staged. | `H/M/–/H/H/H`. Block damage, griefing, chunk entities/projectiles, contraption loading, friendly fire and server config are severe concerns. | **Narrow late watchlist, never routine combat.** Wow: a settlement-defense trial requires a crew and live ammunition supply line, not a magic turret. |
+| † [Create: New Age](https://modrinth.com/mod/create-new-age) [`1.2.0`](https://modrinth.com/mod/create-new-age/version/IwtuwMZy), 2026-06-08 release | Kinetic/electric bridge; late Age 2 → early grid experimentation. | `D/S`: Create addon recipes/config/source. Generators, motors, wires, energized materials and Ponder/EMI all require slices. | `L/–/–/H/H/H`. Could erase the authored reason for a real grid or duplicate MI/IE; conversion loops and deployers must be audited. | **Compare only; no automatic admission.** Wow: the first dynamo makes remote light possible but exposes transmission/control limits. |
+| † [Create: Connected](https://modrinth.com/mod/create-connected) [`1.3.2`](https://modrinth.com/mod/create-connected/version/klOWKza5), 2026-06-22 release | Configurable missing-link Create blocks; Age 2+ only where one precise connection is needed. | `D/S`: project says features are configurable/disableable. Each enabled block still expands EMI/Ponder/contraption surface. | `L/–/–/H/H/H`. Convenience blocks can erase spatial constraints; every feature needs a reason and explicit allowlist. | **Reject as a bundle; cherry-pick only after a demonstrated gap.** Wow: one carefully selected clutch or transfer block makes a readable safety interlock possible. |
+| † [Create Crafts & Additions](https://modrinth.com/mod/createaddition) [`1.7.0`](https://modrinth.com/mod/createaddition/version/zlC557Yg), 2026-08-16 beta | Electric/kinetic conversion bridge; Age 3 → reuse mechanical infrastructure under a grid. | `D/S`: recipes/config/source; conversion blocks, energy tiers, wires, tools and EMI/Ponder require staging. | `L/–/–/H/H/H`. Infinite conversion loops, duplicate cables/generators and beta API drift are risks. | **Compare against custom motors and New Age.** Wow: a regional grid drives the old mill during drought without replacing the mill. |
+| [Modern Industrialization](https://modrinth.com/mod/modern-industrialization) [`2.5.6`](https://modrinth.com/mod/modern-industrialization/version/E1nD4PKl), 2026-08-07 release | Deep automation-oriented industrial/electrical backbone; Age 3 → Age 4/extreme materials. | `D/S`: recipes/machines/data generation/source and GuideME. Native tiers, ores, manual, EMI and every machine process must be rewritten/classified. | `H/H/T/H/H/H`. Huge recipe graph, pipes, batch machines, ore multiplication, chunk load and overlap with Create/AE2. | **Leading future backbone, isolated spike required.** Wow: one regional factory continuously supplies a village and survives a staged power failure. |
+| [Immersive Engineering](https://modrinth.com/mod/immersiveengineering) [`12.4.2-194`](https://modrinth.com/mod/immersiveengineering/version/uNRARSH2), 2025-07-05 release | Physical wires and large multiblocks; Age 3 → settlement-scale infrastructure. | `D/S`: configs/datapacks/source/manual. Ores, loot, villager trades, manual pages, machines and wires all need control. | `H/H/H/H/H/H`. Worldgen, engineer villagers/loot, wire network cost and heavy overlap with MI are primary risks. | **Narrow comparison only.** Wow: visible poles carry power from a dam to a village rather than hiding energy in magic blocks. |
+| [Applied Energistics 2](https://modrinth.com/mod/ae2) [`19.2.17`](https://modrinth.com/mod/ae2/version/kfyIqgJ6), 2025-09-23 release | Digital storage/logistics after physical routing becomes unmanageable; late Age 4 → space logistics. | `D/S`: datapacks/API/GuideME. Meteorites/worldgen, presses, guide, channels, spatial systems, autocrafting, substitutions and EMI require staged slices. | `H/H/T/H/H/H`. Network import/export bypasses vanilla transfer events; autocrafting substitutions and chunk-spanning networks are high risk. | **Strong late candidate only after authored logistics pain.** Wow: an existing rail/warehouse system becomes the physical backbone of a searchable digital network. |
+| [PneumaticCraft: Repressurized](https://modrinth.com/mod/pneumaticcraft-repressurized) [`8.2.23`](https://modrinth.com/mod/pneumaticcraft-repressurized/version/TNzeuLH3), 2026-07-27 release | Pressure, programmable assembly and sensors; Age 3/4 → hazardous control systems. | `D/S`: extensive config/datapack/API/wiki. Oil/worldgen, loot, armor, drones, manuals, recipes and machine processes all need restriction. | `H/H/T/H/H/H`. Drones/fake players, logistics, flight-capable armor, pressure exploits and overlap are severe. | **Narrow comparison; reject broad adoption.** Wow: a pressure loss triggers a physical emergency shutdown that the player designed. |
+| † [Electrodynamics](https://modrinth.com/mod/electrodynamics) [`1.0.14`](https://modrinth.com/mod/electrodynamics/version/81LJg5IE), 2026-08-27 release | Focused physical electricity/material processing; Age 3 → atomic support. | `D/S`: official wiki/source/config stack via Voltaic. Ores, machines, wires, recipes/manual and all conversions need classification. | `H/H/T/H/H/H`. Very fresh release, custom-license stack, overlapping machines and grid performance need proof. | **Compare against MI/IE, not stack automatically.** Wow: players diagnose a real overloaded distribution line before restarting a factory. |
+| † [Nuclear Science](https://modrinth.com/mod/nuclear-science) [`0.8.12`](https://modrinth.com/mod/nuclear-science/version/8oiAzveW), 2026-08-26 release | Focused nuclear physics atop Electrodynamics; Age 4 → extreme power/materials. | `D/S`: official wiki/source; reactor, radiation, waste, ores, recipes and machines require complete staging and safety validation. | `H/H/–/H/H/H`. Fresh stack, duplicated prerequisites, radiation/waste persistence, chunk unload and meltdown/grief risk. | **Compare as a complete stack only.** Wow: a reactor run is certified only after heat removal, containment and waste storage all operate. |
+| [Mekanism](https://modrinth.com/mod/mekanism) [`10.7.19.85`](https://modrinth.com/mod/mekanism/version/5KzzycBT), 2026-04-10 release | Broad chemistry/fission/fusion/tool suite; possible single missing late capability. | `D/S`: rich config/datapack/API, but enormous item/gas/machine/manual/recipe surface. | `H/H/T/H/H/H`. Ore multiplication, digital logistics, jetpacks, pipes, gases, power escalation and broad overlap threaten the entire causal spine. | **Reject by default; only a demonstrably irreplaceable narrow slice may return.** Wow if constrained: a fusion subsystem feeds the final project without replacing every earlier factory. |
+
+## Information and control candidates
+
+| Candidate and exact evidence | Unique persistent purpose; reveal → later reuse | Control and information-hiding surface | Leak / performance / maintenance | Decision and best possible wow moment |
+|---|---|---|---|---|
+| [CC: Tweaked](https://modrinth.com/mod/cc-tweaked) [`1.120.2`](https://modrinth.com/mod/cc-tweaked/version/1ewzHZYg), 2026-08-08 alpha | Programmable control when manual monitoring fails; Age 4 → factories, logistics, outposts. | `D/S`: Lua APIs, peripheral API, configs and docs. Computers, turtles, bundled programs, recipes and readable APIs reveal capabilities. | `L/–/T/H/H/H`. Turtles are fake players; filesystem/network settings, chunk interaction, automation attribution and malicious scripts need hard boundaries. | **High-value late watchlist; alpha pin blocks adoption.** Wow: players write the interlock because the factory is now too complicated to supervise manually. |
+| † [Advanced Peripherals](https://modrinth.com/mod/advancedperipherals) [`0.8.0a`](https://modrinth.com/mod/advancedperipherals/version/Awt8eCuo), 2026-08-16 alpha | Focused CC integration peripherals; Age 4+ only for a proven sensor/control gap. | `D/S`: official docs/source APIs. Every peripheral can expose hidden inventories, entities, dimensions or data. | `H/H/T/H/H/H`. Remote access and introspection can bypass knowledge/transfer gates; doubles alpha/API risk with CC. | **Reject as a bundle; evaluate one capability only.** Wow: a validated sensor lets code isolate a failing reactor loop without omniscient scans. |
+| [Integrated Dynamics](https://modrinth.com/mod/integrated-dynamics) [`1.35.0-1981`](https://modrinth.com/mod/integrated-dynamics/version/5YwKima6), 2026-08-28 beta | In-world logic and data networks; Age 4 → automation diagnostics. | `D/S`: extensible operators/aspects/API/wiki. Menus/manuals/recipes and data introspection expose huge future information. | `H/–/T/H/H/H`. Can read/control inventories broadly; network evaluation cost and overlap with CC/AE2 are high. | **Compare against CC only; do not install both by default.** Wow: a visual logic network proves a safety interlock without requiring general-purpose code. |
+
+## Atomic and future-energy candidates
+
+| Candidate and exact evidence | Unique persistent purpose; reveal → later reuse | Control and information-hiding surface | Leak / performance / maintenance | Decision and best possible wow moment |
+|---|---|---|---|---|
+| † [NuclearCraft Neoteric](https://modrinth.com/mod/nuclearcraft-neoteric) [`1.3.0-beta8`](https://modrinth.com/mod/nuclearcraft-neoteric/version/dtYZ2m95), 2026-08-28 beta | Complex reactor thermodynamics/materials; Age 4 → final power/material certification. | `D/S`: source/configs; exact recipe/datapack/API control requires spike. Fluids, fuels, machines, radiation, guide/EMI and byproducts must be hidden. | `H/H/–/H/H/H`. Very fresh beta, multiblock ticking, radiation/waste persistence and save migration are high risk. | **Atomic comparison candidate.** Wow: reactor geometry, coolant and waste routing matter more than crafting the controller. |
+| † [NuclearCraft Neohaul](https://modrinth.com/mod/nuclearcraft-neohaul) [`0.10.10`](https://modrinth.com/mod/nuclearcraft-neohaul/version/TBpRjpDn), 2026-07-28 beta | Port of NuclearCraft Overhaul with reactor design; Age 4 → postgame extreme systems. | `D/S`: source/wiki and broad optional integrations. TerraBlender implies possible worldgen; recipes, fuels, radiation and machine APIs need full audit. | `H/H/–/H/H/H`. Required ZeroCore/TerraBlender, optional tech graph, beta migrations and multiblock performance enlarge risk. | **Compare directly with Neoteric; select at most one.** Wow: a simulator-informed reactor is commissioned, then its waste powers a later scientific chain. |
+
+## Space, encounters, and authored trials
+
+| Candidate and exact evidence | Unique persistent purpose; reveal → later reuse | Control and information-hiding surface | Leak / performance / maintenance | Decision and best possible wow moment |
+|---|---|---|---|---|
+| [Ad Astra](https://modrinth.com/mod/ad-astra) [`1.16.19`](https://modrinth.com/mod/ad-astra/version/seYfdjdQ), 2026-08-29 release | Spaceflight/dimensions/life support substrate; Age 5 → permanent multi-world economy. | `D/S`: datapacks/config/source/wiki. Planets, ores, structures, mobs, rockets, suits, oxygen, recipes and guide surfaces all need authored replacement/control. | `H/H/T/H/H/H`. Same-day exact pin, worldgen/save migration, vehicles, oxygen, cross-dimensional transfer and chunk performance remain untested. | **Deferred/watch; no selection.** Wow: an orbital factory cannot run without scheduled food, coolant and parts from the Overworld. |
+| [Stellaris](https://modrinth.com/mod/stellaris) [`1.4.25`](https://modrinth.com/mod/stellaris/version/5BraaKfR), 2026-07-09 release | Alternative space substrate; Age 5 → persistent destinations. | `D/S`: source/wiki; dimension/worldgen/resource/vehicle controls must be audited. Embedded and required libraries widen client/server surface. | `H/H/T/H/H/H`. Planet loot, ambient mobs, transfer, save/worldgen, entity cost and NC/SA distribution constraints. | **Deferred direct comparison with Ad Astra/custom.** Wow: each destination supplies an ongoing process instead of one colored ore. |
+| [In Control!](https://modrinth.com/mod/in-control) [`10.2.7`](https://modrinth.com/mod/in-control/version/gsy3YqYj), 2026-08-12 beta | Data-driven vanilla-mob spawn/loot/equipment rules; prologue profile → all age-aware encounters. | `D/S`: JSON rules and custom conditions; `sbb_core` must provide civilization/settlement/event context. Rules themselves can expose future equipment/loot. | `H/M/–/–/M/H`. Rule evaluation cost, nearest-player ambiguity, mob farms, reload transitions and overlapping rules require stress tests. | **Strong later rules-engine watchlist; custom profile proof first.** Wow: the same village becomes tactically harder after industrialization because attackers target its new infrastructure, not because zombies gain 1,000 health. |
+| † [Project - New Wind](https://modrinth.com/mod/project-new-wind) [`1.1.3`](https://modrinth.com/mod/project-new-wind/version/BCOkjqQz), 2026-06-30 release | Tactical survival/mob behavior ideas; study across early/midgame encounters. | `D`: project states broad survival and mob changes. No source URL is published, so configuration, exact hooks and compatibility are `U`. | `H/M/–/M/M/H`. Broad behavior changes conflict with authored profiles; no source audit and unknown multiplayer/performance. | **Study ideas only; reject dependency by default.** Wow: vanilla enemies coordinate around cover and objectives without generic stat inflation. |
+
+## Seed leads that do not count toward the 44 verified candidates
+
+These owner-provided leads were investigated but were not promoted because this pass could not establish a complete current official 1.21.1 NeoForge distribution record from accessible primary metadata. Unknown is reported as unknown; it is not a rejection of the idea.
+
+| Lead | Verified evidence | Disposition |
+|---|---|---|
+| Charcoal Pit 4 | [Source repository](https://github.com/EnderiumSmith/CharcoalPit4) declares Minecraft 1.21.1/NeoForge and `All Rights Reserved`, but the repository has no GitHub release and inconsistent template/version metadata; exact platform file metadata was not independently established. | **High-interest source lead, not counted.** Recheck official distribution and test kiln/charcoal control before admission. |
+| TFC Better Stone Tools | Exact official project/source/file could not be resolved without ambiguity in this pass. | **Unresolved lead, not counted.** Do not invent metadata. |
+| Fisherman's Trap | Existing CurseForge project link remains a lead, but exact file, source, license and dependency metadata were not independently resolved in this pass. | **Unresolved lead, not counted.** The small custom trap remains safer for the prototype. |
+| Create: New Industry | Exact official project/file matching this name and target could not be resolved without ambiguity. | **Unresolved lead, not counted.** Do not confuse it with similarly named Create addons. |
+
+## Admission gate
+
+A future pull request adding any candidate must include:
+
+1. Exact pinned file and dependency graph.
+2. License/distribution review.
+3. One unique persistent purpose, reveal point, later reuse, and candidate wow moment.
+4. Complete information-surface inventory.
+5. Loot/worldgen/trade/machine/fake-player/multiplayer leak tests.
+6. Dedicated-server restart/reconnect/transfer evidence.
+7. Performance measurements in a representative settlement.
+8. A clean removal/migration story.
+
+No score can override a known progression, data-safety, redistribution, or multiplayer blocker.

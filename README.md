@@ -2,13 +2,26 @@
 
 > **Working title:** a modern, multiplayer-first reconstruction of the design philosophy that made early *SevTech: Ages* exceptional—then carried with equal depth through industry, information technology, space, and a long-lived postgame.
 
-**Status:** Pre-production / architecture and vertical-slice planning  
-**Target:** Minecraft **1.21.1**, **NeoForge**  
-**Research snapshot:** 2026-08-29  
+**Status:** `0.0.1-prealpha` compiled/validated candidate; awaiting owner gameplay acceptance
+**Target:** Minecraft **1.21.1**, **NeoForge**<br>
+**Research snapshot:** 2026-08-29<br>
 **Canonical rule:** This README is the source of truth for high-level project decisions. Detailed specifications live in [`docs/`](docs/).
 
 > [!IMPORTANT]
-> “SevTech But Better” is a private working title. This project is not affiliated with Darkosto, DarkPacks, Mojang, or Microsoft. A public name and all licensing/permission questions must be resolved before release.
+> “SevTech But Better” is an uncleared working title. This project is not affiliated with Darkosto, DarkPacks, Mojang, or Microsoft. The repository is public for transparent prototype engineering; no final gameplay release, naming clearance, or repository-wide reuse license is claimed.
+
+## Build the candidate
+
+On Windows with Java 21, Python 3.11+, and PowerShell 7.4+:
+
+```powershell
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\tools\BUILD_AND_EXPORT.ps1
+```
+
+The command compiles `sbb_core`, runs safe unit/static validation, validates the Packwiz lock, and produces checksummed client/server candidate artifacts. It does **not** launch Minecraft or a server. Read [`docs/MANUAL_TEST_HANDOFF.md`](docs/MANUAL_TEST_HANDOFF.md) before accepting the candidate.
+
+> [!NOTE]
+> The long-term rules below are design contracts, not a claim that every surface is wired in `0.0.1`. The current slice has source hooks for reputation-based villager interaction refusal and nearby golem response, but they have not run in Minecraft. It has no runtime stolen-item provenance, group-laundering logic, external hopper/pipe/fake-player transfer interception, generated custom ruin, or live stage-driven EMI refresh. EMI exclusions are static at startup.
 
 ---
 
@@ -187,6 +200,8 @@ The vanilla furnace remains unavailable until the player has earned reliable mas
 
 A village is somebody’s home. The player remains free to trespass or steal, but actions carry persistent consequences.
 
+This section defines the long-term village contract. The `0.0.1` implementation is deliberately narrower: witnessed crime/restitution state plus source-wired villager refusal and nearby golem anger hooks, without item provenance, group laundering, trade-price adjustment, regional ownership, or completed runtime acceptance.
+
 ### Reputation states
 
 - Outsider
@@ -288,51 +303,51 @@ There is no countdown, permanent quest arrow, or required wall of dialogue.
 
 ### Prologue — Survival
 
-**Problem:** no dependable food, fire, tools, temperature control, or sleep.  
-**Capabilities:** foraging, fishing, hunting/butchery, campfire cooking, primitive shelter, bedroll.  
-**Reward:** repeatable survival and a stable respawn.  
+**Problem:** no dependable food, fire, tools, temperature control, or sleep.<br>
+**Capabilities:** foraging, fishing, hunting/butchery, campfire cooking, primitive shelter, bedroll.<br>
+**Reward:** repeatable survival and a stable respawn.<br>
 **Next limitation:** daily survival consumes nearly all labor.
 
 ### Age 0 — Settlement
 
-**Problem:** temporary survival cannot support exploration or sustained craft.  
-**Capabilities:** agriculture, food preservation, pottery, pit kiln, textiles/hides, storage, permanent hearth, village relations.  
-**Reward:** proper bed, stable food, batch cooking, durable containers, permanent settlement.  
+**Problem:** temporary survival cannot support exploration or sustained craft.<br>
+**Capabilities:** agriculture, food preservation, pottery, pit kiln, textiles/hides, storage, permanent hearth, village relations.<br>
+**Reward:** proper bed, stable food, batch cooking, durable containers, permanent settlement.<br>
 **Next limitation:** stone, bone, clay, and hand labor constrain scale and precision.
 
 ### Age 1 — Metallurgy and organized society
 
-**Problem:** primitive tools cannot support durable or precise infrastructure.  
-**Capabilities:** prospecting, charcoal, copper/tin/bronze, casting, improved tools, trade networks.  
-**Reward:** saws, durable knives, farm tools, containers, fittings, carts, better weapons and construction.  
+**Problem:** primitive tools cannot support durable or precise infrastructure.<br>
+**Capabilities:** prospecting, charcoal, copper/tin/bronze, casting, improved tools, trade networks.<br>
+**Reward:** saws, durable knives, farm tools, containers, fittings, carts, better weapons and construction.<br>
 **Next limitation:** high-volume processing is exhausting by hand.
 
 ### Age 2 — Mechanical civilization
 
-**Problem:** manual production cannot support a growing settlement or serious metallurgy.  
-**Capabilities:** water/wind/animal power, shafts and transmission, milling, sawing, pressing, pumping, batching, iron/steel, rail and lifts.  
-**Reward:** workshops, bulk food/material processing, practical transport, cranes, elevators, early continuous production.  
+**Problem:** manual production cannot support a growing settlement or serious metallurgy.<br>
+**Capabilities:** water/wind/animal power, shafts and transmission, milling, sawing, pressing, pumping, batching, iron/steel, rail and lifts.<br>
+**Reward:** workshops, bulk food/material processing, practical transport, cranes, elevators, early continuous production.<br>
 **Next limitation:** mechanical networks are physically cumbersome, difficult to control, poor at long-distance transmission, and insufficient for precision chemistry.
 
 ### Age 3 — Industry and electricity
 
-**Problem:** mechanical power cannot efficiently serve distributed mines, factories, controlled heat, communication, or chemical processes.  
-**Capabilities:** steam/fuel systems, bulk extraction, electrical generation and distribution, motors, pumps, lighting, batteries, electrochemistry, industrial heat, telegraph/radio, safety instrumentation.  
-**Reward:** electrified settlements, remote power, controllable factories, climate control, industrial materials, high-volume infrastructure.  
+**Problem:** mechanical power cannot efficiently serve distributed mines, factories, controlled heat, communication, or chemical processes.<br>
+**Capabilities:** steam/fuel systems, bulk extraction, electrical generation and distribution, motors, pumps, lighting, batteries, electrochemistry, industrial heat, telegraph/radio, safety instrumentation.<br>
+**Reward:** electrified settlements, remote power, controllable factories, climate control, industrial materials, high-volume infrastructure.<br>
 **Next limitation:** the resulting civilization has too many machines, materials, signals, inventories, and failure states to coordinate manually.
 
 ### Age 4 — Information, precision, and atomic power
 
-**Problem:** industrial complexity exceeds human manual coordination; advanced components demand precision and extreme energy.  
-**Capabilities:** sensors, relays, logic, programmable control, digital logistics, precision fabrication, advanced chemistry, high-density power, atomic science, orbital engineering.  
-**Reward:** reliable automated factories, searchable storage, remote monitoring, advanced materials, high-output energy, orbital launch capability.  
+**Problem:** industrial complexity exceeds human manual coordination; advanced components demand precision and extreme energy.<br>
+**Capabilities:** sensors, relays, logic, programmable control, digital logistics, precision fabrication, advanced chemistry, high-density power, atomic science, orbital engineering.<br>
+**Reward:** reliable automated factories, searchable storage, remote monitoring, advanced materials, high-output energy, orbital launch capability.<br>
 **Next limitation:** the final technologies require vacuum, low gravity, off-world matter, and an energy/infrastructure scale unavailable on one planet.
 
 ### Age 5 — Orbital, interplanetary, and stellar civilization
 
-**Problem:** the Overworld cannot supply the conditions, materials, or energy required to complete the recovered design.  
-**Capabilities:** life support, orbital construction, vacuum manufacturing, interplanetary logistics, permanent outposts, fusion/extreme power, autonomous systems.  
-**Reward:** a functioning multi-world civilization and the ability to construct the final project.  
+**Problem:** the Overworld cannot supply the conditions, materials, or energy required to complete the recovered design.<br>
+**Capabilities:** life support, orbital construction, vacuum manufacturing, interplanetary logistics, permanent outposts, fusion/extreme power, autonomous systems.<br>
+**Reward:** a functioning multi-world civilization and the ability to construct the final project.<br>
 **Capstone:** activate the Continuance Engine or its eventual replacement name.
 
 Every off-world location must have an ongoing economic, scientific, manufacturing, or story purpose. No planet exists only to provide one colored ore.
@@ -502,15 +517,15 @@ See [`docs/MOB_DIFFICULTY.md`](docs/MOB_DIFFICULTY.md).
 
 - Minecraft 1.21.1
 - NeoForge
-- Java version required by the selected NeoForge build
+- Java 21
 - Packwiz for version-controlled pack assembly and distribution
 
 ### Layers
 
 ```text
 progression-spec/       Canonical stages, capabilities, visibility, acquisition, use, and automation policy
-sbb_core/               Server authority, custom triggers, integrations, audits, migrations, villages, story, difficulty
-staging adapter         One selected staging engine, or custom-only enforcement—never two authorities
+core/sbb_core/          Server authority, custom triggers, integrations, audits, migrations, villages, story, difficulty
+custom-only authority   One `SbbWorldData` state owner; no second staging database
 KubeJS / LootJS         Recipes, tags, loot, and rapid integration scripting
 Datapacks               Advancements, structures, loot, world features, and data-driven content
 Field journal           Pack-owned evolving documentation and shared archive
@@ -531,7 +546,7 @@ The same manifest must drive or validate:
 - Advancement and journal presentation.
 - Automated tests.
 
-Unclassified player-facing content fails the build by default.
+The long-term target is fail-closed classification. This prototype statically fails on unknown entries in its declared snapshot, while the incomplete live registry boundary remains report-only until the owner captures and reviews the full runtime registry. Named critical player-facing shortcuts are enforced directly in `sbb_core` regardless of that temporary fallback. Manifest automation, transfer, provenance, trade, and UI policies are release contracts; their presence is not evidence that an adapter exists.
 
 ### Leak classes
 
@@ -552,32 +567,31 @@ No official release ships with a known campaign-bypassing leak or future-informa
 
 ## 12. Current mod research shortlist
 
-This is a **test bench**, not the final mod list. Inclusion requires isolated testing, integration design, licensing review, performance profiling, and leak auditing.
+This remains a **test bench**, not the final mod list. The prototype runtime is deliberately narrow: EMI, KubeJS, LootJS, Jade, Better Advancements, Patchouli, FerriteCore, and ModernFix, plus the required Rhino library. Exact provider files, hashes, environments, licenses, and purposes are locked in [`pack/runtime-mods.lock.json`](pack/runtime-mods.lock.json). Create and the larger survival/technology candidates are not installed.
 
 ### Foundation candidates
 
 | Candidate | Proposed purpose | Current disposition |
 |---|---|---|
-| Packwiz | Reproducible pack manifest, Git workflow, exports | Strong baseline |
-| KubeJS | Recipe/tag/item integration and rapid iteration | Strong baseline; not stage authority |
-| LootJS | Loot rewriting and stage-aware reward support | Strong baseline |
-| Patchouli | Field-journal prototype | Prototype; custom journal remains possible |
-| EMI | Recipe viewer with complete age-based hiding | Strong candidate |
-| Better Advancements | Larger advancement UI | Presentation-only candidate |
-| AStages | Broad restrictions and integrations | Compare in architecture spike |
-| ProgressiveStages | Server-authoritative staged content/editor/validation | Compare in architecture spike |
+| Packwiz | Reproducible pack manifest, Git workflow, exports | Selected build layer |
+| KubeJS | Narrow recipe and viewer adapters | Installed; not stage authority |
+| LootJS | Narrow animal and structure loot rewriting | Installed adapter |
+| Patchouli | Sparse advancement-gated field journal | Installed presentation layer |
+| EMI | Recipe and item viewer | Installed with static startup exclusions; live stage-driven refresh/reveal is not implemented |
+| Better Advancements | Advancement UI presentation | Installed; beta client file remains an acceptance gate |
+| AStages | Broad restrictions and integrations | Not selected for this slice |
+| ProgressiveStages | Staged content/editor/validation | Not selected for this slice |
 
 ### Survival and society candidates
 
 | Candidate | Proposed purpose | Current disposition |
 |---|---|---|
-| Cold Sweat | Temperature only | Prototype with weather/wetness effects disabled |
-| Farmer’s Delight | Cooking workstations, knives, meals, agriculture substrate | Strong candidate, heavily rewritten |
-| Butchercraft | Data-driven carcass/butchery loop | Strong prototype candidate |
-| Fisherman’s Trap | Primitive passive fishing substrate | Prototype; possibly replace with custom implementation |
-| Thief | Witnessed village crime and vanilla reputation foundation | Strong prototype candidate; requires major extension |
+| Cold Sweat | Temperature only | Deferred; configuration and live restraint unproven |
+| Farmer’s Delight | Cooking workstations, knives, meals, agriculture substrate | Deferred pending full loot/recipe/trade audit |
+| Butchercraft | Data-driven carcass/butchery loop | Watchlist; opening proof replaced by custom code |
+| Fisherman’s Trap | Primitive passive fishing substrate | Replaced by narrow custom fish-trap block |
+| Thief | Witnessed village crime and vanilla reputation foundation | Watchlist; opening proof replaced by custom hooks |
 | Moderner Beta | Optional legacy terrain preset | Deferred until generation compatibility tests |
-| No Tree Punching Remastered | Loose rocks/flint/copper early mechanics | Study only; likely replace with exact custom systems |
 
 ### Technology candidates
 
@@ -627,15 +641,15 @@ Full notes and official source links are in [`docs/MOD_CANDIDATES.md`](docs/MOD_
 
 The first playable target is a finished vertical slice:
 
-> Spawn → find food → make a cutting edge → prepare food → establish fire → cook → survive a night → establish repeatable food → make a bedroll → meet a village as an outsider → choose cooperation/independence/crime → begin pottery → fire a pit kiln → unlock a proper bed → discover the first multi-age ruin.
+> Spawn → find food → make a cutting edge → prepare food → establish fire → cook → survive a night → establish repeatable food → make a bedroll → meet a village as an outsider → choose cooperation/independence/crime → begin pottery → fire a pit kiln → unlock a proper bed → record the first ruin or archaeology clue in the shared archive.
 
-### First architecture spikes
+### First architecture-spike results
 
-1. **Progression authority:** compare AStages, ProgressiveStages, and custom authority through the same leak test suite.
-2. **Survival systems:** test Cold Sweat, Farmer’s Delight, Butchercraft, Fisherman’s Trap, and Thief in isolation.
-3. **Technology spine:** test Create → Modern Industrialization → AE2 as a separate sandbox, not yet as a playable pack.
-4. **Mob director:** connect one world stage to In Control rules and custom equipment/encounter behavior.
-5. **Multiplayer state:** prove shared age, individual reputation, shared archive, reconnect, join-in-progress, and dedicated-server persistence.
+1. **Progression authority:** custom-only `sbb_core` state is selected provisionally; AStages and ProgressiveStages failed specific ownership/automation requirements. See ADR-0002.
+2. **Opening survival:** narrow custom mechanics replaced unproven broad stacks; Cold Sweat and Farmer's Delight remain deferred.
+3. **Technology spine:** Create → Modern Industrialization → AE2 remains a future isolated sandbox and is absent from this runtime.
+4. **Mob director:** one stage-aware vanilla-zombie equipment profile and a no-restart operator toggle compile in the slice.
+5. **Multiplayer state:** the server-owned model and pure transfer-policy tests exist; live two-player, restart, and join-in-progress acceptance remain owner work, and stolen provenance plus external automation transfer adapters are not implemented.
 
 ### First release gate
 
@@ -719,9 +733,12 @@ docs/MULTIPLAYER_AND_STORY.md     Shared state, crime, knowledge, and narrative 
 docs/MOB_DIFFICULTY.md            Age-aware vanilla-focused difficulty system
 docs/RESEARCH_SOURCES.md          Official links used in the current research snapshot
 docs/decisions/                   Architecture Decision Records
-progression-spec/                 Future canonical machine-readable progression model
-core/                             Future sbb_core NeoForge project
-pack/                             Future Packwiz-managed modpack files
+progression-spec/                 Canonical policy schema, manifest, and declared registry snapshot
+core/sbb_core/                    Java 21 NeoForge core mod
+pack/                             Packwiz project, locked metadata, scripts, journal/config
+tools/                            Safe tests, deterministic export, manual-instance preparation
+site/                             Static GitHub Pages source
+dist/                             Generated candidate artifacts and checksums (not source authority)
 .github/                          Issue and contribution templates
 ```
 

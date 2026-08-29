@@ -117,7 +117,7 @@ An intentionally unclassified item or leaking recipe fails validation, and state
 - Village outsider state, hospitality, theft, consequences, restitution.
 - Pottery and pit kiln.
 - Proper bed.
-- First multi-age ruin and journal entry.
+- First vanilla ruin or archaeology observation recorded in the shared archive and journal.
 
 ### Tests
 

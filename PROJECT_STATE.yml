@@ -1,6 +1,6 @@
 project:
   working_title: SevTech But Better
-  status: pre-production
+  status: compiled_candidate_awaiting_owner_gameplay_acceptance
   snapshot_date: 2026-08-29
   public_name_cleared: false
 
@@ -25,14 +25,37 @@ locked_design:
   forever_world_postgame: true
 
 pending_decisions:
-  - progression authority
-  - field journal implementation
   - exact technology supplements
   - atomic implementation
   - space implementation
   - legacy terrain preset
   - public project name
   - repository license
+
+prototype_decisions:
+  progression_authority: custom_only_sbb_core
+  field_journal: patchouli_presentation_with_sbb_core_authority
+  runtime_mod_count_excluding_library: 8
+  required_library_count: 1
+  default_worldgen_replacement: none
+  create_installed: false
+
+verification:
+  gameplay_accepted: false
+  client_launched_by_codex: false
+  server_launched_by_codex: false
+  full_runtime_registry_captured: false
+  owner_gametest_run: false
+  owner_multiplayer_run: false
+
+implementation_boundaries:
+  stolen_item_provenance: policy_only_not_runtime_wired
+  group_laundering: policy_only_not_runtime_wired
+  external_automation_transfers: not_intercepted_or_runtime_tested
+  village_trade_consequences: interaction_warning_and_refusal_source_wired_no_price_modifier
+  village_golem_consequences: nearby_target_and_restitution_calm_source_wired_not_executed
+  generated_multi_age_ruin: not_implemented_selected_vanilla_clue_hook_only
+  emi_visibility: static_startup_exclusions_only_live_stage_refresh_not_implemented
 
 first_vertical_slice:
   codename: The Hungry Night
@@ -47,4 +70,4 @@ first_vertical_slice:
     - village outsider/crime/hospitality
     - pit kiln
     - proper bed
-    - first multi-age ruin
+    - first ruin or archaeology clue recorded in the shared archive

@@ -1,115 +1,43 @@
 # Next Actions
 
-These are ordered execution steps, not a general wish list.
+The implementation handoff is at the owner acceptance gate. Do not begin Age 1 or publish a final gameplay release before this gate closes.
 
-## 1. Create the remote repository
+## 1. Build the exact candidate
 
-Use this starter directory as the initial commit. Recommended repository name while private:
+From the repository root:
 
-```text
-sevtech-but-better
+```powershell
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\tools\BUILD_AND_EXPORT.ps1
 ```
 
-Keep it private until the public name, licenses, attribution, and use of original SevTech material are reviewed.
+Compare the generated artifact names and hashes with `dist/SHA256SUMS.txt`. The script must exit without launching Minecraft or a server.
 
-## 2. Bootstrap three separate test environments
+## 2. Run the owner-only integration gates
 
-Do **not** combine all candidates into one pack yet.
+Follow [`docs/MANUAL_TEST_HANDOFF.md`](docs/MANUAL_TEST_HANDOFF.md) in order:
 
-### A. Progression-authority spike
+1. Run the NeoForge GameTests.
+2. Import the client candidate without changing the source tree.
+3. Complete the fresh-world Hungry Night route.
+4. Attempt every listed village, structure, recipe, transfer, and information bypass.
+5. Restart the world and test with a second player/account where available.
 
-Create three branches or isolated instances using the same two-stage test content:
+Record results in [`docs/MANUAL_TEST_RESULTS_TEMPLATE.md`](docs/MANUAL_TEST_RESULTS_TEMPLATE.md). Do not describe the candidate as gameplay-verified until those results are returned.
 
-- AStages + thin `sbb_core` adapter.
-- ProgressiveStages + thin `sbb_core` adapter.
-- Custom-only authority prototype.
+## 3. Triage acceptance findings
 
-The test includes one item, ore, recipe, machine, loot table, trade, mob, structure, dimension, fake player, EMI entry, and multiplayer transfer.
+Fix P0 progression bypasses, data loss, crashes, and P1 information leaks before pacing or presentation work. Preserve the failing world/logs long enough to reproduce the root cause, then add a focused regression test.
 
-### B. Opening-survival spike
+## 4. Freeze the opening
 
-Test only:
+When the fresh-world, restart, and multiplayer matrix passes:
 
-- Cold Sweat, configured for temperature without wetness/weather exposure.
-- Farmer’s Delight.
-- Butchercraft.
-- Fisherman’s Trap.
-- Thief.
-- KubeJS/LootJS/EMI/Patchouli support.
+- tune interaction counts and process times from measured play;
+- capture a complete live registry classification report;
+- update the implementation status and checksums;
+- choose a cleared public project name and repository license;
+- publish the first accepted prerelease from the already-built commit.
 
-Record every behavior that must be disabled, rewritten, or replaced.
+## 5. Begin the next milestone
 
-### C. Technology-spine sandbox
-
-Test:
-
-- Create.
-- Modern Industrialization.
-- Applied Energistics 2.
-
-Determine whether MI can provide the industrial/electrical backbone without Immersive Engineering, PneumaticCraft, Electrodynamics, or Mekanism becoming full overlapping stacks.
-
-## 3. Build the forensic SevTech ledger
-
-Extract from the original project:
-
-- Advancements and age transitions.
-- Hidden content and world changes.
-- Recipe and processing rewrites.
-- Mob, loot, trade, structure, dimension, and automation staging.
-- Known leak classes and bugs.
-- Early systems that stayed useful and late systems that became disconnected.
-
-Classify every feature as exact reconstruction, functional reconstruction, intentional improvement, or justified omission.
-
-## 4. Write the first machine-readable progression specification
-
-Begin with:
-
-- `prologue.foraging`
-- `prologue.cutting_edge`
-- `prologue.fire`
-- `prologue.first_meal`
-- `prologue.first_night`
-- `prologue.repeatable_food`
-- `prologue.bedroll`
-- `age_0.village_contact`
-- `age_0.pottery`
-- `age_0.pit_kiln`
-- `age_0.proper_bed`
-- `age_0.first_ruin`
-
-Every resource involved must declare reveal, obtain, use, automation, loot, trade, and multiplayer policy.
-
-## 5. Implement the opening vertical slice
-
-Target internal version:
-
-```text
-0.0.1-prealpha — The Hungry Night
-```
-
-Completion boundary:
-
-> First meal, first night, repeatable food, bedroll, village outsider interaction, pit kiln, proper bed, and first lore discovery.
-
-## 6. Build the first adversarial tests
-
-Attempt to bypass the slice through:
-
-- Village beds, hay, crops, chests, workstations, livestock, and golems.
-- Shipwrecks, buried treasure, ruined portals, trial chambers, and other vanilla structures.
-- Fishing loot.
-- Mob drops.
-- Multiplayer item transfers.
-- Hoppers, pipes, fake players, and contraptions.
-- EMI, manuals, tooltips, and advancement visibility.
-- Restart, reconnect, death, and joining an advanced world.
-
-## 7. Design the endgame backward before expanding the pack
-
-Define the Continuance Engine subsystems and required capability lanes now. Use those dependencies to determine what Ages 1–5 must establish and preserve.
-
-## 8. Freeze an age only after its exit gate passes
-
-No later age begins implementation until the current age is coherent, multiplayer-safe, rewarding, and free of known critical leaks.
+Only after the opening exit gate passes, prototype **Age 1 controlled heat and prospecting**: surface clues, charcoal-dependent copper/tin work, reusable fired vessels, and a masonry-furnace boundary. Keep Create and later stacks absent until their information and automation surfaces pass the same adversarial test matrix.
