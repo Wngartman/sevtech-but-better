@@ -36,6 +36,12 @@ jobs:
           python --version
           node --version
 
+      - name: Run KubeJS load gates
+        shell: pwsh
+        run: |
+          python .\tools\validate_kubejs_scripts.py
+          python .\tools\scan_runtime_log.py .\pack\tests\fixtures\runtime-clean.txt
+
       - name: Run automated validation
         shell: pwsh
         run: pwsh -NoProfile -ExecutionPolicy Bypass -File .\tools\RUN_AUTOMATED_TESTS.ps1 -Online

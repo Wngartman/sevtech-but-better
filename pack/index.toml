@@ -58,19 +58,19 @@ hash = "0b9563af0305de6758fcd78b16673aeed988bdc9ed22d60264fc044cb5ed22d9"
 
 [[files]]
 file = "kubejs/server_scripts/sbb_animal_loot_gates.js"
-hash = "fae1419dbfadcb83255e43ddf5a8e2cf9c2243e608e82f082d304c0842f8650a"
+hash = "885670266929f30d329db46e24f050fa4d0739903d13fdcf166139c2c4d308b0"
 
 [[files]]
 file = "kubejs/server_scripts/sbb_opening_recipe_gates.js"
-hash = "1d5327aaf1a1f67b32a2f2b3fee7a7d4590ccbb1206964550e64b4043f31df5f"
+hash = "2d5062b0a753b5927ab4d7feb2b09bdec9ba190f74801b429c9d00838ea11b91"
 
 [[files]]
 file = "kubejs/server_scripts/sbb_recipe_viewer_gates.js"
-hash = "01af101943332c5cdfa6a0936e701eaa3599ef33444b5e661776d1812156b066"
+hash = "0b9ff1e32f6493e65e29508d9aefbbbdccec8249d35e6a17c9e85b34dab63b63"
 
 [[files]]
 file = "kubejs/server_scripts/sbb_structure_loot_gates.js"
-hash = "8a47f2b3515ee022a7cd82958226d75ed4c270e481710e965d0bad42fc866e39"
+hash = "0061f453d7e31b08b78250ea35f76178dd65c1206d9748ff6eb52865688d5c2c"
 
 [[files]]
 file = "mods/better-advancements.pw.toml"

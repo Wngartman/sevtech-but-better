@@ -59,6 +59,31 @@ deferred until their relevant policy/config surfaces have executable evidence.
   opens the book on Patchouli 1.21.1-93. Contract reference:
   <https://vazkiimods.github.io/Patchouli/docs/reference/book-json/>.
 
+## KubeJS load gate
+
+Every pack-owned JavaScript file is parsed before validation or export by
+`tools/validate_kubejs_scripts.py`. The pinned Rhino mod is not a standalone
+command-line parser: loading it directly would require the Minecraft, NeoForge,
+and KubeJS runtime classpath that this safe gate is forbidden to launch. The
+project therefore uses a dependency-free recursive-descent parser for the
+deliberately smaller `sbb-rhino-es5-subset-v1` grammar. It accepts the classic
+syntax used by these adapters and rejects modern or ambiguity-prone constructs
+even where another JavaScript engine might accept them.
+
+Pack scripts must use `var`, classic `function` callbacks, explicit
+`key: value` object properties, simple identifier parameters, and explicit
+semicolons. Arrow functions, destructuring, object/method shorthand,
+`const`/`let`, templates, spread/rest, optional chaining, nullish coalescing,
+classes/modules/async syntax, exponentiation, and trailing commas are release
+errors. Node's `--check` is not treated as Rhino compatibility evidence.
+
+`tools/scan_runtime_log.py` scans only owner-supplied logs and fails on bounded,
+named fatal markers for KubeJS/LootJS script loading, SBB stage/manifest state,
+registry classification/loading, FTB Quests, and datapacks. It reports marker
+IDs and line numbers without echoing arbitrary log content. A clean scan is not
+proof that the client or server started correctly; required positive startup
+and gameplay evidence remains in the manual handoff.
+
 ## Toolchain, validation, and export
 
 Packwiz is pinned to commit
@@ -78,10 +103,13 @@ check in the working pack.
 From the repository root:
 
 ```powershell
+python .\tools\validate_kubejs_scripts.py
 .\tools\RUN_AUTOMATED_TESTS.ps1
 .\tools\RUN_AUTOMATED_TESTS.ps1 -Online
+.\tools\RUN_AUTOMATED_TESTS.ps1 -RuntimeLog .\build\manual-evidence\latest.log
 .\tools\BUILD_AND_EXPORT.ps1
 .\tools\PREPARE_MANUAL_INSTANCE.ps1
+python .\tools\scan_runtime_log.py .\build\manual-evidence\latest.log --report .\build\reports\pack\manual-runtime-log.json
 ```
 
 The scripts require PowerShell 7.4 or newer and Python 3.11 or newer. The core

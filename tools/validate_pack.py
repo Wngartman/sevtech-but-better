@@ -12,6 +12,8 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
+from validate_kubejs_scripts import GRAMMAR_NAME, validate_paths as validate_kubejs_paths
+
 
 EXPECTED_TARGET = {"minecraft": "1.21.1", "loader": "neoforge", "loader_version": "21.1.249", "java": 21}
 EXPECTED_ADVANCEMENTS = {
@@ -177,6 +179,11 @@ def validate_pack(repo: Path, *, online: bool = False) -> tuple[list[str], dict[
     if forbidden_binaries:
         errors.append(f"pack source contains bundled binaries: {[p.relative_to(repo).as_posix() for p in forbidden_binaries]}")
 
+    kubejs_diagnostics, kubejs_script_count = validate_kubejs_paths([pack / "kubejs"], display_root=repo)
+    if kubejs_script_count == 0:
+        errors.append("pack contains no KubeJS/LootJS scripts to validate")
+    errors.extend(f"KubeJS {GRAMMAR_NAME}: {diagnostic.render()}" for diagnostic in kubejs_diagnostics)
+
     opening_script = (pack / "kubejs/server_scripts/sbb_opening_recipe_gates.js").read_text(encoding="utf-8")
     missing_blocked = sorted(recipe for recipe in BLOCKED_RECIPE_IDS if recipe not in opening_script)
     missing_authored = sorted(recipe for recipe in AUTHORED_RECIPE_IDS if recipe not in opening_script)
@@ -275,6 +282,8 @@ def validate_pack(repo: Path, *, online: bool = False) -> tuple[list[str], dict[
         "pack_version": "0.0.1-prealpha",
         "pinned_mod_files": len(lock_mods),
         "packwiz_index_files": len(indexed),
+        "kubejs_grammar": GRAMMAR_NAME,
+        "kubejs_script_files": kubejs_script_count,
         "online": online,
         "status": "PASS" if not errors else "FAIL",
     }

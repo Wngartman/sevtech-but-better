@@ -20,6 +20,10 @@ repository manual-results template; a launch alone is not acceptance.
   known client-only presentation weakness and not an authority bypass.
 - Confirm the first-meal journal uses the SBB prepared-fish icon and that core
   state/advancements, not Patchouli, determine completion.
+- Supply the captured `latest.log` (and `debug.log` when available) to
+  `python .\tools\scan_runtime_log.py <LOG>`. Any KubeJS/LootJS, stage/manifest,
+  registry, FTB Quests, or datapack finding is blocking; a clean scan does not
+  replace the positive startup and gameplay checks.
 
 ## Opening causal chain
 

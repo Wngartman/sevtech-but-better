@@ -1,7 +1,8 @@
 [CmdletBinding()]
 param(
     [switch]$Online,
-    [switch]$SkipCore
+    [switch]$SkipCore,
+    [string[]]$RuntimeLog = @()
 )
 
 if ($PSVersionTable.PSVersion -lt [version]'7.4.0') {
@@ -29,6 +30,21 @@ Write-Host 'Validating repository links, source hygiene, site syntax, and Gradle
 Invoke-BoundedProcess -FilePath $python `
     -Arguments @((Join-Path $repo 'tools\validate_repository.py'), '--report', (Join-Path $reports 'repository\static.json')) `
     -WorkingDirectory $repo -LogDirectory $logs -LogName 'repository-validation' -TimeoutSeconds 120
+
+Write-Host 'Parsing every KubeJS/LootJS source with the conservative Rhino grammar...'
+Invoke-BoundedProcess -FilePath $python `
+    -Arguments @((Join-Path $repo 'tools\validate_kubejs_scripts.py'), '--report', (Join-Path $reports 'pack\kubejs-rhino.json')) `
+    -WorkingDirectory $repo -LogDirectory $logs -LogName 'kubejs-rhino-validation' -TimeoutSeconds 60
+
+if ($RuntimeLog.Count -gt 0) {
+    Write-Host "Scanning $($RuntimeLog.Count) supplied runtime log(s) for fatal integration markers..."
+    $runtimeLogArguments = @((Join-Path $repo 'tools\scan_runtime_log.py'), '--report', (Join-Path $reports 'pack\runtime-log-scan.json')) + @($RuntimeLog)
+    Invoke-BoundedProcess -FilePath $python -Arguments $runtimeLogArguments `
+        -WorkingDirectory $repo -LogDirectory $logs -LogName 'runtime-log-scan' -TimeoutSeconds 60
+}
+else {
+    Write-Host 'No runtime log supplied; scanner behavior remains covered by pack unit tests.'
+}
 
 function Get-PackSourceFingerprint([string]$Root) {
     $resolvedRoot = (Resolve-Path -LiteralPath $Root).Path

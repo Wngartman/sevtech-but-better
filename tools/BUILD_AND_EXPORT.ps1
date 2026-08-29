@@ -2,7 +2,8 @@
 param(
     [switch]$SkipTests,
     [switch]$SkipCoreBuild,
-    [switch]$Online
+    [switch]$Online,
+    [string[]]$RuntimeLog = @()
 )
 
 if ($PSVersionTable.PSVersion -lt [version]'7.4.0') {
@@ -29,6 +30,7 @@ New-Item -ItemType Directory -Force -Path $reports | Out-Null
 if (-not $SkipTests) {
     $testArguments = @{}
     if ($Online) { $testArguments['Online'] = $true }
+    if ($RuntimeLog.Count -gt 0) { $testArguments['RuntimeLog'] = $RuntimeLog }
     & (Join-Path $PSScriptRoot 'RUN_AUTOMATED_TESTS.ps1') @testArguments
 }
 else {
@@ -36,6 +38,14 @@ else {
     Invoke-BoundedProcess -FilePath $python `
         -Arguments @((Join-Path $PSScriptRoot 'validate_repository.py'), '--report', (Join-Path $buildRoot 'reports\repository\static.json')) `
         -WorkingDirectory $repo -LogDirectory $logs -LogName 'export-repository-validation' -TimeoutSeconds 120
+    Invoke-BoundedProcess -FilePath $python `
+        -Arguments @((Join-Path $PSScriptRoot 'validate_kubejs_scripts.py'), '--report', (Join-Path $buildRoot 'reports\pack\kubejs-rhino.json')) `
+        -WorkingDirectory $repo -LogDirectory $logs -LogName 'export-kubejs-rhino-validation' -TimeoutSeconds 60
+    if ($RuntimeLog.Count -gt 0) {
+        $runtimeLogArguments = @((Join-Path $PSScriptRoot 'scan_runtime_log.py'), '--report', (Join-Path $buildRoot 'reports\pack\runtime-log-scan.json')) + @($RuntimeLog)
+        Invoke-BoundedProcess -FilePath $python -Arguments $runtimeLogArguments `
+            -WorkingDirectory $repo -LogDirectory $logs -LogName 'export-runtime-log-scan' -TimeoutSeconds 60
+    }
     Invoke-BoundedProcess -FilePath $python `
         -Arguments @((Join-Path $repo 'progression-spec\policy_validation.py'), '--report', (Join-Path $buildRoot 'reports\progression\unclassified.json')) `
         -WorkingDirectory $repo -LogDirectory $logs -LogName 'export-progression-validation' -TimeoutSeconds 60

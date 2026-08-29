@@ -2,7 +2,7 @@
 // the entire pre-alpha slice, so hiding them permanently in this candidate is
 // safe. Stage-varying visibility (beds, journal discoveries, future resources)
 // remains server-authoritative in sbb_core and requires owner client testing.
-RecipeViewerEvents.removeEntriesCompletely('item', event => {
+RecipeViewerEvents.removeEntriesCompletely('item', function (event) {
   [
     'minecraft:wooden_sword',
     'minecraft:wooden_shovel',
@@ -32,17 +32,21 @@ RecipeViewerEvents.removeEntriesCompletely('item', event => {
     'minecraft:enchanting_table',
     'minecraft:elytra',
     'minecraft:netherite_ingot'
-  ].forEach(entry => event.remove(entry))
-})
+  ].forEach(function (entry) {
+    event.remove(entry);
+  });
+});
 
 // KubeJS/EMI does not expose the canonical sbb_core civilization state to this
 // static startup event. Hide the authored settlement recipes rather than leak
 // them during the prologue. Their stage-locked journal pages remain the owned
 // discovery surface; owner client acceptance must verify a later dynamic bridge.
-RecipeViewerEvents.removeRecipes(event => {
+RecipeViewerEvents.removeRecipes(function (event) {
   [
     'sbb:settlement_oak_planks',
     'sbb:settlement_crafting_table',
     'sbb:settlement_proper_bed'
-  ].forEach(recipe => event.remove(recipe))
-})
+  ].forEach(function (recipe) {
+    event.remove(recipe);
+  });
+});

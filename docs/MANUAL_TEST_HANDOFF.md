@@ -178,7 +178,13 @@ New-Item -ItemType Directory -Force .\build\manual-evidence | Out-Null
 Copy-Item -LiteralPath '<INSTANCE>\logs\latest.log' -Destination .\build\manual-evidence\latest.log
 Copy-Item -LiteralPath '<INSTANCE>\crash-reports' -Destination .\build\manual-evidence\crash-reports -Recurse -ErrorAction SilentlyContinue
 Copy-Item -LiteralPath .\build\logs\owner-gametest.stdout.log -Destination .\build\manual-evidence\owner-gametest.stdout.log -ErrorAction SilentlyContinue
+python .\tools\scan_runtime_log.py .\build\manual-evidence\latest.log --report .\build\manual-evidence\runtime-log-scan.json
 ```
+
+The scanner must exit zero. It flags fatal KubeJS/LootJS script-load,
+stage/manifest, registry, FTB Quests, and datapack markers without printing the
+arbitrary source log line. It supplements rather than replaces the positive
+startup, mod identity, command, and gameplay checks above.
 
 Also return the seed, exact artifact SHA-256 values, mod list, launcher/Java versions, timings, commands used, screenshots/video where presentation matters, and [`MANUAL_TEST_RESULTS_TEMPLATE.md`](MANUAL_TEST_RESULTS_TEMPLATE.md).
 

@@ -16,6 +16,8 @@ sys.path.insert(0, str(REPO / "tools"))
 from validate_pack import expected_side, validate_pack  # noqa: E402
 from build_artifacts import CLIENT_NAME, SERVER_NAME, build as build_artifacts  # noqa: E402
 from inspect_artifacts import inspect as inspect_artifacts  # noqa: E402
+from scan_runtime_log import scan_paths as scan_runtime_logs  # noqa: E402
+from validate_kubejs_scripts import GRAMMAR_NAME, validate_paths as validate_kubejs_paths, validate_source  # noqa: E402
 
 
 class PackPolicyTests(unittest.TestCase):
@@ -47,6 +49,104 @@ class PackPolicyTests(unittest.TestCase):
     def test_pack_source_has_no_bundled_third_party_jars(self) -> None:
         binaries = [path for path in self.pack.rglob("*") if path.suffix.lower() in {".jar", ".exe", ".zip"}]
         self.assertEqual([], binaries)
+
+    def test_all_pack_scripts_parse_with_conservative_rhino_grammar(self) -> None:
+        diagnostics, script_count = validate_kubejs_paths([self.pack / "kubejs"], display_root=REPO)
+        self.assertEqual(4, script_count)
+        self.assertEqual([], diagnostics)
+        for path in (self.pack / "kubejs").rglob("*.js"):
+            source = path.read_text(encoding="utf-8")
+            for forbidden in ("=>", "const ", "let ", "...", "?.", "??", "Object.entries"):
+                self.assertNotIn(forbidden, source, f"{path.name}: {forbidden}")
+
+    def test_rhino_parser_rejects_modern_or_ambiguous_constructs(self) -> None:
+        rejected = {
+            "arrow": "ServerEvents.recipes(function (event) { [1].forEach(value => event.remove(value)); });",
+            "property_shorthand": "var value = 1; var object = { value };",
+            "method_shorthand": "var object = { run() { return 1; } };",
+            "destructuring": "var [first, second] = values;",
+            "destructuring_assignment": "[first, second] = values;",
+            "const": "const value = 1;",
+            "template": "var value = `future ${stage}`;",
+            "automatic_semicolon": "var value = 1\nvalue++;",
+        }
+        for label, source in rejected.items():
+            with self.subTest(label=label):
+                self.assertTrue(validate_source(source, f"{label}.js"))
+        accepted = (
+            "LootJS.modifiers(function (event) { "
+            "var rule = { id: 'minecraft:test', enabled: true }; "
+            "event.addTableModifier(/^minecraft:chests\\//).removeLoot(rule.id); "
+            "});"
+        )
+        self.assertEqual([], validate_source(accepted, "accepted.js"))
+
+    def test_runtime_log_scanner_covers_all_blocking_categories(self) -> None:
+        fatal_lines = "\n".join((
+            "[ERROR] [KubeJS Server Script] SyntaxError: invalid assignment",
+            "[sbb_core/ERROR] Rejected progression manifest sbb_core:vertical_slice",
+            "BOUNDARY_UNLISTED: minecraft:test_item",
+            "[FTB Quests] Failed to load quest file",
+            "Failed to load datapacks, cannot proceed with server load",
+        ))
+        clean_lines = "\n".join((
+            "[INFO] KubeJS: Loaded 4/4 server scripts in 0.2 s",
+            "Civilization authority=custom:sbb_core stage=prologue revision=0",
+            "Registry classification totals: boundary-unlisted=0 outside-boundary=4 future-denied=0",
+        ))
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            fatal = root / "fatal.log"
+            clean = root / "clean.log"
+            fatal.write_text(fatal_lines + "\n", encoding="utf-8")
+            clean.write_text(clean_lines + "\n", encoding="utf-8")
+            findings, input_errors, _ = scan_runtime_logs([fatal])
+            self.assertEqual([], input_errors)
+            self.assertEqual({"kubejs", "stage", "registry", "ftb_quests", "datapack"}, {item.category for item in findings})
+            findings, input_errors, scanned_lines = scan_runtime_logs([clean])
+            self.assertEqual([], findings)
+            self.assertEqual([], input_errors)
+            self.assertEqual(3, scanned_lines)
+
+    def test_runtime_log_scanner_cli_fails_without_echoing_log_content(self) -> None:
+        private_detail = "PRIVATE_DETAIL_SHOULD_NOT_BE_ECHOED"
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            fatal = root / "latest.log"
+            report = root / "report.json"
+            fatal.write_text(
+                f"[ERROR] [KubeJS Server Script] SyntaxError: {private_detail}\n",
+                encoding="utf-8",
+            )
+            result = subprocess.run(
+                [sys.executable, str(REPO / "tools/scan_runtime_log.py"), str(fatal), "--report", str(report)],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                check=False,
+                timeout=30,
+            )
+            self.assertEqual(1, result.returncode)
+            self.assertNotIn(private_detail, result.stdout + result.stderr)
+            scan_report = json.loads(report.read_text(encoding="utf-8"))
+            self.assertEqual("FAIL", scan_report["status"])
+            self.assertEqual("KUBEJS_FATAL_CONTEXT", scan_report["findings"][0]["code"])
+
+    def test_rhino_and_supplied_log_gates_are_wired_into_release_paths(self) -> None:
+        automated = (REPO / "tools/RUN_AUTOMATED_TESTS.ps1").read_text(encoding="utf-8")
+        export = (REPO / "tools/BUILD_AND_EXPORT.ps1").read_text(encoding="utf-8")
+        ci = (REPO / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+        for script in (automated, export):
+            self.assertIn("validate_kubejs_scripts.py", script)
+            self.assertIn("scan_runtime_log.py", script)
+            self.assertIn("RuntimeLog", script)
+        self.assertIn("validate_kubejs_scripts.py", ci)
+        self.assertIn("scan_runtime_log.py", ci)
+        self.assertIn("runtime-clean.txt", ci)
+        errors, summary = validate_pack(REPO)
+        self.assertEqual([], errors)
+        self.assertEqual(GRAMMAR_NAME, summary["kubejs_grammar"])
+        self.assertEqual(4, summary["kubejs_script_files"])
 
     def test_settlement_outputs_have_authored_replacements(self) -> None:
         script = (self.pack / "kubejs/server_scripts/sbb_opening_recipe_gates.js").read_text(encoding="utf-8")
@@ -138,6 +238,7 @@ class PackPolicyTests(unittest.TestCase):
         self.assertIn("validate_repository.py", automated)
         for marker in ("validate_site.py", 'shutil.which("node")', '"--check"', "MARKDOWN_LINK", "SECRET_PATTERNS", "WINDOWS_ABSOLUTE", "EXPECTED_WRAPPER_SHA256"):
             self.assertIn(marker, (REPO / "tools/validate_repository.py").read_text(encoding="utf-8"))
+        self.assertIn("validate_kubejs_paths", (REPO / "tools/validate_repository.py").read_text(encoding="utf-8"))
 
     def test_packwiz_validation_is_real_isolated_and_non_mutating(self) -> None:
         automated = (REPO / "tools/RUN_AUTOMATED_TESTS.ps1").read_text(encoding="utf-8")

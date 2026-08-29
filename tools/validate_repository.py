@@ -13,6 +13,8 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+from validate_kubejs_scripts import GRAMMAR_NAME, validate_paths as validate_kubejs_paths
+
 
 EXPECTED_WRAPPER_SHA256 = "423cb469ccc0ecc31f0e4e1c309976198ccb734cdcbb7029d4bda0f18f57e8d9"
 EXPECTED_DISTRIBUTION_SHA256 = "72f44c9f8ebcb1af43838f45ee5c4aa9c5444898b3468ab3f4af7b6076c5bc3f"
@@ -201,6 +203,11 @@ def validate(repo: Path) -> tuple[list[str], list[str], dict[str, object]]:
     if f"distributionUrl={EXPECTED_DISTRIBUTION_URL}" not in normalized_properties:
         errors.append("Gradle distribution URL pin mismatch")
 
+    kubejs_diagnostics, kubejs_script_count = validate_kubejs_paths([repo / "pack/kubejs"], display_root=repo)
+    if kubejs_script_count == 0:
+        errors.append("pack contains no KubeJS/LootJS scripts to validate")
+    errors.extend(f"KubeJS {GRAMMAR_NAME}: {diagnostic.render()}" for diagnostic in kubejs_diagnostics)
+
     site_validation = subprocess.run(
         [sys.executable, str(repo / "site/validate_site.py")],
         cwd=repo,
@@ -231,6 +238,8 @@ def validate(repo: Path) -> tuple[list[str], list[str], dict[str, object]]:
         "source_files_scanned": len(paths),
         "text_files_scanned": len(texts),
         "node_status": node_status,
+        "kubejs_grammar": GRAMMAR_NAME,
+        "kubejs_script_files": kubejs_script_count,
         "site_validator": "PASS" if site_validation.returncode == 0 else "FAIL",
         "gradle_wrapper_sha256": EXPECTED_WRAPPER_SHA256,
         "gradle_distribution_sha256": EXPECTED_DISTRIBUTION_SHA256,

@@ -2,8 +2,8 @@
 // direct interaction, inventory transfer, loot, villages, and automation.
 // These removals target exact vanilla recipe IDs so later authored recipes can
 // reintroduce outputs through explicit SBB processes without broad output filters.
-ServerEvents.recipes(event => {
-  const blockedVanillaRecipes = [
+ServerEvents.recipes(function (event) {
+  var blockedVanillaRecipes = [
     'minecraft:oak_planks',
     'minecraft:spruce_planks',
     'minecraft:birch_planks',
@@ -85,9 +85,11 @@ ServerEvents.recipes(event => {
     'minecraft:cooked_rabbit',
     'minecraft:cooked_rabbit_from_smoking',
     'minecraft:cooked_rabbit_from_campfire_cooking'
-  ]
+  ];
 
-  blockedVanillaRecipes.forEach(id => event.remove({ id }))
+  blockedVanillaRecipes.forEach(function (id) {
+    event.remove({ id: id });
+  });
 
   // These deliberately reintroduce only the settlement outputs that core can
   // enforce server-side. The settlement state is reached after the complete
@@ -98,14 +100,14 @@ ServerEvents.recipes(event => {
     'BB'
   ], {
     B: 'sbb_core:wood_billet'
-  }).id('sbb:settlement_oak_planks')
+  }).id('sbb:settlement_oak_planks');
 
   event.shaped('minecraft:crafting_table', [
     'PP',
     'PP'
   ], {
     P: 'minecraft:oak_planks'
-  }).id('sbb:settlement_crafting_table')
+  }).id('sbb:settlement_crafting_table');
 
   event.shaped('minecraft:white_bed', [
     'RRR',
@@ -113,5 +115,5 @@ ServerEvents.recipes(event => {
   ], {
     R: 'sbb_core:bedroll',
     P: 'minecraft:oak_planks'
-  }).id('sbb:settlement_proper_bed')
-})
+  }).id('sbb:settlement_proper_bed');
+});
