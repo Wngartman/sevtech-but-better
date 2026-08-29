@@ -12,6 +12,8 @@ import dev.sbb.core.policy.ToolKind;
 import dev.sbb.core.policy.VanillaGate;
 import dev.sbb.core.process.PitKilnMode;
 import dev.sbb.core.process.PitKilnProcess;
+import dev.sbb.core.registry.SbbBlocks;
+import dev.sbb.core.registry.SbbItems;
 import dev.sbb.core.state.CivilizationStage;
 import dev.sbb.core.state.HeatTier;
 import net.minecraft.core.BlockPos;
@@ -21,6 +23,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -103,6 +106,27 @@ public final class SbbGameTests {
                 "bare-hand log destruction progress must be exactly zero");
         helper.assertFalse(log.canHarvestBlock(helper.getLevel(), absolute, bareHanded),
                 "bare-hand log harvesting must not produce drops");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void groundResourcesCanBePickedUpWithoutAWorkbench(GameTestHelper helper) {
+        Player gatherer = helper.makeMockPlayer(GameType.SURVIVAL);
+        helper.setBlock(0, 1, 0, SbbBlocks.LOOSE_STONE.get());
+        helper.setBlock(1, 1, 0, SbbBlocks.LOOSE_FLINT.get());
+        helper.setBlock(2, 1, 0, SbbBlocks.FALLEN_BRANCH.get());
+        helper.setBlock(0, 1, 1, SbbBlocks.FIBER_TUFT.get());
+        helper.setBlock(1, 1, 1, SbbBlocks.CLAY_LUMP.get());
+        for (BlockPos pos : List.of(new BlockPos(0, 1, 0), new BlockPos(1, 1, 0), new BlockPos(2, 1, 0),
+                new BlockPos(0, 1, 1), new BlockPos(1, 1, 1))) {
+            helper.useBlock(pos, gatherer);
+            helper.assertBlockPresent(Blocks.AIR, pos);
+        }
+        helper.assertTrue(gatherer.getInventory().countItem(SbbItems.LOOSE_STONE.get()) >= 1, "stone pickup missing");
+        helper.assertTrue(gatherer.getInventory().countItem(SbbItems.LOOSE_FLINT.get()) >= 1, "flint pickup missing");
+        helper.assertTrue(gatherer.getInventory().countItem(Items.STICK) >= 2, "branch pickup missing");
+        helper.assertTrue(gatherer.getInventory().countItem(SbbItems.PLANT_FIBER.get()) >= 2, "fiber pickup missing");
+        helper.assertTrue(gatherer.getInventory().countItem(Items.CLAY_BALL) >= 2, "clay pickup missing");
         helper.succeed();
     }
 }

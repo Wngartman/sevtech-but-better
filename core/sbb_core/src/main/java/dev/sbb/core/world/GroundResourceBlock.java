@@ -1,0 +1,96 @@
+package dev.sbb.core.world;
+
+import dev.sbb.core.SbbCore;
+import dev.sbb.core.advancement.SbbMilestones;
+import dev.sbb.core.item.ItemTransfer;
+import dev.sbb.core.state.Milestone;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+/** A small, non-colliding world resource that can be picked up empty-handed or broken for loot. */
+public final class GroundResourceBlock extends Block {
+    public enum Profile {
+        PEBBLES(Shapes.or(box(2, 0, 3, 7, 2, 8), box(8, 0, 7, 14, 3, 13), box(5, 0, 11, 9, 2, 15))),
+        FLINT(Shapes.or(box(3, 0, 4, 12, 1, 10), box(8, 0, 8, 14, 2, 14))),
+        BRANCH(box(1, 0, 6, 15, 2, 10)),
+        TUFT(box(3, 0, 3, 13, 9, 13)),
+        LUMP(Shapes.or(box(3, 0, 4, 10, 3, 11), box(8, 0, 7, 14, 2, 14)));
+
+        private final VoxelShape shape;
+
+        Profile(VoxelShape shape) {
+            this.shape = shape;
+        }
+    }
+
+    private final ResourceLocation pickupItem;
+    private final int pickupCount;
+    private final Profile profile;
+
+    public GroundResourceBlock(Properties properties, ResourceLocation pickupItem, int pickupCount, Profile profile) {
+        super(properties);
+        if (pickupCount < 1) throw new IllegalArgumentException("ground resource pickup count must be positive");
+        this.pickupItem = pickupItem;
+        this.pickupCount = pickupCount;
+        this.profile = profile;
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return profile.shape;
+    }
+
+    @Override
+    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+        BlockPos belowPos = pos.below();
+        BlockState below = level.getBlockState(belowPos);
+        return below.is(Blocks.SNOW) || below.isFaceSturdy(level, belowPos, Direction.UP);
+    }
+
+    @Override
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState,
+                                     LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+        return direction == Direction.DOWN && !state.canSurvive(level, pos)
+                ? Blocks.AIR.defaultBlockState()
+                : super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
+                                               BlockHitResult hitResult) {
+        if (level.isClientSide) return InteractionResult.SUCCESS;
+        Item item = BuiltInRegistries.ITEM.getOptional(pickupItem).orElse(Items.AIR);
+        if (item == Items.AIR) {
+            SbbCore.LOGGER.error("Ground resource {} has missing pickup item {}", BuiltInRegistries.BLOCK.getKey(this), pickupItem);
+            return InteractionResult.FAIL;
+        }
+        ItemTransfer.giveOrDrop(player, new ItemStack(item, pickupCount));
+        level.removeBlock(pos, false);
+        level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.25F, 1.35F);
+        if (player instanceof ServerPlayer serverPlayer) {
+            SbbMilestones.complete(serverPlayer.server, Milestone.READ_THE_LAND, serverPlayer);
+        }
+        return InteractionResult.SUCCESS;
+    }
+}

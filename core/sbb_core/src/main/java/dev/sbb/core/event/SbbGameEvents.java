@@ -35,6 +35,7 @@ import dev.sbb.core.state.SbbWorldData;
 import dev.sbb.core.world.FishTrapBlockEntity;
 import dev.sbb.core.world.PitKilnBlockEntity;
 import dev.sbb.core.world.ProcessingStumpBlock;
+import dev.sbb.core.world.SpawnResourceSeeder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -431,6 +432,7 @@ public final class SbbGameEvents {
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
+            SpawnResourceSeeder.ensure(player.server);
             MobProfile profile = MobProfileDirector.select(SbbStateService.model(player.server).stage(),
                     SbbStateService.model(player.server).mobProfileOverride().orElse(null));
             if (profile == MobProfile.ORGANIZED_THREATS

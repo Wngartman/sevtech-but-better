@@ -23,6 +23,11 @@
   "block.sbb_core.processing_stump": "Processing Stump",
   "block.sbb_core.pit_kiln": "Pit Kiln Charge",
   "block.sbb_core.fish_trap": "Primitive Fish Trap",
+  "block.sbb_core.loose_stone": "Loose Stone",
+  "block.sbb_core.loose_flint": "Loose Flint",
+  "block.sbb_core.fallen_branch": "Fallen Branch",
+  "block.sbb_core.fiber_tuft": "Fiber Tuft",
+  "block.sbb_core.clay_lump": "Clay Lump",
   "effect.sbb_core.hearth_warmth": "Hearth Warmth",
 
   "message.sbb_core.carcass.needs_edge": "Hold a sharp flake or hafted knife in the other hand.",

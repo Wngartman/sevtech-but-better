@@ -18,6 +18,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ResourceContractTest {
+    private static final List<String> GROUND_RESOURCES = List.of(
+            "loose_stone", "loose_flint", "fallen_branch", "fiber_tuft", "clay_lump");
     private static final Set<String> ADVANCEMENTS = Set.of(
             "read_the_land", "cutting_edge", "food_from_water", "first_cooked_meal", "hungry_night",
             "place_to_return", "stranger_at_gate", "fire_in_earth", "charcoal", "home_not_hole",
@@ -61,6 +63,33 @@ class ResourceContractTest {
         JsonObject tag = json("data/sbb_core/tags/block/admitted_logs.json");
         assertTrue(tag.getAsJsonArray("values").asList().stream()
                 .anyMatch(value -> "#minecraft:logs".equals(value.getAsString())));
+    }
+
+    @Test
+    void everyGroundResourceHasVisiblePickupAndWorldgenContracts() {
+        JsonObject language = json("assets/sbb_core/lang/en_us.json");
+        for (String id : GROUND_RESOURCES) {
+            assertTrue(json("assets/sbb_core/blockstates/" + id + ".json").has("variants"), id);
+            assertTrue(json("assets/sbb_core/models/block/" + id + ".json")
+                    .getAsJsonArray("elements").size() > 0, id);
+            assertTrue(json("data/sbb_core/loot_table/blocks/" + id + ".json")
+                    .getAsJsonArray("pools").size() > 0, id);
+            assertEquals("sbb_core:" + id, json("data/sbb_core/worldgen/configured_feature/" + id + ".json")
+                    .getAsJsonObject("config").getAsJsonObject("to_place").getAsJsonObject("state")
+                    .get("Name").getAsString(), id);
+            JsonObject placed = json("data/sbb_core/worldgen/placed_feature/" + id + ".json");
+            assertEquals("sbb_core:" + id, placed.get("feature").getAsString(), id);
+            Set<String> placementTypes = placed.getAsJsonArray("placement").asList().stream()
+                    .map(value -> value.getAsJsonObject().get("type").getAsString())
+                    .collect(java.util.stream.Collectors.toSet());
+            assertTrue(placementTypes.containsAll(Set.of("minecraft:heightmap",
+                    "minecraft:block_predicate_filter", "minecraft:biome")), id);
+            JsonObject modifier = json("data/sbb_core/neoforge/biome_modifier/" + id + ".json");
+            assertEquals("neoforge:add_features", modifier.get("type").getAsString(), id);
+            assertEquals("sbb_core:" + id, modifier.get("features").getAsString(), id);
+            assertEquals("vegetal_decoration", modifier.get("step").getAsString(), id);
+            assertTrue(language.has("block.sbb_core." + id), id);
+        }
     }
 
     @Test
