@@ -232,6 +232,40 @@ class PackPolicyTests(unittest.TestCase):
             errors, _ = inspect_artifacts(REPO, dist)
             self.assertTrue(any("server owner-tool bytes mismatch" in error for error in errors))
 
+    def test_server_artifact_is_identical_for_lf_and_crlf_owner_tools(self) -> None:
+        tool_names = (
+            "OWNER_INSTALL_SERVER.ps1",
+            "OWNER_RUN_SERVER_SMOKE.ps1",
+            "Invoke-BoundedProcess.ps1",
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            core = root / "core.jar"
+            core.write_bytes(b"synthetic first-party core")
+            server_bytes: list[bytes] = []
+            for label, newline in (("lf", "\n"), ("crlf", "\r\n")):
+                variant_repo = root / label
+                shutil.copytree(REPO / "pack", variant_repo / "pack")
+                variant_tools = variant_repo / "tools"
+                variant_tools.mkdir(parents=True)
+                for name in tool_names:
+                    source = (REPO / "tools" / name).read_text(encoding="utf-8-sig")
+                    normalized = source.replace("\r\n", "\n").replace("\r", "\n")
+                    (variant_tools / name).write_bytes(normalized.replace("\n", newline).encode("utf-8"))
+                output = root / f"dist-{label}"
+                build_artifacts(variant_repo, core, output)
+                errors, _ = inspect_artifacts(variant_repo, output)
+                self.assertEqual([], errors, label)
+                server_path = output / SERVER_NAME
+                server_bytes.append(server_path.read_bytes())
+                with zipfile.ZipFile(server_path) as archive:
+                    for name in tool_names:
+                        embedded = archive.read(name)
+                        self.assertIn(b"\r\n", embedded, name)
+                        self.assertNotIn(b"\n", embedded.replace(b"\r\n", b""), name)
+                        self.assertNotIn(b"\r", embedded.replace(b"\r\n", b""), name)
+            self.assertEqual(server_bytes[0], server_bytes[1])
+
 
 if __name__ == "__main__":
     unittest.main()

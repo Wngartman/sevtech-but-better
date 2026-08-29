@@ -1,3 +1,3 @@
-c94da571ba5dc327d535cb7d2a8c89eb161e70d39b8497203c3aefeae3d0ff05  SevTech-But-Better-0.0.1-prealpha-server.zip
+dc090416b6c283044d63a2b43118120e350ad53e5d43e25ea26f15596ade499e  SevTech-But-Better-0.0.1-prealpha-server.zip
 fbec01b1fed104fbdeed4ff1e0d20f63fae6566c76d053b4baa11e4f68d97b43  SevTech-But-Better-0.0.1-prealpha.mrpack
 8ddb9c118759575cfb2d00ab5254ca9118ea01c81d4e388547ea946975ab4ee7  sbb_core-0.0.1-prealpha.jar

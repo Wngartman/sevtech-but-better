@@ -19,10 +19,10 @@ This page separates implemented code from checks that have actually run. A succe
 
 - `sbb_core` compiled and its latest isolated JUnit run completed 45 tests with zero failures, errors, or skips.
 - Three NeoForge GameTest methods compile and package with the empty test structure. They have **not** been executed because they start a Minecraft test server.
-- Progression validation completed 22 tests and pack/adapter validation completed 16 tests, all passing.
+- Progression validation completed 22 tests and pack/adapter validation completed 17 tests, all passing.
 - Online metadata validation matched all nine locked Modrinth files to Minecraft 1.21.1 and NeoForge, and the Packwiz index contains 27 owned/provider metadata entries.
 - The repository scan covered 281 source files and passed local Markdown links, secret patterns, machine-specific path checks, site structure, Node syntax, and the pinned Gradle wrapper/distribution hashes.
-- Deterministic double-build and artifact inspection passed: nine client provider references, seven server provider references, all 18 pack-owned files and three embedded owner tools matched byte-for-byte, zero third-party JARs were bundled, and no EULA or claimed Minecraft/server execution state was present.
+- Deterministic double-build and artifact inspection passed: nine client provider references, seven server provider references, all 18 pack-owned files and three embedded owner tools matched byte-for-byte, zero third-party JARs were bundled, and no EULA or claimed Minecraft/server execution state was present. The canonical artifacts also byte-matched the independent clean-checkout Windows CI build.
 - The declared registry snapshot has zero current findings but remains `ACTION_REQUIRED` because only a live owner-run world can capture the complete runtime registry.
 
 ## Not implemented in `0.0.1`

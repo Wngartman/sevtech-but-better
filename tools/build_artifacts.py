@@ -34,6 +34,13 @@ def deterministic_json(value: object) -> bytes:
     return (json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8")
 
 
+def canonical_powershell_bytes(path: Path) -> bytes:
+    """Return checkout-independent UTF-8/no-BOM PowerShell bytes with CRLF."""
+    text = path.read_text(encoding="utf-8-sig")
+    normalized = text.replace("\r\n", "\n").replace("\r", "\n")
+    return normalized.replace("\n", "\r\n").encode("utf-8")
+
+
 def source_files(pack: Path) -> Iterable[tuple[str, Path]]:
     for source_name in ("config", "kubejs"):
         source_root = pack / source_name
@@ -139,13 +146,18 @@ def build(repo: Path, core_jar: Path, output: Path) -> dict[str, object]:
     ).encode("utf-8")
     server_files = {relative: path for relative, path in source_files(pack)}
     server_files[f"mods/{CORE_NAME}"] = core_jar
-    server_files["OWNER_INSTALL_SERVER.ps1"] = tools / "OWNER_INSTALL_SERVER.ps1"
-    server_files["OWNER_RUN_SERVER_SMOKE.ps1"] = tools / "OWNER_RUN_SERVER_SMOKE.ps1"
-    server_files["Invoke-BoundedProcess.ps1"] = tools / "Invoke-BoundedProcess.ps1"
+    server_tool_bytes = {
+        name: canonical_powershell_bytes(tools / name)
+        for name in ("OWNER_INSTALL_SERVER.ps1", "OWNER_RUN_SERVER_SMOKE.ps1", "Invoke-BoundedProcess.ps1")
+    }
     server_path = output / SERVER_NAME
     write_zip(
         server_path,
-        {"server-manifest.json": deterministic_json(server_manifest), "SERVER_README.txt": server_readme},
+        {
+            "server-manifest.json": deterministic_json(server_manifest),
+            "SERVER_README.txt": server_readme,
+            **server_tool_bytes,
+        },
         server_files,
     )
 

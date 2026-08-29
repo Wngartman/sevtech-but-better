@@ -11,7 +11,15 @@ import zipfile
 from pathlib import Path
 from typing import Any
 
-from build_artifacts import CHECKSUM_NAME, CLIENT_NAME, CORE_NAME, SERVER_NAME, ZIP_TIME, source_files
+from build_artifacts import (
+    CHECKSUM_NAME,
+    CLIENT_NAME,
+    CORE_NAME,
+    SERVER_NAME,
+    ZIP_TIME,
+    canonical_powershell_bytes,
+    source_files,
+)
 
 
 def digest(path: Path, algorithm: str = "sha256") -> str:
@@ -56,7 +64,7 @@ def inspect(repo: Path, dist: Path) -> tuple[list[str], dict[str, Any]]:
     expected_mods = {mod["filename"]: mod for mod in lock["mods"]}
     expected_owned = {relative: path.read_bytes() for relative, path in source_files(repo / "pack")}
     expected_server_tools = {
-        name: (repo / "tools" / name).read_bytes()
+        name: canonical_powershell_bytes(repo / "tools" / name)
         for name in ("OWNER_INSTALL_SERVER.ps1", "OWNER_RUN_SERVER_SMOKE.ps1", "Invoke-BoundedProcess.ps1")
     }
     core_hash = digest(dist / CORE_NAME)
