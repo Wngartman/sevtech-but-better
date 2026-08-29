@@ -1,0 +1,11 @@
+{
+  "name": "A Home, Not a Hole",
+  "category": "sbb:opening",
+  "icon": "minecraft:white_bed",
+  "advancement": "sbb_core:home_not_hole",
+  "secret": true,
+  "sortnum": 80,
+  "pages": [
+    {"type": "patchouli:text", "text": "A proper bed needs processed textile or treated hide, a stable frame, shelter, and a settlement milestone. Only then do normal multiplayer sleep rules apply. Found village beds never satisfy this proof."}
+  ]
+}

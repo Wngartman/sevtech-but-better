@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "tool": "packwiz",
+  "repository": "https://github.com/packwiz/packwiz",
+  "commit": "dfd8b68a4796c763e25bad50265ea1f1233e24f1",
+  "workflow_run": 28793198419,
+  "artifact_id": 8109648450,
+  "artifact_name": "Windows 64-bit",
+  "official_download_url": "https://api.github.com/repos/packwiz/packwiz/actions/artifacts/8109648450/zip",
+  "fallback_download_url": "https://nightly.link/packwiz/packwiz/actions/runs/28793198419/Windows%2064-bit.zip",
+  "archive_sha256": "9754292dca00c833bdd9b8d3ddf60b5ee01065ccafdebb0e708e18c9c0c5098c",
+  "executable_sha256": "7182f0b513a4ff117ca252b7eaea2cedeede19dd9a0bed77a10403d75a3c9295",
+  "snapshot_utc": "2026-08-29T20:45:00Z",
+  "notes": "Packwiz has no conventional release for this commit. Bootstrap prefers the official GitHub Actions artifact API and falls back to nightly.link, verifies both archive and executable hashes, and writes only under tools/.bin. GitHub artifact retention can make both URLs expire; the exact commit/run/artifact IDs and hashes remain the provenance record. No EXE or archive is committed."
+}

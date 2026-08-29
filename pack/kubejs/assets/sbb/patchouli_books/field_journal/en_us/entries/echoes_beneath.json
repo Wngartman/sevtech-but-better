@@ -1,0 +1,11 @@
+{
+  "name": "Echoes Beneath the Soil",
+  "category": "sbb:opening",
+  "icon": "minecraft:brush",
+  "advancement": "sbb_core:echoes_beneath_soil",
+  "secret": true,
+  "sortnum": 90,
+  "pages": [
+    {"type": "patchouli:text", "text": "Some ruins are meant to be understood more than once. Their first layer offers observations, never a free future machine. Later power, electricity, and computation may reveal different truths in the same place."}
+  ]
+}

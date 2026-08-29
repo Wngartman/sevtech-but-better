@@ -1,0 +1,11 @@
+{
+  "name": "The First Cooked Meal",
+  "category": "sbb:opening",
+  "icon": "sbb_core:prepared_fish",
+  "advancement": "sbb_core:first_cooked_meal",
+  "secret": true,
+  "sortnum": 30,
+  "pages": [
+    {"type": "patchouli:text", "text": "Prepared food needs a protected flame, suitable fuel, and time. An exposed flame is fragile. An animal yields a carcass to process—not a spray of ready steaks and leather."}
+  ]
+}

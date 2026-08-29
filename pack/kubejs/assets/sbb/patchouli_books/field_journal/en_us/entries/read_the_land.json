@@ -1,0 +1,11 @@
+{
+  "name": "Read the Land",
+  "category": "sbb:opening",
+  "icon": "minecraft:short_grass",
+  "advancement": "sbb_core:read_the_land",
+  "secret": true,
+  "sortnum": 0,
+  "pages": [
+    {"type": "patchouli:text", "text": "Loose stone, fallen branches, fiber, tinder, water, and tracks matter before trunks or caves do. A useful camp has food, fuel, shelter, and a route home—not merely a pretty view."}
+  ]
+}

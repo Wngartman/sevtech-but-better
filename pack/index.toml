@@ -1,0 +1,118 @@
+hash-format = "sha256"
+
+[[files]]
+file = "config/patchouli-client.toml"
+hash = "9ab7128046f371b0bee4f33a07a4261ea97a64678264a3b7395647429ba18770"
+
+[[files]]
+file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/categories/opening.json"
+hash = "c9a32d36399c09520717b0ebabb510f2546100786aee79c8bcfea750941856ff"
+
+[[files]]
+file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/charcoal.json"
+hash = "7e7fa88f996312e573420713baaf635d61d3b7850bfb038bf432b0090c5b0f79"
+
+[[files]]
+file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/cutting_edge.json"
+hash = "b941f3f64531ca54a2713c2d27d150ca9758187d5381fadbad187128acfdfbb4"
+
+[[files]]
+file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/echoes_beneath.json"
+hash = "aa8ea5a747e8af7a0f6e7be843f993a1430586f5323cd5a898b528f854b8141c"
+
+[[files]]
+file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/fire_in_earth.json"
+hash = "4d92e9551f2cfb713891c0f378962672359447f9e32eb0420f41a3301f3a65ab"
+
+[[files]]
+file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/first_meal.json"
+hash = "2a1fff5b409fd8ddf65c921521e2d60b351c1ada6173a2be500ecae8979f8c48"
+
+[[files]]
+file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/food_from_water.json"
+hash = "4939d632cbdf611b7eefaaa957641aad51fc17449f11cf603ae734db57c84240"
+
+[[files]]
+file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/home_not_hole.json"
+hash = "59def43a7183c4ab8ef80f7aa4bbf2ee8a9f0520bb07f35329f92da646abd4dc"
+
+[[files]]
+file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/hungry_night.json"
+hash = "1ec9d12fe59f4ce19d23985166f0b5ae274ac4c674461105ad6e11574a5875a6"
+
+[[files]]
+file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/place_to_return.json"
+hash = "28a0d91b259c2790e46005c8f32ff3f4e56dc49951a7f4daa1731b944ddb29d7"
+
+[[files]]
+file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/read_the_land.json"
+hash = "84a0792b2ac3aab9f29dc938b4645aae44774a8e882c41dcae1b39af8a8aba8c"
+
+[[files]]
+file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/stranger_at_gate.json"
+hash = "7a3f08671811792d70d9363c7523a4c5771fb18d4241d8a02a76707fc2b9938d"
+
+[[files]]
+file = "kubejs/data/sbb/patchouli_books/field_journal/book.json"
+hash = "0b9563af0305de6758fcd78b16673aeed988bdc9ed22d60264fc044cb5ed22d9"
+
+[[files]]
+file = "kubejs/server_scripts/sbb_animal_loot_gates.js"
+hash = "fae1419dbfadcb83255e43ddf5a8e2cf9c2243e608e82f082d304c0842f8650a"
+
+[[files]]
+file = "kubejs/server_scripts/sbb_opening_recipe_gates.js"
+hash = "1d5327aaf1a1f67b32a2f2b3fee7a7d4590ccbb1206964550e64b4043f31df5f"
+
+[[files]]
+file = "kubejs/server_scripts/sbb_recipe_viewer_gates.js"
+hash = "01af101943332c5cdfa6a0936e701eaa3599ef33444b5e661776d1812156b066"
+
+[[files]]
+file = "kubejs/server_scripts/sbb_structure_loot_gates.js"
+hash = "8a47f2b3515ee022a7cd82958226d75ed4c270e481710e965d0bad42fc866e39"
+
+[[files]]
+file = "mods/better-advancements.pw.toml"
+hash = "93c4acd165a291c6d1e69c27b05b2747afc926b38a414712263fbc95f42da323"
+metafile = true
+
+[[files]]
+file = "mods/emi.pw.toml"
+hash = "4603c93edafe22ced6578fd08ca44f8c7e4c7f4e0a59c853e7552c6b8dc99388"
+metafile = true
+
+[[files]]
+file = "mods/ferrite-core.pw.toml"
+hash = "73360e397134d238ee8fd21d33fd7f9275e9441f74f8f1b6ed92278877c0b9f1"
+metafile = true
+
+[[files]]
+file = "mods/jade.pw.toml"
+hash = "4de3e4a1a49e332c1ad313283e0403c4273b628d634c17a9ff0c9da3d6b67f9a"
+metafile = true
+
+[[files]]
+file = "mods/kubejs.pw.toml"
+hash = "99bea71046529d65463fc12acb505ab363c91133ebbcc1d976e49a5d33150702"
+metafile = true
+
+[[files]]
+file = "mods/lootjs.pw.toml"
+hash = "e42581d8eb65aa947dcbe6edb71b2082e84f31936b01f131758395d88dabc919"
+metafile = true
+
+[[files]]
+file = "mods/modernfix.pw.toml"
+hash = "6d3ff3b7bbcc97fa06bdddcf2b3b7646168497ba6d7104bdea376f1bc65f9a93"
+metafile = true
+
+[[files]]
+file = "mods/patchouli.pw.toml"
+hash = "d7f360ebb9f009d6dc0b368cd8fa399bdff70c0f6ef931687b2a35137f72715d"
+metafile = true
+
+[[files]]
+file = "mods/rhino.pw.toml"
+hash = "e55ca32b338a0e0540f4fec5170675d860566255ae0f45692a00cb4ebf2eb535"
+metafile = true

@@ -1,0 +1,11 @@
+{
+  "name": "Food from the Water",
+  "category": "sbb:opening",
+  "icon": "minecraft:cod",
+  "advancement": "sbb_core:food_from_water",
+  "secret": true,
+  "sortnum": 20,
+  "pages": [
+    {"type": "patchouli:text", "text": "Water offers a fair first food route: line, spear, or maintained trap. Treasure is not part of the primitive catch. Optional trap-tending expertise clarifies state and batching but never advances civilization."}
+  ]
+}

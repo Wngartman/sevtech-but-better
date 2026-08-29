@@ -1,0 +1,307 @@
+#!/usr/bin/env python3
+"""Static and optionally online validation for the pinned SBB Packwiz project."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+import tomllib
+import urllib.request
+from pathlib import Path
+from typing import Any
+
+
+EXPECTED_TARGET = {"minecraft": "1.21.1", "loader": "neoforge", "loader_version": "21.1.249", "java": 21}
+EXPECTED_ADVANCEMENTS = {
+    "read_the_land", "cutting_edge", "food_from_water", "first_cooked_meal",
+    "hungry_night", "place_to_return", "stranger_at_gate", "fire_in_earth",
+    "charcoal", "home_not_hole", "echoes_beneath_soil",
+}
+NAMED_STRUCTURE_MARKERS = {
+    "minecraft:chests/shipwreck_map", "minecraft:chests/shipwreck_supply",
+    "minecraft:chests/shipwreck_treasure", "minecraft:chests/ruined_portal",
+    "minecraft:chests/buried_treasure", "minecraft:chests/simple_dungeon",
+    "minecraft:chests/abandoned_mineshaft", "trial_chambers",
+    "LootType.ARCHAEOLOGY", "LootType.FISHING",
+    "minecraft:chests/village/village_armorer", "minecraft:chests/village/village_butcher",
+    "minecraft:chests/village/village_cartographer", "minecraft:chests/village/village_desert_house",
+    "minecraft:chests/village/village_fisher", "minecraft:chests/village/village_fletcher",
+    "minecraft:chests/village/village_mason", "minecraft:chests/village/village_plains_house",
+    "minecraft:chests/village/village_savanna_house", "minecraft:chests/village/village_shepherd",
+    "minecraft:chests/village/village_snowy_house", "minecraft:chests/village/village_tannery",
+    "minecraft:chests/village/village_taiga_house", "minecraft:chests/village/village_temple",
+    "minecraft:chests/village/village_toolsmith", "minecraft:chests/village/village_weaponsmith",
+}
+BLOCKED_RECIPE_IDS = {
+    "minecraft:oak_planks", "minecraft:crafting_table", "minecraft:campfire",
+    "minecraft:furnace", "minecraft:charcoal", "minecraft:white_bed",
+    "minecraft:shield", "minecraft:bucket", "minecraft:iron_ingot_from_smelting_raw_iron",
+    "minecraft:cooked_cod", "minecraft:cooked_cod_from_smoking", "minecraft:cooked_cod_from_campfire_cooking",
+    "minecraft:cooked_salmon", "minecraft:cooked_salmon_from_smoking", "minecraft:cooked_salmon_from_campfire_cooking",
+    "minecraft:cooked_beef", "minecraft:cooked_beef_from_smoking", "minecraft:cooked_beef_from_campfire_cooking",
+    "minecraft:cooked_porkchop", "minecraft:cooked_porkchop_from_smoking", "minecraft:cooked_porkchop_from_campfire_cooking",
+}
+AUTHORED_RECIPE_IDS = {
+    "sbb:settlement_oak_planks", "sbb:settlement_crafting_table", "sbb:settlement_proper_bed",
+}
+
+
+def sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def load_json(path: Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def load_toml(path: Path) -> Any:
+    with path.open("rb") as stream:
+        return tomllib.load(stream)
+
+
+def expected_side(environment: dict[str, str]) -> str:
+    client = environment["client"] != "unsupported"
+    server = environment["server"] != "unsupported"
+    if client and server:
+        return "both"
+    if client:
+        return "client"
+    if server:
+        return "server"
+    raise ValueError("a runtime file cannot be unsupported on both client and server")
+
+
+def _request_json(url: str) -> Any:
+    request = urllib.request.Request(url, headers={"User-Agent": "sbb-pack-validator/0.0.1"})
+    with urllib.request.urlopen(request, timeout=12) as response:
+        return json.load(response)
+
+
+def validate_pack(repo: Path, *, online: bool = False) -> tuple[list[str], dict[str, Any]]:
+    errors: list[str] = []
+    pack = repo / "pack"
+    core = repo / "core" / "sbb_core"
+    lock = load_json(pack / "runtime-mods.lock.json")
+    pack_toml = load_toml(pack / "pack.toml")
+    index = load_toml(pack / "index.toml")
+
+    target = lock.get("target", {})
+    if target != EXPECTED_TARGET:
+        errors.append(f"runtime target mismatch: {target!r}")
+    if pack_toml.get("versions") != {"minecraft": "1.21.1", "neoforge": "21.1.249"}:
+        errors.append(f"pack.toml target mismatch: {pack_toml.get('versions')!r}")
+    if pack_toml.get("version") != "0.0.1-prealpha":
+        errors.append("pack.toml version must be 0.0.1-prealpha")
+
+    lock_mods = {mod["slug"]: mod for mod in lock.get("mods", [])}
+    metadata_paths = sorted((pack / "mods").glob("*.pw.toml"))
+    if len(lock_mods) != 9 or len(metadata_paths) != 9:
+        errors.append(f"expected 9 pinned metadata entries, got lock={len(lock_mods)} packwiz={len(metadata_paths)}")
+    seen_slugs: set[str] = set()
+    for path in metadata_paths:
+        metadata = load_toml(path)
+        update = metadata.get("update", {}).get("modrinth", {})
+        version_id = update.get("version")
+        matches = [mod for mod in lock_mods.values() if mod["version_id"] == version_id]
+        if len(matches) != 1:
+            errors.append(f"{path.name}: version ID {version_id!r} does not resolve uniquely in runtime lock")
+            continue
+        mod = matches[0]
+        seen_slugs.add(mod["slug"])
+        comparisons = {
+            "filename": mod["filename"],
+            "side": expected_side(mod["pack_environment"]),
+        }
+        for field, expected in comparisons.items():
+            if metadata.get(field) != expected:
+                errors.append(f"{path.name}: {field} mismatch ({metadata.get(field)!r} != {expected!r})")
+        download = metadata.get("download", {})
+        if download.get("url") != mod["url"] or download.get("hash-format") != "sha512" or download.get("hash") != mod["sha512"]:
+            errors.append(f"{path.name}: provider URL/hash differs from runtime lock")
+        if update.get("mod-id") != mod["project_id"]:
+            errors.append(f"{path.name}: Modrinth project ID differs from runtime lock")
+    if seen_slugs != set(lock_mods):
+        errors.append(f"Packwiz metadata coverage mismatch: missing={sorted(set(lock_mods)-seen_slugs)}")
+
+    available_projects = {mod["project_id"] for mod in lock_mods.values()}
+    for mod in lock_mods.values():
+        missing = set(mod.get("dependencies", [])) - available_projects
+        if missing:
+            errors.append(f"{mod['slug']}: unresolved required projects {sorted(missing)}")
+        redistribution = mod.get("redistribution", "")
+        if "not bundled" not in redistribution and not ("not committed" in redistribution and "bundled" in redistribution):
+            errors.append(f"{mod['slug']}: redistribution boundary is not explicit")
+    if "create" in lock_mods or any("create" in path.name.lower() for path in metadata_paths):
+        errors.append("Create must remain absent until concealment is proven")
+    lootjs = lock_mods.get("lootjs", {})
+    if lootjs.get("provider_environment") != {"client": "unsupported", "server": "required"}:
+        errors.append("LootJS provider environment evidence changed unexpectedly")
+    if lootjs.get("pack_environment") != {"client": "required", "server": "required"}:
+        errors.append("LootJS must be installed on both sides for integrated-server loot gates")
+    evidence = lootjs.get("jar_metadata_evidence", {})
+    if evidence.get("sha512_verified") != lootjs.get("sha512") or set(evidence.get("declared_dependency_sides", {}).values()) != {"BOTH"}:
+        errors.append("LootJS both-side override lacks matching JAR metadata evidence")
+    if evidence.get("runtime_status") != "static_metadata_only_owner_client_test_required":
+        errors.append("LootJS override must remain an explicit owner client acceptance gate")
+    excluded = {entry["slug"]: entry["status"] for entry in lock.get("excluded_runtime", [])}
+    if excluded.get("create") != "watchlisted":
+        errors.append("Create must be explicitly watchlisted")
+
+    indexed = {entry["file"]: entry["hash"] for entry in index.get("files", [])}
+    for relative, expected_hash in indexed.items():
+        path = pack / Path(relative)
+        if not path.is_file():
+            errors.append(f"index references missing file: {relative}")
+        elif sha256(path) != expected_hash:
+            errors.append(f"stale Packwiz index hash: {relative}")
+        if relative.startswith("overrides/"):
+            errors.append(f"Packwiz source contains a double-overrides path: {relative}")
+    expected_index_files = {
+        path.relative_to(pack).as_posix()
+        for source_root in (pack / "mods", pack / "config", pack / "kubejs")
+        for path in source_root.rglob("*")
+        if path.is_file()
+    }
+    if set(indexed) != expected_index_files:
+        errors.append(
+            f"Packwiz index coverage mismatch: missing={sorted(expected_index_files-set(indexed))}, "
+            f"extra={sorted(set(indexed)-expected_index_files)}"
+        )
+    forbidden_binaries = [path for path in pack.rglob("*") if path.is_file() and path.suffix.lower() in {".jar", ".exe", ".zip"}]
+    if forbidden_binaries:
+        errors.append(f"pack source contains bundled binaries: {[p.relative_to(repo).as_posix() for p in forbidden_binaries]}")
+
+    opening_script = (pack / "kubejs/server_scripts/sbb_opening_recipe_gates.js").read_text(encoding="utf-8")
+    missing_blocked = sorted(recipe for recipe in BLOCKED_RECIPE_IDS if recipe not in opening_script)
+    missing_authored = sorted(recipe for recipe in AUTHORED_RECIPE_IDS if recipe not in opening_script)
+    if missing_blocked:
+        errors.append(f"opening adapter misses blocked recipe IDs: {missing_blocked}")
+    if missing_authored:
+        errors.append(f"opening adapter misses authored settlement recipe IDs: {missing_authored}")
+    if "event.remove({ output" in opening_script or "event.remove({ mod" in opening_script:
+        errors.append("opening adapter uses a broad output/mod removal")
+    if "sbb_core:protected_campfire" in opening_script:
+        errors.append("pack must not remove or duplicate the canonical protected-campfire recipe")
+
+    viewer_script = (pack / "kubejs/server_scripts/sbb_recipe_viewer_gates.js").read_text(encoding="utf-8")
+    for recipe in AUTHORED_RECIPE_IDS:
+        if recipe not in viewer_script:
+            errors.append(f"recipe viewer adapter does not hide {recipe} during the prologue")
+
+    structure_script = (pack / "kubejs/server_scripts/sbb_structure_loot_gates.js").read_text(encoding="utf-8")
+    for marker in NAMED_STRUCTURE_MARKERS:
+        if marker not in structure_script:
+            errors.append(f"structure loot adapter missing {marker}")
+    if ".clear(" in structure_script or "Ingredient.all" in structure_script or "removeLoot(Ingredient.all" in structure_script:
+        errors.append("structure loot adapter clears an entire loot pool")
+    for output in ("sbb_core:loose_stone", "sbb_core:wood_billet", "sbb_core:plant_fiber", "sbb_core:wild_roots"):
+        if output not in structure_script:
+            errors.append(f"structure loot adapter lacks replacement output {output}")
+    for ready_food in ("minecraft:bread", "minecraft:baked_potato", "minecraft:cooked_chicken", "minecraft:cooked_cod"):
+        if ready_food not in structure_script:
+            errors.append(f"village/structure adapter misses ready-food shortcut {ready_food}")
+
+    hearth = load_json(core / "src/main/resources/data/sbb_core/recipe/protected_campfire.json")
+    ingredients = sorted(item["item"] for item in hearth.get("ingredients", []))
+    expected_hearth = sorted(["minecraft:stick", "sbb_core:loose_stone", "sbb_core:plant_fiber", "sbb_core:wood_billet"])
+    if hearth.get("type") != "minecraft:crafting_shapeless" or ingredients != expected_hearth:
+        errors.append(f"canonical protected campfire is not the exact four-input 2x2 route: {ingredients}")
+    if hearth.get("result") != {"id": "minecraft:campfire", "count": 1}:
+        errors.append("canonical protected campfire result mismatch")
+
+    entries_root = pack / "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries"
+    found_advancements: set[str] = set()
+    for entry_path in sorted(entries_root.glob("*.json")):
+        entry = load_json(entry_path)
+        advancement = entry.get("advancement", "")
+        if not entry.get("secret") or not advancement.startswith("sbb_core:"):
+            errors.append(f"{entry_path.name}: journal entry must be secret and advancement-locked")
+            continue
+        advancement_name = advancement.split(":", 1)[1]
+        found_advancements.add(advancement_name)
+        advancement_path = core / "src/main/resources/data/sbb_core/advancement" / f"{advancement_name}.json"
+        if not advancement_path.is_file():
+            errors.append(f"{entry_path.name}: missing core advancement {advancement}")
+    if found_advancements != EXPECTED_ADVANCEMENTS:
+        errors.append(f"field journal advancement coverage mismatch: {sorted(found_advancements ^ EXPECTED_ADVANCEMENTS)}")
+    patchouli_config = (pack / "config/patchouli-client.toml").read_text(encoding="utf-8")
+    if "disableAdvancementLocking = false" not in patchouli_config:
+        errors.append("Patchouli advancement locking is not enabled by default")
+    book_definition = load_json(pack / "kubejs/data/sbb/patchouli_books/field_journal/book.json")
+    if book_definition.get("use_resource_pack") is not True:
+        errors.append("field journal must load its entries from pack-owned resource data")
+    if book_definition.get("dont_generate_book") is not True:
+        errors.append("Patchouli must not generate a second field-journal item")
+    if book_definition.get("custom_book_item") != "sbb_core:field_journal":
+        errors.append("Patchouli field journal is not bound to the exact first-party custom item")
+    first_meal = load_json(entries_root / "first_meal.json")
+    if first_meal.get("icon") not in {"sbb_core:prepared_fish", "sbb_core:cooked_meat"}:
+        errors.append("first-meal journal icon implies a removed vanilla cooked-food shortcut")
+
+    if online:
+        for mod in lock_mods.values():
+            try:
+                version = _request_json(mod["version_api"])
+            except Exception as exc:  # network failures are validation failures in online mode
+                errors.append(f"{mod['slug']}: provider lookup failed: {exc}")
+                continue
+            if version.get("id") != mod["version_id"] or version.get("version_number") != mod["version"]:
+                errors.append(f"{mod['slug']}: provider identity/version drift")
+            if "1.21.1" not in version.get("game_versions", []) or "neoforge" not in version.get("loaders", []):
+                errors.append(f"{mod['slug']}: provider no longer declares 1.21.1 NeoForge")
+            file_matches = [entry for entry in version.get("files", []) if entry.get("filename") == mod["filename"]]
+            if len(file_matches) != 1:
+                errors.append(f"{mod['slug']}: pinned filename missing from provider response")
+                continue
+            provider_file = file_matches[0]
+            if provider_file.get("hashes", {}).get("sha512") != mod["sha512"] or provider_file.get("size") != mod["size"]:
+                errors.append(f"{mod['slug']}: provider hash/size drift")
+        try:
+            metadata = urllib.request.urlopen(lock["loader_installer"]["metadata"], timeout=12).read().decode("utf-8")
+            if "<version>21.1.249</version>" not in metadata:
+                errors.append("NeoForge Maven metadata no longer contains 21.1.249")
+        except Exception as exc:
+            errors.append(f"NeoForge metadata lookup failed: {exc}")
+
+    summary = {
+        "minecraft": "1.21.1",
+        "neoforge": "21.1.249",
+        "pack_version": "0.0.1-prealpha",
+        "pinned_mod_files": len(lock_mods),
+        "packwiz_index_files": len(indexed),
+        "online": online,
+        "status": "PASS" if not errors else "FAIL",
+    }
+    return errors, summary
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--online", action="store_true")
+    parser.add_argument("--report", type=Path)
+    args = parser.parse_args(argv)
+    errors, summary = validate_pack(args.repo.resolve(), online=args.online)
+    report = {**summary, "errors": errors}
+    if args.report:
+        args.report.parent.mkdir(parents=True, exist_ok=True)
+        args.report.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    if errors:
+        for error in errors:
+            print(f"ERROR: {error}", file=sys.stderr)
+        return 1
+    print(
+        f"Validated Packwiz project: {summary['pinned_mod_files']} pinned provider files, "
+        f"{summary['packwiz_index_files']} indexed source files, online={summary['online']} PASS"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

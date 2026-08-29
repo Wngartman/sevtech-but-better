@@ -1,0 +1,9 @@
+# Pack-owned defaults. These are presentation safeguards, never the security
+# boundary: sbb_core must still deny and redact future content server-side.
+disableAdvancementLocking = false
+noAdvancementBooks = []
+testingMode = false
+inventoryButtonBook = "sbb:field_journal"
+useShiftForQuickLookup = false
+textOverflowMode = "RESIZE"
+quickLookupTime = 10

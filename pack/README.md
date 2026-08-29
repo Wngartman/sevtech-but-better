@@ -1,27 +1,112 @@
-# Pack Layer
+# Packwiz pack
 
-This directory will hold the Packwiz-managed modpack.
+This is the real pinned Minecraft 1.21.1 / NeoForge 21.1.249 Packwiz project
+for `0.0.1-prealpha`. Third-party JARs are never committed or bundled; Packwiz
+metadata and exported manifests reference provider URLs, sizes, and hashes.
 
-## Rules
+## Admitted runtime
 
-- Pin exact versions.
-- Never update dependencies automatically into a release branch.
-- Every update produces registry, recipe, loot, trade, worldgen, and recipe-type diffs.
-- Provider metadata must respect CurseForge/Modrinth distribution rules.
-- Client and dedicated-server exports are tested separately.
-- Candidate mods live in isolated spike branches until admitted.
+- EMI `1.1.24+1.21.1+neoforge`: client recipe/item viewer.
+- Jade `15.10.6+neoforge`: primitive-process presentation.
+- Better Advancements `0.4.3.21` beta: advancement presentation; manual UI gate.
+- Patchouli `1.21.1-93-neoforge`: sparse advancement-locked field journal.
+- FerriteCore `7.0.3-neoforge` and ModernFix `5.27.20+mc1.21.1`: foundation.
+- KubeJS `2101.7.2-build.368` and Rhino
+  `2101.2.7-build.85+Rhino-1.21`: exact recipe/viewer adapters.
+- LootJS `1.21.1-3.7.0+neoforge`: animal and named structure-loot adapters.
 
-## Initial bootstrap
+The nine exact metadata files, Modrinth project/version IDs, hashes, licenses,
+provider/pack environments, dependencies, purposes, and redistribution notes
+are frozen in `runtime-mods.lock.json`. KubeJS build 368 was selected because
+its required dependency is Rhino; newer build 374 adds an unnecessary required
+UI dependency.
 
-The first pack should contain only platform/testing dependencies. Do not install the full candidate list.
+Modrinth declares LootJS client-unsupported/server-required, but an `.mrpack`
+client-unsupported file is omitted from integrated singleplayer. The pack
+therefore deliberately installs the exact locked LootJS JAR on both sides.
+Static inspection of its matching-SHA512 `META-INF/neoforge.mods.toml` found
+NeoForge, Minecraft, and KubeJS dependency sides `BOTH`. That is metadata
+evidence, not client-runtime proof; integrated-server startup and loot behavior
+remain an owner acceptance gate.
 
-Suggested first branches:
+Create is not installed. Concealment has not been proven across EMI, Ponder,
+tooltips, recipes, loot, interactions, deployers, contraptions, and fake-player
+paths, so Create remains watchlisted. Farmer's Delight and Cold Sweat remain
+deferred until their relevant policy/config surfaces have executable evidence.
 
-```text
-spike/staging-astages
-spike/staging-progressive
-spike/staging-custom
-spike/opening-survival
-spike/tech-spine
-spike/mob-director
+## Pack-owned adapters
+
+- Exact vanilla plank/table, tool, campfire, furnace, charcoal, bed, shield,
+  bucket, iron-form, and ready-food recipe IDs are removed. Core's
+  `sbb_core:protected_campfire` and authored food recipes are not removed.
+- Settlement recipes reintroduce oak planks from worked billets, the normal
+  table from those planks, and a proper bed from three bedrolls plus a plank
+  frame. Core rejects premature outputs/uses; charcoal heat is the bed-use gate.
+- LootJS replaces only named bypass outputs in shipwreck, ruined portal, buried
+  treasure, trial chamber, dungeon, mineshaft, all known village chest tables,
+  archaeology, and fishing rolls. It never clears a whole pool. Village crop,
+  hay, chest crime, deliberate trades, and post-stage restoration remain owner
+  tests; the current defense is static for this pre-alpha.
+- EMI startup hiding is static. Authored settlement recipes remain hidden even
+  after unlock until a tested stage-aware client bridge exists. The journal is
+  the discovery surface meanwhile; core remains the authority.
+- Patchouli entries are secret and locked to exact core advancements. A client
+  can disable Patchouli advancement locking, so presentation is never trusted
+  as enforcement. The book definition uses Patchouli's official custom-book
+  contract (`dont_generate_book: true` plus
+  `custom_book_item: sbb_core:field_journal`) so Patchouli does not generate a
+  duplicate item. Owner client testing must still prove that the custom item
+  opens the book on Patchouli 1.21.1-93. Contract reference:
+  <https://vazkiimods.github.io/Patchouli/docs/reference/book-json/>.
+
+## Toolchain, validation, and export
+
+Packwiz is pinned to commit
+`dfd8b68a4796c763e25bad50265ea1f1233e24f1`, Actions run `28793198419`,
+artifact `8109648450`. `tools/Bootstrap-Packwiz.ps1` prefers the official
+GitHub artifact API, falls back to nightly.link, verifies the archive and EXE
+SHA-256 values in `tools/packwiz-toolchain.lock.json`, and writes only to the
+ignored `tools/.bin`. Actions retention can expire both URLs; the exact IDs and
+hashes are the durable provenance record.
+
+Automated validation copies the pack into a unique ignored build directory,
+runs a real Packwiz `refresh` and `modrinth export` there with isolated cache
+and config paths, inspects all provider references and pack-owned bytes, then
+proves the source pack was unchanged. Packwiz is never run as a source-mutating
+check in the working pack.
+
+From the repository root:
+
+```powershell
+.\tools\RUN_AUTOMATED_TESTS.ps1
+.\tools\RUN_AUTOMATED_TESTS.ps1 -Online
+.\tools\BUILD_AND_EXPORT.ps1
+.\tools\PREPARE_MANUAL_INSTANCE.ps1
 ```
+
+The scripts require PowerShell 7.4 or newer and Python 3.11 or newer. The core
+build additionally requires Java 21. They fail early when those prerequisites
+are absent.
+
+All Packwiz and Gradle caches are repository-local. Export is built twice,
+hash-compared, and inspected before a whole-directory rename promotes one
+verified build. An existing `dist` is renamed as a rollback unit; individual
+new files are never mixed into it. Expected outputs are:
+
+- `dist/SevTech-But-Better-0.0.1-prealpha.mrpack`
+- `dist/SevTech-But-Better-0.0.1-prealpha-server.zip`
+- `dist/sbb_core-0.0.1-prealpha.jar`
+- `dist/SHA256SUMS.txt`
+
+The `.mrpack` is Modrinth format v1 with provider references and pack-owned
+overrides. The server ZIP contains provider references, verified installer
+metadata, pack-owned files, and only the first-party core JAR. Required build,
+test, export, and manual-preparation scripts never launch Minecraft, run a
+server, or accept the EULA. `OWNER_*` scripts are deliberately separate: only
+the owner may download/install a server, run GameTests, or run a bounded server
+smoke after independently accepting the EULA. Server preparation writes an SBB
+managed-instance marker bound to the exact core hash. Smoke refuses arbitrary
+targets and requires an explicit mutation switch, then observes the SBB core
+identity and ready marker. On a fresh disposable world, cycle one grants the
+controlled `settlement` test stage and flushes the save; cycle two proves that
+exact SBB state survived a fresh process before the second clean stop.

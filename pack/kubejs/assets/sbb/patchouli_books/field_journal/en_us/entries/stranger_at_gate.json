@@ -1,0 +1,11 @@
+{
+  "name": "Stranger at the Gate",
+  "category": "sbb:opening",
+  "icon": "minecraft:emerald",
+  "advancement": "sbb_core:stranger_at_gate",
+  "secret": true,
+  "sortnum": 60,
+  "pages": [
+    {"type": "patchouli:text", "text": "A village is occupied ground. Paths and conversation are open to an outsider; beds, crops, hay, chests, workstations, livestock, and golems belong to a community. Gifts, service, and restitution change what trust permits."}
+  ]
+}
