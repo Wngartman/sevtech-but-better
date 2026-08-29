@@ -30,6 +30,19 @@ class WorldStateModelTest {
     }
 
     @Test
+    void physicalMilestonesAreRecordedPerTeamWithoutCrossTeamLeakage() {
+        WorldStateModel model = new WorldStateModel();
+        UUID firstTeam = UUID.randomUUID();
+        UUID secondTeam = UUID.randomUUID();
+        assertTrue(model.complete(Milestone.CUTTING_EDGE));
+        assertTrue(model.completeForTeam(firstTeam, Milestone.CUTTING_EDGE));
+        assertFalse(model.completeForTeam(firstTeam, Milestone.CUTTING_EDGE));
+        assertTrue(model.teamMilestones(firstTeam).contains(Milestone.CUTTING_EDGE));
+        assertFalse(model.teamMilestones(secondTeam).contains(Milestone.CUTTING_EDGE));
+        assertEquals(1, model.allTeamMilestones().size());
+    }
+
+    @Test
     void expertiseAndOneTimeGraceArePerPlayerAndRevisioned() {
         WorldStateModel model = new WorldStateModel();
         UUID first = UUID.randomUUID();

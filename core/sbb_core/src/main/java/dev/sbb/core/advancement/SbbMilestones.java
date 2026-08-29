@@ -1,7 +1,9 @@
 package dev.sbb.core.advancement;
 
+import com.enviouse.progressivestages.common.team.TeamProvider;
 import dev.sbb.core.SbbCore;
 import dev.sbb.core.registry.SbbCriteria;
+import dev.sbb.core.integration.ProgressiveStageBridge;
 import dev.sbb.core.policy.ProgressionPolicy;
 import dev.sbb.core.policy.AutomaticStagePolicy;
 import dev.sbb.core.state.CivilizationStage;
@@ -13,13 +15,15 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Set;
 import java.util.UUID;
 
 public final class SbbMilestones {
     private SbbMilestones() {}
 
     public static boolean complete(MinecraftServer server, Milestone milestone, @Nullable ServerPlayer actor) {
-        return complete(server, milestone, actor == null ? null : actor.getUUID(), actor);
+        UUID teamId = actor == null ? null : TeamProvider.getInstance().getTeamId(actor);
+        return complete(server, milestone, actor == null ? null : actor.getUUID(), teamId, actor);
     }
 
     /**
@@ -28,8 +32,17 @@ public final class SbbMilestones {
      */
     public static boolean complete(MinecraftServer server, Milestone milestone, @Nullable UUID actorId,
                                    @Nullable ServerPlayer onlineActor) {
+        UUID teamId = onlineActor != null ? TeamProvider.getInstance().getTeamId(onlineActor) : actorId;
+        return complete(server, milestone, actorId, teamId, onlineActor);
+    }
+
+    /** Completes delayed work against the team captured when that work was started. */
+    public static boolean complete(MinecraftServer server, Milestone milestone, @Nullable UUID actorId,
+                                   @Nullable UUID teamId, @Nullable ServerPlayer onlineActor) {
         SbbWorldData data = SbbStateService.data(server);
-        var causalDecision = ProgressionPolicy.canCompleteMilestone(milestone, data.model().milestones(),
+        Set<Milestone> causalMilestones = teamId == null
+                ? data.model().milestones() : data.model().teamMilestones(teamId);
+        var causalDecision = ProgressionPolicy.canCompleteMilestone(milestone, causalMilestones,
                 data.model().sharedArchive().contains("protected_hearth_placed"));
         if (!causalDecision.allowed()) {
             if (onlineActor != null) onlineActor.displayClientMessage(net.minecraft.network.chat.Component.literal(causalDecision.reason()), true);
@@ -45,28 +58,62 @@ public final class SbbMilestones {
             }
             SbbCore.LOGGER.info("Granted personal kiln_sense actor={}", actorId);
         }
-        boolean changed = data.model().complete(milestone);
-        if (!changed) {
+        boolean globalChanged = data.model().complete(milestone);
+        boolean teamChanged = teamId != null && data.model().completeForTeam(teamId, milestone);
+        if (!globalChanged && !teamChanged) {
             evaluateAutomaticStage(server, data);
+            if (teamId != null) reconcileOnlineTeam(server, teamId, onlineActor, causalMilestones);
             return false;
         }
         data.changed();
-        for (ServerPlayer online : server.getPlayerList().getPlayers()) {
+        Set<Milestone> completedForTeam = teamId == null
+                ? data.model().milestones() : data.model().teamMilestones(teamId);
+        for (ServerPlayer online : onlineTeamMembers(server, teamId, onlineActor)) {
             SbbCriteria.MILESTONE.get().trigger(online, milestone);
+            ProgressiveStageBridge.reconcilePlayer(online, completedForTeam);
         }
         evaluateAutomaticStage(server, data);
-        SbbCore.LOGGER.info("Completed shared milestone {} actor={} revision={}", milestone.id(),
+        SbbCore.LOGGER.info("Completed team milestone {} actor={} team={} global_new={} team_new={} revision={}", milestone.id(),
                 onlineActor == null ? actorId == null ? "system" : actorId : onlineActor.getGameProfile().getName(),
-                data.model().revision());
+                teamId, globalChanged, teamChanged, data.model().revision());
         return true;
     }
 
     public static void replayTo(ServerPlayer player) {
         SbbWorldData data = SbbStateService.data(player.server);
+        UUID teamId = TeamProvider.getInstance().getTeamId(player);
+        if (data.model().sharedArchive().contains("migration:v2_unscoped_milestones")) {
+            boolean migrated = false;
+            for (Milestone milestone : data.model().milestones()) {
+                migrated |= data.model().completeForTeam(teamId, milestone);
+            }
+            if (migrated) {
+                data.changed();
+                SbbCore.LOGGER.info("Mirrored legacy v2 global milestones into team {}", teamId);
+            }
+        }
         evaluateAutomaticStage(player.server, data);
-        for (Milestone milestone : data.model().milestones()) {
+        Set<Milestone> teamMilestones = data.model().teamMilestones(teamId);
+        for (Milestone milestone : teamMilestones) {
             SbbCriteria.MILESTONE.get().trigger(player, milestone);
         }
+        ProgressiveStageBridge.reconcilePlayer(player, teamMilestones);
+    }
+
+    private static void reconcileOnlineTeam(MinecraftServer server, UUID teamId,
+                                            @Nullable ServerPlayer actor, Set<Milestone> completed) {
+        for (ServerPlayer online : onlineTeamMembers(server, teamId, actor)) {
+            ProgressiveStageBridge.reconcilePlayer(online, completed);
+        }
+    }
+
+    private static Set<ServerPlayer> onlineTeamMembers(MinecraftServer server, @Nullable UUID teamId,
+                                                        @Nullable ServerPlayer actor) {
+        if (teamId == null) return Set.copyOf(server.getPlayerList().getPlayers());
+        if (actor != null) return TeamProvider.getInstance().getTeamMembers(teamId, actor);
+        return server.getPlayerList().getPlayers().stream()
+                .filter(player -> TeamProvider.getInstance().getTeamId(player).equals(teamId))
+                .collect(java.util.stream.Collectors.toUnmodifiableSet());
     }
 
     private static void evaluateAutomaticStage(MinecraftServer server, SbbWorldData data) {

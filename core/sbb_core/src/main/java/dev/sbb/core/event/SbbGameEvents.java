@@ -433,6 +433,7 @@ public final class SbbGameEvents {
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             SpawnResourceSeeder.ensure(player.server);
+            SbbMilestones.complete(player.server, Milestone.AWAKENED, player);
             MobProfile profile = MobProfileDirector.select(SbbStateService.model(player.server).stage(),
                     SbbStateService.model(player.server).mobProfileOverride().orElse(null));
             if (profile == MobProfile.ORGANIZED_THREATS

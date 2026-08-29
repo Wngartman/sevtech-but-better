@@ -100,6 +100,7 @@ neoForge {
             sourceSet sourceSets.main
         }
     }
+
 }
 
 repositories {
@@ -108,10 +109,16 @@ repositories {
         name = 'BlameJared'
         url = 'https://maven.blamejared.com'
     }
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
 }
 
 dependencies {
     compileOnly 'vazkii.patchouli:Patchouli:1.21.1-93-NEOFORGE:api'
+    compileOnly 'maven.modrinth:progressivestages:3.0.3'
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testImplementation 'com.google.code.gson:gson:2.11.0'
