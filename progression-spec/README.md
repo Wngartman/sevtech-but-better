@@ -1,71 +1,63 @@
-# Progression Specification
+# Progression specification
 
-This directory will become the machine-readable source of truth for progression policy.
+This directory is the machine-validated cross-layer contract for the Hungry
+Night vertical slice. JSON syntax is used intentionally because JSON is a strict
+subset of YAML 1.2; the `.yaml` files remain readable without a YAML dependency.
 
-The specification should describe capabilities and resources—not duplicate hand-written lists for EMI, recipes, loot, trades, machines, and tests.
+- `schema.yaml` is the real Draft 2020-12 schema. It requires independent
+  reveal, obtain, use, automation, loot, trade, multiplayer-transfer,
+  information, and fallback policies for every resource.
+- `vertical-slice.yaml` defines the stage DAG, capabilities, regulated
+  resources, acquisition edges, world rules, policy gates, classification
+  boundary, and implemented/future boundary.
+- `registry-snapshot.prototype.yaml` is an explicitly incomplete declared
+  snapshot. It is not represented as runtime registry evidence.
+- `policy_validation.py` performs dependency-free schema checks, cycle checks,
+  static reachability/bypass checks, gate-surface checks, and an actionable
+  unclassified report.
+- `tests/test_policy.py` mutates edges to prove early-reachability failures and
+  covers the opening, save, future-hiding, village, transfer, mob,
+  structure-loot, shield, bucket, and iron gates.
 
-## Core concepts
+The civilization authority is `sbb_core` Overworld `SavedData`. Personal
+records, including optional `KILN_SENSE`, are per-player records inside that
+same canonical level data—not NeoForge player attachments. Optional expertise
+only reveals exact kiln progress and cannot advance civilization.
 
-### Stages
+The implemented coarse runtime ends at Settlement. The first successful pit
+firing is the explicit settlement-carpentry boundary. Planks/table and the
+proper-bed recipe become obtainable there; proper-bed sleep additionally needs
+charcoal heat, and using it earns Home, Not a Hole. Village discovery remains a
+required parallel slice branch before the ruin path, but does not gate the bed.
 
-Hierarchical identifiers such as:
+`sbb_core:copper_proof` is optional Age 0 foreshadowing. It never transitions
+the prototype to Age 1. `age_1.controlled_heat` and
+`age_2.mechanical_power` are marked `future_unimplemented`, use deliberately
+non-runtime `sbb_future:*` triggers, and every architectural acquisition edge
+at those stages is also marked `future_unimplemented`. Validation fails if an
+ordinary edge promotes beyond implemented Settlement.
+
+## Classification boundary
+
+Every player-facing Minecraft, SBB Core, or KubeJS item/block/recipe/loot/
+trade/structure/entity/information/automation surface must map to a resource.
+Unknown content inside that boundary is report-and-deny. Non-player framework
+namespaces have narrow written exceptions; their displayed underlying content
+is still classified. The declared snapshot remains `ACTION_REQUIRED` until an
+owner runs a real world and exports the full runtime capture:
 
 ```text
-prologue.foraging
-prologue.fire
-age_0.pottery
-age_1.bronze
-age_2.mechanical_power
-age_3.electrical_grid
-age_4.digital_logistics
-age_5.orbital_industry
-continuance.flight
+/sbb registry unclassified --export <world>/sbb-audit/registry-snapshot.json
 ```
 
-### Capabilities
+Static validation is safe and does not launch Minecraft:
 
-Player/world abilities such as:
+```powershell
+python .\progression-spec\policy_validation.py --report .\build\reports\progression\unclassified.json
+python -m unittest discover -s .\progression-spec\tests -p 'test_*.py' -v
+```
 
-- Cut wood.
-- Preserve food.
-- Fire ceramics.
-- Cast bronze.
-- Transmit mechanical power.
-- Generate/distribute electricity.
-- Route digital inventory.
-- Sustain orbital life support.
-
-### Resources
-
-Items, blocks, fluids, gases, entities, structures, dimensions, manuals, screens, and machine processes.
-
-### Policies
-
-A resource can have distinct stages for:
-
-- Reveal.
-- Obtain.
-- Possess.
-- Use.
-- Place.
-- Process.
-- Automate.
-- Trade.
-- Loot.
-- World generation.
-
-## Fail-closed behavior
-
-Any player-facing registry entry, recipe type, loot source, trade, world feature, or integration added by a dependency update must be classified or explicitly ignored. Unknown content fails validation before release.
-
-## Generated/validated outputs
-
-- Staging configuration.
-- KubeJS recipes/tags.
-- LootJS rules.
-- EMI visibility.
-- Advancement and journal metadata.
-- In Control profiles.
-- Static reachability graph.
-- GameTest cases.
-- Human-readable documentation.
+The prototype snapshot returning zero findings is not a release pass while
+`complete_runtime_capture` is false. Owner GameTests, client concealment tests,
+dedicated-server restart tests, and multiplayer transfer tests remain separate
+acceptance evidence.

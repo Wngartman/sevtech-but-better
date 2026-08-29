@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {"item": "sbb_core:raw_cut_meat"},
+  "result": {"id": "sbb_core:cooked_meat"},
+  "experience": 0.2,
+  "cookingtime": 600
+}

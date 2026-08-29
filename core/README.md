@@ -1,40 +1,25 @@
-# `sbb_core`
+# Core modules
 
-Future NeoForge core mod.
+The implemented Java 21 / NeoForge 21.1.249 module is [`sbb_core/`](sbb_core/).
+Its own [README](sbb_core/README.md) records the exact mechanics, commands,
+build evidence, GameTest handoff, and runtime-only risks.
 
-## Responsibilities
+## Current responsibility
 
-- Canonical civilization/player/village/world state or adapter to the selected authority.
-- Atomic stage transitions.
-- Capability checks.
-- Custom advancement triggers.
-- Village ownership, hospitality, crime extensions, stolen-property origin, gossip, and restitution.
-- Shared field archive and multi-age ruin state.
-- Mob-era director and event orchestration.
-- Progression manifest loading and validation.
-- Automation/fake-player ownership rules.
-- Diagnostics, audits, repair, and migrations.
-- Forever-world project validation and records.
-- Continuance Engine and postgame unlocks.
+- One versioned Overworld `SavedData` authority for shared civilization state,
+  archive, heat, milestones, village-crime records, mob-profile override, and
+  per-player observations, reputation, and optional expertise.
+- Server-side opening gates and physical primitive-process implementations that
+  pack scripts cannot safely own.
+- Custom advancement triggers, manifest loading, audit/repair commands, and a
+  bounded Settlement mob-profile transition.
 
-## Non-responsibilities
+## Deliberately incomplete boundary
 
-- Reimplement every recipe in Java.
-- Become a giant standalone content mod.
-- Duplicate systems that KubeJS, LootJS, datapacks, or a selected staging adapter can express safely.
+This pre-alpha does not yet implement full stolen-item provenance, external
+automation/fake-player attribution, generated multi-age structures, later-age
+event orchestration, project validation, or the Continuance Engine. Those are
+architecture contracts and future milestones, not current runtime claims.
 
-## Proposed commands
-
-```text
-/sbb audit
-/sbb registry unclassified
-/sbb reachability <stage>
-/sbb stage inspect [player|civilization]
-/sbb stage grant|revoke ...
-/sbb diagnose player <name>
-/sbb diagnose village <id>
-/sbb repair progression
-/sbb repair archive
-/sbb project inspect <id>
-/sbb event inspect
-```
+KubeJS, LootJS, datapacks, and presentation mods own narrow adapters only; none
+is a second progression-state database.

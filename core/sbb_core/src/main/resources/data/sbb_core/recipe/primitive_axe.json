@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {"item": "sbb_core:sharp_flake"},
+    {"item": "sbb_core:sharp_flake"},
+    {"item": "sbb_core:cordage"},
+    {"item": "minecraft:stick"}
+  ],
+  "result": {"id": "sbb_core:primitive_axe", "count": 1}
+}

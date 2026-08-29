@@ -1,0 +1,159 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.144'
+    id 'idea'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+sourceSets.main.resources {
+    srcDir 'src/generated/resources'
+}
+
+def gameTestResources = layout.buildDirectory.dir('generated/sbbGameTestResources')
+def generateGameTestStructure = tasks.register('generateGameTestStructure') {
+    def structureFile = gameTestResources.map { it.file('data/sbb_core/structure/empty.nbt') }
+    inputs.property 'structureSchema', 2
+    outputs.file structureFile
+    doLast {
+        def output = structureFile.get().asFile
+        output.parentFile.mkdirs()
+        new java.util.zip.GZIPOutputStream(new FileOutputStream(output)).withCloseable { gzip ->
+            new DataOutputStream(gzip).withCloseable { nbt ->
+                nbt.writeByte(10) // unnamed root compound
+                nbt.writeUTF('')
+                nbt.writeByte(3)
+                nbt.writeUTF('DataVersion')
+                nbt.writeInt(3955) // Minecraft 1.21.1
+                nbt.writeByte(9)
+                nbt.writeUTF('size')
+                nbt.writeByte(3)
+                nbt.writeInt(3)
+                nbt.writeInt(3)
+                nbt.writeInt(3)
+                nbt.writeInt(3)
+                nbt.writeByte(9)
+                nbt.writeUTF('palette')
+                nbt.writeByte(10)
+                nbt.writeInt(1)
+                nbt.writeByte(8)
+                nbt.writeUTF('Name')
+                nbt.writeUTF('minecraft:stone')
+                nbt.writeByte(0)
+                nbt.writeByte(9)
+                nbt.writeUTF('blocks')
+                nbt.writeByte(10)
+                nbt.writeInt(9)
+                for (int x = 0; x < 3; x++) {
+                    for (int z = 0; z < 3; z++) {
+                        nbt.writeByte(9)
+                        nbt.writeUTF('pos')
+                        nbt.writeByte(3)
+                        nbt.writeInt(3)
+                        nbt.writeInt(x)
+                        nbt.writeInt(0)
+                        nbt.writeInt(z)
+                        nbt.writeByte(3)
+                        nbt.writeUTF('state')
+                        nbt.writeInt(0)
+                        nbt.writeByte(0)
+                    }
+                }
+                nbt.writeByte(9)
+                nbt.writeUTF('entities')
+                nbt.writeByte(10)
+                nbt.writeInt(0)
+                nbt.writeByte(0)
+            }
+        }
+    }
+}
+
+sourceSets.main.resources.srcDir gameTestResources
+tasks.named('processResources').configure { dependsOn generateGameTestStructure }
+
+neoForge {
+    version = project.neo_version
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
+    runs {
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            programArgument '--nogui'
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'BlameJared'
+        url = 'https://maven.blamejared.com'
+    }
+}
+
+dependencies {
+    compileOnly 'vazkii.patchouli:Patchouli:1.21.1-93-NEOFORGE:api'
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation 'com.google.code.gson:gson:2.11.0'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test', Test).configure {
+    useJUnitPlatform()
+    maxParallelForks = 1
+    jvmArgs '-Xmx512m'
+}
+
+tasks.named('wrapper', Wrapper).configure {
+    distributionType = Wrapper.DistributionType.BIN
+}
+
+var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    var replaceProperties = [
+            minecraft_version       : minecraft_version,
+            minecraft_version_range : minecraft_version_range,
+            neo_version             : neo_version,
+            loader_version_range    : loader_version_range,
+            mod_id                  : mod_id,
+            mod_name                : mod_name,
+            mod_license             : mod_license,
+            mod_version             : mod_version,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from 'src/main/templates'
+    into 'build/generated/sources/modMetadata'
+}
+
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+tasks.withType(AbstractArchiveTask).configureEach {
+    reproducibleFileOrder = true
+    preserveFileTimestamps = false
+}

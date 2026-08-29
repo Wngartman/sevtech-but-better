@@ -1,9 +1,13 @@
 # Gradle / Java
 .gradle/
+.gradle-user-home/
 build/
 out/
 *.class
 *.jar
+!core/sbb_core/gradle/wrapper/gradle-wrapper.jar
+__pycache__/
+*.py[cod]
 
 # Minecraft runtime
 run/
@@ -17,11 +21,22 @@ options.txt
 servers.dat
 usercache.json
 usernamecache.json
+eula.txt
+manual-instance/
+server-smoke/
 
 # Pack exports
 *.mrpack
 *.zip
 *.tar.gz
+*.part
+
+# Project-local tooling and scratch
+.tools/
+.tmp/
+.packwiz-cache/
+packwiz.exe
+tools/.bin/
 
 # IDE
 .idea/
@@ -42,3 +57,4 @@ desktop.ini
 *.key
 *.pem
 secrets/
+local.properties
