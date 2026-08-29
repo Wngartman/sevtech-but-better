@@ -39,6 +39,9 @@
   "message.sbb_core.knapping.surface": "Strike loose flint against natural stone or a processing stump.",
   "message.sbb_core.knapping.first_strike": "The first controlled strike opens a fracture line. Strike once more on the same kind of surface.",
   "message.sbb_core.knapping.complete": "The second strike releases a sharp flake.",
+  "message.sbb_core.logs.need_cutting_tool": "Bare hands cannot work a trunk. Shape a cutting edge and haft a primitive axe.",
+  "message.sbb_core.logs.use_stump": "Do not fell the trunk directly yet. Sneak-use the primitive axe to turn it into a processing stump.",
+  "message.sbb_core.logs.tool_locked": "That axe is outside the current material practice. Use the admitted primitive wood-processing path.",
   "message.sbb_core.hearth.crafted": "Protected hearth materials assembled. Place the campfire to establish the shared hearth.",
   "message.sbb_core.hearth.protected": "Protected hearth established. Nearby players now receive Hearth Warmth.",
 

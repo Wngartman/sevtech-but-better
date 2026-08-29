@@ -57,6 +57,13 @@ class ResourceContractTest {
     }
 
     @Test
+    void admittedLogExtensionIncludesTheCanonicalMinecraftTag() {
+        JsonObject tag = json("data/sbb_core/tags/block/admitted_logs.json");
+        assertTrue(tag.getAsJsonArray("values").asList().stream()
+                .anyMatch(value -> "#minecraft:logs".equals(value.getAsString())));
+    }
+
+    @Test
     void everyPublicAdvancementUsesTheCanonicalMilestoneTrigger() {
         for (String id : ADVANCEMENTS) {
             JsonObject root = json("data/sbb_core/advancement/" + id + ".json");

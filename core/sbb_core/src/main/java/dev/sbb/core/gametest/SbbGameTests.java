@@ -14,8 +14,13 @@ import dev.sbb.core.process.PitKilnMode;
 import dev.sbb.core.process.PitKilnProcess;
 import dev.sbb.core.state.CivilizationStage;
 import dev.sbb.core.state.HeatTier;
+import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -84,6 +89,20 @@ public final class SbbGameTests {
         QuarantinePolicy.Plan plan = QuarantinePolicy.plan(true, 32, true);
         helper.assertTrue(plan.movedToRecoverableStorage() == 32, "denied stack must enter recoverable storage");
         helper.assertTrue(plan.totalPreserved() == 32, "quarantine must not delete or duplicate the stack");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void bareHandLogHasZeroProgressAndNoHarvest(GameTestHelper helper) {
+        BlockPos local = new BlockPos(1, 1, 1);
+        BlockPos absolute = helper.absolutePos(local);
+        helper.setBlock(local, Blocks.OAK_LOG);
+        Player bareHanded = helper.makeMockPlayer(GameType.SURVIVAL);
+        BlockState log = helper.getBlockState(local);
+        helper.assertTrue(log.getDestroyProgress(bareHanded, helper.getLevel(), absolute) == 0.0F,
+                "bare-hand log destruction progress must be exactly zero");
+        helper.assertFalse(log.canHarvestBlock(helper.getLevel(), absolute, bareHanded),
+                "bare-hand log harvesting must not produce drops");
         helper.succeed();
     }
 }

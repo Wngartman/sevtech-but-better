@@ -9,6 +9,7 @@ import dev.sbb.core.manifest.ManifestManager;
 import dev.sbb.core.manifest.ProgressionManifestReloadListener;
 import dev.sbb.core.policy.AccessDecision;
 import dev.sbb.core.policy.AuthoredCraftPolicy;
+import dev.sbb.core.policy.LogHarvestPolicy;
 import dev.sbb.core.policy.MobProfileDirector;
 import dev.sbb.core.policy.ForagePolicy;
 import dev.sbb.core.policy.NightWatchPolicy;
@@ -20,6 +21,7 @@ import dev.sbb.core.policy.VillageLawPolicy;
 import dev.sbb.core.registry.SbbBlocks;
 import dev.sbb.core.registry.SbbEffects;
 import dev.sbb.core.registry.SbbItems;
+import dev.sbb.core.registry.SbbTags;
 import dev.sbb.core.state.CivilizationStage;
 import dev.sbb.core.state.CrimeRecord;
 import dev.sbb.core.state.CrimeType;
@@ -37,11 +39,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket;
 import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.Container;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -114,6 +119,7 @@ public final class SbbGameEvents {
     );
     private static final Map<UUID, NightWatchPolicy.Watch> NIGHT_WATCHES = new ConcurrentHashMap<>();
     private static final Map<UUID, Long> JOIN_GAME_TIMES = new ConcurrentHashMap<>();
+    private static final Map<UUID, Long> LOG_HINT_TIMES = new ConcurrentHashMap<>();
     private static final String AUTHORED_HEARTH_MARKER = "sbb_core_authored_hearth";
 
     private SbbGameEvents() {}
@@ -134,16 +140,46 @@ public final class SbbGameEvents {
         if (event.getState().is(Blocks.CAMPFIRE)) {
             SbbStateService.removeAuthoredHearth(player.server, hearthLocation(level, event.getPos()));
         }
-        if (event.getState().is(BlockTags.LOGS)) {
-            AccessDecision decision = ProgressionPolicy.canBreakLog(SbbStateService.model(player.server).stage(), toolKind(player.getMainHandItem()));
-            if (!decision.allowed()) {
+        if (isProtectedLog(event.getState())) {
+            LogHarvestPolicy.Decision decision = logDecision(player, event.getState());
+            if (decision.blocked()) {
                 event.setCanceled(true);
-                player.displayClientMessage(Component.literal(decision.reason()), true);
+                showLogHint(player, decision);
                 return;
             }
         }
         if (isVillageProperty(event.getState()) && findWitness(level, event.getPos(), player) != null) {
             recordVillageCrime(player, event.getPos(), CrimeType.PROPERTY_DAMAGE);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onLogBreakSpeed(PlayerEvent.BreakSpeed event) {
+        if (!isProtectedLog(event.getState())) return;
+        if (logDecision(event.getEntity(), event.getState()).blocked()) {
+            event.setNewSpeed(0.0F);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onLogHarvestCheck(PlayerEvent.HarvestCheck event) {
+        if (!isProtectedLog(event.getTargetBlock())) return;
+        if (logDecision(event.getEntity(), event.getTargetBlock()).blocked()) {
+            event.setCanHarvest(false);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onLeftClickLog(PlayerInteractEvent.LeftClickBlock event) {
+        BlockState state = event.getLevel().getBlockState(event.getPos());
+        if (!isProtectedLog(state) || event.getAction() == PlayerInteractEvent.LeftClickBlock.Action.ABORT) return;
+        LogHarvestPolicy.Decision decision = logDecision(event.getEntity(), state);
+        if (!decision.blocked()) return;
+        event.setCanceled(true);
+        if (event.getEntity() instanceof ServerPlayer player) {
+            player.serverLevel().destroyBlockProgress(player.getId(), event.getPos(), -1);
+            player.connection.send(new ClientboundBlockUpdatePacket(event.getPos(), state));
+            if (event.getAction() == PlayerInteractEvent.LeftClickBlock.Action.START) showLogHint(player, decision);
         }
     }
 
@@ -413,6 +449,7 @@ public final class SbbGameEvents {
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         NIGHT_WATCHES.remove(event.getEntity().getUUID());
         JOIN_GAME_TIMES.remove(event.getEntity().getUUID());
+        LOG_HINT_TIMES.remove(event.getEntity().getUUID());
     }
 
     @SubscribeEvent
@@ -678,6 +715,29 @@ public final class SbbGameEvents {
         if (block == Blocks.SMOKER) return VanillaGate.SMOKER;
         if (block == Blocks.BLAST_FURNACE) return VanillaGate.BLAST_FURNACE;
         return null;
+    }
+
+    private static boolean isProtectedLog(BlockState state) {
+        return state.is(BlockTags.LOGS) || state.is(SbbTags.Blocks.ADMITTED_LOGS);
+    }
+
+    private static LogHarvestPolicy.Decision logDecision(Player player, BlockState state) {
+        CivilizationStage stage = player instanceof ServerPlayer serverPlayer
+                ? SbbStateService.model(serverPlayer.server).stage()
+                : CivilizationStage.CONTINUANCE;
+        boolean debugBypass = player.getMainHandItem().is(Items.DEBUG_STICK)
+                && (!(player instanceof ServerPlayer serverPlayer) || serverPlayer.hasPermissions(2));
+        return LogHarvestPolicy.evaluate(state.is(BlockTags.LOGS), state.is(SbbTags.Blocks.ADMITTED_LOGS),
+                player.isCreative(), player.isSpectator(), debugBypass, stage, toolKind(player.getMainHandItem()));
+    }
+
+    private static void showLogHint(ServerPlayer player, LogHarvestPolicy.Decision decision) {
+        long now = player.serverLevel().getGameTime();
+        Long previous = LOG_HINT_TIMES.get(player.getUUID());
+        if (!LogHarvestPolicy.shouldSendHint(now, previous)) return;
+        LOG_HINT_TIMES.put(player.getUUID(), now);
+        player.displayClientMessage(Component.translatable(decision.hintTranslationKey()), true);
+        player.playNotifySound(SoundEvents.WOOD_HIT, SoundSource.PLAYERS, 0.35F, 0.65F);
     }
 
     private static ToolKind toolKind(ItemStack stack) {
