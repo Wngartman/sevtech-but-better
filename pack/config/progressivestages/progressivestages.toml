@@ -1,0 +1,35 @@
+# ProgressiveStages is an access-token and enforcement projection only.
+# sbb_core remains the sole civilization and physical-milestone authority.
+
+[general]
+starting_stages = []
+team_mode = "ftb_teams"
+linear_progression = false
+reapply_starting_stages_on_login = false
+debug_logging = false
+
+[client]
+# FTB Quests is the canonical progression UI.
+show_inventory_button = false
+
+[team]
+persist_stages_on_leave = true
+
+[emi]
+enabled = true
+# Future entries are absent rather than shown with a lock overlay.
+show_locked_recipes = false
+show_lock_icon = false
+show_highlight = false
+show_tooltip = false
+show_stage_description_on_tooltip = false
+
+[integration.ftbteams]
+enabled = true
+
+[integration.ftbquests]
+enabled = true
+recheck_budget_per_tick = 10
+# Keep FTB Quests stage reads on ProgressiveStages access tokens. The main
+# ProgressiveStages backend already uses FTB Teams for shared token identity.
+team_mode = false

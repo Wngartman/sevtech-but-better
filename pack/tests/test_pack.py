@@ -29,7 +29,52 @@ class PackPolicyTests(unittest.TestCase):
         errors, summary = validate_pack(REPO)
         self.assertEqual([], errors)
         self.assertEqual("PASS", summary["status"])
-        self.assertEqual(9, summary["pinned_mod_files"])
+        self.assertEqual(13, summary["pinned_mod_files"])
+
+    def test_progression_stack_has_one_authority_and_exact_provider_refs(self) -> None:
+        lock = json.loads((self.pack / "runtime-mods.lock.json").read_text(encoding="utf-8"))
+        self.assertEqual(
+            {
+                "civilization_authority": "sbb_core",
+                "access_token_store": "progressivestages",
+                "quest_ui": "ftb_quests",
+                "team_identity": "ftb_teams",
+                "runtime_status": "static_integration_only_owner_client_and_multiplayer_acceptance_required",
+            },
+            lock["progression_contract"],
+        )
+        mods = {mod["slug"]: mod for mod in lock["mods"]}
+        self.assertNotIn("better-advancements", mods)
+        self.assertNotIn("ftb-xmod-compat", mods)
+        expected_ftb = {
+            "ftb-library": ("404465", "8569579", "2101.1.35", ["lhGA9TYQ"]),
+            "ftb-teams": ("404468", "8724782", "2101.1.11", ["lhGA9TYQ", "404465"]),
+            "ftb-quests": ("289412", "8730556", "2101.1.34", ["lhGA9TYQ", "404465", "404468"]),
+        }
+        for slug, (project_id, file_id, version, dependencies) in expected_ftb.items():
+            mod = mods[slug]
+            self.assertEqual("curseforge", mod["provider"])
+            self.assertEqual((project_id, file_id, version), (mod["project_id"], mod["version_id"], mod["version"]))
+            self.assertEqual(dependencies, mod["dependencies"])
+            self.assertTrue(mod["url"].startswith("https://maven.ftb.dev/releases/"))
+            self.assertEqual(mod["sha512"], mod["jar_metadata_evidence"]["sha512_verified"])
+            self.assertEqual([], mod["jar_metadata_evidence"]["nested_jars"])
+            metadata = (self.pack / f"mods/{slug}.pw.toml").read_text(encoding="utf-8")
+            self.assertIn(f"project-id = {project_id}", metadata)
+            self.assertIn(f"file-id = {file_id}", metadata)
+
+    def test_progressivestages_config_projects_tokens_into_ftb_ui_and_emi(self) -> None:
+        import tomllib
+
+        with (self.pack / "config/progressivestages/progressivestages.toml").open("rb") as stream:
+            config = tomllib.load(stream)
+        self.assertEqual("ftb_teams", config["general"]["team_mode"])
+        self.assertTrue(config["integration"]["ftbteams"]["enabled"])
+        self.assertTrue(config["integration"]["ftbquests"]["enabled"])
+        self.assertFalse(config["integration"]["ftbquests"]["team_mode"])
+        self.assertTrue(config["emi"]["enabled"])
+        self.assertFalse(config["emi"]["show_locked_recipes"])
+        self.assertFalse(config["client"]["show_inventory_button"])
 
     def test_environment_to_packwiz_side_mapping(self) -> None:
         self.assertEqual("client", expected_side({"client": "required", "server": "unsupported"}))

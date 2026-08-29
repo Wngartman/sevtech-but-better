@@ -1,11 +1,18 @@
 {
-  "schema_version": 1,
-  "snapshot_utc": "2026-08-29T20:30:00Z",
+  "schema_version": 2,
+  "snapshot_utc": "2026-08-29T23:40:18Z",
   "target": {
     "minecraft": "1.21.1",
     "loader": "neoforge",
     "loader_version": "21.1.249",
     "java": 21
+  },
+  "progression_contract": {
+    "civilization_authority": "sbb_core",
+    "access_token_store": "progressivestages",
+    "quest_ui": "ftb_quests",
+    "team_identity": "ftb_teams",
+    "runtime_status": "static_integration_only_owner_client_and_multiplayer_acceptance_required"
   },
   "loader_installer": {
     "name": "NeoForge",
@@ -33,8 +40,168 @@
       "provider_environment": {"client": "required", "server": "unsupported"},
       "pack_environment": {"client": "required", "server": "unsupported"},
       "dependencies": [],
-      "purpose": "Client recipe and item-viewer foundation; stage-aware hiding remains an sbb_core enforcement responsibility.",
+      "purpose": "Client recipe and item-viewer foundation; ProgressiveStages hides entries from an sbb_core-derived access-token projection while sbb_core retains civilization authority.",
       "redistribution": "Referenced by provider URL and hashes; the third-party JAR is not committed or bundled."
+    },
+    {
+      "name": "ProgressiveStages",
+      "slug": "progressivestages",
+      "provider": "modrinth",
+      "project_id": "rY4mdP4Q",
+      "version": "3.0.3",
+      "version_id": "KxB8xxEe",
+      "filename": "progressivestages-3.0.3.jar",
+      "size": 1758353,
+      "sha1": "0eea43ef3bd69827c24e7fb5a8be42a36a918e88",
+      "sha512": "2d9561af1f982d1fb1f9678df248bc240c4f2247811cd4fe7ae73a69606a8d931220c5ba07ccf01dbb1ee67efda1fdcbb8f3e967ffbeb1df6d48f70fdde6dca2",
+      "url": "https://cdn.modrinth.com/data/rY4mdP4Q/versions/KxB8xxEe/progressivestages-3.0.3.jar",
+      "project_url": "https://modrinth.com/mod/progressivestages",
+      "version_api": "https://api.modrinth.com/v2/version/KxB8xxEe",
+      "source_url": "https://github.com/EnVisione/ProgressiveStages/tree/v3.0.3",
+      "license": "LicenseRef-All-Rights-Reserved",
+      "provider_environment": {"client": "required", "server": "required"},
+      "pack_environment": {"client": "required", "server": "required"},
+      "dependencies": [],
+      "optional_integrations": ["fRiHVvU7", "404468", "289412"],
+      "purpose": "Canonical access-token store and enforcement/viewer projection for sbb_core milestones; it is not allowed to originate civilization progress.",
+      "redistribution": "Referenced by the official Modrinth URL and hashes; the all-rights-reserved JAR is not committed or bundled."
+    },
+    {
+      "name": "Architectury API",
+      "slug": "architectury-api",
+      "provider": "modrinth",
+      "project_id": "lhGA9TYQ",
+      "version": "13.0.11+neoforge",
+      "version_id": "1IiqEQGl",
+      "filename": "architectury-13.0.11-neoforge.jar",
+      "size": 584734,
+      "sha1": "008656a0702801174b8ec245ed7aad1921d6e9f1",
+      "sha512": "d9f7c3bb8162577dfb461ffdf04bd6a3563c7586934a0e2a744c14421beffb8286f0d88d4c758317003f20f99fe8072a39b9d675af061e036970d36db36027f0",
+      "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/1IiqEQGl/architectury-13.0.11-neoforge.jar",
+      "project_url": "https://modrinth.com/mod/architectury-api",
+      "version_api": "https://api.modrinth.com/v2/version/1IiqEQGl",
+      "license": "LGPL-3.0-only",
+      "provider_environment": {"client": "required", "server": "required"},
+      "pack_environment": {"client": "required", "server": "required"},
+      "dependencies": [],
+      "purpose": "Exact shared runtime API required by the admitted FTB stack.",
+      "redistribution": "Referenced by provider URL and hashes; the third-party JAR is not committed or bundled."
+    },
+    {
+      "name": "FTB Library",
+      "slug": "ftb-library",
+      "provider": "curseforge",
+      "project_id": "404465",
+      "version": "2101.1.35",
+      "version_id": "8569579",
+      "filename": "ftb-library-neoforge-2101.1.35.jar",
+      "size": 1439018,
+      "sha1": "9922fa358983120edeed22194bf02bcf9c859fbb",
+      "sha512": "cc80e7e5ce1ffce910d684ee27e7cdedb2f80a4e8787b792b6837cd1ccd73228bac933d9e07fc1b6ade440163be67b584b89e59debf8a6731211be49f11d9260",
+      "url": "https://maven.ftb.dev/releases/dev/ftb/mods/ftb-library-neoforge/2101.1.35/ftb-library-neoforge-2101.1.35.jar",
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/ftb-library-forge",
+      "file_url": "https://www.curseforge.com/minecraft/mc-mods/ftb-library-forge/files/8569579",
+      "version_api": "https://www.curseforge.com/api/v1/mods/404465/files/8569579",
+      "source_url": "https://github.com/FTBTeam/FTB-Library/tree/v2101.1.35",
+      "maven_coordinate": "dev.ftb.mods:ftb-library-neoforge:2101.1.35",
+      "license": "LicenseRef-All-Rights-Reserved",
+      "provider_environment": {"client": "required", "server": "required"},
+      "pack_environment": {"client": "required", "server": "required"},
+      "jar_metadata_evidence": {
+        "sha512_verified": "cc80e7e5ce1ffce910d684ee27e7cdedb2f80a4e8787b792b6837cd1ccd73228bac933d9e07fc1b6ade440163be67b584b89e59debf8a6731211be49f11d9260",
+        "path": "META-INF/neoforge.mods.toml",
+        "mod_id": "ftblibrary",
+        "mod_version": "2101.1.35",
+        "declared_dependencies": {
+          "neoforge": {"type": "required", "version_range": "[21.1.0,)", "side": "BOTH"},
+          "minecraft": {"type": "required", "version_range": "[1.21.1,)", "side": "BOTH"},
+          "architectury": {"type": "required", "version_range": "[13.0.6,)", "side": "BOTH"}
+        },
+        "nested_jars": [],
+        "runtime_status": "static_metadata_only_owner_client_and_server_test_required"
+      },
+      "dependencies": ["lhGA9TYQ"],
+      "purpose": "Required FTB shared library for the canonical quest UI and team identity stack.",
+      "redistribution": "Referenced from official FTB Maven with independently computed hashes and exact CurseForge project/file IDs; the all-rights-reserved JAR is not committed or bundled."
+    },
+    {
+      "name": "FTB Teams",
+      "slug": "ftb-teams",
+      "provider": "curseforge",
+      "project_id": "404468",
+      "version": "2101.1.11",
+      "version_id": "8724782",
+      "filename": "ftb-teams-neoforge-2101.1.11.jar",
+      "size": 308236,
+      "sha1": "62b65f752d0326edd13244e58d5f2aec035da4e9",
+      "sha512": "21c9350c6c7ec54ee54b74f2bdc0a44f91005bedda3caf27d673b2f2bcad1dbef5aec970201ec8e959db2a1743ceb2e24ae99a9e36744dce740a0ab1dad01c52",
+      "url": "https://maven.ftb.dev/releases/dev/ftb/mods/ftb-teams-neoforge/2101.1.11/ftb-teams-neoforge-2101.1.11.jar",
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/ftb-teams-forge",
+      "file_url": "https://www.curseforge.com/minecraft/mc-mods/ftb-teams-forge/files/8724782",
+      "version_api": "https://www.curseforge.com/api/v1/mods/404468/files/8724782",
+      "source_url": "https://github.com/FTBTeam/FTB-Teams/tree/v2101.1.11",
+      "maven_coordinate": "dev.ftb.mods:ftb-teams-neoforge:2101.1.11",
+      "license": "LicenseRef-All-Rights-Reserved",
+      "provider_environment": {"client": "required", "server": "required"},
+      "pack_environment": {"client": "required", "server": "required"},
+      "jar_metadata_evidence": {
+        "sha512_verified": "21c9350c6c7ec54ee54b74f2bdc0a44f91005bedda3caf27d673b2f2bcad1dbef5aec970201ec8e959db2a1743ceb2e24ae99a9e36744dce740a0ab1dad01c52",
+        "path": "META-INF/neoforge.mods.toml",
+        "mod_id": "ftbteams",
+        "mod_version": "2101.1.11",
+        "declared_dependencies": {
+          "neoforge": {"type": "required", "version_range": "[21.1.0,)", "side": "BOTH"},
+          "minecraft": {"type": "required", "version_range": "[1.21.1,)", "side": "BOTH"},
+          "architectury": {"type": "required", "version_range": "[13.0.8,)", "side": "BOTH"},
+          "ftblibrary": {"type": "required", "version_range": "[2101.1.30,)", "side": "BOTH"}
+        },
+        "nested_jars": [],
+        "runtime_status": "static_metadata_only_owner_client_and_server_test_required"
+      },
+      "dependencies": ["lhGA9TYQ", "404465"],
+      "purpose": "Canonical multiplayer team identity used by ProgressiveStages access-token sharing and FTB Quests presentation; it does not own civilization progress.",
+      "redistribution": "Referenced from official FTB Maven with independently computed hashes and exact CurseForge project/file IDs; the all-rights-reserved JAR is not committed or bundled."
+    },
+    {
+      "name": "FTB Quests",
+      "slug": "ftb-quests",
+      "provider": "curseforge",
+      "project_id": "289412",
+      "version": "2101.1.34",
+      "version_id": "8730556",
+      "filename": "ftb-quests-neoforge-2101.1.34.jar",
+      "size": 1609252,
+      "sha1": "9c6a9adc77601cc8c07a3e058bd8cc42df0afe84",
+      "sha512": "e7a52058ee29f317e7c7cd86ebf4205835fcc9a467da02768cf4c9691aae79918a4b67e9689a483e8b424144813a180a32d383946370213dcc840136d827586e",
+      "url": "https://maven.ftb.dev/releases/dev/ftb/mods/ftb-quests-neoforge/2101.1.34/ftb-quests-neoforge-2101.1.34.jar",
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/ftb-quests-forge",
+      "file_url": "https://www.curseforge.com/minecraft/mc-mods/ftb-quests-forge/files/8730556",
+      "version_api": "https://www.curseforge.com/api/v1/mods/289412/files/8730556",
+      "source_url": "https://github.com/FTBTeam/FTB-Quests/tree/v2101.1.34",
+      "maven_coordinate": "dev.ftb.mods:ftb-quests-neoforge:2101.1.34",
+      "license": "LicenseRef-All-Rights-Reserved",
+      "provider_environment": {"client": "required", "server": "required"},
+      "pack_environment": {"client": "required", "server": "required"},
+      "jar_metadata_evidence": {
+        "sha512_verified": "e7a52058ee29f317e7c7cd86ebf4205835fcc9a467da02768cf4c9691aae79918a4b67e9689a483e8b424144813a180a32d383946370213dcc840136d827586e",
+        "path": "META-INF/neoforge.mods.toml",
+        "mod_id": "ftbquests",
+        "mod_version": "2101.1.34",
+        "declared_dependencies": {
+          "neoforge": {"type": "required", "version_range": "[21.1.0,)", "side": "BOTH"},
+          "minecraft": {"type": "required", "version_range": "[1.21.1,)", "side": "BOTH"},
+          "architectury": {"type": "required", "version_range": "[13.0.8,)", "side": "BOTH"},
+          "ftblibrary": {"type": "required", "version_range": "[2101.1.35,)", "side": "BOTH"},
+          "ftbteams": {"type": "required", "version_range": "[2101.1.9,)", "side": "BOTH"},
+          "ftbxmodcompat": {"type": "optional", "version_range": "[21.1.7,)", "side": "BOTH"}
+        },
+        "nested_jars": [],
+        "runtime_status": "static_metadata_only_owner_client_and_server_test_required"
+      },
+      "dependencies": ["lhGA9TYQ", "404465", "404468"],
+      "optional_dependencies": ["889915"],
+      "purpose": "Canonical quest and progression-map UI; quest completion presents sbb_core evidence and consumes ProgressiveStages access tokens without becoming civilization authority.",
+      "redistribution": "Referenced from official FTB Maven with independently computed hashes and exact CurseForge project/file IDs; the all-rights-reserved JAR is not committed or bundled."
     },
     {
       "name": "FerriteCore",
@@ -144,26 +311,6 @@
       "redistribution": "Referenced by provider URL and hashes; the third-party JAR is not committed or bundled."
     },
     {
-      "name": "Better Advancements",
-      "slug": "better-advancements",
-      "project_id": "Q2OqKxDG",
-      "version": "0.4.3.21",
-      "version_id": "FjTYILOi",
-      "filename": "BetterAdvancements-NeoForge-1.21.1-0.4.3.21.jar",
-      "size": 98641,
-      "sha1": "870521cfaa1a4cb6c830e2409e8b9e4cf179aff2",
-      "sha512": "b3deafd146dc3ea6e879fbc92f00de5797319a1aa620fb3b39be64c19271dab2efa07f824cda7139f8c22f2524ea413949357f5469bb6de584d1386de069c6b7",
-      "url": "https://cdn.modrinth.com/data/Q2OqKxDG/versions/FjTYILOi/BetterAdvancements-NeoForge-1.21.1-0.4.3.21.jar",
-      "project_url": "https://modrinth.com/mod/better-advancements",
-      "version_api": "https://api.modrinth.com/v2/version/FjTYILOi",
-      "license": "LicenseRef-Dont-Be-a-Jerk",
-      "provider_environment": {"client": "required", "server": "unsupported"},
-      "pack_environment": {"client": "required", "server": "unsupported"},
-      "dependencies": [],
-      "purpose": "Readable presentation for the advancement-style progression tree without introducing a quest authority.",
-      "redistribution": "Referenced by provider URL and hashes; the beta-status client file is not bundled and remains a manual UI acceptance gate."
-    },
-    {
       "name": "Patchouli",
       "slug": "patchouli",
       "project_id": "nU0bVIaL",
@@ -219,6 +366,26 @@
       "slug": "cold-sweat",
       "status": "deferred",
       "reason": "Temperature-only behavior and ordinary-world restraint have not yet been proven from a generated server config and live client test."
+    },
+    {
+      "slug": "better-advancements",
+      "status": "removed",
+      "reason": "FTB Quests is now the canonical progression UI; retaining a second progression screen would duplicate presentation and acceptance work."
+    },
+    {
+      "slug": "ftb-xmod-compat",
+      "status": "omitted_optional",
+      "reason": "FTB Quests declares it optional and the admitted ProgressiveStages/FTB Teams/FTB Quests integration does not require it."
+    },
+    {
+      "slug": "butchercraft",
+      "status": "deferred",
+      "reason": "Open multiplayer-rendering and duplication reports plus overlap with authoritative animal-loot policy require an isolated runtime spike."
+    },
+    {
+      "slug": "butchercraft-tannery",
+      "status": "deferred",
+      "reason": "Its current source/provider version metadata disagree and its required Butchercraft integration has not passed multiplayer acceptance."
     }
   ]
 }

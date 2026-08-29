@@ -1,8 +1,24 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/age_0_stone_and_flame.snbt"
+hash = "bdc6f5d0656ff921e738a12033a8ca6b4950bf3c8a85be7f5838706aa77925c8"
+
+[[files]]
+file = "config/ftbquests/quests/data.snbt"
+hash = "9e6c2e839354197fb59e099981bff62f28494bd30d9df680a9cc2544038acb62"
+
+[[files]]
+file = "config/ftbquests/quests/lang/en_us.snbt"
+hash = "91d3417b88b819ddfa116c28519baa346f35470e7c13bc8b7614b270a572ecfb"
+
+[[files]]
 file = "config/patchouli-client.toml"
 hash = "9ab7128046f371b0bee4f33a07a4261ea97a64678264a3b7395647429ba18770"
+
+[[files]]
+file = "config/progressivestages/progressivestages.toml"
+hash = "4ee18a7c7aae2845c54329a57c3b67d49c1e4a848c96d05f8512ce3325121255"
 
 [[files]]
 file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/categories/opening.json"
@@ -57,6 +73,74 @@ file = "kubejs/data/sbb/patchouli_books/field_journal/book.json"
 hash = "0b9563af0305de6758fcd78b16673aeed988bdc9ed22d60264fc044cb5ed22d9"
 
 [[files]]
+file = "kubejs/data/sbb/progressivestages/stages/age_1_dawn.toml"
+hash = "4831f9f57d75728c6158d0975d8319ac7509f367ccae60255ecc806ac0820605"
+
+[[files]]
+file = "kubejs/data/sbb/progressivestages/stages/awakened.toml"
+hash = "fa2f1d7c61a39042828c78245949a48f9fd789af37635eb1eb270a1feadf2530"
+
+[[files]]
+file = "kubejs/data/sbb/progressivestages/stages/charcoal_knowledge.toml"
+hash = "8767a4712b6b75d867ac69234ede18d44bcb889a9920d714f0b0ae2f1ba71b4c"
+
+[[files]]
+file = "kubejs/data/sbb/progressivestages/stages/clay_knowledge.toml"
+hash = "f86ee49115c5daafcccb8962dc18d54bcabb5827953962b9a991bbce55537886"
+
+[[files]]
+file = "kubejs/data/sbb/progressivestages/stages/controlled_heat_future.toml"
+hash = "4031ebcecd96ffa62ec5a7efcd0f0c84c708ce16c065376a93f050abc031aad8"
+
+[[files]]
+file = "kubejs/data/sbb/progressivestages/stages/copperwork_knowledge.toml"
+hash = "087c43243c8a6c1fa312e552cb0ba94385f84b7b01bf88db122c362e567d7719"
+
+[[files]]
+file = "kubejs/data/sbb/progressivestages/stages/edge_knowledge.toml"
+hash = "daf7373f96129445450a317d1be2ac0b53d90b43429339876af43a56a100c51f"
+
+[[files]]
+file = "kubejs/data/sbb/progressivestages/stages/fiber_knowledge.toml"
+hash = "cf2a49d6fb9950ed0f238270d7e2003224fb721d23a80ce3473a2e5b934e96f8"
+
+[[files]]
+file = "kubejs/data/sbb/progressivestages/stages/food_knowledge.toml"
+hash = "c7ab1b717be5a59a37bc617f5285bcc7aa87b73a3e2c4b5863c5201a000bc768"
+
+[[files]]
+file = "kubejs/data/sbb/progressivestages/stages/hearth_knowledge.toml"
+hash = "09b49d4984316db6743d463d216e10eb9c7dedbbc7d6cf9bdbe80c9ac2cc10bb"
+
+[[files]]
+file = "kubejs/data/sbb/progressivestages/stages/knife_knowledge.toml"
+hash = "2879d11a2dc7c082161e6963235c0a6b4fbaaa5826dc7f58c889c92c17f9187c"
+
+[[files]]
+file = "kubejs/data/sbb/progressivestages/stages/pottery_knowledge.toml"
+hash = "9fa6c27bedd36e6c51f7420fddb4674fff3c21a7c0610f1a95b879add9f7c02d"
+
+[[files]]
+file = "kubejs/data/sbb/progressivestages/stages/prospecting_knowledge.toml"
+hash = "b4aa275c4ffeb44a0b572e471b25556804f0b7419c4180f2a589a67929e7b9f6"
+
+[[files]]
+file = "kubejs/data/sbb/progressivestages/stages/settlement_knowledge.toml"
+hash = "e7e4812415ecd79df2d55b639c2b87b24910aa58b10df9e22bc35b0a33b02020"
+
+[[files]]
+file = "kubejs/data/sbb/progressivestages/stages/stone_knowledge.toml"
+hash = "4abfe558cbf4d64bf710ddaca509e20b4f3e3020a569158b496b1312e248a1e1"
+
+[[files]]
+file = "kubejs/data/sbb/progressivestages/stages/stone_tool_knowledge.toml"
+hash = "2dbcb6e48ee019a861de4f1379b0dd9a4ad98a0263bf76c619090e77b0fcd171"
+
+[[files]]
+file = "kubejs/data/sbb/progressivestages/stages/woodcraft_knowledge.toml"
+hash = "52bf57114e1392fdb20cdcffe6cd39eabb3b0cb2c46abbba52d143950138c4f4"
+
+[[files]]
 file = "kubejs/server_scripts/sbb_animal_loot_gates.js"
 hash = "885670266929f30d329db46e24f050fa4d0739903d13fdcf166139c2c4d308b0"
 
@@ -73,8 +157,8 @@ file = "kubejs/server_scripts/sbb_structure_loot_gates.js"
 hash = "0061f453d7e31b08b78250ea35f76178dd65c1206d9748ff6eb52865688d5c2c"
 
 [[files]]
-file = "mods/better-advancements.pw.toml"
-hash = "93c4acd165a291c6d1e69c27b05b2747afc926b38a414712263fbc95f42da323"
+file = "mods/architectury-api.pw.toml"
+hash = "187eafde5974beee1263538b462b7b8fe2fc8948c5d413980d9796d55928580b"
 metafile = true
 
 [[files]]
@@ -85,6 +169,21 @@ metafile = true
 [[files]]
 file = "mods/ferrite-core.pw.toml"
 hash = "73360e397134d238ee8fd21d33fd7f9275e9441f74f8f1b6ed92278877c0b9f1"
+metafile = true
+
+[[files]]
+file = "mods/ftb-library.pw.toml"
+hash = "ceb770583d09e7cd307850bb4fb0fc99d8d4d8e852817eae4b77abb89679da41"
+metafile = true
+
+[[files]]
+file = "mods/ftb-quests.pw.toml"
+hash = "6490b13fa34304c725cb08f4e9c0e7834fdad16b1cd96cf5d370943fcf1d6454"
+metafile = true
+
+[[files]]
+file = "mods/ftb-teams.pw.toml"
+hash = "587681fa16ea8392a92fa15d56f5671116cae65faf63268154390377d59c82b1"
 metafile = true
 
 [[files]]
@@ -110,6 +209,11 @@ metafile = true
 [[files]]
 file = "mods/patchouli.pw.toml"
 hash = "d7f360ebb9f009d6dc0b368cd8fa399bdff70c0f6ef931687b2a35137f72715d"
+metafile = true
+
+[[files]]
+file = "mods/progressivestages.pw.toml"
+hash = "0704c0c03d8c187f788e17714316c774e626ee0dd625777e123a17d18ae653fa"
 metafile = true
 
 [[files]]

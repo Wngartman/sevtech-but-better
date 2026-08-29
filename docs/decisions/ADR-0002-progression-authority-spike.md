@@ -1,13 +1,13 @@
-# ADR-0002: Provisional Custom Progression Authority
+# ADR-0002: Custom Progression Authority with a Replaceable Access Projection
 
-- **Status:** Provisionally accepted for 0.0.1-prealpha
+- **Status:** Amended and provisionally accepted for 0.0.2-prealpha
 - **Decision date:** 2026-08-29
 - **Evidence date:** 2026-08-29
 - **Supersedes:** the unexecuted three-way proposal previously in this file
 
 ## Decision
 
-`sbb_core` is the **only canonical progression authority** in the prototype. AStages and ProgressiveStages are not runtime dependencies.
+`sbb_core` remains the **only canonical civilization and physical-milestone authority**. ProgressiveStages `3.0.3` is now an admitted runtime dependency, but only as a rebuildable access-token and enforcement/viewer projection. AStages is not installed.
 
 The custom model owns:
 
@@ -18,7 +18,7 @@ The custom model owns:
 - authoritative access decisions for reveal, obtain, possess/transfer, use/interact, process, loot/trade, and automation;
 - stage-aware difficulty profile selection.
 
-KubeJS, LootJS, EMI, Jade, Patchouli, and future mod integrations are stateless consumers/adapters. They may ask for a decision or render a server-provided view; they may not own or infer a parallel stage list.
+FTB Quests `2101.1.34` is the canonical progression-map UI. FTB Teams `2101.1.11` supplies shared identity for projected tokens, with FTB Library `2101.1.35` and Architectury `13.0.11` as required libraries. KubeJS, LootJS, EMI, Jade, Patchouli, and future integrations remain consumers/adapters. No integration may originate a civilization transition or reinterpret a token as canonical world state.
 
 This decision is provisional because no Minecraft client or persistent dedicated server was launched during the Codex implementation. Compilation/static/unit evidence and later owner-run GameTests/manual multiplayer evidence must remain distinct.
 
@@ -33,7 +33,7 @@ Both projects are active and technically substantial. Neither provided sufficien
 - Neither release establishes SBB's distinct semantic split between exactly one shared civilization age and optional personal knowledge, nor the bed/sleep and village/property semantics, without a custom state and policy layer.
 - Maintaining that custom layer while also making either mod canonical would add translation/migration risk before it removed enough custom work.
 
-The rational prototype choice is therefore custom-only, with a clean seam that allows a later replacement if runtime evidence changes the result.
+The rational prototype choice remains custom authority, now with a narrow ProgressiveStages projection behind a clean seam. This gains its FTB Teams, FTB Quests, EMI, and declarative-enforcement surfaces without dual-writing civilization state.
 
 ## Exact alternatives examined
 
@@ -68,7 +68,7 @@ Those are useful mechanisms, but SBB cannot equate “no owner currently resolve
 
 ProgressiveStages is the stronger future re-evaluation candidate, particularly for its explicit validation and trade/viewer work. Its uncovered automation paths and generic identity model are nevertheless disqualifying for canonical authority in the present fail-closed slice.
 
-### Custom-only `sbb_core`
+### Canonical `sbb_core` authority
 
 The prototype domain model uses one [`WorldStateModel`](../../core/sbb_core/src/main/java/dev/sbb/core/state/WorldStateModel.java), persisted exclusively through Overworld [`SbbWorldData`](../../core/sbb_core/src/main/java/dev/sbb/core/state/SbbWorldData.java), with:
 
@@ -112,7 +112,7 @@ inspect / audit / repair -> permission-gated administrative result
 
 Rules for any future replacement:
 
-1. The third-party system must implement this contract as the sole backing store or remain a stateless enforcer. There is never dual write.
+1. A third-party integration may be a discardable, rebuildable projection. To replace `sbb_core` as backing authority it must implement the full contract through a one-way migration. There is never dual canonical write.
 2. Import is a versioned, one-way migration with a backup and dry-run report.
 3. Personal expertise and civilization state remain distinct even if the replacement calls both “stages.”
 4. Unknown automation principals fail closed.
@@ -142,6 +142,8 @@ Only a complete evidence packet can supersede this ADR. Feature breadth or proje
 - `sbb_core` carries the burden of every selected integration and must not claim complete future-mod coverage.
 - The current transfer/provenance and external-automation rows remain design contracts until runtime adapters and two-player/machine evidence exist. Static manifest validation cannot close them.
 - Village refusal and nearby golem anger/calm are source-wired but unexecuted; stolen provenance, group laundering, trade prices, generated custom ruins, and live EMI refresh remain unimplemented.
-- ProgressiveStages remains the first third-party option to re-evaluate if maintaining custom enforcement becomes disproportionate.
+- ProgressiveStages is admitted only as the access-token/enforcement/viewer projection. Its source-visible breadth is useful, but its token data is non-canonical and must be regenerable from `sbb_core`.
+- FTB Quests is the single progression-map UI; Better Advancements was removed. FTB Teams identifies token-sharing groups but does not define civilization membership or advancement causes.
+- The exact stack and config have static source/metadata validation only. Client launch, live EMI refresh, quest/token synchronization, restart/reconnect, and two-player team behavior remain owner acceptance gates.
 - AStages remains valuable comparative source, but its current attribution fallbacks conflict directly with fail-closed unattended automation.
 - The prototype is a compiled/validated candidate only when build evidence exists; gameplay and dedicated-multiplayer acceptance remain owner gates.

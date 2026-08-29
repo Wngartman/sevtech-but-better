@@ -16,6 +16,18 @@ from validate_kubejs_scripts import GRAMMAR_NAME, validate_paths as validate_kub
 
 
 EXPECTED_TARGET = {"minecraft": "1.21.1", "loader": "neoforge", "loader_version": "21.1.249", "java": 21}
+EXPECTED_PACK_VERSION = "0.0.2-prealpha"
+EXPECTED_RUNTIME_SLUGS = {
+    "emi", "progressivestages", "architectury-api", "ftb-library", "ftb-teams", "ftb-quests",
+    "ferrite-core", "rhino", "kubejs", "lootjs", "jade", "patchouli", "modernfix",
+}
+EXPECTED_PROGRESSION_CONTRACT = {
+    "civilization_authority": "sbb_core",
+    "access_token_store": "progressivestages",
+    "quest_ui": "ftb_quests",
+    "team_identity": "ftb_teams",
+    "runtime_status": "static_integration_only_owner_client_and_multiplayer_acceptance_required",
+}
 EXPECTED_ADVANCEMENTS = {
     "read_the_land", "cutting_edge", "food_from_water", "first_cooked_meal",
     "hungry_night", "place_to_return", "stranger_at_gate", "fire_in_earth",
@@ -80,7 +92,7 @@ def expected_side(environment: dict[str, str]) -> str:
 
 
 def _request_json(url: str) -> Any:
-    request = urllib.request.Request(url, headers={"User-Agent": "sbb-pack-validator/0.0.1"})
+    request = urllib.request.Request(url, headers={"User-Agent": "sbb-pack-validator/0.0.2"})
     with urllib.request.urlopen(request, timeout=12) as response:
         return json.load(response)
 
@@ -98,23 +110,47 @@ def validate_pack(repo: Path, *, online: bool = False) -> tuple[list[str], dict[
         errors.append(f"runtime target mismatch: {target!r}")
     if pack_toml.get("versions") != {"minecraft": "1.21.1", "neoforge": "21.1.249"}:
         errors.append(f"pack.toml target mismatch: {pack_toml.get('versions')!r}")
-    if pack_toml.get("version") != "0.0.1-prealpha":
-        errors.append("pack.toml version must be 0.0.1-prealpha")
+    if pack_toml.get("version") != EXPECTED_PACK_VERSION:
+        errors.append(f"pack.toml version must be {EXPECTED_PACK_VERSION}")
+    if lock.get("schema_version") != 2:
+        errors.append("runtime lock schema_version must be 2")
+    if lock.get("progression_contract") != EXPECTED_PROGRESSION_CONTRACT:
+        errors.append(f"progression authority contract mismatch: {lock.get('progression_contract')!r}")
 
     lock_mods = {mod["slug"]: mod for mod in lock.get("mods", [])}
     metadata_paths = sorted((pack / "mods").glob("*.pw.toml"))
-    if len(lock_mods) != 9 or len(metadata_paths) != 9:
-        errors.append(f"expected 9 pinned metadata entries, got lock={len(lock_mods)} packwiz={len(metadata_paths)}")
+    if set(lock_mods) != EXPECTED_RUNTIME_SLUGS:
+        errors.append(
+            f"runtime set mismatch: missing={sorted(EXPECTED_RUNTIME_SLUGS-set(lock_mods))}, "
+            f"extra={sorted(set(lock_mods)-EXPECTED_RUNTIME_SLUGS)}"
+        )
+    if len(metadata_paths) != len(EXPECTED_RUNTIME_SLUGS):
+        errors.append(
+            f"expected {len(EXPECTED_RUNTIME_SLUGS)} pinned metadata entries, got {len(metadata_paths)}"
+        )
     seen_slugs: set[str] = set()
     for path in metadata_paths:
         metadata = load_toml(path)
-        update = metadata.get("update", {}).get("modrinth", {})
-        version_id = update.get("version")
-        matches = [mod for mod in lock_mods.values() if mod["version_id"] == version_id]
+        update_root = metadata.get("update", {})
+        matches = []
+        for candidate in lock_mods.values():
+            provider = candidate.get("provider", "modrinth")
+            update = update_root.get(provider, {})
+            if provider == "modrinth":
+                identity = (str(update.get("mod-id", "")), str(update.get("version", "")))
+            elif provider == "curseforge":
+                identity = (str(update.get("project-id", "")), str(update.get("file-id", "")))
+            else:
+                errors.append(f"{candidate['slug']}: unsupported provider {provider!r}")
+                continue
+            if identity == (candidate["project_id"], candidate["version_id"]):
+                matches.append(candidate)
         if len(matches) != 1:
-            errors.append(f"{path.name}: version ID {version_id!r} does not resolve uniquely in runtime lock")
+            errors.append(f"{path.name}: provider project/file identity does not resolve uniquely in runtime lock")
             continue
         mod = matches[0]
+        provider = mod.get("provider", "modrinth")
+        update = update_root.get(provider, {})
         seen_slugs.add(mod["slug"])
         comparisons = {
             "filename": mod["filename"],
@@ -126,8 +162,14 @@ def validate_pack(repo: Path, *, online: bool = False) -> tuple[list[str], dict[
         download = metadata.get("download", {})
         if download.get("url") != mod["url"] or download.get("hash-format") != "sha512" or download.get("hash") != mod["sha512"]:
             errors.append(f"{path.name}: provider URL/hash differs from runtime lock")
-        if update.get("mod-id") != mod["project_id"]:
-            errors.append(f"{path.name}: Modrinth project ID differs from runtime lock")
+        if provider == "modrinth" and (
+            update.get("mod-id") != mod["project_id"] or update.get("version") != mod["version_id"]
+        ):
+            errors.append(f"{path.name}: Modrinth project/version differs from runtime lock")
+        if provider == "curseforge" and (
+            str(update.get("project-id")) != mod["project_id"] or str(update.get("file-id")) != mod["version_id"]
+        ):
+            errors.append(f"{path.name}: CurseForge project/file differs from runtime lock")
     if seen_slugs != set(lock_mods):
         errors.append(f"Packwiz metadata coverage mismatch: missing={sorted(set(lock_mods)-seen_slugs)}")
 
@@ -154,6 +196,45 @@ def validate_pack(repo: Path, *, online: bool = False) -> tuple[list[str], dict[
     excluded = {entry["slug"]: entry["status"] for entry in lock.get("excluded_runtime", [])}
     if excluded.get("create") != "watchlisted":
         errors.append("Create must be explicitly watchlisted")
+    expected_exclusions = {
+        "better-advancements": "removed",
+        "ftb-xmod-compat": "omitted_optional",
+        "butchercraft": "deferred",
+        "butchercraft-tannery": "deferred",
+    }
+    for slug, status in expected_exclusions.items():
+        if excluded.get(slug) != status:
+            errors.append(f"{slug}: expected excluded-runtime status {status!r}")
+        if slug in lock_mods:
+            errors.append(f"{slug}: excluded component must not be in the runtime lock")
+
+    for slug in ("ftb-library", "ftb-teams", "ftb-quests"):
+        mod = lock_mods.get(slug, {})
+        jar_evidence = mod.get("jar_metadata_evidence", {})
+        if mod.get("provider") != "curseforge":
+            errors.append(f"{slug}: provider must be curseforge")
+        if not str(mod.get("url", "")).startswith("https://maven.ftb.dev/releases/"):
+            errors.append(f"{slug}: download must use the official FTB Maven")
+        if jar_evidence.get("sha512_verified") != mod.get("sha512"):
+            errors.append(f"{slug}: independently inspected JAR hash does not match the lock")
+        if jar_evidence.get("nested_jars") != []:
+            errors.append(f"{slug}: unexpected nested JAR evidence")
+        if jar_evidence.get("runtime_status") != "static_metadata_only_owner_client_and_server_test_required":
+            errors.append(f"{slug}: runtime evidence boundary is not explicit")
+
+    ps_config = load_toml(pack / "config/progressivestages/progressivestages.toml")
+    if ps_config.get("general", {}).get("team_mode") != "ftb_teams":
+        errors.append("ProgressiveStages must use FTB Teams for shared access-token identity")
+    if ps_config.get("integration", {}).get("ftbteams", {}).get("enabled") is not True:
+        errors.append("ProgressiveStages FTB Teams integration must be enabled")
+    quests_config = ps_config.get("integration", {}).get("ftbquests", {})
+    if quests_config.get("enabled") is not True or quests_config.get("team_mode") is not False:
+        errors.append("FTB Quests must read ProgressiveStages access tokens without becoming a second team-stage store")
+    emi_config = ps_config.get("emi", {})
+    if emi_config.get("enabled") is not True or emi_config.get("show_locked_recipes") is not False:
+        errors.append("ProgressiveStages EMI integration must fully hide locked recipe entries")
+    if ps_config.get("client", {}).get("show_inventory_button") is not False:
+        errors.append("ProgressiveStages inventory button must be hidden in favor of FTB Quests")
 
     indexed = {entry["file"]: entry["hash"] for entry in index.get("files", [])}
     for relative, expected_hash in indexed.items():
@@ -258,17 +339,28 @@ def validate_pack(repo: Path, *, online: bool = False) -> tuple[list[str], dict[
             except Exception as exc:  # network failures are validation failures in online mode
                 errors.append(f"{mod['slug']}: provider lookup failed: {exc}")
                 continue
-            if version.get("id") != mod["version_id"] or version.get("version_number") != mod["version"]:
-                errors.append(f"{mod['slug']}: provider identity/version drift")
-            if "1.21.1" not in version.get("game_versions", []) or "neoforge" not in version.get("loaders", []):
-                errors.append(f"{mod['slug']}: provider no longer declares 1.21.1 NeoForge")
-            file_matches = [entry for entry in version.get("files", []) if entry.get("filename") == mod["filename"]]
-            if len(file_matches) != 1:
-                errors.append(f"{mod['slug']}: pinned filename missing from provider response")
-                continue
-            provider_file = file_matches[0]
-            if provider_file.get("hashes", {}).get("sha512") != mod["sha512"] or provider_file.get("size") != mod["size"]:
-                errors.append(f"{mod['slug']}: provider hash/size drift")
+            provider = mod.get("provider", "modrinth")
+            if provider == "modrinth":
+                if version.get("id") != mod["version_id"] or version.get("version_number") != mod["version"]:
+                    errors.append(f"{mod['slug']}: provider identity/version drift")
+                if "1.21.1" not in version.get("game_versions", []) or "neoforge" not in version.get("loaders", []):
+                    errors.append(f"{mod['slug']}: provider no longer declares 1.21.1 NeoForge")
+                file_matches = [entry for entry in version.get("files", []) if entry.get("filename") == mod["filename"]]
+                if len(file_matches) != 1:
+                    errors.append(f"{mod['slug']}: pinned filename missing from provider response")
+                    continue
+                provider_file = file_matches[0]
+                if provider_file.get("hashes", {}).get("sha512") != mod["sha512"] or provider_file.get("size") != mod["size"]:
+                    errors.append(f"{mod['slug']}: provider hash/size drift")
+            elif provider == "curseforge":
+                provider_file = version.get("data", version)
+                if str(provider_file.get("id")) != mod["version_id"] or str(provider_file.get("modId")) != mod["project_id"]:
+                    errors.append(f"{mod['slug']}: CurseForge project/file identity drift")
+                if provider_file.get("fileName") != mod["filename"] or provider_file.get("fileLength") != mod["size"]:
+                    errors.append(f"{mod['slug']}: CurseForge filename/size drift")
+                game_versions = provider_file.get("gameVersions", [])
+                if "1.21.1" not in game_versions or "NeoForge" not in game_versions:
+                    errors.append(f"{mod['slug']}: CurseForge no longer declares 1.21.1 NeoForge")
         try:
             metadata = urllib.request.urlopen(lock["loader_installer"]["metadata"], timeout=12).read().decode("utf-8")
             if "<version>21.1.249</version>" not in metadata:
@@ -279,7 +371,7 @@ def validate_pack(repo: Path, *, online: bool = False) -> tuple[list[str], dict[
     summary = {
         "minecraft": "1.21.1",
         "neoforge": "21.1.249",
-        "pack_version": "0.0.1-prealpha",
+        "pack_version": EXPECTED_PACK_VERSION,
         "pinned_mod_files": len(lock_mods),
         "packwiz_index_files": len(indexed),
         "kubejs_grammar": GRAMMAR_NAME,

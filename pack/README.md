@@ -1,22 +1,25 @@
 # Packwiz pack
 
 This is the real pinned Minecraft 1.21.1 / NeoForge 21.1.249 Packwiz project
-for `0.0.1-prealpha`. Third-party JARs are never committed or bundled; Packwiz
+for the `0.0.2-prealpha` source pack. Third-party JARs are never committed or bundled; Packwiz
 metadata and exported manifests reference provider URLs, sizes, and hashes.
 
 ## Admitted runtime
 
 - EMI `1.1.24+1.21.1+neoforge`: client recipe/item viewer.
+- ProgressiveStages `3.0.3`: non-canonical access-token and enforcement/viewer projection.
+- FTB Quests `2101.1.34`: canonical progression-map UI; FTB Teams `2101.1.11`
+  supplies shared token identity, with FTB Library `2101.1.35` and Architectury
+  `13.0.11` as exact required libraries.
 - Jade `15.10.6+neoforge`: primitive-process presentation.
-- Better Advancements `0.4.3.21` beta: advancement presentation; manual UI gate.
 - Patchouli `1.21.1-93-neoforge`: sparse advancement-locked field journal.
 - FerriteCore `7.0.3-neoforge` and ModernFix `5.27.20+mc1.21.1`: foundation.
 - KubeJS `2101.7.2-build.368` and Rhino
   `2101.2.7-build.85+Rhino-1.21`: exact recipe/viewer adapters.
 - LootJS `1.21.1-3.7.0+neoforge`: animal and named structure-loot adapters.
 
-The nine exact metadata files, Modrinth project/version IDs, hashes, licenses,
-provider/pack environments, dependencies, purposes, and redistribution notes
+The thirteen exact metadata files, provider project/file IDs, hashes, licenses,
+provider/pack environments, dependency edges, purposes, and redistribution notes
 are frozen in `runtime-mods.lock.json`. KubeJS build 368 was selected because
 its required dependency is Rhino; newer build 374 adds an unnecessary required
 UI dependency.
@@ -33,6 +36,15 @@ Create is not installed. Concealment has not been proven across EMI, Ponder,
 tooltips, recipes, loot, interactions, deployers, contraptions, and fake-player
 paths, so Create remains watchlisted. Farmer's Delight and Cold Sweat remain
 deferred until their relevant policy/config surfaces have executable evidence.
+
+`sbb_core` remains the only civilization and physical-milestone authority.
+ProgressiveStages stores only rebuildable access tokens projected from that
+authority; FTB Quests presents the authored map, and FTB Teams supplies shared
+token identity. Better Advancements was removed so there is one canonical
+progression UI. XMod Compat is omitted because FTB Quests declares it optional
+and this exact stack does not require it. Source/config/metadata checks establish
+the wiring only: client launch, live EMI refresh, quest-to-token behavior,
+restart, reconnect, and two-player team behavior still require owner acceptance.
 
 ## Pack-owned adapters
 
@@ -119,7 +131,10 @@ are absent.
 All Packwiz and Gradle caches are repository-local. Export is built twice,
 hash-compared, and inspected before a whole-directory rename promotes one
 verified build. An existing `dist` is renamed as a rollback unit; individual
-new files are never mixed into it. Expected outputs are:
+new files are never mixed into it. The repository-wide artifact toolchain and
+first-party core are still versioned `0.0.1-prealpha`; this integration changes
+the Packwiz source version only. Until that coordinated release bump happens,
+the existing export tools continue to name outputs:
 
 - `dist/SevTech-But-Better-0.0.1-prealpha.mrpack`
 - `dist/SevTech-But-Better-0.0.1-prealpha-server.zip`
