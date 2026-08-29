@@ -1,0 +1,37 @@
+# Generated from progression-spec/stone-age-v0.0.2.json. Do not edit by hand.
+[stage]
+id = "sbb:charcoal_knowledge"
+display_name = "Charcoal Knowledge"
+description = "Physical Stone Age access token: Charcoal Knowledge"
+icon = "minecraft:charcoal"
+category = "Age 0 — Stone and Flame"
+tags = ["sbb", "stone_age_v2", "access_token"]
+dependency = ["sbb:pottery_knowledge"]
+
+[display]
+display_as_unknown_item = true
+obscure_icon = true
+show_tooltip = true
+show_description_on_tooltip = false
+
+[items]
+locked = [
+  "id:minecraft:charcoal",
+  "id:sbb_core:high_heat_kiln",
+]
+
+[blocks]
+locked = [
+  "id:sbb_core:high_heat_kiln",
+]
+
+[recipes]
+locked_items = [
+  "id:minecraft:charcoal",
+  "id:sbb_core:high_heat_kiln",
+]
+
+[loot]
+locked = [
+  "id:minecraft:charcoal",
+]

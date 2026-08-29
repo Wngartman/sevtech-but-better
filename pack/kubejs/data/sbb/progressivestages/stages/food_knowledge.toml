@@ -1,0 +1,35 @@
+# Generated from progression-spec/stone-age-v0.0.2.json. Do not edit by hand.
+[stage]
+id = "sbb:food_knowledge"
+display_name = "Food Knowledge"
+description = "Physical Stone Age access token: Food Knowledge"
+icon = "sbb_core:cooked_meat"
+category = "Age 0 — Stone and Flame"
+tags = ["sbb", "stone_age_v2", "access_token"]
+dependency = ["sbb:knife_knowledge"]
+
+[display]
+display_as_unknown_item = true
+obscure_icon = true
+show_tooltip = true
+show_description_on_tooltip = false
+
+[items]
+locked = [
+  "id:minecraft:campfire",
+  "id:sbb_core:firestarter",
+  "id:sbb_core:protected_hearth",
+]
+
+[blocks]
+locked = [
+  "id:minecraft:campfire",
+  "id:sbb_core:protected_hearth",
+]
+
+[recipes]
+locked_items = [
+  "id:minecraft:campfire",
+  "id:sbb_core:firestarter",
+  "id:sbb_core:protected_hearth",
+]

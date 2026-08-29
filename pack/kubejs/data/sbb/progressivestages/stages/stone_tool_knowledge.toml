@@ -1,0 +1,29 @@
+# Generated from progression-spec/stone-age-v0.0.2.json. Do not edit by hand.
+[stage]
+id = "sbb:stone_tool_knowledge"
+display_name = "Stone Tool Knowledge"
+description = "Physical Stone Age access token: Stone Tool Knowledge"
+icon = "sbb_core:stone_hammer"
+category = "Age 0 — Stone and Flame"
+tags = ["sbb", "stone_age_v2", "access_token"]
+dependency = ["sbb:woodcraft_knowledge"]
+
+[display]
+display_as_unknown_item = true
+obscure_icon = true
+show_tooltip = true
+show_description_on_tooltip = false
+
+[items]
+locked = [
+  "id:sbb_core:handstone",
+  "id:sbb_core:stone_adze",
+  "id:sbb_core:stone_hammer",
+]
+
+[recipes]
+locked_items = [
+  "id:sbb_core:handstone",
+  "id:sbb_core:stone_adze",
+  "id:sbb_core:stone_hammer",
+]

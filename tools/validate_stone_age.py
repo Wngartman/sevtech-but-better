@@ -1,0 +1,823 @@
+#!/usr/bin/env python3
+"""Statically validate the generated Stone Age progression candidate.
+
+This validator checks the authored manifest, the exact generated FTB Quests
+SNBT, the hidden physical-milestone advancements, and ProgressiveStages TOML.
+It does not launch Minecraft and therefore does not claim runtime behavior.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+import tomllib
+from collections import Counter
+from pathlib import Path
+from typing import Any, Iterable
+
+from generate_stone_age_content import (
+    ADVANCEMENT_ROOT_REL,
+    ENCRYPTED_STAGES,
+    FTB_FILE_VERSION,
+    MANIFEST_REL,
+    QUEST_ROOT_REL,
+    QUEST_SHAPES,
+    STAGE_ROOT_REL,
+    STAGE_RULES,
+    build_outputs,
+    compare_outputs,
+    stable_id,
+)
+
+
+EXPECTED_COUNTS = {"required": 36, "optional": 14, "mastery": 6, "story": 5}
+HEX_ID = re.compile(r"^[0-7][0-9A-F]{15}$")
+RESOURCE_ID = re.compile(r"^[a-z0-9_.-]+:[a-z0-9_./-]+$")
+SLUG = re.compile(r"^[a-z0-9]+(?:_[a-z0-9]+)*$")
+STAGE_ID = re.compile(r"^sbb:[a-z0-9]+(?:_[a-z0-9]+)*$")
+
+
+# This is the source-level registry spelling contract for generated references.
+# Some entries are deliberately planned by the milestone and may not exist in
+# SbbItems/SbbBlocks until the parallel core implementation lands; those are
+# reported separately instead of being misrepresented as runtime-confirmed.
+SBB_REGISTRY_CONTRACT = {
+    "bark",
+    "bedroll",
+    "carcass",
+    "casting_mold",
+    "clay_lump",
+    "cooked_meat",
+    "copper_bead",
+    "copper_sample",
+    "cordage",
+    "dried_meat",
+    "fallen_branch",
+    "firestarter",
+    "firewood",
+    "fired_crucible",
+    "fired_vessel",
+    "fish_trap",
+    "hafted_knife",
+    "handstone",
+    "high_heat_kiln",
+    "knapping_surface",
+    "loose_stone",
+    "pit_kiln",
+    "plant_fiber",
+    "prepared_copper",
+    "prepared_fish",
+    "primitive_axe",
+    "processing_stump",
+    "protected_hearth",
+    "raw_cut_meat",
+    "sharp_flake",
+    "stone_adze",
+    "stone_hammer",
+    "treated_hide",
+    "unfired_crucible",
+    "unfired_vessel",
+    "wild_roots",
+    "wood_billet",
+    "woven_basket",
+}
+
+
+# A proof resource must be available before the stage whose physical milestone
+# it proves.  This explicit table makes accidental micro-stage self-locks fail
+# closed during generation review.
+MILESTONE_PROOF_RESOURCES: dict[str, set[str]] = {
+    "sbb:awakened": set(),
+    "sbb:stone_knowledge": {"sbb_core:loose_stone"},
+    "sbb:fiber_knowledge": {"sbb_core:plant_fiber"},
+    "sbb:edge_knowledge": {"sbb_core:sharp_flake"},
+    "sbb:knife_knowledge": {"sbb_core:hafted_knife"},
+    "sbb:food_knowledge": {"sbb_core:prepared_fish", "sbb_core:raw_cut_meat", "sbb_core:wild_roots"},
+    "sbb:hearth_knowledge": {"minecraft:campfire", "sbb_core:protected_hearth"},
+    "sbb:woodcraft_knowledge": {"minecraft:oak_log"},
+    "sbb:stone_tool_knowledge": {"sbb_core:wood_billet"},
+    "sbb:clay_knowledge": {"sbb_core:handstone"},
+    "sbb:pottery_knowledge": {"sbb_core:pit_kiln"},
+    "sbb:settlement_knowledge": {"sbb_core:fish_trap", "sbb_core:fired_vessel"},
+    "sbb:charcoal_knowledge": {"sbb_core:pit_kiln"},
+    "sbb:prospecting_knowledge": {"sbb_core:high_heat_kiln"},
+    "sbb:copperwork_knowledge": {"sbb_core:prepared_copper"},
+    "sbb:age_1_dawn": {"sbb_core:copper_bead"},
+    "sbb:controlled_heat_future": set(),
+}
+
+
+# Required defense-in-depth checks.  Each tuple is stage, TOML section, field,
+# exact resource.  The matrix covers crafting, use/pickup, block interaction,
+# loot transfer, future heat, concealment, and multi-prerequisite hafting.
+BYPASS_MATRIX: dict[str, tuple[tuple[str, str, str, str], ...]] = {
+    "knapping_work_surface": (
+        ("sbb:stone_knowledge", "items", "locked", "id:sbb_core:knapping_surface"),
+        ("sbb:stone_knowledge", "blocks", "locked", "id:sbb_core:knapping_surface"),
+        ("sbb:stone_knowledge", "recipes", "locked_items", "id:sbb_core:knapping_surface"),
+    ),
+    "hafting_requires_edge_and_fiber": (
+        ("sbb:edge_knowledge", "items", "locked", "id:sbb_core:hafted_knife"),
+        ("sbb:fiber_knowledge", "items", "locked", "id:sbb_core:hafted_knife"),
+        ("sbb:edge_knowledge", "recipes", "locked_items", "id:sbb_core:primitive_axe"),
+        ("sbb:fiber_knowledge", "recipes", "locked_items", "id:sbb_core:primitive_axe"),
+    ),
+    "butchery_pickup_and_loot": (
+        ("sbb:knife_knowledge", "items", "locked", "id:sbb_core:carcass"),
+        ("sbb:knife_knowledge", "loot", "locked", "id:sbb_core:carcass"),
+        ("sbb:knife_knowledge", "blocks", "locked", "id:sbb_core:fish_trap"),
+    ),
+    "designed_hearth": (
+        ("sbb:food_knowledge", "items", "locked", "id:minecraft:campfire"),
+        ("sbb:food_knowledge", "blocks", "locked", "id:minecraft:campfire"),
+        ("sbb:food_knowledge", "recipes", "locked_items", "id:minecraft:campfire"),
+    ),
+    "wood_processing": (
+        ("sbb:woodcraft_knowledge", "items", "locked", "id:sbb_core:processing_stump"),
+        ("sbb:woodcraft_knowledge", "blocks", "locked", "id:sbb_core:processing_stump"),
+        ("sbb:woodcraft_knowledge", "recipes", "locked_items", "id:sbb_core:wood_billet"),
+    ),
+    "stone_tools": (
+        ("sbb:stone_tool_knowledge", "items", "locked", "id:sbb_core:stone_hammer"),
+        ("sbb:stone_tool_knowledge", "recipes", "locked_items", "id:sbb_core:handstone"),
+    ),
+    "pottery": (
+        ("sbb:clay_knowledge", "items", "locked", "id:sbb_core:unfired_vessel"),
+        ("sbb:pottery_knowledge", "items", "locked", "id:sbb_core:fired_vessel"),
+    ),
+    "proper_sleep": (
+        ("sbb:settlement_knowledge", "items", "locked", "id:minecraft:white_bed"),
+        ("sbb:settlement_knowledge", "blocks", "locked", "id:minecraft:white_bed"),
+        ("sbb:settlement_knowledge", "recipes", "locked_items", "id:minecraft:white_bed"),
+    ),
+    "charcoal_high_heat": (
+        ("sbb:charcoal_knowledge", "items", "locked", "id:minecraft:charcoal"),
+        ("sbb:charcoal_knowledge", "loot", "locked", "id:minecraft:charcoal"),
+        ("sbb:charcoal_knowledge", "blocks", "locked", "id:sbb_core:high_heat_kiln"),
+    ),
+    "copper_concealment": (
+        ("sbb:prospecting_knowledge", "items", "locked", "id:minecraft:raw_copper"),
+        ("sbb:prospecting_knowledge", "blocks", "locked", "id:minecraft:copper_ore"),
+        ("sbb:prospecting_knowledge", "loot", "locked", "id:sbb_core:copper_sample"),
+    ),
+    "primitive_casting": (
+        ("sbb:copperwork_knowledge", "items", "locked", "id:sbb_core:fired_crucible"),
+        ("sbb:copperwork_knowledge", "recipes", "locked_items", "id:sbb_core:casting_mold"),
+    ),
+    "future_furnace_and_iron": (
+        ("sbb:controlled_heat_future", "items", "locked", "id:minecraft:furnace"),
+        ("sbb:controlled_heat_future", "blocks", "locked", "id:minecraft:furnace"),
+        ("sbb:controlled_heat_future", "recipes", "locked_items", "id:minecraft:furnace"),
+        ("sbb:controlled_heat_future", "items", "locked", "id:minecraft:iron_ingot"),
+        ("sbb:controlled_heat_future", "blocks", "locked", "id:minecraft:iron_ore"),
+        ("sbb:controlled_heat_future", "loot", "locked", "id:minecraft:raw_iron"),
+    ),
+}
+
+
+class SnbtError(ValueError):
+    pass
+
+
+class SnbtParser:
+    """Small strict parser for the dependency-free SNBT subset we generate."""
+
+    _number = re.compile(r"^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[bBsSlLfFdD])?$")
+
+    def __init__(self, text: str, source: str):
+        self.text = text
+        self.source = source
+        self.pos = 0
+
+    def parse(self) -> Any:
+        value = self._value()
+        self._space()
+        if self.pos != len(self.text):
+            self._fail("trailing content")
+        return value
+
+    def _fail(self, message: str) -> None:
+        line = self.text.count("\n", 0, self.pos) + 1
+        raise SnbtError(f"{self.source}:{line}: {message}")
+
+    def _space(self) -> None:
+        while self.pos < len(self.text) and self.text[self.pos].isspace():
+            self.pos += 1
+
+    def _value(self) -> Any:
+        self._space()
+        if self.pos >= len(self.text):
+            self._fail("expected value")
+        char = self.text[self.pos]
+        if char == "{":
+            return self._object()
+        if char == "[":
+            return self._array()
+        if char == '"':
+            return self._quoted()
+        return self._bare()
+
+    def _quoted(self) -> str:
+        try:
+            value, consumed = json.JSONDecoder().raw_decode(self.text[self.pos :])
+        except json.JSONDecodeError as exc:
+            self._fail(f"invalid quoted string: {exc.msg}")
+        if not isinstance(value, str):
+            self._fail("quoted value is not a string")
+        self.pos += consumed
+        return value
+
+    def _key(self) -> str:
+        self._space()
+        if self.pos < len(self.text) and self.text[self.pos] == '"':
+            return self._quoted()
+        start = self.pos
+        while self.pos < len(self.text) and self.text[self.pos] not in ": \t\r\n":
+            self.pos += 1
+        if self.pos == start:
+            self._fail("expected object key")
+        return self.text[start : self.pos]
+
+    def _object(self) -> dict[str, Any]:
+        self.pos += 1
+        result: dict[str, Any] = {}
+        while True:
+            self._space()
+            if self.pos >= len(self.text):
+                self._fail("unterminated object")
+            if self.text[self.pos] == "}":
+                self.pos += 1
+                return result
+            key = self._key()
+            self._space()
+            if self.pos >= len(self.text) or self.text[self.pos] != ":":
+                self._fail("expected ':' after object key")
+            self.pos += 1
+            if key in result:
+                self._fail(f"duplicate object key {key!r}")
+            result[key] = self._value()
+            self._space()
+            if self.pos < len(self.text) and self.text[self.pos] == ",":
+                self.pos += 1
+
+    def _array(self) -> list[Any]:
+        self.pos += 1
+        result: list[Any] = []
+        while True:
+            self._space()
+            if self.pos >= len(self.text):
+                self._fail("unterminated array")
+            if self.text[self.pos] == "]":
+                self.pos += 1
+                return result
+            result.append(self._value())
+            self._space()
+            if self.pos < len(self.text) and self.text[self.pos] == ",":
+                self.pos += 1
+
+    def _bare(self) -> Any:
+        start = self.pos
+        while self.pos < len(self.text) and self.text[self.pos] not in ",]} \t\r\n":
+            self.pos += 1
+        token = self.text[start : self.pos]
+        if not token:
+            self._fail("expected bare value")
+        if token == "true":
+            return True
+        if token == "false":
+            return False
+        if self._number.fullmatch(token):
+            suffix = token[-1].lower() if token[-1].isalpha() else ""
+            raw = token[:-1] if suffix else token
+            return float(raw) if "." in raw or suffix in {"f", "d"} else int(raw)
+        return token
+
+
+def parse_snbt(path: Path) -> Any:
+    return SnbtParser(path.read_text(encoding="utf-8"), path.as_posix()).parse()
+
+
+def _duplicates(values: Iterable[str]) -> set[str]:
+    seen: set[str] = set()
+    duplicates: set[str] = set()
+    for value in values:
+        if value in seen:
+            duplicates.add(value)
+        seen.add(value)
+    return duplicates
+
+
+def _graph_errors(graph: dict[str, set[str]], label: str) -> list[str]:
+    errors: list[str] = []
+    visiting: set[str] = set()
+    visited: set[str] = set()
+
+    def visit(node: str, path: list[str]) -> None:
+        if node in visiting:
+            errors.append(f"{label} cycle: " + " -> ".join(path + [node]))
+            return
+        if node in visited:
+            return
+        visiting.add(node)
+        for dep in graph.get(node, set()):
+            if dep not in graph:
+                errors.append(f"{label} {node} references missing dependency {dep}")
+            else:
+                visit(dep, path + [node])
+        visiting.remove(node)
+        visited.add(node)
+
+    for node in graph:
+        visit(node, [])
+    return errors
+
+
+def _ancestors(node: str, graph: dict[str, set[str]]) -> set[str]:
+    result: set[str] = set()
+    pending = list(graph.get(node, set()))
+    while pending:
+        dep = pending.pop()
+        if dep not in result:
+            result.add(dep)
+            pending.extend(graph.get(dep, set()))
+    return result
+
+
+def validate_manifest(manifest: dict[str, Any]) -> tuple[list[str], dict[str, Any]]:
+    errors: list[str] = []
+    if manifest.get("schema_version") != 2:
+        errors.append("manifest schema_version must be 2")
+    if manifest.get("milestone_version") != "stone_age_v2":
+        errors.append("manifest milestone_version must be stone_age_v2")
+
+    quests = manifest.get("quests", [])
+    stages = manifest.get("access_stages", [])
+    counts = Counter(quest.get("kind") for quest in quests)
+    if dict(counts) != EXPECTED_COUNTS:
+        errors.append(f"quest category counts differ: {dict(counts)!r} != {EXPECTED_COUNTS!r}")
+    slugs = [quest.get("slug", "") for quest in quests]
+    for duplicate in sorted(_duplicates(slugs)):
+        errors.append(f"duplicate quest slug: {duplicate}")
+    for slug in slugs:
+        if not SLUG.fullmatch(slug):
+            errors.append(f"invalid quest slug: {slug!r}")
+    for quest in quests:
+        required_fields = {"slug", "kind", "title", "milestone", "deps", "icon", "x", "y"}
+        missing = required_fields - set(quest)
+        if missing:
+            errors.append(f"quest {quest.get('slug')} missing fields {sorted(missing)}")
+        if quest.get("kind") == "required":
+            missing_required = {"problem", "action", "unlock"} - set(quest)
+            if missing_required:
+                errors.append(f"required quest {quest.get('slug')} missing {sorted(missing_required)}")
+        elif "description" not in quest:
+            errors.append(f"branch quest {quest.get('slug')} has no description")
+        title = str(quest.get("title", "")).lower()
+        if any(name in title for name in ("ftb quests", "progressivestages", "kubejs", "butchercraft", "tannery")):
+            errors.append(f"quest title exposes a mod name: {quest.get('title')!r}")
+
+    graph = {quest["slug"]: set(quest.get("deps", [])) for quest in quests if "slug" in quest}
+    errors.extend(_graph_errors(graph, "quest"))
+    root = manifest.get("chapter", {}).get("root")
+    by_slug = {quest.get("slug"): quest for quest in quests}
+    if root not in by_slug:
+        errors.append(f"chapter root does not exist: {root!r}")
+    elif by_slug[root].get("kind") != "required" or by_slug[root].get("deps"):
+        errors.append("chapter root must be a required quest with no dependencies")
+    empty_deps = sorted(quest["slug"] for quest in quests if not quest.get("deps"))
+    if empty_deps != [root]:
+        errors.append(f"only the visible root may have no dependencies: {empty_deps}")
+    for slug in graph:
+        if slug != root and root not in _ancestors(slug, graph):
+            errors.append(f"quest is not reachable from root {root}: {slug}")
+
+    convergence = by_slug.get("food_from_land", {})
+    expected_routes = {"food_route_fish", "food_route_forage", "food_route_hunt"}
+    if set(convergence.get("deps", [])) != expected_routes or convergence.get("dependency_requirement") != "one_completed":
+        errors.append("food route convergence must require one_completed across all three routes")
+    capstone = by_slug.get("copper_dawn", {})
+    if set(capstone.get("deps", [])) != {"first_metal", "real_bed"}:
+        errors.append("copper_dawn must join first metal and stable settlement")
+
+    stage_ids = [stage.get("id", "") for stage in stages]
+    for duplicate in sorted(_duplicates(stage_ids)):
+        errors.append(f"duplicate access stage: {duplicate}")
+    for stage_id in stage_ids:
+        if not STAGE_ID.fullmatch(stage_id):
+            errors.append(f"invalid access stage id: {stage_id!r}")
+    stage_graph = {stage["id"]: set(stage.get("depends", [])) for stage in stages if "id" in stage}
+    errors.extend(_graph_errors(stage_graph, "access stage"))
+    stage_roots = sorted(stage_id for stage_id, deps in stage_graph.items() if not deps)
+    if stage_roots != ["sbb:awakened"]:
+        errors.append(f"access stage graph must have only sbb:awakened as root: {stage_roots}")
+    if set(stage_graph) != set(STAGE_RULES):
+        errors.append(
+            f"stage rule coverage differs: missing={sorted(set(stage_graph)-set(STAGE_RULES))}, "
+            f"extra={sorted(set(STAGE_RULES)-set(stage_graph))}"
+        )
+    milestones = {quest.get("milestone") for quest in quests}
+    for stage in stages:
+        milestone = stage.get("milestone")
+        if stage["id"] == "sbb:controlled_heat_future":
+            if milestone is not None or not stage.get("hidden"):
+                errors.append("future controlled heat must be hidden and have no grant milestone")
+        elif not milestone or milestone not in milestones:
+            errors.append(f"access stage {stage['id']} has no physical quest milestone")
+    if set(MILESTONE_PROOF_RESOURCES) != set(stage_graph):
+        errors.append("milestone proof resource coverage differs from access stages")
+
+    all_ids = [stable_id("chapter", manifest["chapter"]["slug"])]
+    all_ids.extend(stable_id("quest", slug) for slug in slugs)
+    all_ids.extend(stable_id("task", slug) for slug in slugs)
+    for value in all_ids:
+        if not HEX_ID.fullmatch(value):
+            errors.append(f"deterministic ID is not a positive signed-long 16-hex value: {value}")
+    for duplicate in sorted(_duplicates(all_ids)):
+        errors.append(f"deterministic ID collision: {duplicate}")
+
+    summary = {
+        "quest_counts": dict(counts),
+        "quests": len(quests),
+        "access_stages": len(stages),
+        "deterministic_ids": len(all_ids),
+    }
+    return errors, summary
+
+
+def validate_ftb_quests(repo: Path, manifest: dict[str, Any]) -> tuple[list[str], dict[str, Any]]:
+    errors: list[str] = []
+    root = repo / QUEST_ROOT_REL
+    try:
+        data = parse_snbt(root / "data.snbt")
+        chapter = parse_snbt(root / "chapters/age_0_stone_and_flame.snbt")
+        lang = parse_snbt(root / "lang/en_us.snbt")
+    except (OSError, SnbtError) as exc:
+        return [f"FTB Quests SNBT parse failed: {exc}"], {"ftb_quest_entries": 0}
+
+    if not isinstance(data, dict) or data.get("version") != FTB_FILE_VERSION:
+        errors.append(f"FTB Quests data.snbt must use file version {FTB_FILE_VERSION}")
+    if data.get("default_autoclaim_rewards") != "disabled" or data.get("suppress_all_autoclaiming") is not True:
+        errors.append("FTB Quests rewards must be non-authoritative and autoclaim-suppressed")
+    if data.get("emergency_items") != [{"id": "ftbquests:book"}]:
+        errors.append("the only emergency recovery item must be the physical FTB quest book")
+    if data.get("drop_book_on_death") is not False or data.get("disable_gui") is not False:
+        errors.append("quest book recovery and normal FTB GUI/key access are not configured")
+    if data.get("verify_on_load") is not True:
+        errors.append("FTB Quests must verify advancement tasks on load")
+    if any(key in data for key in ("rewards", "commands", "command")):
+        errors.append("FTB data file contains a command or reward authority")
+
+    chapter_id = stable_id("chapter", manifest["chapter"]["slug"])
+    if not isinstance(chapter, dict) or chapter.get("id") != chapter_id:
+        errors.append("FTB chapter ID differs from deterministic manifest ID")
+        quest_entries: list[Any] = []
+    else:
+        quest_entries = chapter.get("quests", [])
+    if chapter.get("filename") != manifest["chapter"]["slug"] or chapter.get("always_invisible") is not False:
+        errors.append("FTB chapter filename/visibility differs from manifest")
+    if chapter.get("group") != "" or chapter.get("order_index") != 0:
+        errors.append("Stone Age chapter must be first in the default chapter group")
+    if chapter.get("quest_links") != [] or chapter.get("images") != []:
+        errors.append("generated chapter contains an unexpected link or image object")
+    if not isinstance(quest_entries, list) or len(quest_entries) != len(manifest["quests"]):
+        errors.append(f"FTB chapter quest count differs: {len(quest_entries) if isinstance(quest_entries, list) else 'invalid'}")
+        quest_entries = []
+
+    manifest_by_id = {
+        stable_id("quest", quest["slug"]): quest for quest in manifest["quests"]
+    }
+    generated_ids: list[str] = []
+    required_count = 0
+    for entry in quest_entries:
+        if not isinstance(entry, dict):
+            errors.append("FTB quest entry is not a compound")
+            continue
+        quest_id = entry.get("id")
+        generated_ids.append(str(quest_id))
+        quest = manifest_by_id.get(quest_id)
+        if quest is None:
+            errors.append(f"FTB quest uses unknown deterministic ID: {quest_id!r}")
+            continue
+        expected_deps = [stable_id("quest", dep) for dep in quest["deps"]]
+        if entry.get("dependencies", []) != expected_deps:
+            errors.append(f"{quest['slug']}: FTB dependencies differ from manifest")
+        expected_shape = "octagon" if quest["slug"] == "copper_dawn" else QUEST_SHAPES[quest["kind"]]
+        if entry.get("shape") != expected_shape:
+            errors.append(f"{quest['slug']}: FTB quest shape differs ({entry.get('shape')!r})")
+        if entry.get("icon") != {"id": quest["icon"]}:
+            errors.append(f"{quest['slug']}: FTB icon differs from manifest")
+        if entry.get("x") != quest["x"] or entry.get("y") != quest["y"]:
+            errors.append(f"{quest['slug']}: FTB coordinates differ from manifest")
+        if quest["kind"] == "required":
+            required_count += 1
+            if entry.get("optional", False):
+                errors.append(f"required quest is marked optional: {quest['slug']}")
+        elif entry.get("optional") is not True:
+            errors.append(f"non-required branch can gate chapter completion: {quest['slug']}")
+        if quest.get("dependency_requirement"):
+            if entry.get("dependency_requirement") != quest["dependency_requirement"]:
+                errors.append(f"{quest['slug']}: dependency requirement differs")
+        elif "dependency_requirement" in entry:
+            errors.append(f"{quest['slug']}: unexpected dependency requirement")
+        tasks = entry.get("tasks")
+        if not isinstance(tasks, list) or len(tasks) != 1:
+            errors.append(f"{quest['slug']}: expected exactly one advancement task")
+        else:
+            task = tasks[0]
+            expected_task = {
+                "id": stable_id("task", quest["slug"]),
+                "type": "advancement",
+                "advancement": "sbb_core:stone_age/" + quest["slug"],
+                "criterion": "earned",
+            }
+            if task != expected_task:
+                errors.append(f"{quest['slug']}: advancement task differs from physical milestone contract")
+        if any(key in entry for key in ("rewards", "command", "commands")):
+            errors.append(f"{quest['slug']}: FTB quest contains forbidden reward/command authority")
+
+    if len(generated_ids) != len(set(generated_ids)):
+        errors.append("FTB chapter contains duplicate quest IDs")
+    if set(generated_ids) != set(manifest_by_id):
+        errors.append("FTB quest ID coverage differs from manifest")
+    if required_count != EXPECTED_COUNTS["required"]:
+        errors.append(f"FTB required route is not exactly {EXPECTED_COUNTS['required']} quests")
+
+    root_quest = next(
+        (entry for entry in quest_entries if entry.get("id") == stable_id("quest", manifest["chapter"]["root"])),
+        None,
+    )
+    if root_quest is None or root_quest.get("dependencies") or root_quest.get("invisible", False):
+        errors.append("FTB root quest is not immediately visible")
+    food_entry = next(
+        (entry for entry in quest_entries if entry.get("id") == stable_id("quest", "food_from_land")),
+        {},
+    )
+    if food_entry.get("dependency_requirement") != "one_completed":
+        errors.append("FTB food-route convergence lost one_completed semantics")
+
+    if not isinstance(lang, dict):
+        errors.append("FTB language table is not a compound")
+        lang = {}
+    expected_lang_keys = {
+        "file.0000000000000001.title",
+        f"chapter.{chapter_id}.title",
+        f"chapter.{chapter_id}.chapter_subtitle",
+    }
+    for quest in manifest["quests"]:
+        quest_id = stable_id("quest", quest["slug"])
+        expected_lang_keys.update({f"quest.{quest_id}.title", f"quest.{quest_id}.quest_desc"})
+        desc = lang.get(f"quest.{quest_id}.quest_desc")
+        if quest["kind"] == "required" and (not isinstance(desc, list) or len(desc) != 3):
+            errors.append(f"{quest['slug']}: required Problem/Action/Unlock text is not three lines")
+    if set(lang) != expected_lang_keys:
+        errors.append(
+            f"FTB translation coverage differs: missing={sorted(expected_lang_keys-set(lang))}, "
+            f"extra={sorted(set(lang)-expected_lang_keys)}"
+        )
+
+    return errors, {
+        "ftb_quest_entries": len(quest_entries),
+        "ftb_required_route": required_count,
+        "ftb_translation_entries": len(lang),
+    }
+
+
+def _selector_values(rules: dict[str, list[str]], key: str) -> list[str]:
+    return sorted(
+        value if value.startswith(("all:", "id:", "mod:", "tag:", "name:")) else "id:" + value
+        for value in rules.get(key, [])
+    )
+
+
+def validate_stages(repo: Path, manifest: dict[str, Any]) -> tuple[list[str], dict[str, Any], dict[str, dict[str, Any]]]:
+    errors: list[str] = []
+    parsed: dict[str, dict[str, Any]] = {}
+    stage_by_id = {stage["id"]: stage for stage in manifest["access_stages"]}
+    for stage_id, stage in stage_by_id.items():
+        path = repo / STAGE_ROOT_REL / f"{stage_id.split(':', 1)[1]}.toml"
+        try:
+            with path.open("rb") as stream:
+                doc = tomllib.load(stream)
+        except (OSError, tomllib.TOMLDecodeError) as exc:
+            errors.append(f"{path.relative_to(repo).as_posix()}: TOML parse failed: {exc}")
+            continue
+        parsed[stage_id] = doc
+        metadata = doc.get("stage", {})
+        if metadata.get("id") != stage_id or metadata.get("display_name") != stage["name"]:
+            errors.append(f"{stage_id}: stage identity/display name differs from manifest")
+        if metadata.get("icon") != stage["icon"]:
+            errors.append(f"{stage_id}: stage icon differs from manifest")
+        if set(metadata.get("dependency", [])) != set(stage.get("depends", [])):
+            errors.append(f"{stage_id}: stage dependencies differ from manifest")
+        if bool(metadata.get("hidden", False)) != bool(stage.get("hidden", False)):
+            errors.append(f"{stage_id}: hidden flag differs from manifest")
+        if any(key in doc for key in ("rewards", "cost", "triggers", "revokes")):
+            errors.append(f"{stage_id}: generated access token has an alternate grant/reward path")
+
+        expected_rules = STAGE_RULES[stage_id]
+        comparisons = (
+            ("items", "locked", "items"),
+            ("blocks", "locked", "blocks"),
+            ("recipes", "locked_ids", "recipe_ids"),
+            ("recipes", "locked_items", "recipe_items"),
+            ("loot", "locked", "loot"),
+        )
+        for section, field, rule_key in comparisons:
+            actual = sorted(doc.get(section, {}).get(field, []))
+            expected = _selector_values(expected_rules, rule_key)
+            if actual != expected:
+                errors.append(f"{stage_id}: [{section}].{field} differs from generated lock plan")
+            for selector in actual:
+                if not selector.startswith("id:"):
+                    errors.append(f"{stage_id}: broad selector is forbidden in release locks: {selector}")
+        display = doc.get("display", {})
+        if display.get("display_as_unknown_item") is not True or display.get("obscure_icon") is not True:
+            errors.append(f"{stage_id}: locked content is not masked")
+        should_encrypt = stage_id in ENCRYPTED_STAGES
+        if bool(display.get("encrypt_blocks", False)) != should_encrypt:
+            errors.append(f"{stage_id}: encrypted-block policy differs from concealment plan")
+        if should_encrypt and display.get("encrypt_as") != "minecraft:stone":
+            errors.append(f"{stage_id}: encrypted blocks must masquerade as ordinary stone")
+
+        owned_locks = {
+            selector.removeprefix("id:")
+            for section, field, _ in comparisons
+            for selector in doc.get(section, {}).get(field, [])
+            if selector.startswith("id:")
+        }
+        self_locked = owned_locks & MILESTONE_PROOF_RESOURCES[stage_id]
+        if self_locked:
+            errors.append(f"{stage_id}: physical proof is self-locked: {sorted(self_locked)}")
+
+    for gate, checks in BYPASS_MATRIX.items():
+        for stage_id, section, field, resource in checks:
+            values = parsed.get(stage_id, {}).get(section, {}).get(field, [])
+            if resource not in values:
+                errors.append(f"bypass matrix {gate}: missing {stage_id} [{section}].{field} {resource}")
+
+    return errors, {
+        "stage_tomls": len(parsed),
+        "bypass_matrix_gates": len(BYPASS_MATRIX),
+        "bypass_matrix_assertions": sum(len(checks) for checks in BYPASS_MATRIX.values()),
+    }, parsed
+
+
+def _source_registry_names(repo: Path) -> set[str]:
+    names: set[str] = set()
+    registry_root = repo / "core/sbb_core/src/main/java/dev/sbb/core/registry"
+    pattern = re.compile(r'(?:registerSimpleItem|registerSimpleBlock|register|simple)\(\s*"([a-z0-9_]+)"')
+    for path in sorted(registry_root.glob("Sbb*.java")):
+        names.update(pattern.findall(path.read_text(encoding="utf-8")))
+    return names
+
+
+def validate_resources(
+    repo: Path,
+    manifest: dict[str, Any],
+    stages: dict[str, dict[str, Any]],
+) -> tuple[list[str], dict[str, Any]]:
+    errors: list[str] = []
+    refs: set[str] = {"ftbquests:book"}
+    refs.update(quest["icon"] for quest in manifest["quests"])
+    refs.update(stage["icon"] for stage in manifest["access_stages"])
+    for doc in stages.values():
+        for section, field in (
+            ("items", "locked"),
+            ("blocks", "locked"),
+            ("recipes", "locked_ids"),
+            ("recipes", "locked_items"),
+            ("loot", "locked"),
+        ):
+            for selector in doc.get(section, {}).get(field, []):
+                if selector.startswith("id:"):
+                    refs.add(selector[3:])
+    for ref in sorted(refs):
+        if not RESOURCE_ID.fullmatch(ref):
+            errors.append(f"invalid registry resource identifier: {ref!r}")
+    sbb_refs = {ref.split(":", 1)[1] for ref in refs if ref.startswith("sbb_core:")}
+    unknown_contract = sbb_refs - SBB_REGISTRY_CONTRACT
+    if unknown_contract:
+        errors.append(f"generated references missing from SBB registry contract: {sorted(unknown_contract)}")
+    source_names = _source_registry_names(repo)
+    source_confirmed = sbb_refs & source_names
+    planned = sbb_refs - source_names
+    return errors, {
+        "registry_refs": len(refs),
+        "sbb_registry_refs": len(sbb_refs),
+        "source_confirmed_sbb_refs": len(source_confirmed),
+        "planned_sbb_refs_not_yet_source_confirmed": sorted(planned),
+    }
+
+
+def validate_advancements(repo: Path, manifest: dict[str, Any]) -> tuple[list[str], dict[str, Any]]:
+    errors: list[str] = []
+    root = repo / ADVANCEMENT_ROOT_REL
+    found = {path.stem: path for path in root.glob("*.json") if path.is_file()}
+    expected = {quest["slug"] for quest in manifest["quests"]}
+    if set(found) != expected:
+        errors.append(
+            f"hidden advancement coverage differs: missing={sorted(expected-set(found))}, "
+            f"extra={sorted(set(found)-expected)}"
+        )
+    by_slug = {quest["slug"]: quest for quest in manifest["quests"]}
+    for slug, path in sorted(found.items()):
+        try:
+            advancement = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            errors.append(f"{path.relative_to(repo).as_posix()}: invalid advancement JSON: {exc}")
+            continue
+        quest = by_slug.get(slug)
+        if quest is None:
+            continue
+        expected_advancement = {
+            "criteria": {
+                "earned": {
+                    "trigger": "sbb_core:milestone",
+                    "conditions": {"milestone": quest["milestone"]},
+                }
+            },
+            "requirements": [["earned"]],
+        }
+        if advancement != expected_advancement:
+            errors.append(f"{slug}: hidden advancement differs from physical milestone contract")
+        if "display" in advancement or "rewards" in advancement or "parent" in advancement:
+            errors.append(f"{slug}: hidden advancement leaks into a competing UI or reward graph")
+    return errors, {"hidden_advancements": len(found)}
+
+
+def validate_generated_parity(repo: Path, manifest_path: Path) -> tuple[list[str], dict[str, Any]]:
+    try:
+        first = build_outputs(repo, manifest_path)
+        second = build_outputs(repo, manifest_path)
+    except (OSError, ValueError, KeyError, json.JSONDecodeError) as exc:
+        return [f"generator failed: {exc}"], {"generated_files": 0}
+    errors = compare_outputs(repo, first)
+    if first != second:
+        errors.append("generator returned different bytes across repeated in-process runs")
+    return errors, {"generated_files": len(first)}
+
+
+def validate(repo: Path, manifest_path: Path) -> tuple[list[str], dict[str, Any]]:
+    errors: list[str] = []
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return [f"cannot load Stone Age manifest: {exc}"], {"status": "FAIL"}
+
+    manifest_errors, manifest_summary = validate_manifest(manifest)
+    errors.extend(manifest_errors)
+    parity_errors, parity_summary = validate_generated_parity(repo, manifest_path)
+    errors.extend(parity_errors)
+    quest_errors, quest_summary = validate_ftb_quests(repo, manifest)
+    errors.extend(quest_errors)
+    stage_errors, stage_summary, stages = validate_stages(repo, manifest)
+    errors.extend(stage_errors)
+    advancement_errors, advancement_summary = validate_advancements(repo, manifest)
+    errors.extend(advancement_errors)
+    resource_errors, resource_summary = validate_resources(repo, manifest, stages)
+    errors.extend(resource_errors)
+
+    summary = {
+        **manifest_summary,
+        **parity_summary,
+        **quest_summary,
+        **stage_summary,
+        **advancement_summary,
+        **resource_summary,
+        "runtime_validation": "not_run_static_only",
+        "status": "PASS" if not errors else "FAIL",
+    }
+    return errors, summary
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--manifest", type=Path)
+    parser.add_argument("--report", type=Path)
+    args = parser.parse_args(argv)
+
+    repo = args.repo.resolve()
+    manifest_path = args.manifest.resolve() if args.manifest else repo / MANIFEST_REL
+    errors, summary = validate(repo, manifest_path)
+    report = {**summary, "errors": errors}
+    if args.report:
+        args.report.parent.mkdir(parents=True, exist_ok=True)
+        args.report.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    if errors:
+        for error in errors:
+            print(f"ERROR: {error}", file=sys.stderr)
+        return 1
+    print(
+        "Validated Stone Age static content: "
+        f"{summary['ftb_required_route']} required / {summary['ftb_quest_entries']} total quests, "
+        f"{summary['access_stages']} access stages, {summary['hidden_advancements']} hidden advancements, "
+        f"{summary['bypass_matrix_assertions']} bypass assertions, static-only PASS"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,75 @@
+# Generated from progression-spec/stone-age-v0.0.2.json. Do not edit by hand.
+[stage]
+id = "sbb:settlement_knowledge"
+display_name = "Settlement Knowledge"
+description = "Physical Stone Age access token: Settlement Knowledge"
+icon = "sbb_core:bedroll"
+category = "Age 0 — Stone and Flame"
+tags = ["sbb", "stone_age_v2", "access_token"]
+dependency = ["sbb:pottery_knowledge", "sbb:woodcraft_knowledge"]
+
+[display]
+display_as_unknown_item = true
+obscure_icon = true
+show_tooltip = true
+show_description_on_tooltip = false
+
+[items]
+locked = [
+  "id:minecraft:black_bed",
+  "id:minecraft:blue_bed",
+  "id:minecraft:brown_bed",
+  "id:minecraft:cyan_bed",
+  "id:minecraft:gray_bed",
+  "id:minecraft:green_bed",
+  "id:minecraft:light_blue_bed",
+  "id:minecraft:light_gray_bed",
+  "id:minecraft:lime_bed",
+  "id:minecraft:magenta_bed",
+  "id:minecraft:orange_bed",
+  "id:minecraft:pink_bed",
+  "id:minecraft:purple_bed",
+  "id:minecraft:red_bed",
+  "id:minecraft:white_bed",
+  "id:minecraft:yellow_bed",
+]
+
+[blocks]
+locked = [
+  "id:minecraft:black_bed",
+  "id:minecraft:blue_bed",
+  "id:minecraft:brown_bed",
+  "id:minecraft:cyan_bed",
+  "id:minecraft:gray_bed",
+  "id:minecraft:green_bed",
+  "id:minecraft:light_blue_bed",
+  "id:minecraft:light_gray_bed",
+  "id:minecraft:lime_bed",
+  "id:minecraft:magenta_bed",
+  "id:minecraft:orange_bed",
+  "id:minecraft:pink_bed",
+  "id:minecraft:purple_bed",
+  "id:minecraft:red_bed",
+  "id:minecraft:white_bed",
+  "id:minecraft:yellow_bed",
+]
+
+[recipes]
+locked_items = [
+  "id:minecraft:black_bed",
+  "id:minecraft:blue_bed",
+  "id:minecraft:brown_bed",
+  "id:minecraft:cyan_bed",
+  "id:minecraft:gray_bed",
+  "id:minecraft:green_bed",
+  "id:minecraft:light_blue_bed",
+  "id:minecraft:light_gray_bed",
+  "id:minecraft:lime_bed",
+  "id:minecraft:magenta_bed",
+  "id:minecraft:orange_bed",
+  "id:minecraft:pink_bed",
+  "id:minecraft:purple_bed",
+  "id:minecraft:red_bed",
+  "id:minecraft:white_bed",
+  "id:minecraft:yellow_bed",
+]

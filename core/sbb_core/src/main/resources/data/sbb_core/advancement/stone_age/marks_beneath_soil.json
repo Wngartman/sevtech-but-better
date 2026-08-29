@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "earned": {
+      "trigger": "sbb_core:milestone",
+      "conditions": {
+        "milestone": "ruin_discovery"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "earned"
+    ]
+  ]
+}

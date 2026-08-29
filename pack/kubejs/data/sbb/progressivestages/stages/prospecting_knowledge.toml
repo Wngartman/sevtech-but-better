@@ -1,0 +1,45 @@
+# Generated from progression-spec/stone-age-v0.0.2.json. Do not edit by hand.
+[stage]
+id = "sbb:prospecting_knowledge"
+display_name = "Prospecting Knowledge"
+description = "Physical Stone Age access token: Prospecting Knowledge"
+icon = "sbb_core:copper_sample"
+category = "Age 0 — Stone and Flame"
+tags = ["sbb", "stone_age_v2", "access_token"]
+dependency = ["sbb:charcoal_knowledge", "sbb:stone_tool_knowledge"]
+
+[display]
+display_as_unknown_item = true
+obscure_icon = true
+show_tooltip = true
+show_description_on_tooltip = false
+encrypt_blocks = true
+encrypt_as = "minecraft:stone"
+
+[items]
+locked = [
+  "id:minecraft:copper_ore",
+  "id:minecraft:deepslate_copper_ore",
+  "id:minecraft:raw_copper",
+  "id:minecraft:raw_copper_block",
+  "id:sbb_core:copper_sample",
+  "id:sbb_core:prepared_copper",
+]
+
+[blocks]
+locked = [
+  "id:minecraft:copper_ore",
+  "id:minecraft:deepslate_copper_ore",
+  "id:minecraft:raw_copper_block",
+]
+
+[recipes]
+locked_items = [
+  "id:sbb_core:prepared_copper",
+]
+
+[loot]
+locked = [
+  "id:minecraft:raw_copper",
+  "id:sbb_core:copper_sample",
+]

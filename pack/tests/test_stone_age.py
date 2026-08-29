@@ -1,0 +1,79 @@
+from __future__ import annotations
+
+import copy
+import json
+import sys
+import unittest
+from pathlib import Path
+
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "tools"))
+
+from generate_stone_age_content import (  # noqa: E402
+    MANIFEST_REL,
+    STAGE_RULES,
+    build_outputs,
+    stable_id,
+)
+from validate_stone_age import (  # noqa: E402
+    MILESTONE_PROOF_RESOURCES,
+    SnbtError,
+    SnbtParser,
+    validate,
+    validate_manifest,
+)
+
+
+class StoneAgeGeneratedContentTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.manifest_path = REPO / MANIFEST_REL
+        cls.manifest = json.loads(cls.manifest_path.read_text(encoding="utf-8"))
+
+    def test_full_static_stone_age_validation(self) -> None:
+        errors, summary = validate(REPO, self.manifest_path)
+        self.assertEqual([], errors)
+        self.assertEqual("PASS", summary["status"])
+        self.assertEqual(36, summary["ftb_required_route"])
+        self.assertEqual(61, summary["ftb_quest_entries"])
+        self.assertEqual(17, summary["access_stages"])
+        self.assertEqual(61, summary["hidden_advancements"])
+
+    def test_generator_is_byte_deterministic(self) -> None:
+        first = build_outputs(REPO, self.manifest_path)
+        second = build_outputs(REPO, self.manifest_path)
+        self.assertEqual(first, second)
+        self.assertEqual(81, len(first))
+        self.assertEqual("6FF81E82DC9676A2", stable_id("quest", "awakened_empty_handed"))
+        self.assertRegex(stable_id("task", "copper_dawn"), r"^[0-7][0-9A-F]{15}$")
+
+    def test_snbt_parser_rejects_duplicate_keys(self) -> None:
+        with self.assertRaises(SnbtError):
+            SnbtParser('{id: "first" id: "second"}', "fixture.snbt").parse()
+        self.assertEqual(
+            {"id": "ok", "values": [1, 2, {"enabled": True}]},
+            SnbtParser('{id: "ok" values: [1, 2, {enabled: true}]}', "fixture.snbt").parse(),
+        )
+
+    def test_food_convergence_is_fail_closed(self) -> None:
+        changed = copy.deepcopy(self.manifest)
+        convergence = next(quest for quest in changed["quests"] if quest["slug"] == "food_from_land")
+        convergence["dependency_requirement"] = "all_completed"
+        errors, _ = validate_manifest(changed)
+        self.assertTrue(any("food route convergence" in error for error in errors))
+
+    def test_no_stage_locks_its_own_physical_proof(self) -> None:
+        for stage_id, rules in STAGE_RULES.items():
+            locks = {
+                resource
+                for values in rules.values()
+                for resource in values
+                if ":" in resource
+            }
+            with self.subTest(stage=stage_id):
+                self.assertEqual(set(), locks & MILESTONE_PROOF_RESOURCES[stage_id])
+
+
+if __name__ == "__main__":
+    unittest.main()

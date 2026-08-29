@@ -1,0 +1,37 @@
+# Generated from progression-spec/stone-age-v0.0.2.json. Do not edit by hand.
+[stage]
+id = "sbb:woodcraft_knowledge"
+display_name = "Woodcraft Knowledge"
+description = "Physical Stone Age access token: Woodcraft Knowledge"
+icon = "sbb_core:wood_billet"
+category = "Age 0 — Stone and Flame"
+tags = ["sbb", "stone_age_v2", "access_token"]
+dependency = ["sbb:edge_knowledge"]
+
+[display]
+display_as_unknown_item = true
+obscure_icon = true
+show_tooltip = true
+show_description_on_tooltip = false
+
+[items]
+locked = [
+  "id:sbb_core:bark",
+  "id:sbb_core:firewood",
+  "id:sbb_core:processing_stump",
+  "id:sbb_core:wood_billet",
+  "id:sbb_core:woven_basket",
+]
+
+[blocks]
+locked = [
+  "id:sbb_core:processing_stump",
+  "id:sbb_core:woven_basket",
+]
+
+[recipes]
+locked_items = [
+  "id:sbb_core:processing_stump",
+  "id:sbb_core:wood_billet",
+  "id:sbb_core:woven_basket",
+]

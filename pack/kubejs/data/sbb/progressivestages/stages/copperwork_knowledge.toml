@@ -1,0 +1,31 @@
+# Generated from progression-spec/stone-age-v0.0.2.json. Do not edit by hand.
+[stage]
+id = "sbb:copperwork_knowledge"
+display_name = "Copperwork Knowledge"
+description = "Physical Stone Age access token: Copperwork Knowledge"
+icon = "sbb_core:fired_crucible"
+category = "Age 0 — Stone and Flame"
+tags = ["sbb", "stone_age_v2", "access_token"]
+dependency = ["sbb:pottery_knowledge", "sbb:prospecting_knowledge"]
+
+[display]
+display_as_unknown_item = true
+obscure_icon = true
+show_tooltip = true
+show_description_on_tooltip = false
+
+[items]
+locked = [
+  "id:sbb_core:casting_mold",
+  "id:sbb_core:copper_bead",
+  "id:sbb_core:fired_crucible",
+  "id:sbb_core:unfired_crucible",
+]
+
+[recipes]
+locked_items = [
+  "id:sbb_core:casting_mold",
+  "id:sbb_core:copper_bead",
+  "id:sbb_core:fired_crucible",
+  "id:sbb_core:unfired_crucible",
+]

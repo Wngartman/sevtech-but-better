@@ -1,0 +1,1078 @@
+{
+  always_invisible: false
+  default_quest_shape: "rsquare"
+  default_hide_dependency_lines: false
+  filename: "age_0_stone_and_flame"
+  group: ""
+  icon: {id: "ftbquests:book"}
+  id: "4FF6A6222D65D207"
+  order_index: 0
+  progression_mode: "linear"
+  quests: [
+    {
+      id: "6FF81E82DC9676A2"
+      x: 0
+      y: 0
+      shape: "rsquare"
+      icon: {id: "ftbquests:book"}
+      tags: ["sbb_required", "sbb_milestone/awakened", "sbb_access_stage/sbb/awakened"]
+      tasks: [
+        {
+          id: "663AF40F1EAD727B"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/awakened_empty_handed"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "06D8EFDB32580B18"
+      x: 2
+      y: -2
+      shape: "rsquare"
+      icon: {id: "sbb_core:loose_stone"}
+      tags: ["sbb_required", "sbb_milestone/read_the_land", "sbb_access_stage/sbb/stone_knowledge"]
+      dependencies: ["6FF81E82DC9676A2"]
+      tasks: [
+        {
+          id: "4E12DE8B0FD248DC"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/read_the_ground"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "610EB7C211E049B8"
+      x: 2
+      y: 0
+      shape: "rsquare"
+      icon: {id: "sbb_core:fallen_branch"}
+      tags: ["sbb_required", "sbb_milestone/fallen_wood"]
+      dependencies: ["6FF81E82DC9676A2"]
+      tasks: [
+        {
+          id: "54389D94B2E24B23"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/fallen_wood"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "78D0F3F696420A8A"
+      x: 2
+      y: 2
+      shape: "rsquare"
+      icon: {id: "sbb_core:plant_fiber"}
+      tags: ["sbb_required", "sbb_milestone/fibers_of_life", "sbb_access_stage/sbb/fiber_knowledge"]
+      dependencies: ["6FF81E82DC9676A2"]
+      tasks: [
+        {
+          id: "03B30937BB3DA9C4"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/fibers_of_life"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "73F62B7AD862B381"
+      x: 4
+      y: -2
+      shape: "rsquare"
+      icon: {id: "sbb_core:sharp_flake"}
+      tags: ["sbb_required", "sbb_milestone/cutting_edge", "sbb_access_stage/sbb/edge_knowledge"]
+      dependencies: ["06D8EFDB32580B18"]
+      tasks: [
+        {
+          id: "28B05C143A3BBFBB"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/first_edge"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "2B7DC5D747BF2A36"
+      x: 4
+      y: 2
+      shape: "rsquare"
+      icon: {id: "sbb_core:cordage"}
+      tags: ["sbb_required", "sbb_milestone/twist_and_bind"]
+      dependencies: ["78D0F3F696420A8A"]
+      tasks: [
+        {
+          id: "69ED8B77F10B96AB"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/twist_and_bind"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "4B89BAE64B4AD153"
+      x: 6
+      y: 0
+      shape: "rsquare"
+      icon: {id: "sbb_core:hafted_knife"}
+      tags: ["sbb_required", "sbb_milestone/primitive_knife", "sbb_access_stage/sbb/knife_knowledge"]
+      dependencies: ["73F62B7AD862B381", "2B7DC5D747BF2A36", "610EB7C211E049B8"]
+      tasks: [
+        {
+          id: "2D0333BCD5BC3532"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/tool_not_a_rock"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "2DA10431E450D4A5"
+      x: 10
+      y: 0
+      shape: "rsquare"
+      icon: {id: "sbb_core:cooked_meat"}
+      tags: ["sbb_required", "sbb_milestone/food_from_land", "sbb_access_stage/sbb/food_knowledge"]
+      dependencies: ["386072C77A0FFF1E", "2F180A97ECAD7157", "663A9D6818DF194C"]
+      dependency_requirement: "one_completed"
+      tasks: [
+        {
+          id: "3F54DD8C77E4E42E"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/food_from_land"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "5370CB1859410740"
+      x: 12
+      y: 0
+      shape: "rsquare"
+      icon: {id: "minecraft:campfire"}
+      tags: ["sbb_required", "sbb_milestone/fire_by_design", "sbb_access_stage/sbb/hearth_knowledge"]
+      dependencies: ["2DA10431E450D4A5", "610EB7C211E049B8"]
+      tasks: [
+        {
+          id: "4A1FC4EF1B6D34D3"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/fire_by_design"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "31FFC50955955D9B"
+      x: 14
+      y: 0
+      shape: "rsquare"
+      icon: {id: "sbb_core:cooked_meat"}
+      tags: ["sbb_required", "sbb_milestone/first_cooked_meal"]
+      dependencies: ["5370CB1859410740", "2DA10431E450D4A5"]
+      tasks: [
+        {
+          id: "0D304E6104D28069"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/cooked_not_raw"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "4CA73392171B3C0E"
+      x: 16
+      y: 0
+      shape: "rsquare"
+      icon: {id: "minecraft:clock"}
+      tags: ["sbb_required", "sbb_milestone/hungry_night"]
+      dependencies: ["31FFC50955955D9B"]
+      tasks: [
+        {
+          id: "44566F1118813748"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/hungry_night"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "7DFEFE8611095967"
+      x: 18
+      y: 0
+      shape: "rsquare"
+      icon: {id: "sbb_core:bedroll"}
+      tags: ["sbb_required", "sbb_milestone/bedroll"]
+      dependencies: ["4CA73392171B3C0E", "2B7DC5D747BF2A36"]
+      tasks: [
+        {
+          id: "3E095B609D501819"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/place_to_return"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "70DD42517B5FD3BE"
+      x: 8
+      y: -4
+      shape: "rsquare"
+      icon: {id: "sbb_core:primitive_axe"}
+      tags: ["sbb_required", "sbb_milestone/hatchet"]
+      dependencies: ["73F62B7AD862B381", "2B7DC5D747BF2A36", "610EB7C211E049B8"]
+      tasks: [
+        {
+          id: "3492AF3945327D70"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/hatchet"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "6FC5DAFA5AF38F91"
+      x: 10
+      y: -4
+      shape: "rsquare"
+      icon: {id: "minecraft:oak_log"}
+      tags: ["sbb_required", "sbb_milestone/first_tree", "sbb_access_stage/sbb/woodcraft_knowledge"]
+      dependencies: ["70DD42517B5FD3BE"]
+      tasks: [
+        {
+          id: "274F53BDF7AEDCBF"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/first_tree"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "263160C24E3E2782"
+      x: 12
+      y: -4
+      shape: "rsquare"
+      icon: {id: "sbb_core:processing_stump"}
+      tags: ["sbb_required", "sbb_milestone/working_stump"]
+      dependencies: ["6FC5DAFA5AF38F91"]
+      tasks: [
+        {
+          id: "2B0F2D3A0C8E79EF"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/working_stump"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "0E9F071ED56B5C37"
+      x: 14
+      y: -4
+      shape: "rsquare"
+      icon: {id: "sbb_core:wood_billet"}
+      tags: ["sbb_required", "sbb_milestone/wood_products", "sbb_access_stage/sbb/stone_tool_knowledge"]
+      dependencies: ["263160C24E3E2782"]
+      tasks: [
+        {
+          id: "6D450540F2974BDD"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/billet_bark_firewood"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "1A150931235F72E5"
+      x: 16
+      y: -4
+      shape: "rsquare"
+      icon: {id: "sbb_core:woven_basket"}
+      tags: ["sbb_required", "sbb_milestone/woven_storage"]
+      dependencies: ["0E9F071ED56B5C37", "2B7DC5D747BF2A36"]
+      tasks: [
+        {
+          id: "480C4B73E7E1FA73"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/woven_storage"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "06C54287971CA59B"
+      x: 18
+      y: -4
+      shape: "rsquare"
+      icon: {id: "minecraft:campfire"}
+      tags: ["sbb_required", "sbb_milestone/hearth_under_cover"]
+      dependencies: ["5370CB1859410740", "0E9F071ED56B5C37"]
+      tasks: [
+        {
+          id: "41D116C72E984797"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/hearth_under_cover"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "2839490171FF9A5E"
+      x: 14
+      y: -7
+      shape: "rsquare"
+      icon: {id: "sbb_core:stone_hammer"}
+      tags: ["sbb_required", "sbb_milestone/stone_tools"]
+      dependencies: ["263160C24E3E2782", "73F62B7AD862B381"]
+      tasks: [
+        {
+          id: "5C64F43EB06D4AC0"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/tools_for_stone"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "2828C2D810C9D64B"
+      x: 16
+      y: -7
+      shape: "rsquare"
+      icon: {id: "sbb_core:handstone"}
+      tags: ["sbb_required", "sbb_milestone/grind_and_crush", "sbb_access_stage/sbb/clay_knowledge"]
+      dependencies: ["2839490171FF9A5E"]
+      tasks: [
+        {
+          id: "49397A641C79CEF7"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/grind_and_crush"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "76BDCABBAAF53DDF"
+      x: 20
+      y: -5
+      shape: "rsquare"
+      icon: {id: "minecraft:clay_ball"}
+      tags: ["sbb_required", "sbb_milestone/clay_at_waterline"]
+      dependencies: ["06C54287971CA59B", "2828C2D810C9D64B"]
+      tasks: [
+        {
+          id: "19707390DA4C83E4"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/clay_at_waterline"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "62C8007A9A9B3F2B"
+      x: 22
+      y: -5
+      shape: "rsquare"
+      icon: {id: "sbb_core:unfired_vessel"}
+      tags: ["sbb_required", "sbb_milestone/unfired_vessel"]
+      dependencies: ["76BDCABBAAF53DDF"]
+      tasks: [
+        {
+          id: "4C7A05BE83429169"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/shape_the_earth"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "505270CC3D63EE4B"
+      x: 24
+      y: -5
+      shape: "rsquare"
+      icon: {id: "sbb_core:pit_kiln"}
+      tags: ["sbb_required", "sbb_milestone/pit_kiln_built", "sbb_access_stage/sbb/pottery_knowledge"]
+      dependencies: ["62C8007A9A9B3F2B", "5370CB1859410740"]
+      tasks: [
+        {
+          id: "3B69AEA3DC176299"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/pit_kiln"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "27D330810D976496"
+      x: 26
+      y: -5
+      shape: "rsquare"
+      icon: {id: "sbb_core:fired_vessel"}
+      tags: ["sbb_required", "sbb_milestone/pit_kiln"]
+      dependencies: ["505270CC3D63EE4B"]
+      tasks: [
+        {
+          id: "5CDABCDECD7F1C0F"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/vessel_that_lasts"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "766935158E4FA928"
+      x: 28
+      y: -5
+      shape: "rsquare"
+      icon: {id: "sbb_core:fired_vessel"}
+      tags: ["sbb_required", "sbb_milestone/batch_cooking"]
+      dependencies: ["27D330810D976496", "31FFC50955955D9B"]
+      tasks: [
+        {
+          id: "6E6EEA03C3B07F95"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/cook_in_batches"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "200BAD5149816E4E"
+      x: 30
+      y: -5
+      shape: "rsquare"
+      icon: {id: "sbb_core:dried_meat"}
+      tags: ["sbb_required", "sbb_milestone/preservation"]
+      dependencies: ["766935158E4FA928", "4B89BAE64B4AD153"]
+      tasks: [
+        {
+          id: "2FB2D8BF15CB4BBF"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/keep_what_you_catch"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "1ADEFD10F57DC92C"
+      x: 32
+      y: -5
+      shape: "rsquare"
+      icon: {id: "sbb_core:fish_trap"}
+      tags: ["sbb_required", "sbb_milestone/sustainable_food", "sbb_access_stage/sbb/settlement_knowledge"]
+      dependencies: ["200BAD5149816E4E"]
+      tasks: [
+        {
+          id: "479DB2D63C9240D4"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/sustainable_table"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "217770120A06080F"
+      x: 34
+      y: -5
+      shape: "rsquare"
+      icon: {id: "minecraft:white_bed"}
+      tags: ["sbb_required", "sbb_milestone/proper_bed"]
+      dependencies: ["1ADEFD10F57DC92C", "27D330810D976496", "06C54287971CA59B"]
+      tasks: [
+        {
+          id: "762D18996373EFED"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/real_bed"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "4889D5BDF8B5A231"
+      x: 28
+      y: -9
+      shape: "rsquare"
+      icon: {id: "sbb_core:pit_kiln"}
+      tags: ["sbb_required", "sbb_milestone/charcoal_pit_built", "sbb_access_stage/sbb/charcoal_knowledge"]
+      dependencies: ["27D330810D976496", "0E9F071ED56B5C37"]
+      tasks: [
+        {
+          id: "5C7D62F14638BE39"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/bury_the_fire"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "2A018A8F8A4614AE"
+      x: 30
+      y: -9
+      shape: "rsquare"
+      icon: {id: "minecraft:charcoal"}
+      tags: ["sbb_required", "sbb_milestone/charcoal"]
+      dependencies: ["4889D5BDF8B5A231"]
+      tasks: [
+        {
+          id: "2D2AA3E3E0A238DC"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/black_fuel"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "504C944A007A27AD"
+      x: 32
+      y: -9
+      shape: "rsquare"
+      icon: {id: "sbb_core:high_heat_kiln"}
+      tags: ["sbb_required", "sbb_milestone/high_heat_kiln", "sbb_access_stage/sbb/prospecting_knowledge"]
+      dependencies: ["2A018A8F8A4614AE", "27D330810D976496", "2839490171FF9A5E"]
+      tasks: [
+        {
+          id: "16F2F4749730EA42"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/hotter_than_hearth"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "080AD7443D67536B"
+      x: 34
+      y: -9
+      shape: "rsquare"
+      icon: {id: "sbb_core:copper_sample"}
+      tags: ["sbb_required", "sbb_milestone/prospecting"]
+      dependencies: ["504C944A007A27AD", "2828C2D810C9D64B"]
+      tasks: [
+        {
+          id: "46FF9781D14A07E6"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/hidden_vein"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "2448850AD076598D"
+      x: 36
+      y: -9
+      shape: "rsquare"
+      icon: {id: "sbb_core:prepared_copper"}
+      tags: ["sbb_required", "sbb_milestone/prepared_copper", "sbb_access_stage/sbb/copperwork_knowledge"]
+      dependencies: ["080AD7443D67536B", "2828C2D810C9D64B"]
+      tasks: [
+        {
+          id: "7AFD523AFD582977"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/stone_to_powder"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "70C0430B804D166F"
+      x: 38
+      y: -9
+      shape: "rsquare"
+      icon: {id: "sbb_core:fired_crucible"}
+      tags: ["sbb_required", "sbb_milestone/crucible_and_mold"]
+      dependencies: ["2448850AD076598D", "27D330810D976496"]
+      tasks: [
+        {
+          id: "0C4D196C8EFFC08E"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/crucible_and_mold"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "1D131994E1CF77A1"
+      x: 40
+      y: -9
+      shape: "rsquare"
+      icon: {id: "sbb_core:copper_bead"}
+      tags: ["sbb_required", "sbb_milestone/copper_proof"]
+      dependencies: ["504C944A007A27AD", "70C0430B804D166F", "2A018A8F8A4614AE"]
+      tasks: [
+        {
+          id: "151F1153E473F687"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/first_metal"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "46A96B1738F060AD"
+      x: 42
+      y: -7
+      shape: "octagon"
+      icon: {id: "sbb_core:copper_bead"}
+      tags: ["sbb_required", "sbb_milestone/copper_dawn", "sbb_access_stage/sbb/age_1_dawn"]
+      size: 2.0d
+      dependencies: ["1D131994E1CF77A1", "217770120A06080F"]
+      tasks: [
+        {
+          id: "6E22A538081BAFDF"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/copper_dawn"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "63C66A9A267B88C9"
+      x: 5
+      y: 5
+      shape: "circle"
+      icon: {id: "minecraft:sweet_berries"}
+      tags: ["sbb_optional", "sbb_milestone/foragers_eye"]
+      dependencies: ["78D0F3F696420A8A"]
+      optional: true
+      tasks: [
+        {
+          id: "247F06B481262E2A"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/foragers_eye"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "6CF24E44018EF3FA"
+      x: 5
+      y: -5
+      shape: "diamond"
+      icon: {id: "sbb_core:sharp_flake"}
+      tags: ["sbb_mastery", "sbb_milestone/knapping_rhythm"]
+      dependencies: ["73F62B7AD862B381"]
+      optional: true
+      tasks: [
+        {
+          id: "21318E68A9A0049B"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/knapping_rhythm"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "6730EB80A5C4239A"
+      x: 3
+      y: -5
+      shape: "circle"
+      icon: {id: "minecraft:andesite"}
+      tags: ["sbb_optional", "sbb_milestone/stone_lore"]
+      dependencies: ["06D8EFDB32580B18"]
+      optional: true
+      tasks: [
+        {
+          id: "051EE53A954AAF28"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/stone_lore"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "386072C77A0FFF1E"
+      x: 8
+      y: -2
+      shape: "circle"
+      icon: {id: "sbb_core:fish_trap"}
+      tags: ["sbb_optional", "sbb_milestone/food_from_water"]
+      dependencies: ["4B89BAE64B4AD153"]
+      optional: true
+      tasks: [
+        {
+          id: "33D093C764F8CB7C"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/food_route_fish"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "2F180A97ECAD7157"
+      x: 8
+      y: 0
+      shape: "circle"
+      icon: {id: "sbb_core:wild_roots"}
+      tags: ["sbb_optional", "sbb_milestone/food_from_forage"]
+      dependencies: ["4B89BAE64B4AD153"]
+      optional: true
+      tasks: [
+        {
+          id: "459EDE46D393BBEE"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/food_route_forage"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "663A9D6818DF194C"
+      x: 8
+      y: 2
+      shape: "circle"
+      icon: {id: "sbb_core:carcass"}
+      tags: ["sbb_optional", "sbb_milestone/food_from_hunt"]
+      dependencies: ["4B89BAE64B4AD153"]
+      optional: true
+      tasks: [
+        {
+          id: "2F7352805A015999"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/food_route_hunt"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "2009C4491B461027"
+      x: 13
+      y: 3
+      shape: "circle"
+      icon: {id: "minecraft:campfire"}
+      tags: ["sbb_optional", "sbb_milestone/firekeeper"]
+      dependencies: ["5370CB1859410740"]
+      optional: true
+      tasks: [
+        {
+          id: "727A19D4E289C43E"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/firekeeper"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "09CCBA61553CD7E1"
+      x: 10
+      y: -3
+      shape: "circle"
+      icon: {id: "sbb_core:fish_trap"}
+      tags: ["sbb_optional", "sbb_milestone/trap_tender"]
+      dependencies: ["386072C77A0FFF1E"]
+      optional: true
+      tasks: [
+        {
+          id: "6ADD5E92F9C56173"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/trap_tender"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "7D72AC6A21614FD9"
+      x: 10
+      y: 3
+      shape: "circle"
+      icon: {id: "sbb_core:hafted_knife"}
+      tags: ["sbb_optional", "sbb_milestone/clean_cuts"]
+      dependencies: ["663A9D6818DF194C"]
+      optional: true
+      tasks: [
+        {
+          id: "330CC18960D53C25"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/clean_cuts"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "471ECF866F515CB5"
+      x: 17
+      y: 3
+      shape: "diamond"
+      icon: {id: "minecraft:black_candle"}
+      tags: ["sbb_mastery", "sbb_milestone/long_dark"]
+      dependencies: ["4CA73392171B3C0E"]
+      optional: true
+      tasks: [
+        {
+          id: "30EADC0CFFE589F4"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/long_dark"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "48D6F39A17528E34"
+      x: 15
+      y: -9
+      shape: "diamond"
+      icon: {id: "sbb_core:stone_adze"}
+      tags: ["sbb_mastery", "sbb_milestone/toolmaker"]
+      dependencies: ["2839490171FF9A5E"]
+      optional: true
+      tasks: [
+        {
+          id: "54C6547803DE55E6"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/toolmaker"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "4FBD2BEC69C6317B"
+      x: 15
+      y: -2
+      shape: "circle"
+      icon: {id: "sbb_core:bark"}
+      tags: ["sbb_optional", "sbb_milestone/no_wasted_timber"]
+      dependencies: ["0E9F071ED56B5C37"]
+      optional: true
+      tasks: [
+        {
+          id: "76BFA902D2CA3D71"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/no_wasted_timber"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "5BA56A54ECD27EA9"
+      x: 19
+      y: -2
+      shape: "circle"
+      icon: {id: "minecraft:oak_slab"}
+      tags: ["sbb_optional", "sbb_milestone/shelter_builder"]
+      dependencies: ["06C54287971CA59B"]
+      optional: true
+      tasks: [
+        {
+          id: "4E721C387EAB1B80"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/shelter_builder"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "2C8C049646E3CD1B"
+      x: 27
+      y: -2
+      shape: "diamond"
+      icon: {id: "sbb_core:fired_vessel"}
+      tags: ["sbb_mastery", "sbb_milestone/kiln_sense"]
+      dependencies: ["27D330810D976496"]
+      optional: true
+      tasks: [
+        {
+          id: "76F05D7D7F401128"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/kiln_sense"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "03CF86CDB971A546"
+      x: 27
+      y: 1
+      shape: "circle"
+      icon: {id: "sbb_core:treated_hide"}
+      tags: ["sbb_optional", "sbb_milestone/hideworker"]
+      dependencies: ["663A9D6818DF194C", "27D330810D976496"]
+      optional: true
+      tasks: [
+        {
+          id: "7B6919A496292B45"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/hideworker"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "443FB17A5723E744"
+      x: 29
+      y: -2
+      shape: "circle"
+      icon: {id: "sbb_core:fired_vessel"}
+      tags: ["sbb_optional", "sbb_milestone/hearth_cook"]
+      dependencies: ["766935158E4FA928"]
+      optional: true
+      tasks: [
+        {
+          id: "7FFFF235B115C5CC"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/hearth_cook"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "047543D57F9E1DF6"
+      x: 27
+      y: 3
+      shape: "circle"
+      icon: {id: "sbb_core:woven_basket"}
+      tags: ["sbb_optional", "sbb_milestone/safe_stores"]
+      dependencies: ["1A150931235F72E5", "27D330810D976496"]
+      optional: true
+      tasks: [
+        {
+          id: "21F8592EE57119A1"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/safe_stores"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "5D48EDC8E033C9D6"
+      x: 22
+      y: 3
+      shape: "hexagon"
+      icon: {id: "minecraft:bell"}
+      tags: ["sbb_story", "sbb_milestone/village_contact"]
+      dependencies: ["06C54287971CA59B"]
+      optional: true
+      tasks: [
+        {
+          id: "1DAC5B13BE5F1DFD"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/village_watches"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "2A599486D67D148F"
+      x: 24
+      y: 4
+      shape: "hexagon"
+      icon: {id: "sbb_core:fired_vessel"}
+      tags: ["sbb_story", "sbb_milestone/village_guest"]
+      dependencies: ["5D48EDC8E033C9D6", "766935158E4FA928"]
+      optional: true
+      tasks: [
+        {
+          id: "38E4BBBF688C19CE"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/gift_freely_given"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "04B0A6E971B937E4"
+      x: 24
+      y: 2
+      shape: "hexagon"
+      icon: {id: "minecraft:iron_golem_spawn_egg"}
+      tags: ["sbb_story", "sbb_milestone/village_crime"]
+      dependencies: ["5D48EDC8E033C9D6"]
+      optional: true
+      tasks: [
+        {
+          id: "69351F1CA9CB6E3B"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/price_for_taking"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "03119F5CA09A88DA"
+      x: 26
+      y: 2
+      shape: "hexagon"
+      icon: {id: "minecraft:emerald"}
+      tags: ["sbb_story", "sbb_milestone/village_restitution"]
+      dependencies: ["04B0A6E971B937E4"]
+      optional: true
+      tasks: [
+        {
+          id: "207B95AD95AD1070"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/restitution"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "4A9C24C0DA6BDC62"
+      x: 25
+      y: 6
+      shape: "hexagon"
+      icon: {id: "minecraft:decorated_pot"}
+      tags: ["sbb_story", "sbb_milestone/ruin_discovery"]
+      dependencies: ["27D330810D976496", "06C54287971CA59B"]
+      optional: true
+      tasks: [
+        {
+          id: "066CF203CD2F078B"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/marks_beneath_soil"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "553C60039362FD35"
+      x: 35
+      y: -12
+      shape: "circle"
+      icon: {id: "sbb_core:copper_sample"}
+      tags: ["sbb_optional", "sbb_milestone/prospectors_eye"]
+      dependencies: ["080AD7443D67536B"]
+      optional: true
+      tasks: [
+        {
+          id: "72C78F07D2EFE8A5"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/prospectors_eye"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "1755FFE63623809C"
+      x: 37
+      y: -12
+      shape: "diamond"
+      icon: {id: "sbb_core:prepared_copper"}
+      tags: ["sbb_mastery", "sbb_milestone/no_ore_wasted"]
+      dependencies: ["2448850AD076598D"]
+      optional: true
+      tasks: [
+        {
+          id: "75E790A589241A1E"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/no_ore_wasted"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "54025B8D091F0C90"
+      x: 39
+      y: -12
+      shape: "diamond"
+      icon: {id: "sbb_core:fired_crucible"}
+      tags: ["sbb_mastery", "sbb_milestone/full_cycle_potter"]
+      dependencies: ["70C0430B804D166F", "505270CC3D63EE4B"]
+      optional: true
+      tasks: [
+        {
+          id: "338AC4ECD9A26FF9"
+          type: "advancement"
+          advancement: "sbb_core:stone_age/full_cycle_potter"
+          criterion: "earned"
+        }
+      ]
+    }
+  ]
+  quest_links: []
+  images: []
+}

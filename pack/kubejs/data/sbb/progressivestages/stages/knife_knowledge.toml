@@ -1,0 +1,44 @@
+# Generated from progression-spec/stone-age-v0.0.2.json. Do not edit by hand.
+[stage]
+id = "sbb:knife_knowledge"
+display_name = "Knife Knowledge"
+description = "Physical Stone Age access token: Knife Knowledge"
+icon = "sbb_core:hafted_knife"
+category = "Age 0 — Stone and Flame"
+tags = ["sbb", "stone_age_v2", "access_token"]
+dependency = ["sbb:edge_knowledge", "sbb:fiber_knowledge"]
+
+[display]
+display_as_unknown_item = true
+obscure_icon = true
+show_tooltip = true
+show_description_on_tooltip = false
+
+[items]
+locked = [
+  "id:sbb_core:carcass",
+  "id:sbb_core:dried_meat",
+  "id:sbb_core:prepared_fish",
+  "id:sbb_core:raw_cut_meat",
+  "id:sbb_core:treated_hide",
+  "id:sbb_core:wild_roots",
+]
+
+[blocks]
+locked = [
+  "id:sbb_core:fish_trap",
+]
+
+[recipes]
+locked_items = [
+  "id:sbb_core:dried_meat",
+  "id:sbb_core:fish_trap",
+  "id:sbb_core:prepared_fish",
+  "id:sbb_core:treated_hide",
+]
+
+[loot]
+locked = [
+  "id:sbb_core:carcass",
+  "id:sbb_core:raw_cut_meat",
+]
