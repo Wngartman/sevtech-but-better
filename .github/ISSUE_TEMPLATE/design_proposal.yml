@@ -1,0 +1,57 @@
+name: Design proposal
+description: Propose a capability, system, mod, or progression change
+title: "[Design]: "
+labels: ["design", "needs-triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Existing player problem
+      description: What limitation does the player already experience?
+    validations:
+      required: true
+  - type: textarea
+    id: capability
+    attributes:
+      label: Proposed capability
+      description: What new verb or solution becomes possible?
+    validations:
+      required: true
+  - type: input
+    id: stage
+    attributes:
+      label: Intended stage
+      placeholder: age_3.electrical_grid
+    validations:
+      required: true
+  - type: textarea
+    id: reward
+    attributes:
+      label: Immediate and long-term reward
+    validations:
+      required: true
+  - type: textarea
+    id: reuse
+    attributes:
+      label: Earlier systems reused
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and overlap
+      description: What existing selected system could already solve this?
+    validations:
+      required: true
+  - type: textarea
+    id: leaks
+    attributes:
+      label: Progression, information, and multiplayer risks
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: Required tests
+    validations:
+      required: true

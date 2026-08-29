@@ -1,0 +1,267 @@
+# Development Roadmap
+
+The project advances by exit gates, not calendar promises. Later ages do not begin because enough time has passed; they begin when the previous layer is coherent and tested.
+
+## Phase 0 — Repository and legal foundation
+
+### Deliverables
+
+- Git repository from this starter scaffold.
+- Working-title disclaimer.
+- Dependency/license register.
+- Decision-record process.
+- Packwiz bootstrap for Minecraft 1.21.1 NeoForge.
+- Empty client and dedicated-server launch.
+
+### Exit gate
+
+The exact empty pack can be rebuilt from source on another machine.
+
+## Phase 1 — Original SevTech forensic ledger
+
+### Deliverables
+
+- Complete advancement and age-transition inventory.
+- Recipe, loot, mob, ore, structure, trade, dimension, and information-gating inventory.
+- Original gameplay-purpose analysis.
+- Known staging bugs and failure modes.
+- Community strengths and complaints.
+- Classification: exact reconstruction, functional reconstruction, intentional improvement, or omission.
+
+### Exit gate
+
+Every progression-critical original feature has an understood purpose and documented treatment. No replacement is chosen merely from memory.
+
+## Phase 2 — Design the ending backward
+
+### Deliverables
+
+- Continuance Engine final fiction and function.
+- Subsystem list.
+- Capability dependency graph.
+- Required persistent lanes from every age.
+- Continuance Era advancement families.
+- Reasons every off-world location exists.
+
+### Exit gate
+
+The complete civilization arc is coherent without naming third-party mods.
+
+## Phase 3 — Architecture spikes
+
+### A. Progression authority
+
+Compare AStages, ProgressiveStages, and custom-only authority using identical test content.
+
+Test:
+
+- Item visibility/acquisition/use.
+- Ore hiding and drops.
+- Machine process.
+- Loot and trade.
+- Mob and structure.
+- Dimension.
+- EMI and journal visibility.
+- Fake player/automation.
+- Multiplayer transfer.
+- Restart/reconnect/join-in-progress.
+
+### B. Opening survival
+
+Evaluate Cold Sweat, Farmer’s Delight, Butchercraft, Fisherman’s Trap, Thief, and candidate presentation mods.
+
+### C. Technology spine
+
+Evaluate Create → Modern Industrialization → AE2. Only then test whether IE, PneumaticCraft, Electrodynamics/Nuclear Science, or another supplement has a unique role.
+
+### D. Mob director
+
+Prove one civilization-stage transition changes vanilla encounter composition without health-sponge scaling.
+
+### Exit gate
+
+Architecture Decision Records select the stage authority, technology backbone direction, journal strategy, and initial mod set.
+
+## Phase 4 — Core platform
+
+### Deliverables
+
+- `sbb_core` NeoForge project.
+- Civilization/player/village/world saved data.
+- Progression manifest loader.
+- Registry classifier.
+- Static reachability prototype.
+- Advancement triggers.
+- Audit and repair commands.
+- Automated GameTest harness.
+- Pack build/export pipeline.
+
+### Exit gate
+
+An intentionally unclassified item or leaking recipe fails validation, and state survives a dedicated-server restart.
+
+## Phase 5 — Vertical slice 0.0.1: The Hungry Night
+
+### Content boundary
+
+- Spawn with normal hunger.
+- Viable food discovery in supported spawn classes.
+- Loose resources and cutting edge.
+- Primitive fishing/forage/hunting.
+- Carcass processing.
+- Protected fire and first meal.
+- Temperature-only environmental pressure.
+- First night without sleeping.
+- Repeatable food.
+- Bedroll.
+- Village outsider state, hospitality, theft, consequences, restitution.
+- Pottery and pit kiln.
+- Proper bed.
+- First multi-age ruin and journal entry.
+
+### Tests
+
+- All vanilla structure shortcuts.
+- Village bed/crop/chest/golem shortcuts.
+- Loot/fishing/mob-drop paths.
+- Multiplayer handoff and crime.
+- EMI/journal leaks.
+- Dedicated restart and join-in-progress.
+- Modern Vanilla worldgen.
+
+### Exit gate
+
+Blind players can complete the slice without an external wiki, adversarial players cannot bypass it through known official content, and multiplayer state remains coherent.
+
+## Phase 6 — Age 0 settlement
+
+Expand the slice into a complete settlement age:
+
+- Farming and food preservation.
+- Textiles/hides.
+- Constructed kiln and charcoal.
+- Village contracts/specialties.
+- Shared archive.
+- Settlement capstone.
+- First controlled metalworking discovery.
+
+### Exit gate
+
+The settlement permanently changes the player’s daily life and establishes the need for metallurgy.
+
+## Phase 7 — Age 1 metallurgy
+
+- Prospecting and deposit model.
+- Copper/tin/bronze.
+- Casting and material quality.
+- Durable tools/fittings.
+- Regional trade and expeditions.
+- Advancement and lore layer.
+- Age 2 transition.
+
+### Exit gate
+
+Bronze enables new capabilities rather than only stronger tools, and hand production clearly creates demand for mechanics.
+
+## Phase 8 — Age 2 mechanical benchmark
+
+- Create or selected mechanical substrate.
+- Water/wind/animal power.
+- Processing and transport.
+- Iron/steel.
+- Mechanical village projects.
+- Permanent infrastructure reuse.
+- Mechanical capstone.
+
+Document benchmark metrics:
+
+- New verbs.
+- Reward cadence.
+- Required manual repetition.
+- Infrastructure reuse.
+- Information density.
+- Exploration frequency.
+- Multiplayer roles.
+- Completion paths.
+
+### Exit gate
+
+Age 2 becomes the formal quality baseline that Ages 3–5 must match or exceed.
+
+## Phase 9 — Age 3 industrial/electrical proof
+
+Implement in four acts:
+
+1. Thermal industry.
+2. Generation/distribution.
+3. Industrial chemistry.
+4. Controlled factory.
+
+The exact mod selection must remain narrower than a kitchen-sink tech stack.
+
+### Exit gate
+
+Electricity immediately improves existing settlements and workshops, industry grows from earlier infrastructure, and the player experiences the need for control/automation.
+
+## Phase 10 — Age 4 information/atomic age
+
+Implement:
+
+1. Sensors and logic.
+2. Precision electronics.
+3. Digital logistics.
+4. Atomic/extreme materials.
+5. Orbital program.
+
+### Exit gate
+
+Automation solves an authored complexity problem, AE2 or equivalent feels earned, and the orbital platform depends on the full Overworld civilization.
+
+## Phase 11 — Age 5 space/stellar age
+
+Implement:
+
+1. Orbital survival and logistics.
+2. Vacuum manufacturing.
+3. Persistent interplanetary economy.
+4. Extreme energy.
+5. Final Continuance Engine construction and activation.
+
+### Exit gate
+
+Every destination has a lasting role, every earlier age contributes to final operations, and completion opens the Continuance Era.
+
+## Phase 12 — Continuance Era
+
+- World Projects.
+- Masteries.
+- Wonders.
+- Civilization goals.
+- Archive completion.
+- Trials.
+- Records.
+- Postgame flight and high-tier freedoms.
+- Renewable local contracts/events.
+
+### Exit gate
+
+A completed server has substantial authored objectives across building, engineering, exploration, society, combat, and optimization.
+
+## Phase 13 — Full beta and release hardening
+
+### Test matrix
+
+- Multiple full clean playthroughs.
+- Solo, LAN, and dedicated servers.
+- Join-in-progress at every age.
+- Adversarial progression breaking.
+- Randomized seeds and all official world presets.
+- Save/restart/crash/migration.
+- Performance profiling.
+- Accessibility and keybinding review.
+- License and attribution audit.
+- Client/server packaging.
+
+### Release gate
+
+No known critical progression or information leaks, full campaign and postgame completable, reproducible builds, stable migrations, and documented administrator recovery.

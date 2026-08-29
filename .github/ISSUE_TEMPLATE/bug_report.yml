@@ -1,0 +1,64 @@
+name: Bug report
+description: Report a progression, multiplayer, world, or technical defect
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Suspected severity
+      options:
+        - P0 progression bypass
+        - P1 information leak
+        - P2 balance exploit
+        - P3 presentation defect
+        - Crash/data loss
+        - Unknown
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Pack version / commit
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: Single-player, LAN, or dedicated server; player count
+    validations:
+      required: true
+  - type: input
+    id: stage
+    attributes:
+      label: Civilization stage
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Observed behavior
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+    validations:
+      required: true
+  - type: textarea
+    id: pathway
+    attributes:
+      label: Acquisition or interaction pathway
+      description: Include recipes, machines, loot, trade, structure, automation, or transfer chain if relevant.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs, screenshots, or world/test fixture

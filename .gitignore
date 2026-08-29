@@ -1,0 +1,44 @@
+# Gradle / Java
+.gradle/
+build/
+out/
+*.class
+*.jar
+
+# Minecraft runtime
+run/
+runs/
+logs/
+crash-reports/
+saves/
+resourcepacks/
+shaderpacks/
+options.txt
+servers.dat
+usercache.json
+usernamecache.json
+
+# Pack exports
+*.mrpack
+*.zip
+*.tar.gz
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.project
+.classpath
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+secrets/

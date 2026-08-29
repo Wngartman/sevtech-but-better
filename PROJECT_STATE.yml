@@ -1,0 +1,50 @@
+project:
+  working_title: SevTech But Better
+  status: pre-production
+  snapshot_date: 2026-08-29
+  public_name_cleared: false
+
+platform:
+  minecraft: 1.21.1
+  loader: NeoForge
+  pack_manager: Packwiz
+
+locked_design:
+  mostly_vanilla_worldgen: true
+  mostly_vanilla_mobs: true
+  legacy_world_preset_count_v1: 1
+  thirst: false
+  wetness: false
+  temperature: true
+  early_night_skipping: false
+  village_law_and_reputation: true
+  shared_civilization_progression: true
+  personal_optional_expertise: true
+  early_flight: false
+  one_campaign_megaproject: true
+  forever_world_postgame: true
+
+pending_decisions:
+  - progression authority
+  - field journal implementation
+  - exact technology supplements
+  - atomic implementation
+  - space implementation
+  - legacy terrain preset
+  - public project name
+  - repository license
+
+first_vertical_slice:
+  codename: The Hungry Night
+  target: 0.0.1-prealpha
+  completion_boundary:
+    - first viable food route
+    - cutting edge
+    - protected fire and cooked meal
+    - first night without sleeping
+    - repeatable food
+    - bedroll
+    - village outsider/crime/hospitality
+    - pit kiln
+    - proper bed
+    - first multi-age ruin
