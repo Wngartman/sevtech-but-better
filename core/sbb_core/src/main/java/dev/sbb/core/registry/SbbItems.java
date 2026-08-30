@@ -4,9 +4,12 @@ import dev.sbb.core.SbbCore;
 import dev.sbb.core.item.BedrollItem;
 import dev.sbb.core.item.CarcassItem;
 import dev.sbb.core.item.FieldJournalItem;
+import dev.sbb.core.item.FirestarterItem;
+import dev.sbb.core.item.FiredVesselItem;
 import dev.sbb.core.item.KnappingStoneItem;
 import dev.sbb.core.item.MilestoneCraftItem;
 import dev.sbb.core.item.PrimitiveAxeItem;
+import dev.sbb.core.item.WildRootsItem;
 import dev.sbb.core.state.Milestone;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
@@ -26,6 +29,8 @@ public final class SbbItems {
     public static final DeferredItem<Item> WOOD_BILLET = simple("wood_billet");
     public static final DeferredItem<Item> BARK = simple("bark");
     public static final DeferredItem<Item> FIREWOOD = simple("firewood");
+    public static final DeferredItem<FirestarterItem> FIRESTARTER = ITEMS.register("firestarter",
+            () -> new FirestarterItem(new Item.Properties().durability(32)));
     public static final DeferredItem<Item> HAFTED_KNIFE = ITEMS.register("hafted_knife",
             () -> new MilestoneCraftItem(new Item.Properties().durability(48), Milestone.PRIMITIVE_KNIFE));
     public static final DeferredItem<Item> PRIMITIVE_AXE = ITEMS.register("primitive_axe",
@@ -37,12 +42,19 @@ public final class SbbItems {
             new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F).build()));
     public static final DeferredItem<Item> PREPARED_FISH = ITEMS.registerSimpleItem("prepared_fish",
             new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.5F).build()));
-    public static final DeferredItem<Item> WILD_ROOTS = ITEMS.registerSimpleItem("wild_roots",
-            new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.2F).build()));
+    public static final DeferredItem<WildRootsItem> WILD_ROOTS = ITEMS.register("wild_roots",
+            () -> new WildRootsItem(new Item.Properties().food(
+                    new FoodProperties.Builder().nutrition(2).saturationModifier(0.2F).build())));
+    public static final DeferredItem<Item> PREPARED_ROOTS = ITEMS.registerSimpleItem("prepared_roots",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.45F).build()));
+    public static final DeferredItem<Item> DRIED_MEAT = ITEMS.registerSimpleItem("dried_meat",
+            new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.55F).build()));
+    public static final DeferredItem<Item> TREATED_HIDE = simple("treated_hide");
     public static final DeferredItem<BedrollItem> BEDROLL = ITEMS.register("bedroll", () -> new BedrollItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<FieldJournalItem> FIELD_JOURNAL = ITEMS.register("field_journal", () -> new FieldJournalItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> UNFIRED_VESSEL = simple("unfired_vessel");
-    public static final DeferredItem<Item> FIRED_VESSEL = simple("fired_vessel");
+    public static final DeferredItem<FiredVesselItem> FIRED_VESSEL = ITEMS.register("fired_vessel",
+            () -> new FiredVesselItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> UNFIRED_CRUCIBLE = simple("unfired_crucible");
     public static final DeferredItem<Item> FIRED_CRUCIBLE = simple("fired_crucible");
     public static final DeferredItem<Item> COPPER_BEAD = simple("copper_bead");

@@ -95,6 +95,31 @@ class ResourceContractTest {
     }
 
     @Test
+    void earlySurvivalOutputsAreVisibleAndFirestarterIsAuthored() {
+        JsonObject language = json("assets/sbb_core/lang/en_us.json");
+        for (String id : List.of("firestarter", "prepared_roots", "dried_meat", "treated_hide")) {
+            assertNotNull(json("assets/sbb_core/models/item/" + id + ".json"), id);
+            assertTrue(language.has("item.sbb_core." + id), id);
+        }
+        JsonObject recipe = json("data/sbb_core/recipe/firestarter.json");
+        Set<String> ingredients = recipe.getAsJsonArray("ingredients").asList().stream()
+                .map(element -> element.getAsJsonObject().get("item").getAsString())
+                .collect(java.util.stream.Collectors.toSet());
+        assertEquals(Set.of("minecraft:stick", "sbb_core:cordage", "sbb_core:firewood"), ingredients);
+        assertEquals("sbb_core:firestarter", recipe.getAsJsonObject("result").get("id").getAsString());
+        assertNull(ResourceContractTest.class.getClassLoader().getResourceAsStream("data/sbb_core/recipe/dried_meat.json"),
+                "dried meat must be physical fired-vessel preservation, not a free grid recipe");
+        assertNull(ResourceContractTest.class.getClassLoader().getResourceAsStream("data/sbb_core/recipe/treated_hide.json"),
+                "finished hide belongs to the admitted tanning route, not a core shortcut recipe");
+        Set<String> tuftDrops = json("data/sbb_core/loot_table/blocks/fiber_tuft.json").getAsJsonArray("pools")
+                .get(0).getAsJsonObject().getAsJsonArray("entries").asList().stream()
+                .map(entry -> entry.getAsJsonObject().get("name").getAsString())
+                .collect(java.util.stream.Collectors.toSet());
+        assertEquals(Set.of("sbb_core:plant_fiber", "sbb_core:wild_roots"), tuftDrops,
+                "the visible spawn-safe tuft must provide both fiber and the finite forage input");
+    }
+
+    @Test
     void everyGroundResourceHasVisiblePickupAndWorldgenContracts() {
         JsonObject language = json("assets/sbb_core/lang/en_us.json");
         for (String id : GROUND_RESOURCES) {

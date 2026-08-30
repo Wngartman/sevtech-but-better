@@ -6,10 +6,14 @@ import dev.sbb.core.policy.KnappingPolicy;
 import dev.sbb.core.policy.TreeFellingPolicy;
 import dev.sbb.core.policy.AuthoredCraftPolicy;
 import dev.sbb.core.policy.ForagePolicy;
+import dev.sbb.core.policy.FireIgnitionPolicy;
+import dev.sbb.core.policy.FoodEvidencePolicy;
 import dev.sbb.core.policy.AutomaticStagePolicy;
 import dev.sbb.core.policy.MobProfileDirector;
 import dev.sbb.core.policy.MobSpawnGracePolicy;
 import dev.sbb.core.policy.QuarantinePolicy;
+import dev.sbb.core.policy.ReactiveLivestockPolicy;
+import dev.sbb.core.policy.ShelterPolicy;
 import dev.sbb.core.policy.ToolKind;
 import dev.sbb.core.policy.VanillaGate;
 import dev.sbb.core.process.PitKilnMode;
@@ -175,6 +179,39 @@ public final class SbbGameTests {
         helper.assertTrue(woodworker.getInventory().countItem(SbbItems.WOOD_BILLET.get()) == 2, "billets missing");
         helper.assertTrue(woodworker.getInventory().countItem(SbbItems.BARK.get()) == 1, "bark missing");
         helper.assertTrue(woodworker.getInventory().countItem(SbbItems.FIREWOOD.get()) == 2, "firewood missing");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void earlySurvivalEvidenceIsPhysicalAndFailClosed(GameTestHelper helper) {
+        helper.assertTrue(FireIgnitionPolicy.canIgnite(true, true, false).allowed(),
+                "an unlit authored hearth must accept the friction tool");
+        helper.assertFalse(FireIgnitionPolicy.canIgnite(true, false, false).allowed(),
+                "alternate ignition must remain denied");
+        helper.assertTrue(FireIgnitionPolicy.mustExtinguish(true, true, false),
+                "a lit authored hearth without friction proof must be extinguished");
+        helper.assertTrue(ShelterPolicy.evaluate(true, true, 5, 3).allowed(),
+                "a roof with one doorway must satisfy the forgiving shelter contract");
+        helper.assertTrue(FoodEvidencePolicy.admittedPickedCount("sbb_core:raw_cut_meat",
+                "sbb_core:raw_cut_meat", 4, "sbb_core:raw_cut_meat", 1) == 3,
+                "pickup evidence must use the actual original-minus-current transfer");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void herdDefenseIsProvokedTemporaryAndSpeciesBounded(GameTestHelper helper) {
+        helper.assertTrue(ReactiveLivestockPolicy.reaction(ReactiveLivestockPolicy.Species.COW,
+                        true, true, false, false, true)
+                        == ReactiveLivestockPolicy.Reaction.TEMPORARY_DEFENSE,
+                "adult cattle must temporarily defend a provoked herd");
+        helper.assertTrue(ReactiveLivestockPolicy.reaction(ReactiveLivestockPolicy.Species.RABBIT,
+                        true, true, true, true, true) == ReactiveLivestockPolicy.Reaction.FLEE,
+                "rabbits must flee rather than become hostile");
+        helper.assertTrue(ReactiveLivestockPolicy.reaction(ReactiveLivestockPolicy.Species.PIG,
+                        true, true, true, true, false) == ReactiveLivestockPolicy.Reaction.NONE,
+                "unprovoked livestock must stay passive");
+        helper.assertFalse(ReactiveLivestockPolicy.active(100, 100),
+                "herd defense must expire instead of persisting hostility");
         helper.succeed();
     }
 }

@@ -4,17 +4,21 @@ import dev.sbb.core.SbbCore;
 import dev.sbb.core.advancement.SbbMilestones;
 import dev.sbb.core.command.SbbCommands;
 import dev.sbb.core.item.ItemTransfer;
+import dev.sbb.core.item.PlayerMilestoneGate;
 import dev.sbb.core.manifest.ManifestAccessPolicy;
 import dev.sbb.core.manifest.ManifestManager;
 import dev.sbb.core.manifest.ProgressionManifestReloadListener;
 import dev.sbb.core.policy.AccessDecision;
 import dev.sbb.core.policy.AuthoredCraftPolicy;
+import dev.sbb.core.policy.FireIgnitionPolicy;
+import dev.sbb.core.policy.FoodEvidencePolicy;
 import dev.sbb.core.policy.LogHarvestPolicy;
 import dev.sbb.core.policy.MobProfileDirector;
-import dev.sbb.core.policy.ForagePolicy;
 import dev.sbb.core.policy.NightWatchPolicy;
 import dev.sbb.core.policy.MobSpawnGracePolicy;
 import dev.sbb.core.policy.ProgressionPolicy;
+import dev.sbb.core.policy.ReactiveLivestockPolicy;
+import dev.sbb.core.policy.ShelterPolicy;
 import dev.sbb.core.policy.ToolKind;
 import dev.sbb.core.policy.VanillaGate;
 import dev.sbb.core.policy.VillageLawPolicy;
@@ -33,14 +37,18 @@ import dev.sbb.core.state.PlayerProfile;
 import dev.sbb.core.state.SbbStateService;
 import dev.sbb.core.state.SbbWorldData;
 import dev.sbb.core.world.FishTrapBlockEntity;
+import dev.sbb.core.world.AuthoredHearthService;
 import dev.sbb.core.world.PitKilnBlockEntity;
 import dev.sbb.core.world.SpawnResourceSeeder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket;
 import net.minecraft.server.TickTask;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
@@ -51,6 +59,8 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.Container;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.animal.Pig;
@@ -75,6 +85,7 @@ import net.minecraft.world.level.block.FurnaceBlock;
 import net.minecraft.world.level.block.entity.CampfireBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.util.TriState;
@@ -84,6 +95,7 @@ import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.CanPlayerSleepEvent;
 import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -91,6 +103,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.level.SleepFinishedTimeEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -120,7 +133,9 @@ public final class SbbGameEvents {
     private static final Map<UUID, NightWatchPolicy.Watch> NIGHT_WATCHES = new ConcurrentHashMap<>();
     private static final Map<UUID, Long> JOIN_GAME_TIMES = new ConcurrentHashMap<>();
     private static final Map<UUID, Long> LOG_HINT_TIMES = new ConcurrentHashMap<>();
-    private static final String AUTHORED_HEARTH_MARKER = "sbb_core_authored_hearth";
+    private static final Map<UUID, HerdDefense> HERD_DEFENSES = new ConcurrentHashMap<>();
+    private static final String QUEST_BOOK_OBSERVATION = "received_ftbquests_book_v1";
+    private static final String FISH_TRAP_OBSERVATION_PREFIX = "fish_trap_service_";
 
     private SbbGameEvents() {}
 
@@ -138,7 +153,7 @@ public final class SbbGameEvents {
     public static void onBlockBreak(BlockEvent.BreakEvent event) {
         if (!(event.getLevel() instanceof ServerLevel level) || !(event.getPlayer() instanceof ServerPlayer player)) return;
         if (event.getState().is(Blocks.CAMPFIRE)) {
-            SbbStateService.removeAuthoredHearth(player.server, hearthLocation(level, event.getPos()));
+            SbbStateService.removeAuthoredHearth(player.server, AuthoredHearthService.location(level, event.getPos()));
         }
         if (isProtectedLog(event.getState())) {
             LogHarvestPolicy.Decision decision = logDecision(player, event.getState());
@@ -198,6 +213,10 @@ public final class SbbGameEvents {
             BlockPos placedAt = event.getPos().immutable();
             UUID actorId = player.getUUID();
             String actorName = player.getGameProfile().getName();
+            if (SbbStateService.profile(player.server, actorId).pendingAuthoredHearthPlacements() > 0
+                    && event.getPlacedBlock().getValue(CampfireBlock.LIT)) {
+                level.setBlock(placedAt, event.getPlacedBlock().setValue(CampfireBlock.LIT, false), Block.UPDATE_ALL);
+            }
             player.server.tell(new TickTask(player.server.getTickCount() + 1,
                     () -> registerAuthoredHearthPlacement(level, placedAt, actorId, actorName)));
         }
@@ -231,7 +250,15 @@ public final class SbbGameEvents {
             }
         }
 
-        if (handlePrimitiveWorldInteraction(event, player, level, pos, state, held)) return;
+        if (state.getBlock() instanceof CampfireBlock && AuthoredHearthService.isAuthored(level, pos)
+                && !state.getValue(CampfireBlock.LIT)) {
+            if (held.is(SbbItems.FIRESTARTER.get())) return;
+            if (held.canPerformAction(net.neoforged.neoforge.common.ItemAbilities.FIRESTARTER_LIGHT)) {
+                deny(event, player, FireIgnitionPolicy.canIgnite(true, false, false).reason());
+                return;
+            }
+        }
+
         if (handleProcessBlock(event, player, level, pos, state, held)) return;
         if (handleVillageBell(event, player, level, pos, state, held)) return;
 
@@ -316,7 +343,17 @@ public final class SbbGameEvents {
 
     @SubscribeEvent
     public static void onPickupPost(ItemEntityPickupEvent.Post event) {
-        // Post-pickup intentionally does not grant meal progress: loot provenance is not cooking or eating.
+        if (!(event.getPlayer() instanceof ServerPlayer player)) return;
+        ItemStack original = event.getOriginalStack();
+        ItemStack current = event.getCurrentStack();
+        String originalId = BuiltInRegistries.ITEM.getKey(original.getItem()).toString();
+        String currentId = current.isEmpty() ? "minecraft:air"
+                : BuiltInRegistries.ITEM.getKey(current.getItem()).toString();
+        int picked = FoodEvidencePolicy.admittedPickedCount("sbb_core:raw_cut_meat", originalId,
+                original.getCount(), currentId, current.getCount());
+        if (picked > 0) {
+            SbbMilestones.complete(player.server, Milestone.FOOD_FROM_HUNT, player);
+        }
     }
 
     @SubscribeEvent
@@ -426,6 +463,7 @@ public final class SbbGameEvents {
         }
         quarantineDeniedInventory(player);
         applyHearthWarmth(player, level);
+        maybeCompleteShelter(player, level);
     }
 
     @SubscribeEvent
@@ -433,6 +471,7 @@ public final class SbbGameEvents {
         if (event.getEntity() instanceof ServerPlayer player) {
             SpawnResourceSeeder.ensure(player.server);
             SbbMilestones.complete(player.server, Milestone.AWAKENED, player);
+            deliverQuestBook(player);
             MobProfile profile = MobProfileDirector.select(SbbStateService.model(player.server).stage(),
                     SbbStateService.model(player.server).mobProfileOverride().orElse(null));
             if (profile == MobProfile.ORGANIZED_THREATS
@@ -452,6 +491,39 @@ public final class SbbGameEvents {
         NIGHT_WATCHES.remove(event.getEntity().getUUID());
         JOIN_GAME_TIMES.remove(event.getEntity().getUUID());
         LOG_HINT_TIMES.remove(event.getEntity().getUUID());
+        if (event.getEntity() instanceof ServerPlayer player) {
+            clearHerdDefensesFor(player.server, player.getUUID());
+        }
+    }
+
+    @SubscribeEvent
+    public static void onLivestockProvoked(LivingIncomingDamageEvent event) {
+        if (!(event.getEntity() instanceof Animal victim)
+                || !(victim.level() instanceof ServerLevel level)
+                || !(event.getSource().getEntity() instanceof ServerPlayer aggressor)
+                || aggressor.isCreative() || aggressor.isSpectator()) return;
+        ReactiveLivestockPolicy.Species victimSpecies = livestockSpecies(victim);
+        if (victimSpecies == ReactiveLivestockPolicy.Species.OTHER) return;
+
+        List<Animal> nearby = level.getEntitiesOfClass(Animal.class,
+                        new AABB(victim.blockPosition()).inflate(ReactiveLivestockPolicy.HERD_RADIUS),
+                        animal -> livestockSpecies(animal) != ReactiveLivestockPolicy.Species.OTHER)
+                .stream().sorted(java.util.Comparator.comparingDouble(animal -> animal.distanceToSqr(victim)))
+                .limit(ReactiveLivestockPolicy.MAX_REACTORS).toList();
+        for (Animal reactor : nearby) {
+            ReactiveLivestockPolicy.Species species = livestockSpecies(reactor);
+            boolean youngNearby = level.getEntitiesOfClass(Animal.class, new AABB(reactor.blockPosition()).inflate(6.0D),
+                    animal -> animal.isBaby() && livestockSpecies(animal) == species).stream().findAny().isPresent();
+            var reaction = ReactiveLivestockPolicy.reaction(species, !reactor.isBaby(),
+                    species == victimSpecies, youngNearby, reactor == victim, true);
+            applyLivestockReaction(level, reactor, aggressor, species, reaction);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onServerTick(ServerTickEvent.Post event) {
+        validateAuthoredHearths(event.getServer());
+        tickHerdDefenses(event.getServer());
     }
 
     @SubscribeEvent
@@ -481,68 +553,14 @@ public final class SbbGameEvents {
         }
     }
 
-    private static boolean handlePrimitiveWorldInteraction(PlayerInteractEvent.RightClickBlock event, ServerPlayer player,
-                                                            ServerLevel level, BlockPos pos, BlockState state, ItemStack held) {
-        if (held.is(SbbItems.LOOSE_STONE.get()) && (state.is(Blocks.DIRT) || state.is(Blocks.COARSE_DIRT)) && hasAdjacentWater(level, pos)) {
-            if (!player.getAbilities().instabuild) held.shrink(1);
-            level.setBlock(pos, Blocks.MUD.defaultBlockState(), Block.UPDATE_ALL);
-            ItemTransfer.giveOrDrop(player, new ItemStack(Items.CLAY_BALL, 2));
-            consumeInteraction(event);
-            return true;
-        }
-        if (!player.isShiftKeyDown() || !held.isEmpty()) return false;
-        if (state.is(Blocks.SNOW)) {
-            BlockPos groundPos = pos.below();
-            String groundId = BuiltInRegistries.BLOCK.getKey(level.getBlockState(groundPos).getBlock()).toString();
-            var snowForage = ForagePolicy.belowSnowLayer(groundId);
-            if (snowForage.isPresent()) {
-                level.removeBlock(pos, false);
-                applyForageYield(player, level, groundPos, snowForage.get());
-                SbbMilestones.complete(player.server, Milestone.READ_THE_LAND, player);
-                consumeInteraction(event);
-                return true;
-            }
-        }
-        String surfaceId = BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
-        var forage = ForagePolicy.forSurface(surfaceId);
-        if (forage.isPresent()) {
-            applyForageYield(player, level, pos, forage.get());
-        } else if (state.is(Blocks.GRAVEL)) {
-            level.setBlock(pos, Blocks.COARSE_DIRT.defaultBlockState(), Block.UPDATE_ALL);
-            ItemTransfer.giveOrDrop(player, new ItemStack(SbbItems.LOOSE_FLINT.get()));
-        } else if (state.is(Blocks.STONE)) {
-            level.setBlock(pos, Blocks.COBBLESTONE.defaultBlockState(), Block.UPDATE_ALL);
-            ItemTransfer.giveOrDrop(player, new ItemStack(SbbItems.LOOSE_STONE.get(), 2));
-        } else if (state.is(BlockTags.LEAVES)) {
-            level.removeBlock(pos, false);
-            ItemTransfer.giveOrDrop(player, new ItemStack(Items.STICK));
-        } else {
-            return false;
-        }
-        SbbMilestones.complete(player.server, Milestone.READ_THE_LAND, player);
-        consumeInteraction(event);
-        return true;
-    }
-
-    private static void applyForageYield(ServerPlayer player, ServerLevel level, BlockPos pos, ForagePolicy.Yield forageYield) {
-        BlockState replacement = switch (forageYield.replacement()) {
-            case AIR -> Blocks.AIR.defaultBlockState();
-            case DIRT_PATH -> Blocks.DIRT_PATH.defaultBlockState();
-            case SANDSTONE -> Blocks.SANDSTONE.defaultBlockState();
-            case RED_SANDSTONE -> Blocks.RED_SANDSTONE.defaultBlockState();
-        };
-        level.setBlock(pos, replacement, Block.UPDATE_ALL);
-        if (forageYield.fiber() > 0) ItemTransfer.giveOrDrop(player, new ItemStack(SbbItems.PLANT_FIBER.get(), forageYield.fiber()));
-        if (forageYield.roots() > 0) ItemTransfer.giveOrDrop(player, new ItemStack(SbbItems.WILD_ROOTS.get(), forageYield.roots()));
-        if (forageYield.sticks() > 0) ItemTransfer.giveOrDrop(player, new ItemStack(Items.STICK, forageYield.sticks()));
-    }
-
     private static boolean handleProcessBlock(PlayerInteractEvent.RightClickBlock event, ServerPlayer player,
                                               ServerLevel level, BlockPos pos, BlockState state, ItemStack held) {
         if (state.is(SbbBlocks.FISH_TRAP.get()) && level.getBlockEntity(pos) instanceof FishTrapBlockEntity trap) {
             if (trap.ready()) {
-                trap.service(player);
-                player.displayClientMessage(Component.translatable("message.sbb_core.fish_trap.catch"), true);
+                if (trap.service(player)) {
+                    recordFishTrapService(player);
+                    player.displayClientMessage(Component.translatable("message.sbb_core.fish_trap.catch"), true);
+                }
             } else {
                 player.displayClientMessage(Component.literal("Fish trap: " + trap.progress() + "/" + FishTrapBlockEntity.CATCH_TICKS + " ticks near water"), true);
             }
@@ -586,6 +604,34 @@ public final class SbbGameEvents {
         return true;
     }
 
+    private static void deliverQuestBook(ServerPlayer player) {
+        PlayerProfile profile = SbbStateService.profile(player.server, player.getUUID());
+        if (profile.observations().contains(QUEST_BOOK_OBSERVATION)) return;
+        ResourceLocation bookId = ResourceLocation.fromNamespaceAndPath("ftbquests", "book");
+        Optional<Item> book = BuiltInRegistries.ITEM.getOptional(bookId)
+                .filter(item -> item != Items.AIR);
+        if (book.isEmpty()) {
+            SbbCore.LOGGER.error("Cannot deliver first-join quest book: registry entry {} is unavailable; delivery will retry", bookId);
+            return;
+        }
+        ItemTransfer.giveOrDrop(player, new ItemStack(book.get()));
+        if (SbbStateService.observe(player.server, player.getUUID(), QUEST_BOOK_OBSERVATION)) {
+            player.sendSystemMessage(Component.translatable("message.sbb_core.quest_book.delivered"));
+            SbbCore.LOGGER.info("Delivered first-join physical quest book player={} item={}",
+                    player.getGameProfile().getName(), bookId);
+        }
+    }
+
+    private static void recordFishTrapService(ServerPlayer player) {
+        PlayerProfile profile = SbbStateService.profile(player.server, player.getUUID());
+        FoodEvidencePolicy.CountPlan plan = FoodEvidencePolicy.nextObservation(
+                profile.observations(), FISH_TRAP_OBSERVATION_PREFIX, 3);
+        plan.nextObservation().ifPresent(key -> SbbStateService.observe(player.server, player.getUUID(), key));
+        if (plan.thresholdMet() && PlayerMilestoneGate.canComplete(player, Milestone.SUSTAINABLE_FOOD).allowed()) {
+            SbbMilestones.complete(player.server, Milestone.SUSTAINABLE_FOOD, player);
+        }
+    }
+
     private static void maybeDiscoverRuin(ServerPlayer player, ServerLevel level, BlockPos pos, BlockState state) {
         if (!state.is(Blocks.CHISELED_STONE_BRICKS) && !state.is(Blocks.DECORATED_POT)
                 && !state.is(Blocks.SUSPICIOUS_GRAVEL) && !state.is(Blocks.SUSPICIOUS_SAND)) return;
@@ -600,17 +646,169 @@ public final class SbbGameEvents {
         BlockPos origin = player.blockPosition();
         for (BlockPos candidate : BlockPos.betweenClosed(origin.offset(-4, -2, -4), origin.offset(4, 2, 4))) {
             BlockState state = level.getBlockState(candidate);
-            HearthLocation location = hearthLocation(level, candidate);
+            HearthLocation location = AuthoredHearthService.location(level, candidate);
             if (!SbbStateService.model(player.server).authoredHearths().contains(location)) continue;
             if (!(state.getBlock() instanceof CampfireBlock) || !(level.getBlockEntity(candidate) instanceof CampfireBlockEntity hearth)) {
                 SbbStateService.removeAuthoredHearth(player.server, location);
                 continue;
             }
-            if (state.getValue(CampfireBlock.LIT) && hearth.getPersistentData().getBoolean(AUTHORED_HEARTH_MARKER)) {
+            if (AuthoredHearthService.isFrictionLit(level, candidate)) {
                 player.addEffect(new MobEffectInstance(SbbEffects.HEARTH_WARMTH, 60, 0, true, false, true));
                 return;
             }
         }
+    }
+
+    private static void maybeCompleteShelter(ServerPlayer player, ServerLevel level) {
+        if (!PlayerMilestoneGate.canComplete(player, Milestone.HEARTH_UNDER_COVER).allowed()) return;
+        String dimension = level.dimension().location().toString();
+        BlockPos playerPos = player.blockPosition();
+        for (HearthLocation location : List.copyOf(SbbStateService.model(player.server).authoredHearths())) {
+            if (!dimension.equals(location.dimension())) continue;
+            BlockPos hearth = new BlockPos(location.x(), location.y(), location.z());
+            if (hearth.distSqr(playerPos) > 64.0D || !level.hasChunkAt(hearth)
+                    || !AuthoredHearthService.isFrictionLit(level, hearth)) continue;
+            boolean floor = level.getBlockState(hearth.below()).isFaceSturdy(level, hearth.below(), Direction.UP);
+            int bestRoof = 0;
+            for (int height = 2; height <= 4; height++) {
+                int coverage = 0;
+                for (int x = -1; x <= 1; x++) {
+                    for (int z = -1; z <= 1; z++) {
+                        BlockPos roof = hearth.offset(x, height, z);
+                        if (!level.getBlockState(roof).getCollisionShape(level, roof).isEmpty()) coverage++;
+                    }
+                }
+                bestRoof = Math.max(bestRoof, coverage);
+            }
+            int shelteredSides = 0;
+            for (Direction direction : Direction.Plane.HORIZONTAL) {
+                boolean sheltered = false;
+                for (int distance = 1; distance <= 2 && !sheltered; distance++) {
+                    BlockPos lower = hearth.relative(direction, distance);
+                    sheltered = !level.getBlockState(lower).getCollisionShape(level, lower).isEmpty()
+                            && !level.getBlockState(lower.above()).getCollisionShape(level, lower.above()).isEmpty();
+                }
+                if (sheltered) shelteredSides++;
+            }
+            if (ShelterPolicy.evaluate(true, floor, bestRoof, shelteredSides).allowed()) {
+                SbbMilestones.complete(player.server, Milestone.HEARTH_UNDER_COVER, player);
+                return;
+            }
+        }
+    }
+
+    private static void validateAuthoredHearths(MinecraftServer server) {
+        if (server.getTickCount() % 2 != 0) return;
+        for (HearthLocation location : List.copyOf(SbbStateService.model(server).authoredHearths())) {
+            for (ServerLevel level : server.getAllLevels()) {
+                if (!location.dimension().equals(level.dimension().location().toString())) continue;
+                BlockPos pos = new BlockPos(location.x(), location.y(), location.z());
+                if (level.hasChunkAt(pos) && AuthoredHearthService.validateIgnition(level, pos)) {
+                    SbbCore.LOGGER.warn("Extinguished alternate ignition at authored hearth dimension={} pos={}",
+                            location.dimension(), pos);
+                }
+                break;
+            }
+        }
+    }
+
+    private static void applyLivestockReaction(ServerLevel level, Animal reactor, ServerPlayer aggressor,
+                                                ReactiveLivestockPolicy.Species species,
+                                                ReactiveLivestockPolicy.Reaction reaction) {
+        switch (reaction) {
+            case TEMPORARY_DEFENSE -> {
+                long now = level.getGameTime();
+                HERD_DEFENSES.put(reactor.getUUID(), new HerdDefense(level.dimension(), aggressor.getUUID(),
+                        now + ReactiveLivestockPolicy.DEFENSE_TICKS, now));
+                reactor.setTarget(aggressor);
+                reactor.getNavigation().moveTo(aggressor, 1.15D);
+            }
+            case LIMITED_DEFENSE -> {
+                if (reactor.distanceToSqr(aggressor) <= 6.25D) {
+                    aggressor.hurt(level.damageSources().mobAttack(reactor), 0.5F);
+                }
+                fleeFrom(reactor, aggressor, 1.25D);
+            }
+            case WEAK_SCATTER -> {
+                if (reactor.distanceToSqr(aggressor) <= 4.0D) {
+                    aggressor.hurt(level.damageSources().mobAttack(reactor), 0.25F);
+                }
+                fleeFrom(reactor, aggressor, 1.35D);
+            }
+            case FLEE -> fleeFrom(reactor, aggressor, 1.35D);
+            case NONE -> { }
+        }
+    }
+
+    private static void tickHerdDefenses(MinecraftServer server) {
+        long serverTick = server.getTickCount();
+        if (serverTick % 5 != 0) return;
+        for (var entry : List.copyOf(HERD_DEFENSES.entrySet())) {
+            UUID defenderId = entry.getKey();
+            HerdDefense defense = entry.getValue();
+            ServerLevel level = server.getLevel(defense.dimension());
+            Entity defenderEntity = level == null ? null : level.getEntity(defenderId);
+            ServerPlayer aggressor = server.getPlayerList().getPlayer(defense.aggressor());
+            if (!(defenderEntity instanceof Animal defender) || aggressor == null || aggressor.level() != level
+                    || !defender.isAlive() || !aggressor.isAlive()
+                    || !ReactiveLivestockPolicy.active(level.getGameTime(), defense.expiresAt())
+                    || defender.distanceToSqr(aggressor) > 18.0D * 18.0D) {
+                clearHerdDefense(defenderEntity, aggressor);
+                HERD_DEFENSES.remove(defenderId, defense);
+                continue;
+            }
+            defender.setTarget(aggressor);
+            defender.getNavigation().moveTo(aggressor, 1.15D);
+            long now = level.getGameTime();
+            if (defender.distanceToSqr(aggressor) <= 5.29D && now >= defense.nextAttackAt()) {
+                ReactiveLivestockPolicy.Species species = livestockSpecies(defender);
+                float damage = species == ReactiveLivestockPolicy.Species.COW ? 2.0F : 1.0F;
+                aggressor.hurt(level.damageSources().mobAttack(defender), damage);
+                HERD_DEFENSES.replace(defenderId, defense,
+                        defense.withNextAttack(now + ReactiveLivestockPolicy.ATTACK_COOLDOWN_TICKS));
+            }
+        }
+    }
+
+    private static void clearHerdDefensesFor(MinecraftServer server, UUID aggressorId) {
+        for (var entry : List.copyOf(HERD_DEFENSES.entrySet())) {
+            HerdDefense defense = entry.getValue();
+            if (!defense.aggressor().equals(aggressorId)) continue;
+            ServerLevel level = server.getLevel(defense.dimension());
+            clearHerdDefense(level == null ? null : level.getEntity(entry.getKey()),
+                    server.getPlayerList().getPlayer(aggressorId));
+            HERD_DEFENSES.remove(entry.getKey(), defense);
+        }
+    }
+
+    private static void clearHerdDefense(Entity entity, ServerPlayer aggressor) {
+        if (!(entity instanceof Animal animal)) return;
+        if (aggressor == null || animal.getTarget() == aggressor) animal.setTarget(null);
+        animal.getNavigation().stop();
+    }
+
+    private static void fleeFrom(Animal animal, ServerPlayer aggressor, double speed) {
+        double dx = animal.getX() - aggressor.getX();
+        double dz = animal.getZ() - aggressor.getZ();
+        double length = Math.sqrt(dx * dx + dz * dz);
+        if (length < 0.01D) {
+            dx = (animal.getUUID().hashCode() & 1) == 0 ? 1.0D : -1.0D;
+            dz = 0.5D;
+            length = Math.sqrt(dx * dx + dz * dz);
+        }
+        dx /= length;
+        dz /= length;
+        animal.getNavigation().moveTo(animal.getX() + dx * 7.0D, animal.getY(), animal.getZ() + dz * 7.0D, speed);
+        animal.push(dx * 0.2D, 0.08D, dz * 0.2D);
+    }
+
+    private static ReactiveLivestockPolicy.Species livestockSpecies(Animal animal) {
+        if (animal instanceof Cow) return ReactiveLivestockPolicy.Species.COW;
+        if (animal instanceof Pig) return ReactiveLivestockPolicy.Species.PIG;
+        if (animal instanceof Sheep) return ReactiveLivestockPolicy.Species.SHEEP;
+        if (animal instanceof Chicken) return ReactiveLivestockPolicy.Species.CHICKEN;
+        if (animal instanceof Rabbit) return ReactiveLivestockPolicy.Species.RABBIT;
+        return ReactiveLivestockPolicy.Species.OTHER;
     }
 
     private static void recordVillageCrime(ServerPlayer player, BlockPos pos, CrimeType type) {
@@ -651,20 +849,16 @@ public final class SbbGameEvents {
             SbbCore.LOGGER.warn("Campfire placement lacks actor-scoped authored craft proof actor={} pos={}", actorName, pos);
             return;
         }
-        hearth.getPersistentData().putBoolean(AUTHORED_HEARTH_MARKER, true);
-        hearth.setChanged();
-        HearthLocation location = hearthLocation(level, pos);
-        SbbStateService.addAuthoredHearth(level.getServer(), location);
+        if (!AuthoredHearthService.markAuthored(level, pos)) {
+            SbbCore.LOGGER.error("Could not mark actor-authored protected hearth actor={} pos={}", actorName, pos);
+            return;
+        }
         SbbWorldData data = SbbStateService.data(level.getServer());
         if (data.model().publishArchiveEntry("protected_hearth_placed")) data.changed();
         ServerPlayer onlineActor = level.getServer().getPlayerList().getPlayer(actorId);
         if (onlineActor != null) onlineActor.sendSystemMessage(Component.translatable("message.sbb_core.hearth.protected"));
         SbbCore.LOGGER.info("Recorded actor-authored protected hearth actor={} dimension={} pos={}",
                 actorName, level.dimension().location(), pos);
-    }
-
-    private static HearthLocation hearthLocation(ServerLevel level, BlockPos pos) {
-        return new HearthLocation(level.dimension().location().toString(), pos.getX(), pos.getY(), pos.getZ());
     }
 
     private static List<String> craftingSlots(Container container) {
@@ -762,13 +956,6 @@ public final class SbbGameEvents {
                 || item == Items.RABBIT || item == Items.COOKED_RABBIT || item == Items.LEATHER || item == Items.RABBIT_HIDE;
     }
 
-    private static boolean hasAdjacentWater(ServerLevel level, BlockPos pos) {
-        for (Direction direction : Direction.Plane.HORIZONTAL) {
-            if (level.getFluidState(pos.relative(direction)).is(net.minecraft.tags.FluidTags.WATER)) return true;
-        }
-        return false;
-    }
-
     private static void quarantineDeniedInventory(ServerPlayer player) {
         for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {
             ItemStack stack = player.getInventory().getItem(slot);
@@ -818,5 +1005,11 @@ public final class SbbGameEvents {
     private static void consumeInteraction(PlayerInteractEvent.RightClickBlock event) {
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.SUCCESS);
+    }
+
+    private record HerdDefense(ResourceKey<Level> dimension, UUID aggressor, long expiresAt, long nextAttackAt) {
+        private HerdDefense withNextAttack(long tick) {
+            return new HerdDefense(dimension, aggressor, expiresAt, tick);
+        }
     }
 }

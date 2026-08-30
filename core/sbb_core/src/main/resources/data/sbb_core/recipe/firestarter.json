@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "tools",
+  "ingredients": [
+    {"item": "minecraft:stick"},
+    {"item": "sbb_core:cordage"},
+    {"item": "sbb_core:firewood"}
+  ],
+  "result": {"id": "sbb_core:firestarter", "count": 1}
+}
