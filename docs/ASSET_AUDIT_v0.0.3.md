@@ -2,7 +2,7 @@
 
 Status: static current-tree inventory; live visual acceptance is open
 
-Snapshot: commit `949411e2a9f6657895cadf2fb34e328b3ac0d5c8` plus the intended current-milestone plant-fiber candidate files
+Snapshot: commit `c196212` plus the intended current-milestone six-item original texture set
 
 Inspected: 2026-08-29
 
@@ -17,7 +17,7 @@ Inspected: 2026-08-29
 
 Static JSON validity, compilation, or a registered GameTest does not prove what a player sees. The 0.0.3 visual gate requires an owner-run client/world pass at representative camera angles, lighting, biomes, GUI scales, and multiplayer state.
 
-At snapshot HEAD, `assets/sbb_core` contains 72 tracked files, all JSON: 58 models (20 block and 38 item), no committed PNG/OGG/MCMETA file, and no non-Minecraft texture reference. Thirteen block models contain SBB-authored element geometry; seven block models are vanilla-parent proxies. The item set comprises 32 vanilla-texture proxies, five models inheriting SBB block models, and the authored bedroll geometry. The current milestone candidate adds the first SBB PNG for plant fiber. `LICENSE-NOTICE.md` grants no repository-wide reuse license, so “tracked SBB-authored JSON geometry,” “current SBB asset candidate,” and “Minecraft texture proxy” are the accurate ownership labels; this audit does not grant reuse rights.
+The current milestone tree contains 72 JSON resources plus six bundled PNGs: 58 models (20 block and 38 item), six original 16×16 RGBA item textures, no OGG/MCMETA file, and six non-Minecraft item-texture references. Thirteen block models contain SBB-authored element geometry; seven block models are vanilla-parent proxies. The item set comprises 26 vanilla-texture proxies, six original-texture models, five models inheriting SBB block models, and the authored bedroll geometry. `LICENSE-NOTICE.md` grants no repository-wide reuse license, so “tracked SBB-authored JSON geometry,” “current SBB asset candidate,” and “Minecraft texture proxy” are the accurate ownership labels; this audit does not grant reuse rights.
 
 ## Ownership summary
 
@@ -25,8 +25,8 @@ At snapshot HEAD, `assets/sbb_core` contains 72 tracked files, all JSON: 58 mode
 |---|---|---|---|---|
 | Ground resource geometry and interaction | `sbb_core` | **Original needs revision** | `GroundResourceBlock` defines non-colliding, facing-aware profiles; committed blockstates rotate models north/east/south/west. | Confirm outline matches visible geometry, pickup target is forgiving without a full-block footprint, random facing is visible after save/reload, no z-fighting, and each object reads at ordinary FOV. |
 | Ground resource textures | Minecraft resource references | **Accepted external asset / placeholder presentation** | Loose stone uses cobblestone, flint uses deepslate, clay uses clay, branch uses stripped oak, and tuft uses short grass. No copied Minecraft PNGs exist. | Decide which proxies are visually coherent enough to retain; replace only where object identity is ambiguous. |
-| Opening item icons | Mostly Minecraft resource references | **Placeholder** | 32 item models point to vanilla item textures; five inherit SBB block models. | Check inventory identity at small GUI scale, EMI, held views, drops, and color-blind/low-contrast cases. |
-| Plant-fiber icon | `sbb_core`, intended current-milestone candidate | **Original needs revision** | The candidate model points at `sbb_core:item/plant_fiber`; the PNG is 16×16 RGBA, 487 bytes, SHA-256 `9a6d47107bd5a790a10af0b1720f38a85ac678ea3301229a2a294ba90ff9286c`. Its targeted namespace/signature/dimension/RGBA test passed in the owner run. | Static presence and the targeted format test do not prove provenance or rendering. Retain as original pending owner inventory/hand/drop/EMI/quest-icon visual acceptance. |
+| Opening item icons | Mostly Minecraft resource references | **Placeholder** | 26 item models still point to vanilla item textures; five inherit SBB block models. | Check inventory identity at small GUI scale, EMI, held views, drops, and color-blind/low-contrast cases. |
+| Fiber, edge, knife, cordage, and vessel icons | `sbb_core`, intended current-milestone candidates | **Original needs revision** | Six models point at bundled 16×16 RGBA textures: plant fiber `9a6d4710…9286c`, sharp flake `55c9eb9d…35f32`, hafted knife `1c03c31a…40e3ee`, cordage `32a7a6f6…bdee5e`, unfired vessel `f0586ea4…7dd9`, and fired vessel `ff8c6e79…df7d2b` (SHA-256). The targeted namespace/signature/dimension/RGBA regression test passes for all six. | Static presence and format tests do not prove in-client rendering. Retain as original candidates pending owner inventory/hand/drop/EMI/quest-icon visual acceptance. |
 | Bedroll | `sbb_core` | **Original needs revision** | The committed item model is a three-element rolled white-wool form with two brown-wool straps; it references Minecraft textures. It has no placed block/entity model. | Confirm first-person/third-person/item-frame/drop transforms and that players understand it sets spawn but cannot skip night. |
 | Carcass and hook presentation | `sbb_core` item plus admitted Butchercraft/Tannery dependency | **Missing SBB carcass presentation / accepted external native assets, runtime-unverified** | SBB carcass is a flat `rabbit_hide` proxy and has no entity renderer. Butchercraft supplies native meat-hook/carcass renderers and species assets through its JAR, while the pack also defines a generic SBB hook recipe/loot route. No third-party art is copied here. | Establish one owner in live play. Verify native species rendering, hanging orientation, processing animation/state, duplicate drops, Tannery hide replacement, multiplayer sync, and resource reload; remove the generic proxy route if the native path wins. |
 | Sounds | Minecraft sound events | **Accepted external asset / placeholder sound design** | No `sounds.json` or custom audio files exist. Ground pickup, knapping, felling, stump work, ignition, grinding, kiln/vessel, and hearth feedback call vanilla sound events. | Check audibility, repetition, attenuation, multiplayer duplication, semantic match, and whether any signature action needs original sound. |
@@ -73,9 +73,9 @@ These are deliberate current placeholders, not final original art:
 
 | Vanilla visual proxy | SBB items using it |
 |---|---|
-| Paper/book/lead/stick | bark; field journal; cordage; firestarter, firewood, wood billet |
-| Flint/stone tools | handstone, loose flint, sharp flake; primitive axe, stone adze, stone hammer; hafted knife uses wooden sword |
-| Clay/brick/flower pot | unfired vessel, unfired crucible, unfired mold; fired vessel, casting mold; fired crucible |
+| Paper/book/stick | bark; field journal; firestarter, firewood, wood billet |
+| Flint/stone tools | handstone, loose flint; primitive axe, stone adze, stone hammer |
+| Clay/brick/flower pot | unfired crucible, unfired mold; casting mold; fired crucible |
 | Copper | copper sample; copper bead and prepared copper |
 | Food | prepared/roasted roots; prepared fish; raw cut meat; cooked meat and dried meat |
 | Hide | carcass and treated hide |
@@ -88,7 +88,7 @@ The block-item models for loose stone, fish trap, pit kiln, high-heat kiln, and 
 2. Inspect loose stone, flint, branch, tuft, and clay at dawn/noon/night, rain/snow, four rotations, FOV extremes, and common shader-free graphics settings; compare selection outline to visible geometry.
 3. Save, quit, reload, and revisit generated and player-placed ground resources. Verify facing and model state; then repeat with two players observing the same pickup.
 4. Run representative biome and 50-seed spawn matrices. The compiled `/sbb audit spawn` contract is useful static instrumentation, not evidence that the worlds were run.
-5. Verify every item in inventory, hotbar, ground drop, hand, item frame, EMI, FTB Quests, and Patchouli. Pay special attention to the many vanilla proxies and the new plant-fiber candidate icon.
+5. Verify every item in inventory, hotbar, ground drop, hand, item frame, EMI, FTB Quests, and Patchouli. Pay special attention to the remaining vanilla proxies and the six original-texture candidate icons.
 6. Choose one carcass presentation. Exercise cow/pig/sheep/chicken/rabbit death, species hook, knife processing, Tannery scraping/tanning, duplicate-drop detection, reload, and multiplayer.
 7. Review sound spam, distance, and duplicate playback; decide whether restrained custom particles or sounds materially improve feedback without leaking knowledge.
 8. Capture screenshots for all accepted states before changing any status to **Original final**.
@@ -97,5 +97,5 @@ The block-item models for loose stone, fish trap, pit kiln, high-heat kiln, and 
 
 - This audit is a read-only static inventory. It does not accept rendering, animation, sound, collision feel, spawn density, biome fit, or multiplayer synchronization.
 - Snapshot HEAD includes facing-aware ground models and a newly registered GameTest. The latest 15/15 headless run passed, but no client visual result exists.
-- The intended plant-fiber PNG/model candidate was inspected but not edited or staged by this audit. Its exact-hash/static test passed; live visual acceptance remains open.
+- The six bundled PNG/model candidates have exact hashes and pass their targeted static regression test; live visual acceptance remains open.
 - Third-party visual assets remain inside their provider JARs under their own licenses. This repository should reference those dependencies rather than copy their art.
