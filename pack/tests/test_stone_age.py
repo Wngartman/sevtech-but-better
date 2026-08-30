@@ -170,7 +170,7 @@ class StoneAgeGeneratedContentTests(unittest.TestCase):
             any(b"sbb_core:protected_hearth" in content for content in outputs.values())
         )
 
-    def test_release_pipeline_runs_all_static_content_gates_at_0_0_2(self) -> None:
+    def test_release_pipeline_runs_all_static_content_gates_at_0_0_3(self) -> None:
         automated = (REPO / "tools/RUN_AUTOMATED_TESTS.ps1").read_text(encoding="utf-8")
         export = (REPO / "tools/BUILD_AND_EXPORT.ps1").read_text(encoding="utf-8")
         ci = (REPO / ".github/workflows/ci.yml").read_text(encoding="utf-8")

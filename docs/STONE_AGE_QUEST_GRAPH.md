@@ -2,7 +2,7 @@
 
 **Canonical manifest:** [`progression-spec/stone-age-v0.0.2.json`](../progression-spec/stone-age-v0.0.2.json)
 
-**Generated UI:** [`pack/config/ftbquests/quests/chapters/age_0_stone_and_flame.snbt`](../pack/config/ftbquests/quests/chapters/age_0_stone_and_flame.snbt)
+**Generated UI entry:** [`pack/config/ftbquests/quests/chapters/before_the_first_fire.snbt`](../pack/config/ftbquests/quests/chapters/before_the_first_fire.snbt), followed by seven concept-sized chapters
 **Static counts:** 61 total — 36 required, 14 optional, 6 mastery, 5 story
 
 The graph is a generated presentation candidate. Each quest observes a hidden `sbb_core:stone_age/*` advancement criterion. The presence of a quest or advancement JSON file does not prove its live trigger is wired.

@@ -5,16 +5,48 @@ file = "config/butchercraft-common.toml"
 hash = "e0a7462a33b33b07e222bebe2be17732435dd99085b34eb67ab81ab1b55424cd"
 
 [[files]]
-file = "config/ftbquests/quests/chapters/age_0_stone_and_flame.snbt"
-hash = "d847246c5d523eda7d3e8291f0c5bad89bf2266f748b9912e52592d65beed1e9"
+file = "config/defaultoptions/keybindings.txt"
+hash = "575870138d7ca4dde0f1ab2cfaccb2510873e25051cc8a1e93b16812ce953418"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/a_place_to_live.snbt"
+hash = "5f5cd6b743a0a8d5188ff793ef0c7315bd0cd99aea5aa3b2f9d7cff2f470249f"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/before_the_first_fire.snbt"
+hash = "fbb023f5549bbb69e2000fb664ca18d42975ec78bf372f8421df64458c2c697a"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/charcoal_and_copper.snbt"
+hash = "e430ab0386c17e25fb3e8b357a60e479f936f877fb1a6d32d69e8bcf1a24c800"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/clay_and_hearthcraft.snbt"
+hash = "24c8d50c658d6fe9719296043c60b75088fd111889fef4e9760144dc4831c5f1"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/echoes.snbt"
+hash = "8e3aa9e238cc4718417feb441ce7a66cdd49cbffc70c980da86673e094d6fdfd"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/the_first_night.snbt"
+hash = "541cba79faf15320b5b7abd8b20b22f14f40cd6e6546b1f8021027cf0e2a052a"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/ways_of_knowing.snbt"
+hash = "f22d0685678c38c5ae90f7115b50f13fa48f697aed6151fc1292107ab5a8c097"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/wood_and_shelter.snbt"
+hash = "361b198c211f8ca0746763ca9def0ff0f6d695236c25d3bd4695d4c33655c0eb"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
-hash = "9e6c2e839354197fb59e099981bff62f28494bd30d9df680a9cc2544038acb62"
+hash = "5efa40a73d44c8289af6fa846b82e951ca7360f9aaccb503e77fd0756e9cf959"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "91d3417b88b819ddfa116c28519baa346f35470e7c13bc8b7614b270a572ecfb"
+hash = "6444dd4f1c6c15333c5c5514db589225b59214523a6a1423b74677c3dbedbe60"
 
 [[files]]
 file = "config/patchouli-client.toml"
@@ -22,7 +54,7 @@ hash = "9ab7128046f371b0bee4f33a07a4261ea97a64678264a3b7395647429ba18770"
 
 [[files]]
 file = "config/progressivestages/progressivestages.toml"
-hash = "4ee18a7c7aae2845c54329a57c3b67d49c1e4a848c96d05f8512ce3325121255"
+hash = "e98bf8a3daaadecbfd6742e73e550fb4c15a79aacb09df3b75473570242e6c74"
 
 [[files]]
 file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/categories/opening.json"
@@ -30,47 +62,47 @@ hash = "c9a32d36399c09520717b0ebabb510f2546100786aee79c8bcfea750941856ff"
 
 [[files]]
 file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/charcoal.json"
-hash = "7e7fa88f996312e573420713baaf635d61d3b7850bfb038bf432b0090c5b0f79"
+hash = "0e67fb4e05de65c9afb8afe71d53943d88b4301c4413d91b40f63741337231ca"
 
 [[files]]
 file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/cutting_edge.json"
-hash = "b941f3f64531ca54a2713c2d27d150ca9758187d5381fadbad187128acfdfbb4"
+hash = "b2d6cada2435ad2badac6923d2f6ca2c26a8916b6efaee163a2b2a569ec0bb1f"
 
 [[files]]
 file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/echoes_beneath.json"
-hash = "aa8ea5a747e8af7a0f6e7be843f993a1430586f5323cd5a898b528f854b8141c"
+hash = "ef4e4377b430b1a81fcd2276c786a5c14d7212d4117419bf47d309bf109f86ed"
 
 [[files]]
 file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/fire_in_earth.json"
-hash = "4d92e9551f2cfb713891c0f378962672359447f9e32eb0420f41a3301f3a65ab"
+hash = "c8414025ad4094fcd9eb982f933425185e1a9381f890a0fbbec436e06b476b56"
 
 [[files]]
 file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/first_meal.json"
-hash = "2a1fff5b409fd8ddf65c921521e2d60b351c1ada6173a2be500ecae8979f8c48"
+hash = "137f6d6cb26ab336e08792d53cbcae64d24364eb03e69a287d5e10002037dd90"
 
 [[files]]
 file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/food_from_water.json"
-hash = "4939d632cbdf611b7eefaaa957641aad51fc17449f11cf603ae734db57c84240"
+hash = "368ed6a2ef070dc024228c36c612c5d83a4f77a521c70acfd1b0be67e792489f"
 
 [[files]]
 file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/home_not_hole.json"
-hash = "59def43a7183c4ab8ef80f7aa4bbf2ee8a9f0520bb07f35329f92da646abd4dc"
+hash = "9e6a931a50bbc34cf7aaeaf57dbdbf7512b4dea0d4257ad52119bef0bcb8efa0"
 
 [[files]]
 file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/hungry_night.json"
-hash = "1ec9d12fe59f4ce19d23985166f0b5ae274ac4c674461105ad6e11574a5875a6"
+hash = "860738f1e40f09739ee894ae7a8d9936f73a6a6b0a7cd53a53ff10e9c20a95c5"
 
 [[files]]
 file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/place_to_return.json"
-hash = "28a0d91b259c2790e46005c8f32ff3f4e56dc49951a7f4daa1731b944ddb29d7"
+hash = "952f832cf88bc7f46c4d1fd16cb482baf8658fa68db1dfa96f061b3e046c8785"
 
 [[files]]
 file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/read_the_land.json"
-hash = "84a0792b2ac3aab9f29dc938b4645aae44774a8e882c41dcae1b39af8a8aba8c"
+hash = "631bc465e1739dc51b33f257be012e9c655fe98c94100e6fe208f2ae9a40d9f4"
 
 [[files]]
 file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/stranger_at_gate.json"
-hash = "7a3f08671811792d70d9363c7523a4c5771fb18d4241d8a02a76707fc2b9938d"
+hash = "90d4c1950c441751d8dc945825df01635775d6f6e7f84de29b1cc55886af64cc"
 
 [[files]]
 file = "kubejs/data/butchercrafttannery/tags/item/scraping_tools.json"
@@ -86,75 +118,75 @@ hash = "9b89a89edcfdeaa4f1cf599034e56e14d048af65e772f725acc3cb1493bc4082"
 
 [[files]]
 file = "kubejs/data/sbb/patchouli_books/field_journal/book.json"
-hash = "1b8a970c106f5bca8be755e9f2f74c527d9a1ecf12035015aef57c855d89b43d"
+hash = "41d7b36821b677400511db7a79358dcbce13d94a9c9c2d26170ad2a0e7775949"
 
 [[files]]
 file = "kubejs/data/sbb/progressivestages/stages/age_1_dawn.toml"
-hash = "4831f9f57d75728c6158d0975d8319ac7509f367ccae60255ecc806ac0820605"
+hash = "439743ae7d9fb3dfc5f32b42806f80c22ebe1ac47a6da61c208167dcab10dda2"
 
 [[files]]
 file = "kubejs/data/sbb/progressivestages/stages/awakened.toml"
-hash = "fa2f1d7c61a39042828c78245949a48f9fd789af37635eb1eb270a1feadf2530"
+hash = "8cd94883e2560473edc5d6fc7d171c8156e593f3aee3fd1b93e201b22c25258b"
 
 [[files]]
 file = "kubejs/data/sbb/progressivestages/stages/charcoal_knowledge.toml"
-hash = "8767a4712b6b75d867ac69234ede18d44bcb889a9920d714f0b0ae2f1ba71b4c"
+hash = "54daf2dbcd4d481b8c49b8d4e66739518251836c932c592fc2d2d83514f296a7"
 
 [[files]]
 file = "kubejs/data/sbb/progressivestages/stages/clay_knowledge.toml"
-hash = "ceb50c7a669a5c2dc54d8a2c041811d88dccda3c6a391191f53226fb418ba495"
+hash = "ca5e9729beb8bea207856562021cbdee444d580c084f39662de7bfab67f1d155"
 
 [[files]]
 file = "kubejs/data/sbb/progressivestages/stages/controlled_heat_future.toml"
-hash = "691301c6ddb356cbd5e3fd66eb363ef94735fe15ccb3c8ff440fec912643deca"
+hash = "46b078272ca669bfbb2807bb5d4a1cacd3d872e813ac40bcde0a55a16e057f09"
 
 [[files]]
 file = "kubejs/data/sbb/progressivestages/stages/copperwork_knowledge.toml"
-hash = "da19f7cfa743b98988a970ea93b7df6e79862b02b5c2933a3314df97a763a1fc"
+hash = "5a9ec8c9d05362b028c86f91b3dc47b66e2f6e91ae3a2ee6406d268ac6a66072"
 
 [[files]]
 file = "kubejs/data/sbb/progressivestages/stages/edge_knowledge.toml"
-hash = "daf7373f96129445450a317d1be2ac0b53d90b43429339876af43a56a100c51f"
+hash = "4aaf95006609eebfd010233813f6865a7ec5c54402460f7b6ede59da6418da68"
 
 [[files]]
 file = "kubejs/data/sbb/progressivestages/stages/fiber_knowledge.toml"
-hash = "cf2a49d6fb9950ed0f238270d7e2003224fb721d23a80ce3473a2e5b934e96f8"
+hash = "53dc08c2cd8d6ee4bdaf36bf914cd5bc55a9f593d5f204e4378e0c307eb1718c"
 
 [[files]]
 file = "kubejs/data/sbb/progressivestages/stages/food_knowledge.toml"
-hash = "b0640657bdcbb3b6186b4b724e1567ffe4403f87b0a4d3cbd176665571e2d67c"
+hash = "c1f3514b0849002da49f5791a16cbf5fbb5bb096cdb6c4ab3536fcb6ea7b1440"
 
 [[files]]
 file = "kubejs/data/sbb/progressivestages/stages/hearth_knowledge.toml"
-hash = "bef5979399b5654599385e90490d8dba67033185ab247eda7c6c23a0d4c7fb8f"
+hash = "60ecbeddea672523ef6383014935525ffb402795df493cdb4dd97b6abf87b882"
 
 [[files]]
 file = "kubejs/data/sbb/progressivestages/stages/knife_knowledge.toml"
-hash = "e36aad1a89a9dcaabe23e427be91ebc236d62be8f8f86c7266621dcef856529b"
+hash = "5476fe41c62c82b86b7c54081a8bca3a9ed444dc335f7bfba61054636544868d"
 
 [[files]]
 file = "kubejs/data/sbb/progressivestages/stages/pottery_knowledge.toml"
-hash = "8fdc18c8a3d16aedb0b73520e64c7db2e3d978588b6df2ea40ea57f74ed6b091"
+hash = "9df9b5d0d9bcf4ff6d108a5f0ad112f5d37c079641719707bd5a7c7d1130a12d"
 
 [[files]]
 file = "kubejs/data/sbb/progressivestages/stages/prospecting_knowledge.toml"
-hash = "b4aa275c4ffeb44a0b572e471b25556804f0b7419c4180f2a589a67929e7b9f6"
+hash = "0d1fcf5614e269be76b4bdd55896fd7eb1b3356fe3e031a5b0836f727dbb6c8e"
 
 [[files]]
 file = "kubejs/data/sbb/progressivestages/stages/settlement_knowledge.toml"
-hash = "e7e4812415ecd79df2d55b639c2b87b24910aa58b10df9e22bc35b0a33b02020"
+hash = "633a30d208081c742a9f934cbc8949df1ae73bd0be823ebbfdbddb2f638442dc"
 
 [[files]]
 file = "kubejs/data/sbb/progressivestages/stages/stone_knowledge.toml"
-hash = "4646ed208de27177cf1977572a233e564edee30834d89f3f2b76fedc2d5ccb8f"
+hash = "3bb285d9025ff0e6fb59239fd293d016d21d545eaa17f5bf86700fe25ccb54b0"
 
 [[files]]
 file = "kubejs/data/sbb/progressivestages/stages/stone_tool_knowledge.toml"
-hash = "2dbcb6e48ee019a861de4f1379b0dd9a4ad98a0263bf76c619090e77b0fcd171"
+hash = "ee431bd3afdbdd83e7a94c828cb1ee846a1264ce3f5194b15c7afad824cd7437"
 
 [[files]]
 file = "kubejs/data/sbb/progressivestages/stages/woodcraft_knowledge.toml"
-hash = "df204451792c8983e4c7809e52a5db5cbd7855ac09e9da7fabe6a0ce07f3d245"
+hash = "8d18b0e22ae32afa96fd4d03cd466d77c2a55d01007736ce3fb2fec3d30c0967"
 
 [[files]]
 file = "kubejs/data/sbb/recipe/finish_treated_hide.json"
@@ -194,7 +226,7 @@ hash = "b37cabd9bf9a8b8608b5c497ad4f65c9d6fc4e3c174f2a245af1fa8608e352e7"
 
 [[files]]
 file = "kubejs/server_scripts/sbb_recipe_viewer_gates.js"
-hash = "0b9ff1e32f6493e65e29508d9aefbbbdccec8249d35e6a17c9e85b34dab63b63"
+hash = "8393efab5f4e26f0d11ab51a9fece5653bcdc32aae896a6d520eb510db4d57dc"
 
 [[files]]
 file = "kubejs/server_scripts/sbb_structure_loot_gates.js"
@@ -206,6 +238,11 @@ hash = "187eafde5974beee1263538b462b7b8fe2fc8948c5d413980d9796d55928580b"
 metafile = true
 
 [[files]]
+file = "mods/balm.pw.toml"
+hash = "2aa745e51506af80a6a2bb7dcfc4e27fc2c2323b35dbfa9e52eb290acd1ff7b4"
+metafile = true
+
+[[files]]
 file = "mods/butchercraft-tannery.pw.toml"
 hash = "c84c052b558acd0eb1fa9e0bfd0e0054785a4a18ca06ca7fcc51d74a904631e8"
 metafile = true
@@ -213,6 +250,11 @@ metafile = true
 [[files]]
 file = "mods/butchercraft.pw.toml"
 hash = "949dec8eacc2ee6bcd9f00cc2cfbfe79c2042168a4f6f94aa657b06f247b2dc8"
+metafile = true
+
+[[files]]
+file = "mods/default-options.pw.toml"
+hash = "a6967d761dde867ccc1af53dc9f4e530eb9917a9cb21d0fc15708e8cd2c0f2ba"
 metafile = true
 
 [[files]]
