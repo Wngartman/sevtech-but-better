@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 import tomllib
@@ -55,10 +56,24 @@ def validate(repo: Path, staging_pack: Path, export: Path) -> tuple[list[str], d
             if index.get("dependencies") != {"minecraft": "1.21.1", "neoforge": "21.1.249"}:
                 errors.append("Packwiz export dependency pins mismatch")
 
+            # Packwiz cannot encode these CurseForge-identified FTB Maven downloads as native
+            # Modrinth-provider entries and falls back to embedding the exact files in its temporary
+            # diagnostic export. The
+            # canonical SBB artifact builder is separately required to keep all 15 third-party
+            # files as provider references; here we verify Packwiz's three unavoidable FTB fallback
+            # bytes exactly instead of mistaking the tool limitation for an unbounded bundle.
+            packwiz_fallbacks = {
+                filename: mod for filename, mod in expected_mods.items() if mod.get("provider") == "curseforge"
+            }
+            expected_provider_mods = {
+                filename: mod for filename, mod in expected_mods.items() if filename not in packwiz_fallbacks
+            }
             actual_mods = {Path(entry.get("path", "")).name: entry for entry in index.get("files", [])}
-            if set(actual_mods) != set(expected_mods):
-                errors.append(f"Packwiz export provider set mismatch: {sorted(set(actual_mods) ^ set(expected_mods))}")
-            for filename, mod in expected_mods.items():
+            if set(actual_mods) != set(expected_provider_mods):
+                errors.append(
+                    f"Packwiz export provider set mismatch: {sorted(set(actual_mods) ^ set(expected_provider_mods))}"
+                )
+            for filename, mod in expected_provider_mods.items():
                 entry = actual_mods.get(filename)
                 if not entry:
                     continue
@@ -82,19 +97,36 @@ def validate(repo: Path, staging_pack: Path, export: Path) -> tuple[list[str], d
                 if archive.read(name) != expected_owned[name]:
                     errors.append(f"Packwiz export pack-owned bytes mismatch: {name}")
 
-            bundled_jars = [name for name in names if name.lower().endswith(".jar")]
-            if bundled_jars:
-                errors.append(f"Packwiz validation export unexpectedly bundles JARs: {bundled_jars}")
+            bundled_jars = sorted(name for name in names if name.lower().endswith(".jar"))
+            expected_fallback_paths = sorted(f"overrides/mods/{filename}" for filename in packwiz_fallbacks)
+            if bundled_jars != expected_fallback_paths:
+                errors.append(
+                    "Packwiz validation export fallback JAR set mismatch: "
+                    f"missing={sorted(set(expected_fallback_paths)-set(bundled_jars))}, "
+                    f"extra={sorted(set(bundled_jars)-set(expected_fallback_paths))}"
+                )
+            for filename, mod in packwiz_fallbacks.items():
+                path = f"overrides/mods/{filename}"
+                if path not in names:
+                    continue
+                data = archive.read(path)
+                if len(data) != mod["size"]:
+                    errors.append(f"Packwiz fallback size mismatch: {filename}")
+                if hashlib.sha1(data).hexdigest() != mod["sha1"] or hashlib.sha512(data).hexdigest() != mod["sha512"]:
+                    errors.append(f"Packwiz fallback hash mismatch: {filename}")
     except (OSError, zipfile.BadZipFile, json.JSONDecodeError) as exc:
         errors.append(f"Packwiz validation export could not be inspected: {type(exc).__name__}")
 
     report = {
         "status": "PASS" if not errors else "FAIL",
         "errors": errors,
-        "provider_references": len(expected_mods),
+        "provider_references": len(expected_mods) - len([mod for mod in expected_mods.values() if mod.get("provider") == "curseforge"]),
+        "verified_ftb_packwiz_fallbacks": len([mod for mod in expected_mods.values() if mod.get("provider") == "curseforge"]),
         "pack_owned_files": len(expected_owned),
         "isolated_refresh_matches_source_index": not any("index.toml" in error for error in errors),
-        "third_party_jars_bundled": 0 if not any("bundles JARs" in error for error in errors) else None,
+        "diagnostic_export_third_party_jars_bundled": len(
+            [mod for mod in expected_mods.values() if mod.get("provider") == "curseforge"]
+        ),
     }
     return errors, report
 
@@ -118,8 +150,9 @@ def main() -> int:
             print(f"ERROR: {error}", file=sys.stderr)
         return 1
     print(
-        f"Isolated Packwiz refresh/export PASS: {report['provider_references']} provider refs, "
-        f"{report['pack_owned_files']} pack-owned files, third-party JARs bundled=0"
+        f"Isolated Packwiz refresh/export PASS: {report['provider_references']} native provider refs, "
+        f"{report['verified_ftb_packwiz_fallbacks']} exact-hash FTB tool fallbacks, "
+        f"{report['pack_owned_files']} pack-owned files; canonical candidate bundling is validated separately"
     )
     return 0
 

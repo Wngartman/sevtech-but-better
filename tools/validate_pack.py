@@ -357,7 +357,8 @@ def validate_pack(repo: Path, *, online: bool = False) -> tuple[list[str], dict[
                     errors.append(f"{mod['slug']}: provider hash/size drift")
             elif provider == "curseforge":
                 provider_file = version.get("data", version)
-                if str(provider_file.get("id")) != mod["version_id"] or str(provider_file.get("modId")) != mod["project_id"]:
+                provider_project_id = provider_file.get("projectId", provider_file.get("modId"))
+                if str(provider_file.get("id")) != mod["version_id"] or str(provider_project_id) != mod["project_id"]:
                     errors.append(f"{mod['slug']}: CurseForge project/file identity drift")
                 if provider_file.get("fileName") != mod["filename"] or provider_file.get("fileLength") != mod["size"]:
                     errors.append(f"{mod['slug']}: CurseForge filename/size drift")
