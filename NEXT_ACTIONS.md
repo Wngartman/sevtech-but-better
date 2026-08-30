@@ -1,71 +1,58 @@
-# Next Actions
+# Next Actions — Primitive Foundation v0.0.4
 
-The `0.0.3-prealpha` Stone Age source candidate has passed the bounded automated/build suite, exact-source 15/15 GameTests at `84b5b81`, and a limited r5 developer client smoke. It has not passed a pristine command-free route, the 50-seed matrix, exported dedicated-server/two-player testing, or owner gameplay acceptance. Do not begin Age 1 or describe the candidate as playable or milestone-complete before those gates close.
+The working tree contains the mod-first candidate with automated evidence and one bounded exact-final MRPACK forest startup/UI/save-reload smoke—not an accepted full gameplay build. Exact-current automation passes 122/122; the retired 22-test v0.0.1 later-age progression-spec suite is excluded. The latest repairs include Jade ownership, hand-craft fishing, kelp/wild-root food convergence, a non-overlapping oak-stick deadfall fallback whose exact blacklist excludes every provider-owned stick biome plus oceans, and native-cell thin-snow generation across 11 configured/11 placed Overworld overrides while retaining Nether predicates. Final inspected outputs are core `FB145F…`, MRPACK `47F598…`, server ZIP `2E49A4…`, and checksum manifest `26D3F1…`; the exact MRPACK imports and starts cleanly, while the server ZIP remains unexecuted. The route is 0/12 quests and the start matrix is 1/20 forest startup/basic-UI only. Remaining starts/biomes, provider gameplay, multiplayer, progression persistence, visuals, migration, and owner acceptance remain unverified.
 
-## 1. Reproduce the candidate
+## 1. Freeze and review the source boundary
 
-From the repository root, the owner's first command is:
+- Preserve baseline `acf4c2746549dcb8a40bb59bbb9dc4570ebec45a` and rollback ref `backup/primitive-foundation-v0.0.4-acf4c27`.
+- Keep draft PR #1 open and unmerged.
+- Preserve the owner-authored untracked `START_HERE.md` and Codex prompt.
+- Review [`docs/MOD_FIRST_AUDIT_v0.0.4.md`](docs/MOD_FIRST_AUDIT_v0.0.4.md) and [`docs/PRIMITIVE_DELETION_REPORT_v0.0.4.md`](docs/PRIMITIVE_DELETION_REPORT_v0.0.4.md) against the final diff. A selected provider must have one role and no live SBB duplicate.
+
+## 2. Close the automated and packaging prerequisites
+
+The online automated and GameTest gates now pass. Preserve their exact reports and do not promote their evidence class:
 
 ```powershell
-pwsh -NoProfile -ExecutionPolicy Bypass -File .\tools\BUILD_AND_EXPORT.ps1 -Online
-Get-Content .\dist\SHA256SUMS.txt
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\tools\RUN_AUTOMATED_TESTS.ps1 -Online
 ```
 
-The deterministic export must produce exactly the MRPACK, server ZIP, first-party `sbb_core` JAR, and sums file named in [`docs/MANUAL_TEST_HANDOFF_v0.0.3.md`](docs/MANUAL_TEST_HANDOFF_v0.0.3.md). The current candidate hashes are:
+Preserve the 179-line zero-finding menu report, the four reviewed pre-fix/failure images in `docs/live-feedback/v0.0.4/`, the documented pre-refresh runtime/build identities, the pre-cleanup dedicated-cycle logs, the pre-cleanup untouched fresh-client result, and `05-exact-current-jungle-start-commands-off.png` (SHA-256 `82EB5961C17134573BFAF0D4C36433000F5078966850415B6886564AF9773C32`). Also preserve the exact-final `SBB v0.0.4 Exact Smoke` world/log evidence: exact-four EMI, Read the Ground prose, clean save/reload, and zero error lines. No new screenshot was added. The next gate is command-free collection and gameplay proof for Jade, fishing, food, deadfall, and snow seams from an exact-final instance. Do not reuse v0.0.3 reports as v0.0.4 evidence.
 
-- MRPACK: `b289b0353d5793b82c0f2757523058f61e9f074ea637afd0f77cde0cfb645dac`
-- server ZIP: `48ecc88df310f270ac9b8d63cd3e666e42722b49b9e1327b3e38c3d2f98c73b4`
-- `sbb_core` JAR: `ca18ea599f97611bff3a9b45553e2db4ac26d0d7e5d5d43329ddc0ab088aa50b`
-- sums file: `8860669b97da3c275abb0cfab7f04c36de857067f6323f972e46bc9315555689`
+## 3. Run one command-free survival route
 
-The exact clean source snapshot validated 574 tracked source files, 89 deterministic generated quest files, 72 bypass assertions, 80 indexed pack files, 17 provider pins, and zero bundled third-party JARs.
+Use a completely fresh isolated v0.0.4 instance and world. Follow [`docs/MANUAL_TEST_HANDOFF_v0.0.4.md`](docs/MANUAL_TEST_HANDOFF_v0.0.4.md) without creative mode or progression commands:
 
-## 2. Preserve the evidence boundary
+1. Verify empty-hand spawn, immediate quest visibility, and no mystery `?` node.
+2. Collect natural rock/flint and deadfall; prove jungle is not a dead end and bare-hand tree punching makes no progress.
+3. Physically knap the first edge, make the Primitive Start knife, cut vegetation for fiber, and make Primitive Start twine.
+4. Prove at least two food choices, adult cow/pig retaliation, and one complete Butchercraft carcass route.
+5. Physically build and primitively ignite the Build Your Campfire campfire, then cook and eat.
+6. Survive one full night without a bed, make the Primitive Start hatchet, and fell a normal tree through HT's TreeChop.
+7. Save/reload and verify shared state, quests, stages, and EMI reconcile without duplication or loss.
 
-The r5 developer smoke used a fresh Prism import and proved:
+If the route blocks, stop, retain the world/logs, fix the cause, and restart in a new clean world. Do not bypass the defect.
 
-- 18 stage definitions and 8 quest chapters/61 nodes loaded;
-- the initial EMI index contained exactly the quest book, stick, loose stone, and plant fiber, with no water, lava, or milk leak;
-- picking up a natural world-generated loose stone projected `sbb:awakened` and `sbb:stone_knowledge` and refreshed EMI to exactly six entries after 120 ms;
-- a same-JVM rejoin retained the completed quest and exact six-entry index after a 48 ms reload;
-- two disconnects and a normal quit completed cleanly; and
-- Normal difficulty and every distributed control/default were restored before the persistence check.
+## 4. Run the 20-start and targeted-biome matrix
 
-This was not a pristine acceptance run. A zombie killed the player before progression while GUI automation was being calibrated, and temporary control bindings and Peaceful difficulty were used afterward before being fully restored. The engineering GameTest run passed 15/15 at the exact source snapshot; `owner_gametest_run` remains `false`.
+Run at least 20 fresh starts, including plains, forest, jungle, taiga, savanna, swamp, snowy biome/edge, coast, and desert edge. Jungle is mandatory. For each start record reasonable-distance access to:
 
-## 3. Run the owner acceptance route
+- natural stone/flint;
+- a valid handle/stick;
+- eventual fiber vegetation; and
+- viable food.
 
-Follow [`docs/MANUAL_TEST_HANDOFF_v0.0.3.md`](docs/MANUAL_TEST_HANDOFF_v0.0.3.md) in order:
+Specifically verify This Rocks gravel placement and any spawn where literal gravel is scarce. The current source has no accepted density guarantee.
 
-1. Import the untouched MRPACK into a fresh, uniquely named Prism instance using r6 or later; do not clone or repair r3, r4, or r5.
-2. Scan both `latest.log` and `debug.log`, verify the exact clean-instance controls, and repeat the opening quest/EMI/discovery/rejoin seam without calibration changes or a pre-progression death.
-3. Run the 50-seed spawn audit and the named biome/resource starts.
-4. Complete the full command-free Stone Age route through the first cast copper object and Copper Dawn.
-5. Challenge acquisition, information, transfer, persistence, village, loot, and automation paths in the bypass matrix.
-6. Run the exported dedicated-server restart and two-player/team/late-join tests.
-7. Test Butchercraft/Tannery species carcasses, rendering, duplication, recipes, restart, and multiplayer handoff while preserving the provider `1.0.3` versus embedded `1.0.2` warning.
-8. Return screenshots, both runtime logs, checksums, timings, and reproducible evidence without account identifiers.
+## 5. Close server, multiplayer, and visual gates
 
-## 4. Triage returned evidence
+- Repeat the passing fresh/start, controlled shutdown, restart, and reload dedicated cycle against the exact final exported server; do not accept an EULA on the owner's behalf.
+- Run a two-player/team/late-join smoke covering shared milestone projection, item handoff, concurrent TreeChop use, disconnect/rejoin, and no duplicate rewards.
+- Review FTB Quests and EMI at GUI scales 1–4, including immediate-node visibility, no placeholder `?`, live reveals, text fit, tooltip fit, and persistence.
+- Inspect natural rocks/sticks, fiber/twine, knapping, campfire states, carcasses/hooks, retaliation, and felling in-world. Confirm opaque/readable item art and no missing models/textures.
 
-Fix in this order:
+## 6. Continue runtime testing the exact frozen artifacts
 
-1. data loss, corruption, duplication, crashes, or authoritative-state divergence;
-2. ordinary progression bypasses and future-information/action leaks;
-3. deadlocks, unrecoverable processes, or restart/join failures;
-4. unclear physical state, inaccessible UI, and misleading feedback;
-5. measured pacing and presentation defects.
+The exact `47F598…` MRPACK and bundled `FB145F…` core now pass fresh Prism import, menu, forest startup/basic UI, and clean save/reload smoke. Continue with the command-free route in that exact output class, and runtime-test the exact `2E49A4…` server ZIP against the `26D3F1…` checksum manifest. The earlier FE484C/AD01F7/C228F8 trio is historical only. Then update the draft PR with honest remaining owner gates. Do not merge, tag, release, or publish.
 
-Keep each failing world and log until a minimal reproducer and regression check exist.
-
-## 5. Accept or reject the milestone
-
-Only after the returned matrix passes:
-
-- preserve the final commit and artifact identity with the returned runtime evidence;
-- tune from measured survival runs rather than target guesses;
-- capture the complete live registry classification;
-- update public status from “awaiting owner gameplay acceptance”; and
-- decide the public name and repository license before any release publication.
-
-Keep pull request #1 in draft. Do not merge, tag, publish a release, deploy Pages, publish to CurseForge, or accept a server EULA as part of this handoff.
+Do not merge, tag, create a GitHub Release, publish to CurseForge, deploy a final-status Pages update, or claim owner acceptance.

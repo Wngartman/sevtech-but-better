@@ -1,10 +1,10 @@
 # ADR-0006: Canonical Core Authority with Replaceable Progression Projection
 
-- **Status:** Accepted provisionally for `0.0.3-prealpha`
+- **Status:** Accepted and retained for `0.0.4-prealpha`
 - **Date:** 2026-08-29
 - **Evidence updated:** 2026-08-30
 - **Supersedes:** [ADR-0002](ADR-0002-progression-authority-spike.md)
-- **Evidence class:** architecture, static integration, server-run, and limited client-run; owner/full runtime acceptance pending
+- **Evidence class:** architecture decision; v0.0.3 runtime evidence is historical. Exact-current v0.0.4 automation, final deterministic build/inspection, and one exact-final client startup/UI/basic-save smoke pass. Jade/fishing/food/deadfall/snow gameplay, exact dedicated runtime, route progression/persistence, multiplayer, migration, and owner acceptance remain pending
 
 ## Decision
 
@@ -19,7 +19,7 @@ The projection may be deleted and regenerated from canonical state. It may not o
 
 ## Why ADR-0002 is superseded
 
-ADR-0002 correctly rejected ProgressiveStages as the canonical backing store because its generic automation/identity contract does not cover SBB’s fail-closed semantics. It described a provisional custom-only runtime. The projection introduced for `0.0.2` and retained in `0.0.3` admits the useful parts of ProgressiveStages without changing that authority result: it is replaceable, not the source of truth.
+ADR-0002 correctly rejected ProgressiveStages as the canonical backing store because its generic automation/identity contract does not cover SBB’s fail-closed semantics. It described a provisional custom-only runtime. The projection introduced for `0.0.2`, exercised in `0.0.3`, and retained in `0.0.4` admits the useful parts of ProgressiveStages without changing that authority result: it is replaceable, not the source of truth.
 
 ## Required boundary
 
@@ -44,9 +44,19 @@ sbb_core commit(expected revision, physical proof)
 - FTB XMod Compat remains omitted because the exact Quests JAR declares it optional and the selected integration does not require it.
 - Some enforcement may be duplicated as defense in depth, but canonical decisions are never duplicated.
 - ProgressiveStages’ uncovered pipe/AE2 and no-nearby-player automation cases remain relevant; external transfer authority still belongs to first-party adapters.
-- Static generation/config/source checks alone do not prove live FTB/ProgressiveStages/EMI behavior. The bounded evidence below proves one opening transition, while owner full-route, dedicated-restart, and two-player evidence remain release gates.
+- Static generation/config/source checks alone do not prove live FTB/ProgressiveStages/EMI behavior. Current evidence must match the exact provider graph, 12-quest route, and 13-stage set.
 
-## Bounded v0.0.3 evidence
+## v0.0.4 source boundary
+
+The current source maps 12 persisted physical milestones to 12 earned access tokens and retains `sbb:controlled_heat_future` as the thirteenth, never-granted definition. FTB Quests presents 12 required quests across five chapters. Focused mods now own the physical interactions; `sbb_core` observes their evidence and remains the only system allowed to commit milestones. Neither a provider inventory stack, a quest completion, nor a ProgressiveStages token is sufficient authority by itself.
+
+Exact-current automation passes 122/122: core 47 across 16 suites, pack 70, and GameTests 5; focused dedicated seam checks passed 10/10 core and 2/2 pack in the earlier suite. The stale 22-test v0.0.1 later-age progression-spec contract is retired and excluded. Exact provider metadata covers 24 pins/116 indexed sources, and repository validation covers 386 release-candidate files. Final inspected outputs are core `FB145F…`, MRPACK `47F598…`, server `2E49A4…`, and manifest `26D3F1…`. The exact MRPACK passed fresh import, forest startup/basic UI, exact-four EMI/quest rendering, and clean save/reload. Exact dedicated runtime, successful earned projection/EMI refresh, route progression persistence, and two-player distribution remain unverified.
+
+Dormant persisted legacy schema remains for migration compatibility: mob-profile override, player expertise/reputation/join-grace, and crime/restitution records still serialize/deserialize and retain low-level model/service APIs. Normal gameplay events, the spawn director, and transfer policy do not activate those retired behaviors. Permission-2 `/sbb repair` may inspect or normalize retained legacy tombstone state—including pit-kiln/charcoal/copper tombstones implied by loaded legacy heat—but does not project current access tokens or create a normal gameplay route. This is migration/retirement debt, not a second progression authority or active later-age gameplay.
+
+The latest live route reinforced this decision: ProgressiveStages' Jade stage-lock integration became a duplicate enforcement blocker. Pack-owned `config/jade/plugins.json` now sets both `stage_lock` and `stage_lock_entity` to `false`, leaving Jade as presentation and `sbb_core` as authority. The corrected 2×2 fishing-rod recipe, repaired `food_from_water`/`food_from_forage`/`food_from_hunt` milestone conditions within the unchanged `food_route_*` advancement resources, raw-kelp forage path, campfire-dried-kelp cooked path, bounded oak-stick deadfall fallback with an exact no-overlap blacklist for every provider-owned stick biome plus oceans, and narrow This Rocks snow-support seam pass exact-current automation and await fresh exact-export live proof.
+
+## Historical bounded v0.0.3 evidence
 
 - Source candidate `84b5b81` loaded all 18 stage definitions and passed 15/15 required GameTests.
 - A fresh import of MRPACK `b289b0353d5793b82c0f2757523058f61e9f074ea637afd0f77cde0cfb645dac` showed exactly four opening EMI entries. Natural east-facing loose-stone pickup committed the SBB milestone, projected `awakened` plus `stone_knowledge`, and reloaded EMI to exactly six entries in 120 ms.

@@ -6,20 +6,24 @@ build evidence, GameTest handoff, and runtime-only risks.
 
 ## Current responsibility
 
-- One versioned Overworld `SavedData` authority for shared civilization state,
-  archive, heat, milestones, village-crime records, mob-profile override, and
-  per-player observations, reputation, and optional expertise.
-- Server-side opening gates and physical primitive-process implementations that
-  pack scripts cannot safely own.
-- Custom advancement triggers, manifest loading, audit/repair commands, and a
-  bounded Settlement mob-profile transition.
+- One versioned server-authoritative milestone record with per-team receipts,
+  one-way ProgressiveStages projection, rejoin reconciliation, diagnostics,
+  migrations, and future-information leak protection.
+- Physical evidence observation for the focused primitive providers. The core
+  does not register duplicate ground resources, knapping tools, fiber/twine,
+  campfires, carcasses, or tree-felling content.
+- Thin compatibility seams only, including provider evidence bridges, the
+  exact-pin Simple Knapping dedicated network adapter, TreeChop completion and
+  durability reconciliation, and narrow Friendly-or-Not/Butchercraft AI rules.
 
 ## Deliberately incomplete boundary
 
-This pre-alpha does not yet implement full stolen-item provenance, external
-automation/fake-player attribution, generated multi-age structures, later-age
-event orchestration, project validation, or the Continuance Engine. Those are
-architecture contracts and future milestones, not current runtime claims.
+The current bounded evidence covers automation plus an exact-final MRPACK
+import/startup/basic-UI/save-reload smoke. It does not yet cover the command-free
+first-tree route, remaining 19 starts, multiplayer, full visuals, exact-output
+dedicated runtime, progression persistence, migration, or owner acceptance.
+Final deterministic outputs are built and structurally inspected; only the
+bounded client startup/world-persistence boundary is runtime-proven.
 
 KubeJS, LootJS, datapacks, and presentation mods own narrow adapters only; none
 is a second progression-state database.

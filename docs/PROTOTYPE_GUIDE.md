@@ -1,7 +1,7 @@
 # The Hungry Night Prototype Guide
 
 > [!CAUTION]
-> **Historical and superseded:** this is the `0.0.1-prealpha` prototype record, not current build or gameplay guidance. Start with the current [Stone Age design](STONE_AGE_DESIGN.md) and [v0.0.3 manual test handoff](MANUAL_TEST_HANDOFF_v0.0.3.md).
+> **Historical and superseded:** this is the `0.0.1-prealpha` prototype record, not current build or gameplay guidance. Start with the [v0.0.4 Primitive Foundation design](PRIMITIVE_FOUNDATION_DESIGN_v0.0.4.md) and [v0.0.4 manual test handoff](MANUAL_TEST_HANDOFF_v0.0.4.md).
 
 `0.0.1-prealpha` is one opening vertical slice for Minecraft 1.21.1 on NeoForge 21.1.249. It is a compiled candidate awaiting owner gameplay acceptance, not a finished release or an implementation of Ages 1–5.
 
@@ -72,10 +72,9 @@ The following require operator permission level 2 except ordinary status views w
 /sbb audit
 /sbb repair
 /sbb registry unclassified
-/sbb mobprofile test <early|settlement>
 ```
 
-`stage grant` and the mob-profile test are diagnostics. They are not intended survival progression paths.
+`stage grant` is a diagnostic, not a survival progression path. The historical `/sbb mobprofile test` diagnostic was removed with the retired v0.0.1 later-age contract and must not be used as current guidance.
 
 ## Exact validation status
 

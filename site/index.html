@@ -39,11 +39,11 @@
         <h1>Rebuild civilization.<br><i>Know why it matters.</i></h1>
         <p class="hero-lede">A multiplayer-first progression pack where each new capability solves a problem you already understand. The world unfolds with knowledge—from the first cutting edge to a civilization-scale engine among the stars.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#prototype">Enter The Hungry Night</a>
-          <a class="button button-quiet" href="https://github.com/Wngartman/sevtech-but-better/blob/main/docs/STONE_AGE_DESIGN.md">Read the Stone Age design</a>
+          <a class="button button-primary" href="#prototype">Enter Primitive Foundation</a>
+          <a class="button button-quiet" href="https://github.com/Wngartman/sevtech-but-better/blob/main/docs/PRIMITIVE_FOUNDATION_DESIGN_v0.0.4.md">Read the opening design</a>
         </div>
         <div class="truth-strip" aria-label="Current release truth">
-          <div><span class="truth-dot awaiting"></span><b>Candidate</b><small>limited developer smoke; awaiting owner gameplay acceptance</small></div>
+          <div><span class="truth-dot awaiting"></span><b>Candidate</b><small>122/122 checks; awaiting owner gameplay acceptance</small></div>
           <div><span class="truth-dot verified"></span><b>Platform</b><small>Java 21 · Packwiz · NeoForge</small></div>
           <div><span class="truth-dot boundary"></span><b>Scope</b><small>opening slice, not six ages at once</small></div>
         </div>
@@ -52,7 +52,7 @@
       <div class="hero-instrument reveal" aria-label="Civilization arc illustration">
         <svg viewBox="0 0 640 640" role="img" aria-labelledby="instrument-title instrument-desc">
           <title id="instrument-title">The civilization instrument</title>
-          <desc id="instrument-desc">Concentric technical rings connect a primitive hearth to mechanical, electrical, computational, atomic, and stellar capabilities.</desc>
+          <desc id="instrument-desc">Concentric technical rings connect a primitive campfire to mechanical, electrical, computational, atomic, and stellar capabilities.</desc>
           <defs>
             <filter id="glow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
             <linearGradient id="arc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7b465"/><stop offset=".48" stop-color="#8fb5af"/><stop offset="1" stop-color="#92a7da"/></linearGradient>
@@ -105,7 +105,7 @@
         <div class="principles reveal">
           <article><span>Ⅰ</span><div><h3>The world unfolds</h3><p>Future recipes, machines, structures, manuals, and overlays stay absent until knowledge makes them meaningful.</p></div></article>
           <article><span>Ⅱ</span><div><h3>Hardship has a purpose</h3><p>Preparation, tactical vanilla threats, and infrastructure replace thirst bars, random elites, and inflated health.</p></div></article>
-          <article><span>Ⅲ</span><div><h3>Old work stays useful</h3><p>Hearths become settlements; roads become rail corridors; mechanical logistics remain the physical layer under digital control.</p></div></article>
+            <article><span>Ⅲ</span><div><h3>Old work stays useful</h3><p>Camps become settlements; roads become rail corridors; mechanical logistics remain the physical layer under digital control.</p></div></article>
         </div>
       </div>
     </section>
@@ -128,48 +128,48 @@
       <div class="section-shell">
         <div class="prototype-intro reveal">
           <div>
-            <p class="kicker light">02 · First vertical slice</p>
-            <h2>The Hungry Night</h2>
+            <p class="kicker light">02 · Primitive Foundation</p>
+            <h2>The first hour</h2>
           </div>
-          <p>This is where the thesis must survive contact with play. A fresh world begins with normal hunger and familiar terrain, but the first useful shelter, meal, tool, and bed are earned through physical, readable processes.</p>
+          <p>This is where the thesis must survive contact with play. A fresh world begins with nothing: gather natural materials, shape a cutting edge, secure food, build and ignite a campfire, survive the night, then deliberately fell the first tree.</p>
         </div>
 
         <div class="field-layout">
           <article class="field-journal reveal">
-            <header><span>FIELD ENTRY 0.0.3</span><span>LIMITED DEVELOPER SMOKE</span></header>
+            <header><span>FIELD ENTRY 0.0.4</span><span>SOURCE CANDIDATE</span></header>
             <div class="journal-sketch" aria-hidden="true">
               <svg viewBox="0 0 500 260">
                 <g class="sketch-lines"><path d="M35 208c72-60 105-76 171-91 70-16 132 1 251 89"/><path d="M55 213h385"/><path d="M179 162l72-99 71 99z"/><path d="M205 160V96h91v64"/><path d="M226 160v-39h46v39"/></g>
                 <g class="sketch-fire"><path d="M375 194c-24-15-23-37-7-52 1 14 8 18 13 25 4-14 12-22 11-36 25 25 24 50-17 63z"/><path d="M347 204h57m-48-14 39 23m0-23-39 23"/></g>
-                <g class="sketch-notes"><text x="22" y="44">wind →</text><text x="340" y="108">cover the hearth</text><path d="M399 115l-10 22"/></g>
+                <g class="sketch-notes"><text x="22" y="44">wind →</text><text x="340" y="108">watch the campfire</text><path d="M399 115l-10 22"/></g>
               </svg>
             </div>
             <p class="journal-quote">“The first night is not a timer to skip. It is the reason the first camp matters.”</p>
             <ul>
               <li>Normal health and hunger; no starter chest of answers</li>
-              <li>At least two ordinary-region food routes</li>
-              <li>Bedroll returns you home but never skips darkness</li>
-              <li>Proper sleep follows a real settlement milestone</li>
+              <li>Natural stones and sticks come from This Rocks!</li>
+              <li>Simple Knapping and Primitive Start own the first tools</li>
+              <li>A physical campfire and first felled tree close the route</li>
             </ul>
           </article>
 
           <div class="process-board reveal">
             <p class="board-label">Primitive capability chain</p>
             <ol>
-              <li><span class="process-icon stone" aria-hidden="true"></span><div><small>Gather</small><b>Loose stone or flint</b><p>Read the ground before exploiting the forest.</p></div></li>
-              <li><span class="process-icon flake" aria-hidden="true"></span><div><small>Shape</small><b>A cutting edge</b><p>Knapping is a material interaction, not a costly vanilla recipe.</p></div></li>
-              <li><span class="process-icon cord" aria-hidden="true"></span><div><small>Bind</small><b>Cordage and haft</b><p>Fiber and handles turn a sharp fragment into a dependable tool.</p></div></li>
-              <li><span class="process-icon hearth-icon" aria-hidden="true"></span><div><small>Prepare</small><b>A protected hearth</b><p>Tinder, fuel, location, and reliable ignition pay off immediately.</p></div></li>
-              <li><span class="process-icon kiln" aria-hidden="true"></span><div><small>Control</small><b>Earth, clay, and heat</b><p>A physical pit kiln begins pottery, charcoal, and controlled heat.</p></div></li>
+              <li><span class="process-icon stone" aria-hidden="true"></span><div><small>Gather</small><b>Natural stone and fallen wood</b><p>Read the ground before exploiting the forest.</p></div></li>
+              <li><span class="process-icon flake" aria-hidden="true"></span><div><small>Shape</small><b>A cutting edge</b><p>Interactive knapping makes the first useful tool head.</p></div></li>
+              <li><span class="process-icon cord" aria-hidden="true"></span><div><small>Bind</small><b>Fiber, twine, and knife</b><p>Vegetation becomes useful only after a real cutting edge exists.</p></div></li>
+              <li><span class="process-icon hearth-icon" aria-hidden="true"></span><div><small>Build</small><b>A physical campfire</b><p>Place the fuel, make a spark, ignite it, and cook food directly.</p></div></li>
+              <li><span class="process-icon kiln" aria-hidden="true"></span><div><small>Fell</small><b>The first tree</b><p>A primitive hatchet and TreeChop make wood a deliberate achievement.</p></div></li>
             </ol>
           </div>
         </div>
 
         <div class="slice-features reveal">
-          <article><b>Food with intent</b><p>Fish, forage, eggs, and processed carcasses—not animals exploding into ready steaks. Butchercraft and Tannery are provider-referenced narrow seams: isolated server behavior and integrated stack loading passed, while the full client, restart, and multiplayer route remains unverified.</p></article>
-          <article><b>Selected shortcuts guarded</b><p>Bare-hand logs, ordinary furnace use, and found-bed sleep have source-wired player gates; live interaction and automation coverage remain release-test boundaries.</p></article>
-          <article><b>A place to return to</b><p>Storage, repeatable food, protected fire, shelter, bedroll, and optional expertise are the authored path from survival to settlement; live behavior remains unaccepted.</p></article>
-          <article><b>Mystery in the soil</b><p>Source defines one sparse sealed-hearth block pile and selected vanilla clue hooks. The site is not a full ruin complex; generation, rendering, discovery, coordinate recording, and persistence remain unverified.</p></article>
+          <article><b>Mod-first ownership</b><p>This Rocks!, Simple Knapping, Primitive Start, Build Your Campfire, TreeChop, Butchercraft, Friendly or Not, and Thief own focused mechanics. <code>sbb_core</code> records evidence and coordinates progression instead of duplicating their content.</p></article>
+          <article><b>Food with intent</b><p>Forage, fish, or hunt through Butchercraft—then converge on one first-meal milestone. Tannery remains pinned with every recipe disabled; no hide-processing route is admitted without a separate review and live test.</p></article>
+          <article><b>Information stays sparse</b><p>Five FTB Quests chapters contain 12 required quests, projected through 12 earned access stages plus one never-granted future lock. Complete live EMI refresh, reveal, and persistence testing remains open.</p></article>
+          <article><b>Later systems wait</b><p>Pottery, charcoal, copper, permanent hearths, proper beds, and settlement machinery are deliberately absent from this milestone until the opening route is proven. No generated multi-age ruin is claimed.</p></article>
         </div>
       </div>
     </section>
@@ -178,7 +178,7 @@
       <div class="section-heading reveal">
         <p class="kicker">03 · The long arc</p>
         <h2>Every age earns <i>new verbs.</i></h2>
-        <p>The source candidate covers only the opening. A limited r5 developer smoke proved its first discovery and reconnect seam, but no live gameplay is owner-accepted; later eras remain architecture and audited candidates until each earlier exit gate passes.</p>
+        <p>The v0.0.4 source candidate covers only the ground-to-first-tree opening. Its executable checks pass and final deterministic artifacts are built, hashed, and structurally inspected. Exact-output runtime, the complete command-free route, start-biome matrix, multiplayer behavior, and owner acceptance remain open. Later eras stay architecture until this foundation passes.</p>
       </div>
 
       <div class="timeline reveal" data-timeline>
@@ -192,7 +192,7 @@
           <button role="tab" aria-selected="false" aria-controls="age-panel-6" id="age-tab-6" tabindex="-1" data-age="6"><span>06</span>Stellar</button>
         </div>
         <div class="timeline-panels">
-          <article role="tabpanel" id="age-panel-0" aria-labelledby="age-tab-0" data-panel="0"><p class="panel-number">PROLOGUE</p><div><h3>Survive with understanding</h3><p>Gather, shape, bind, prepare fire, establish food, and make one place matter. The reward is stability—not a stronger pickaxe.</p><ul><li>Loose materials and knapping</li><li>Deliberate food and protected heat</li><li>The Hungry Night</li></ul></div></article>
+          <article role="tabpanel" id="age-panel-0" aria-labelledby="age-tab-0" data-panel="0"><p class="panel-number">PROLOGUE</p><div><h3>Survive with understanding</h3><p>Gather, shape, bind, prepare fire, establish food, and make one place matter. The reward is stability—not a stronger pickaxe.</p><ul><li>Natural materials and knapping</li><li>Deliberate food and a physical campfire</li><li>The Hungry Night and first tree</li></ul></div></article>
           <article role="tabpanel" id="age-panel-1" aria-labelledby="age-tab-1" data-panel="1" hidden><p class="panel-number">AGE 0</p><div><h3>Build a settlement</h3><p>Pottery, preservation, textiles, lawful village contact, charcoal, and permanent shelter transform daily survival.</p><ul><li>Pit firing and storage</li><li>Hospitality and restitution</li><li>Controlled heat</li></ul></div></article>
           <article role="tabpanel" id="age-panel-2" aria-labelledby="age-tab-2" data-panel="2" hidden><p class="panel-number">AGE 1</p><div><h3>Understand material</h3><p>Prospecting, copper, alloys, casting, and regional exchange make durable fittings possible and expose the limits of hand production.</p><ul><li>Geology and preparation</li><li>Real heat tiers</li><li>Bronze capability</li></ul></div></article>
           <article role="tabpanel" id="age-panel-3" aria-labelledby="age-tab-3" data-panel="3" hidden><p class="panel-number">AGE 2</p><div><h3>Make motion persistent</h3><p>Waterwheels, shafts, workshops, trains, and mechanical logistics scale the settlement without making its old roads or labor meaningless.</p><ul><li>Physical machinery</li><li>Rail-linked settlements</li><li>Infrastructure defense</li></ul></div></article>
@@ -209,13 +209,13 @@
           <article class="system-card village reveal">
             <p class="kicker light">Village philosophy</p>
             <h2>A society,<br>not a loot chest.</h2>
-            <p>The release contract treats players as outsiders and village assets as owned. The opening source hooks cover witnessed crime, restitution, villager refusal, and nearby golem response; provenance, laundering, prices, and regional society remain future work.</p>
+            <p>The release contract treats players as outsiders and village assets as owned. Thief is the selected low-level crime, witness, reputation, trade-refusal, and golem-response owner. There is no stolen-item provenance; live village, restart, restitution, and multiplayer behavior remain unverified.</p>
             <div class="reputation-scale" aria-label="Village reputation progression"><span>Outsider</span><span>Guest</span><span>Trusted</span><span>Allied</span></div>
           </article>
           <article class="system-card mobs reveal">
             <p class="kicker light">Mob philosophy</p>
             <h2>Threats answer<br>civilization.</h2>
-            <p>Mostly vanilla enemies gain tactical composition, equipment, roles, and infrastructure objectives as the shared stage advances. Difficulty follows capability—not server uptime, random affixes, or giant health bars.</p>
+            <p>The long-term design keeps mostly vanilla enemies while adding tactical composition, equipment, roles, and infrastructure objectives as later stages earn them. Those age-aware systems are not part of Primitive Foundation.</p>
             <div class="mob-diagram" aria-hidden="true"><i></i><i></i><i></i><span></span><b></b></div>
           </article>
         </div>
@@ -226,7 +226,7 @@
       <div class="section-heading reveal">
         <p class="kicker">04 · Why a mod exists</p>
         <h2>One memorable purpose.<br><i>Persistent relevance.</i></h2>
-        <p>The 0.0.3 candidate admits 17 exact provider-pinned third-party files, adding Default Options and Balm for clean-instance controls without bundling third-party JARs. FTB Quests is the one progression UI; ProgressiveStages projects rebuildable access tokens from sbb_core; FTB Teams supplies shared identity. Butchercraft 2.6.5 and Tannery’s provider 1.0.3 file remain narrow field-test seams, with integrated behavior and Tannery’s embedded 1.0.2 version still explicit gates.</p>
+        <p>The v0.0.4 candidate pins 24 exact third-party provider files without committing their JARs. FTB Quests is the one progression UI; ProgressiveStages projects rebuildable access tokens from <code>sbb_core</code>; FTB Teams supplies shared identity. Focused mods own the primitive mechanics. Tannery’s provider 1.0.3 versus embedded 1.0.2 mismatch remains explicit, every recipe is disabled, and no future hide-processing ownership is implied.</p>
       </div>
       <div class="admission-grid reveal">
         <div class="admission-rule"><span>01</span><b>Unique capability</b><p>It supplies a mechanic the selected stack does not already express cleanly.</p></div>
@@ -273,17 +273,17 @@
         <p>The repository distinguishes code that exists, checks that passed, artifacts that were generated, and gameplay that still requires owner acceptance.</p>
       </div>
       <div class="status-board reveal">
-        <div class="status-row"><span class="status-state implemented">IMPLEMENTED</span><div><b>Repository foundation</b><p>Project constitution, architecture, progression manifest, deterministic scripts, research ledger, site, and CI/Pages workflows.</p></div></div>
-        <div class="status-row"><span class="status-state implemented">AUTOMATED</span><div><b>Stone and Flame candidate</b><p>The exact <code>84b5b81</code> source snapshot passed 574 tracked-file validation, 89 deterministic generated quest files, 72 bypass assertions, 80 indexed pack files, deterministic artifact inspection, and 15/15 GameTests. Its generated presentation has 18 stage definitions and 8 chapters/61 nodes.</p></div></div>
-        <div class="status-row"><span class="status-state validating">DEV SMOKE</span><div><b>Opening discovery and reconnect</b><p>A fresh r5 Prism import showed exactly four opening EMI entries with no fluid leaks. A natural world-generated loose stone projected the first two stages and proved one live EMI refresh to exactly six entries after 120 ms; a same-JVM rejoin retained the quest and six entries after 48 ms. This was limited evidence because automation calibration caused a pre-progression zombie death and temporary controls/Peaceful difficulty, all restored before two clean disconnects and normal quit.</p></div></div>
-        <div class="status-row"><span class="status-state validating">BOUNDED</span><div><b>Society, transfer, and later progression</b><p>Villager refusal and nearby golem response are source-wired but unexecuted. There is no stolen-item provenance, group laundering, comprehensive external hopper/pipe/fake-player interception, generated multi-age ruin complex, or later-stage live leak matrix. One sparse sealed-hearth source feature remains untested.</p></div></div>
-        <div class="status-row"><span class="status-state awaiting">OWNER TEST</span><div><b>Fresh-world feel and multiplayer behavior</b><p>No gameplay acceptance is claimed until the owner completes the documented client, world, village, information-hiding, restart, and two-player routes.</p></div></div>
+        <div class="status-row"><span class="status-state implemented">IMPLEMENTED</span><div><b>Primitive Foundation source</b><p>Twenty-four exact providers, thin cross-mod adapters, 5 quest chapters, 12 required quests, and 13 stage definitions—12 earned plus one never-granted future lock.</p></div></div>
+        <div class="status-row"><span class="status-state implemented">AUTOMATED</span><div><b>Executable checks</b><p>The exact-current evidence set passes 122/122 checks: 47 core tests across 16 suites, 70 pack tests, and 5 GameTests. A stale 22-test v0.0.1 later-age contract was retired rather than counted. These checks are not a completed survival route.</p></div></div>
+        <div class="status-row"><span class="status-state validating">BOUNDED</span><div><b>One opening, deliberately narrow</b><p>Duplicate SBB ground objects, knapping, primitive tools, hearths, felling, generic carcasses, low-level crime, and later Stone Age content are removed or retired in favor of focused providers.</p></div></div>
+        <div class="status-row"><span class="status-state awaiting">OPEN GATES</span><div><b>Gameplay and distribution</b><p>Final outputs are built and inspected. A fresh exact-final MRPACK forest startup/basic-UI/save-reload smoke passes, so the current-output matrix is 1/20; the route remains 0/12 quests. Remaining starts/biomes, exact dedicated runtime, provider gameplay, multiplayer and late join, progression persistence, full visual review, migration, and owner acceptance remain unverified.</p></div></div>
+        <div class="status-row"><span class="status-state awaiting">DRAFT ONLY</span><div><b>No release</b><p>Development remains in a draft pull request. Nothing here claims a merge, tag, GitHub Release, CurseForge publication, or accepted gameplay build.</p></div></div>
         <div class="status-row"><span class="status-state future">FUTURE</span><div><b>Ages 1–5 and Continuance</b><p>Architected and researched, intentionally not assembled into the opening runtime.</p></div></div>
       </div>
       <div class="roadmap reveal" aria-label="Project roadmap">
         <div class="roadmap-line"><i style="--progress: 16%"></i></div>
         <ol>
-          <li class="current"><b>0.0.3</b><span>Stone and Flame</span></li>
+          <li class="current"><b>0.0.4</b><span>Primitive Foundation</span></li>
           <li><b>Age 0</b><span>Settlement</span></li>
           <li><b>Age 1</b><span>Metallurgy</span></li>
           <li><b>Age 2</b><span>Mechanical</span></li>
@@ -301,8 +301,8 @@
           <a href="https://github.com/Wngartman/sevtech-but-better/issues"><span>Issues</span><b>Bugs and progression leaks</b><i>↗</i></a>
           <a href="https://github.com/Wngartman/sevtech-but-better/tree/main/docs"><span>Documentation</span><b>Architecture and research</b><i>↗</i></a>
           <a href="https://github.com/Wngartman/sevtech-but-better/releases"><span>Candidate artifacts</span><b>No accepted gameplay release yet</b><i>↗</i></a>
-          <a href="https://github.com/Wngartman/sevtech-but-better/blob/main/docs/MANUAL_TEST_HANDOFF_v0.0.3.md"><span>0.0.3 owner-test handoff</span><b>Build, routes, bypasses, evidence</b><i>↗</i></a>
-          <a href="https://github.com/Wngartman/sevtech-but-better/blob/main/docs/LIVE_TEST_REPORT_v0.0.3.md"><span>Evidence limits</span><b>Limited developer smoke; full route unverified</b><i>↗</i></a>
+          <a href="https://github.com/Wngartman/sevtech-but-better/blob/main/docs/MANUAL_TEST_HANDOFF_v0.0.4.md"><span>0.0.4 owner-test handoff</span><b>Fresh route, starts, multiplayer, evidence</b><i>↗</i></a>
+          <a href="https://github.com/Wngartman/sevtech-but-better/blob/main/docs/LIVE_TEST_REPORT_v0.0.4.md"><span>Evidence limits</span><b>122/122 checks; full route unverified</b><i>↗</i></a>
         </div>
       </div>
     </section>

@@ -1,5 +1,8 @@
 # Stone Age Milestone Design
 
+> [!CAUTION]
+> **Historical v0.0.3 milestone design:** it is superseded for current implementation and acceptance by [PRIMITIVE_FOUNDATION_DESIGN_v0.0.4.md](PRIMITIVE_FOUNDATION_DESIGN_v0.0.4.md). Copper, pottery, charcoal, permanent settlement, and proper beds are outside v0.0.4.
+
 **Milestone:** `0.0.3-prealpha` · Age 0 — Stone and Flame
 
 **Evidence snapshot:** 2026-08-30

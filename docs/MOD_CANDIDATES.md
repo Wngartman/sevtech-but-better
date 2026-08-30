@@ -8,6 +8,9 @@
 
 This is an admission audit, not a shopping list. The exact version links below prove only that an author published a file declaring both Minecraft 1.21.1 and NeoForge. They do **not** by themselves prove that the file launches with SBB, works on a dedicated server, survives updates, can be completely staged, or performs acceptably. The v0.0.3 probe supplement records the narrow server behaviors actually executed for six pins; every unexecuted client, multiplayer, staging, restart, migration, and performance claim remains `UNKNOWN`.
 
+> [!IMPORTANT]
+> The v0.0.3 installed-stack section below is historical. Current v0.0.4 primitive ownership and its unverified gates are authoritative in [MOD_FIRST_AUDIT_v0.0.4.md](MOD_FIRST_AUDIT_v0.0.4.md); the wider candidate catalog remains research, not admission.
+
 Exact source URLs, filenames, published license labels, direct dependency edges, discoverable transitive edges, and redistribution posture are in [DEPENDENCY_LICENSES.md](DEPENDENCY_LICENSES.md). Official evidence URLs and freshness limits are in [RESEARCH_SOURCES.md](RESEARCH_SOURCES.md).
 
 ## Evidence and risk notation

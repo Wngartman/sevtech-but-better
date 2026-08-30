@@ -6,7 +6,7 @@ Recorded 2026-08-29 before live-polish runtime work.
 
 | Check | Recorded value | Result |
 |---|---|---|
-| Canonical repository | `D:\SevTech But Better\sevtech-but-better-codex-ready-v2` | PASS |
+| Canonical repository | `<repository-root>` | PASS |
 | Working branch | `milestone/stone-age-v0.0.2` | PASS |
 | Accepted starting commit | `feb8855c95928858faff0d81fe79c96017fe6eda` | PASS |
 | Local rollback ref | `backup/stone-age-v0.0.2-feb8855` -> accepted commit | PASS |

@@ -1,5 +1,8 @@
 # Stone Age Quest Graph
 
+> [!CAUTION]
+> **Historical v0.0.3 graph:** the current opening is the five-chapter, 12-quest route in [PRIMITIVE_FOUNDATION_DESIGN_v0.0.4.md](PRIMITIVE_FOUNDATION_DESIGN_v0.0.4.md).
+
 **Canonical manifest:** [`progression-spec/stone-age-v0.0.2.json`](../progression-spec/stone-age-v0.0.2.json)
 
 **Generated UI entry:** [`pack/config/ftbquests/quests/chapters/before_the_first_fire.snbt`](../pack/config/ftbquests/quests/chapters/before_the_first_fire.snbt), followed by seven concept-sized chapters

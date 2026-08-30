@@ -56,10 +56,10 @@ def validate(repo: Path, staging_pack: Path, export: Path) -> tuple[list[str], d
             if index.get("dependencies") != {"minecraft": "1.21.1", "neoforge": "21.1.249"}:
                 errors.append("Packwiz export dependency pins mismatch")
 
-            # Packwiz cannot encode these CurseForge-identified FTB Maven downloads as native
+            # Packwiz cannot encode CurseForge-identified downloads as native
             # Modrinth-provider entries and falls back to embedding the exact files in its temporary
             # diagnostic export. The
-            # canonical SBB artifact builder is separately required to keep all 17 third-party
+            # canonical SBB artifact builder is separately required to keep every third-party
             # files as provider references; here we verify Packwiz's three unavoidable FTB fallback
             # bytes exactly instead of mistaking the tool limitation for an unbounded bundle.
             packwiz_fallbacks = {
@@ -121,7 +121,7 @@ def validate(repo: Path, staging_pack: Path, export: Path) -> tuple[list[str], d
         "status": "PASS" if not errors else "FAIL",
         "errors": errors,
         "provider_references": len(expected_mods) - len([mod for mod in expected_mods.values() if mod.get("provider") == "curseforge"]),
-        "verified_ftb_packwiz_fallbacks": len([mod for mod in expected_mods.values() if mod.get("provider") == "curseforge"]),
+        "verified_curseforge_packwiz_fallbacks": len([mod for mod in expected_mods.values() if mod.get("provider") == "curseforge"]),
         "pack_owned_files": len(expected_owned),
         "isolated_refresh_matches_source_index": not any("index.toml" in error for error in errors),
         "diagnostic_export_third_party_jars_bundled": len(
@@ -151,7 +151,7 @@ def main() -> int:
         return 1
     print(
         f"Isolated Packwiz refresh/export PASS: {report['provider_references']} native provider refs, "
-        f"{report['verified_ftb_packwiz_fallbacks']} exact-hash FTB tool fallbacks, "
+        f"{report['verified_curseforge_packwiz_fallbacks']} exact-hash CurseForge tool fallbacks, "
         f"{report['pack_owned_files']} pack-owned files; canonical candidate bundling is validated separately"
     )
     return 0

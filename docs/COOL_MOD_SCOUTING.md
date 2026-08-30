@@ -6,6 +6,9 @@ This file protects the project's ambition without turning the pack into a conten
 
 None of these rows is admitted merely for being interesting. Every candidate still needs isolation, complete hiding/leak tests, dedicated-server evidence, performance measurements, and a long-term reuse plan.
 
+> [!NOTE]
+> Primitive-provider dispositions in this research snapshot are superseded by the binding [v0.0.4 mod-first audit](MOD_FIRST_AUDIT_v0.0.4.md). The broader research catalog remains useful for future ages.
+
 ## Highest-value focused spikes
 
 | Candidate | The one thing it could own | Best authored moment | Hard admission gate | Current decision |

@@ -1,7 +1,7 @@
 # Prototype Architecture
 
 > [!CAUTION]
-> **Historical and superseded:** this describes the bounded `0.0.1-prealpha` architecture snapshot. The current authority/projection boundary is [ADR-0006](decisions/ADR-0006-progression-authority-and-projection.md); current evidence limits are in the [v0.0.3 live test report](LIVE_TEST_REPORT_v0.0.3.md).
+> **Historical and superseded:** this describes the bounded `0.0.1-prealpha` architecture snapshot. The current authority/projection boundary is [ADR-0006](decisions/ADR-0006-progression-authority-and-projection.md); current provider ownership is in the [v0.0.4 mod-first audit](MOD_FIRST_AUDIT_v0.0.4.md), and current evidence limits are in the [v0.0.4 live test report](LIVE_TEST_REPORT_v0.0.4.md).
 
 This document describes the implemented `0.0.1-prealpha` candidate. It is not a promise that later-age systems already exist.
 
@@ -31,7 +31,7 @@ The shared civilization stage advances monotonically. A player joining an establ
 
 No single hook can close every Minecraft acquisition path. The prototype therefore uses layered enforcement, with current adapters distinguished from manifest-only contracts:
 
-1. `sbb_core` handles selected block interaction, break/drop replacement, item use, consumption milestones, sleep, player-inventory classification quarantine, narrow village hooks, process state, and mob equipment. `TransferPolicy` is a pure unit-tested model and has no runtime caller in `0.0.1`; item stacks do not carry stolen provenance.
+1. `sbb_core` handles selected block interaction, break/drop replacement, item use, consumption milestones, sleep, player-inventory classification quarantine, narrow village hooks, process state, and mob equipment. The old runtime-unwired transfer prototype was removed from the Primitive Foundation candidate; item stacks do not carry stolen provenance.
 2. KubeJS removes ordinary crafting recipes that recreate the wooden/stone/furnace ladder and adds only authored settlement replacements.
 3. LootJS removes ready-to-eat animal drops and filters high-risk vanilla structure loot.
 4. KubeJS supplies static startup exclusions to EMI. A live stage-to-client bridge and post-stage EMI refresh/reveal do not exist in this slice.

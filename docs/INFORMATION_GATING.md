@@ -18,19 +18,20 @@ Reversing this flow is a bug. A quest, UI button, client cache, recipe viewer, a
 
 ## Surfaces and current status
 
-| Surface | Intended gate | `0.0.3` evidence boundary |
+| Surface | Intended gate | `0.0.4` evidence boundary |
 |---|---|---|
-| FTB Quests | Hidden/locked dependency graph driven by first-party advancement evidence. | The 61-node graph is generated and statically checked. Limited r5 client evidence shows the opening graph, natural loose-stone completion, and persisted completed state after same-JVM rejoin; every chapter and GUI scale remain unverified. |
-| ProgressiveStages | Token-specific item, block, recipe, loot, trade, structure, and viewer rules. | Eighteen TOMLs are generated: 17 earned access tokens plus one never-granted future lock. Limited r5 evidence shows natural pickup projecting `awakened` and `stone_knowledge` and surviving rejoin; broad enforcement, dedicated restart, and multiplayer sync remain unverified. |
-| EMI | Locked entries fully absent, not greyed or tooltip-leaked. | Limited r5 evidence shows exactly four opening entries with no water/lava/milk, a 120 ms live reload to exactly six after stone knowledge, and the same six after rejoin with a 48 ms reload. Later stages and complete plugin/search/uses coverage remain unverified. |
+| FTB Quests | Hidden dependency graph driven by first-party provider evidence. | Source contains 5 chapters and exactly 12 required quests. An untouched fresh client using the pre-cleanup runtime-evidence core showed exactly one root and the Read the Ground prose at the isolated default GUI scale; exact-final-output repetition, full layout, other scales, live completion, save/rejoin, and persistence are unverified. |
+| ProgressiveStages | Token-specific item, block, recipe, loot, trade, structure, and viewer rules. | Source contains 13 TOMLs: 12 earned access tokens plus `sbb:controlled_heat_future`; current-source GameTests and pre-cleanup disposable dedicated fresh/restart/reload cycles load all 13. Refreshed-output dedicated repetition, live earned projection, broad enforcement, route persistence, and multiplayer sync are unverified. |
+| EMI | Locked entries fully absent, not greyed or tooltip-leaked. | Static snapshots pass at 4/4/5/6/7/8/27/29/34/34/36/37/37 from spawn through woodcraft, with 67 only under the never-granted future lock. The current slice tops out at 37. Twenty-four equivalent/incidental items are permanently viewer-hidden but usable. The third clean world caught a fifth-entry Blood leak; an untouched fresh client using the pre-cleanup runtime-evidence core proved exactly stick, flint, cobblestone splitter, and FTB Quest book with Blood absent. Refreshed-output repetition, search/uses/favorites, later live reload, and persistence remain open. |
 | Patchouli | Secret advancement-locked field notes. | Static book contract checked; client config can weaken presentation and must never be trusted as enforcement. |
-| Jade/tooltips | Current process state only; no hidden IDs or future outputs. | Selected presentation surface; live provider/plugin behavior unverified. |
+| Jade/tooltips | Current process state only; no hidden IDs or future outputs. | Live testing exposed ProgressiveStages' Jade `stage_lock` and `stage_lock_entity` integration as a duplicate enforcement blocker. Pack-owned `config/jade/plugins.json` now sets both `false`; Jade remains presentation only. Fresh exact-final-output retest is pending. |
 | Vanilla recipe book | Exact early recipes absent until authored replacement. | KubeJS source and validator cover named IDs; live recipe reload/alternate provenance unverified. |
+| Fishing food option | Must be hand-craftable after twine without leaking a crafting table. | Corrected primitive fishing rod is shapeless in a 2×2 grid using two sticks plus two Primitive Start twine. Fresh command-free exact-final-output retest is pending. |
 | Loot/fishing/archaeology | Replace named early bypass outputs without clearing whole pools. | LootJS rules are static candidates; owner must inspect actual rolls. |
-| Butchery/tanning | Butchercraft carcass/meat-hook/tanning surfaces only after knife knowledge; hide broad/late outputs. | Exact provider files and an isolated native server route are proven; integrated EMI, recipes, drops, hooks, hostility, duplication, restart, and multiplayer remain unverified. |
-| Trades/villages | Offers and consequences match lawful access and reputation. | No complete trade-price/provenance/contracts system; do not claim concealment coverage. |
+| Butchery / disabled Tannery dependency | Butchercraft carcass/meat-hook surfaces only after knife knowledge. Tannery is pinned but all recipes are disabled; it has no granted route ownership. | Butchercraft Blood was caught as a fifth spawn entry and was absent in the untouched fresh-client retest using the pre-cleanup runtime-evidence core. Refreshed-output repetition, recipes, drops, hooks, live AI-overlap suppression, duplication, route restart, and multiplayer remain unverified. The Tannery provider `1.0.3` / embedded `1.0.2` mismatch remains explicit; any hide-processing route requires separate admission/live testing. |
+| Trades/villages | Thief owns low-level stealing/witness/reputation; later offers and consequences match lawful access. | Thief is selected in source, but real-village behavior, restart, attribution, and restitution are unverified. Later contracts are out of scope. |
 | Transfers/automation | Obtain/possess/use decisions preserve items and deny unknown principals. | Player-inventory quarantine is source-wired but not owner-executed; external hoppers, pipes, fake players, and modded storage are not comprehensively intercepted. |
-| Worldgen/structures | Only intended foreshadowing appears. | One sparse `sbb_core:sealed_hearth_marker` block-pile feature exists in source at one attempt per 192 chunks, alongside selected vanilla clue hooks and static loot adapters. It is not a full ruin; generation, rendering, discovery, and persistence are unverified. |
+| Worldgen/structures | Only admitted primitive provider worldgen appears; later story/technology stays absent. | Old SBB primitive and sealed-hearth worldgen is removed in the working tree. This Rocks distribution and proof of runtime absence for retired features remain unverified. |
 
 ## Required bypass matrix
 
@@ -43,14 +44,14 @@ Mark a row passed only after both disclosure and use are challenged in a live in
 | Tools | Vanilla wooden/stone tools, alternate materials, villager loot/trades, damaged loot, tool tags, dispensers/fake players. |
 | Food | Vanilla ready food, campfire/smoker/furnace recipes, fishing, passive-mob loot, village crops/hay/chests, thrown stacks, hunting duplicates. |
 | Fire/heat | Found campfires, village fires, fire charges/flint-and-steel, furnace/smoker/blast furnace, lava, alternate heat recipes. |
-| Sleep | Every bed color, village/found/stolen beds, bed explosion dimensions, bedroll time skip, multiplayer sleep percentage. |
-| Pottery/metal | Clay shortcuts, ready pottery loot, bricks, charcoal trades/loot, raw copper/ingots/blocks, vanilla furnace, blast/smelt recipes, bucket/shield/iron. |
-| Loot/story | Every named structure chest, archaeology, fishing, trial chambers, ruin clue replay, late join, duplicate clue acquisition. |
+| Sleep | Every bed color and village/found/stolen bed; the first night must not be skipped. Bedroll is out of scope and must not leak. |
+| Future heat/technology | Pottery, charcoal, copper, permanent hearth, proper bed, furnace/smoker/blast furnace, raw/finished metals, bucket/shield/iron, and later provider content must remain absent. |
+| Loot/story | Structure chests, archaeology, fishing, trial chambers, and later story clues must not bypass or clutter the first-tree route. |
 | UI | EMI search/uses/recipes/favorites, vanilla recipe book, FTB Quests dependency reveal, advancement tab/toast, Patchouli index/search, Jade, tooltips. |
 | Transfer | Direct handoff, chest, hopper, drop/pickup, death, bundle/container item, ender storage, full quarantine, reconnect, team leave/join. |
 | Automation | Vanilla crafter, hopper chains, dispenser, fake player, and—only after future admission—pipes, Create deployers/contraptions, AE2 networks. |
 
-Absent systems such as Create, external pipes, and AE2 are `N/A (not admitted)`, not `PASS`. Butchercraft/Tannery are admitted and require live rows; they may not be marked `N/A`.
+Absent systems such as Create, external pipes, and AE2 are `N/A (not admitted)`, not `PASS`. Butchercraft is admitted and requires live rows. Tannery is only a pinned disabled dependency; its recipes remain disabled and a future hide-processing route requires a separate admission decision and live rows.
 
 ## Failure behavior
 
@@ -62,4 +63,4 @@ Absent systems such as Create, external pipes, and AE2 are `N/A (not admitted)`,
 
 ## Acceptance evidence
 
-Return screenshots of the same search before and after a legitimate token transition, relevant `latest.log` excerpts via the bounded scanner, command/audit output, and a save that can reproduce the transition. The limited r5 packet proves only the opening stone transition and same-JVM persistence; complete information hiding, later-stage refresh, dedicated restart, multiplayer behavior, and owner acceptance remain unverified.
+Return screenshots of the same search before and after each legitimate token transition, relevant `latest.log`/`debug.log` excerpts, validator output, and a save that reproduces the transition. The current v0.0.4 packet contains four reviewed pre-fix/failure images from the third world. A later untouched fresh-client retest using the pre-cleanup runtime-evidence core proved the exact-four spawn surface, Blood absence, one root, and Read the Ground prose. A fifth reviewed image records one pre-final-snow-refresh command-off bamboo-jungle/jungle startup, but no exact-final-output information-surface/transition packet, save/rejoin, multiplayer, or owner-acceptance proof exists. The v0.0.3 r5 packet is historical and does not validate the rebuilt quest, stage, or provider graph.

@@ -77,7 +77,7 @@ $javaBinDirectory = Split-Path -Parent $javaExecutable
 
 $logDirectory = Join-Path $server 'logs'
 New-Item -ItemType Directory -Force -Path $logDirectory | Out-Null
-$expectedSbbLog = "Initializing sbb_core $($marker.pack_version) with physical milestone authority and ProgressiveStages access projection"
+$expectedSbbLog = "Initializing sbb_core $($marker.pack_version) as the primitive-provider milestone orchestrator"
 
 function Invoke-SbbServerCycle {
     param(

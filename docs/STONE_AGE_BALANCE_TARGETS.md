@@ -1,5 +1,8 @@
 # Stone Age Balance Targets
 
+> [!CAUTION]
+> **Historical v0.0.3 targets:** only the ground-to-first-tree route is in v0.0.4. Record new timings through the current [manual handoff](MANUAL_TEST_HANDOFF_v0.0.4.md) before tuning.
+
 These numbers are hypotheses for `0.0.3-prealpha` owner testing. None is a measured full-route result. Record actual distributions before tuning recipes, drops, durability, or process duration.
 
 ## Timing targets

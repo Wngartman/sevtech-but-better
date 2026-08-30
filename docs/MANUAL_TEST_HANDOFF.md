@@ -1,7 +1,7 @@
 # Owner Manual Test Handoff
 
 > [!CAUTION]
-> **Historical and superseded:** this handoff targets `0.0.1-prealpha`. Do not run it against the current candidate. Use the [v0.0.3 Manual Test Handoff](MANUAL_TEST_HANDOFF_v0.0.3.md).
+> **Historical and superseded:** this handoff targets `0.0.1-prealpha`. Do not run it against the current candidate. Use the [v0.0.4 Manual Test Handoff](MANUAL_TEST_HANDOFF_v0.0.4.md).
 
 ## Acceptance state
 
@@ -148,17 +148,9 @@ Denied transferred/looted items should move intact to personal ender-storage qua
 
 Create, deployers, pipes, contraptions, and external fake players are absent. Treat them as future admission tests, not passed runtime surfaces.
 
-## 6. Mob profile and joiner protection
+## 6. Historical mob-profile prototype — removed
 
-As an operator:
-
-```text
-/sbb mobprofile test early
-/sbb mobprofile test settlement
-/sbb mobprofile test off
-```
-
-Verify the normal shared transition changes newly spawned vanilla zombies from the early profile to a modest organized-equipment chance at Settlement, without health-sponge scaling or fantasy-mob catalogs. A newly joined player should have a bounded local grace period from newly equipped threats. Confirm reconnect behavior, radius, duration, and that the toggle works without restart.
+This v0.0.1 section is not executable guidance. The former `/sbb mobprofile test` diagnostic and its later-age acceptance contract were removed from the current candidate. Do not attempt this matrix against v0.0.4; use the current handoff linked at the top.
 
 ## 7. Two-player and restart matrix
 

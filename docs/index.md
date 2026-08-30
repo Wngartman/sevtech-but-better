@@ -5,9 +5,20 @@ title: SevTech But Better
 
 # SevTech But Better
 
-This is the documentation landing page for the `0.0.3-prealpha` Stone Age live-polish candidate. The automated repository, progression, pack, provider, and Java build suite passes, 15/15 GameTests pass, deterministic checksummed artifacts exist, and a fresh r5 client passed the bounded opening reveal/rejoin smoke. That run is not a pristine full route: automation calibration caused one pre-progression zombie death and temporarily used Peaceful before restoring and saving Normal. The full seed, command-free survival, dedicated-server, two-player, targeted-world, and adversarial acceptance matrices remain pending, so this is not a completed gameplay milestone or public release.
+This is the documentation landing page for the `0.0.4-prealpha` Primitive Foundation candidate. The working tree uses focused primitive providers, removes overlapping SBB systems, and defines 5 quest chapters, exactly 12 required quests, and 13 stage definitions. Exact-current automation passes 122/122 (core 47 across 16 suites, pack 70, GameTests 5), with focused dedicated seam checks at 10/10 core and 2/2 pack in the earlier suite. The stale 22-test v0.0.1 later-age contract is retired and excluded. Exact 24-provider metadata covers 116 indexed sources, and repository validation covers 386 release-candidate source files. Final deterministic outputs are built and inspected: core `FB145F…`, MRPACK `47F598…`, server ZIP `2E49A4…`, and checksum manifest `26D3F1…`. A fresh exact-final Prism import, forest startup, exact-four EMI/Read the Ground surface, and basic save/reload passed. The command-free route remains 0/12 quests; the current-output matrix is 1/20 forest startup/basic-UI only. Remaining starts/biomes, exact-output dedicated runtime, multiplayer, progression persistence, full live visuals, migration, and owner acceptance are not established. Pre-refresh and v0.0.3 evidence remains historical.
 
 - [Canonical README](../README.md)
+- [Current Implementation Status](IMPLEMENTATION_STATUS.md)
+- [0.0.4 Execution Plan](EXECUTION_PLAN_v0.0.4.md)
+- [0.0.4 Mod-First Audit](MOD_FIRST_AUDIT_v0.0.4.md)
+- [0.0.4 Primitive Deletion Report](PRIMITIVE_DELETION_REPORT_v0.0.4.md)
+- [0.0.4 Primitive Foundation Design](PRIMITIVE_FOUNDATION_DESIGN_v0.0.4.md)
+- [0.0.4 Live Test Report](LIVE_TEST_REPORT_v0.0.4.md)
+- [0.0.4 Manual Test Handoff](MANUAL_TEST_HANDOFF_v0.0.4.md)
+- [0.0.4 Known Issues](KNOWN_ISSUES_v0.0.4.md)
+
+## Historical and long-term design
+
 - [Stone Age Design](STONE_AGE_DESIGN.md)
 - [Stone Age Quest Graph](STONE_AGE_QUEST_GRAPH.md)
 - [Stone Age Mod Admission](STONE_AGE_MOD_ADMISSION.md)
@@ -37,4 +48,4 @@ This is the documentation landing page for the `0.0.3-prealpha` Stone Age live-p
 
 > Working title only. Not affiliated with the original SevTech project. No merge, tag, release, Pages deployment, CurseForge publication, or EULA acceptance is represented here.
 
-The `0.0.1-prealpha` documents and the `0.0.2` handoff/results/known-limitations set remain historical evidence. Use the `0.0.3` live report and manual handoff for current acceptance status.
+The `0.0.1`, `0.0.2`, and `0.0.3` milestone-specific documents remain historical evidence. Use the v0.0.4 live report and manual handoff for current acceptance status.

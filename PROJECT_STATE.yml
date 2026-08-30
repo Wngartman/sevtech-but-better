@@ -1,8 +1,13 @@
 project:
   working_title: SevTech But Better
-  milestone: 0.0.3-prealpha
-  status: automated_gametest_and_limited_r5_developer_smoke_passed_full_route_and_owner_acceptance_pending
+  milestone: 0.0.4-prealpha
+  codename: Primitive Foundation
+  status: automated_pass_final_outputs_built_and_inspected_exact_final_client_startup_ui_save_reload_pass_full_route_and_higher_acceptance_pending
   snapshot_date: 2026-08-30
+  branch: milestone/stone-age-v0.0.2
+  known_good_baseline: acf4c2746549dcb8a40bb59bbb9dc4570ebec45a
+  rollback_ref: backup/primitive-foundation-v0.0.4-acf4c27
+  pull_request: draft_1
   public_name_cleared: false
   repository_license_decided: false
 
@@ -13,157 +18,350 @@ platform:
   java: 21
   pack_manager: Packwiz
 
-locked_design:
-  mostly_vanilla_worldgen: true
-  mostly_vanilla_mobs: true
-  legacy_world_preset_count_v1: 0
-  thirst: false
-  wetness: false
-  temperature: true
-  early_night_skipping: false
-  village_law_and_reputation: true
-  shared_civilization_progression: true
-  personal_optional_expertise: true
-  early_flight: false
-  one_campaign_megaproject: true
-  forever_world_postgame: true
-
-pending_decisions:
-  - exact technology supplements
-  - atomic implementation
-  - space implementation
-  - public project name
-  - repository license
-
-prototype_decisions:
+binding_architecture:
+  implementation_order:
+    - focused_mod
+    - focused_mod_plus_config_datapack_or_kubejs
+    - focused_mod_plus_thin_sbb_core_adapter
+    - custom_only_when_no_suitable_mod_exists
   civilization_authority: sbb_core
   access_token_projection: progressivestages_3.0.3
   quest_ui: ftb_quests_2101.1.34
-  shared_token_identity: ftb_teams_2101.1.11
-  field_journal: patchouli_presentation_with_sbb_core_authority
-  locked_third_party_files: 17
-  clean_instance_defaults: default_options_21.1.8_with_balm_21.0.65
-  progressivestages_definition_path: config/progressivestages/stages
-  bundled_showcase_stages: false
-  default_worldgen_replacement: none
-  legacy_terrain_preset: removed_from_scope
-  create_installed: false
-  butchercraft_status: isolated_live_probe_passed_integrated_and_multiplayer_gates_pending
-  butchercraft_tannery_status: isolated_live_probe_passed_integrated_gate_pending_version_metadata_mismatch
+  shared_identity: ftb_teams_2101.1.11
+  viewer: emi_1.1.24
+  sbb_core_role: orchestration_state_evidence_staging_reconciliation_story_diagnostics_migrations_and_unique_gaps
+  duplicate_player_facing_mechanics_allowed: false
 
-statically_admitted_runtime_pins:
-  emi: 1.1.24+1.21.1+neoforge
-  default_options: 21.1.8+neoforge-1.21.1
-  balm: 21.0.65+neoforge-1.21.1
-  progressivestages: 3.0.3
-  architectury_api: 13.0.11+neoforge
-  ftb_library: 2101.1.35
-  ftb_teams: 2101.1.11
-  ftb_quests: 2101.1.34
-  ferrite_core: 7.0.3-neoforge
-  rhino: 2101.2.7-build.85+Rhino-1.21
-  kubejs: 2101.7.2-build.368
-  lootjs: 1.21.1-3.7.0+neoforge
-  jade: 15.10.6+neoforge
-  patchouli: 1.21.1-93-neoforge
-  modernfix: 5.27.20+mc1.21.1
-  butchercraft: 2.6.5
-  butchercraft_tannery_provider: 1.0.3
-  butchercraft_tannery_internal_metadata: 1.0.2
+primitive_ownership:
+  natural_ground_rocks_and_sticks:
+    owner: this_rocks_1.8.0
+    sbb_role: thin_shape_evidence_and_worldgen_narrowing
+  knapping:
+    owner: simple_knapping_1.1.0
+    sbb_role: pattern_stage_gate_recipe_override_and_milestone_evidence
+  fiber_twine_knife_and_hatchet:
+    owner: primitive_start_1.0.0
+    sbb_role: recipe_bridge_vegetation_bridge_stage_projection_and_evidence
+  first_campfire:
+    owner: build_your_campfire_2.2.0
+    sbb_role: provenance_and_milestone_observation
+  tree_felling:
+    owner: hts_treechop_0.19.3
+    sbb_role: hatchet_whitelist_durability_and_felling_evidence
+  carcasses_and_butchery:
+    owner: butchercraft_2.6.5
+    sbb_role: primitive_recipe_evidence_and_progression_bridge
+  tannery_pinned_disabled_dependency:
+    provider: butchercraft_tannery_provider_1.0.3
+    embedded_mod_metadata: 1.0.2
+    recipes: disabled
+    current_ownership_or_admission: none
+    future_hide_processing_route: requires_separate_admission_and_live_test
+  livestock_retaliation:
+    owner: friendly_or_not_1.0.4
+    sbb_role: narrow_adult_cow_and_pig_species_adapter
+  low_level_crime_witness_and_reputation:
+    owner: thief_1.2.4
+    sbb_role: shared_narrative_and_progression_interpretation_only
 
-generated_stone_age:
-  manifest_schema: 2
-  quest_nodes: 61
-  required_nodes: 36
-  optional_nodes: 14
-  mastery_nodes: 6
-  story_nodes: 5
-  access_stages: 18
-  earned_access_stages: 17
+runtime_lock_source_snapshot:
+  entry_count: 24
+  lock_index_validation: pass_24_files_116_indexed_sources
+  exact_entries:
+    emi: 1.1.24+1.21.1+neoforge
+    default_options: 21.1.8+neoforge-1.21.1
+    balm: 21.0.65+neoforge-1.21.1
+    progressivestages: 3.0.3
+    architectury_api: 13.0.11+neoforge
+    ftb_library: 2101.1.35
+    ftb_teams: 2101.1.11
+    ftb_quests: 2101.1.34
+    ferrite_core: 7.0.3-neoforge
+    rhino: 2101.2.7-build.85+Rhino-1.21
+    kubejs: 2101.7.2-build.368
+    lootjs: 1.21.1-3.7.0+neoforge
+    jade: 15.10.6+neoforge
+    patchouli: 1.21.1-93-neoforge
+    primitive_start: 1.0.0
+    simple_knapping: 1.1.0
+    simple_knapping_version_id: LYGihTdT
+    this_rocks: 1.8.0
+    hts_treechop: 0.19.3
+    build_your_campfire: 2.2.0+1.21.1-neoforge
+    friendly_or_not: 1.0.4
+    thief: 1.2.4
+    butchercraft: 2.6.5
+    butchercraft_tannery_provider: 1.0.3
+    modernfix: 5.27.20+mc1.21.1
+
+primitive_foundation_opening:
+  boundary: ground_materials_to_first_felled_tree
+  route:
+    - read_the_ground
+    - gather_deadfall
+    - open_knapping
+    - first_knife
+    - cut_plant_fiber
+    - twist_and_bind
+    - choose_one_food_route
+    - build_your_campfire
+    - cook_a_meal
+    - survive_first_night_without_bed
+    - haft_a_hatchet
+    - fell_first_tree
+  quest_chapters: 5
+  quests: 12
+  required_quests: 12
+  evidence_advancements: 14
+  stage_definitions: 13
+  earned_access_stages: 12
   never_granted_future_locks: 1
-  hidden_advancements: 61
-  bypass_assertions: 72
-  deterministic_generated_files: 89
-  runtime_status: automated_validated_limited_r5_opening_discovery_and_rejoin_passed
+  future_lock: sbb:controlled_heat_future
+  static_emi_entry_counts:
+    spawn: 4
+    awakened: 4
+    stone_knowledge: 5
+    edge_knowledge: 6
+    knife_knowledge: 7
+    fiber_knowledge: 8
+    twine_knowledge: 27
+    food_knowledge: 29
+    firecraft_knowledge: 34
+    cooking_knowledge: 34
+    night_knowledge: 36
+    hatchet_knowledge: 37
+    woodcraft_knowledge: 37
+    controlled_heat_future: 67
+  current_slice_emi_entries: 37
+  permanently_viewer_hidden_but_usable_equivalent_items: 24
+  bounded_butchercraft_yield_tables: 6
+  provider_asset_scan:
+    textures: 6
+    dimensions: 16x16
+    partial_alpha_pixels: 0
+    live_render: unverified
+  out_of_scope:
+    - pottery
+    - charcoal
+    - copper
+    - permanent_hearth
+    - proper_bed
+    - settlement_progression
+    - later_stone_age_systems
+
+source_tree_reconciliation:
+  status: implemented_in_working_tree_not_runtime_accepted
+  removed_duplicate_categories:
+    - sbb_ground_resources_and_spawn_seeding
+    - sbb_knapping_surface_and_custom_knapping
+    - sbb_fiber_cordage_knife_hatchet_and_firestarter_items
+    - sbb_felling_log_tree_scanner_and_processing_stump
+    - generic_sbb_carcass_and_butchery_proxies
+    - custom_sbb_livestock_retaliation_and_low_level_village_law
+    - sbb_pit_kiln_hearth_and_future_heat_chain
+    - sbb_bedroll_storage_and_fish_trap_blocks
+    - obsolete_recipes_loot_worldgen_models_textures_and_quest_nodes
+    - obsolete_root_level_legacy_advancements
+    - retired_pit_kiln_and_fish_trap_vertical_slice_manifest_entries
+  retained_core_responsibilities:
+    - authoritative_shared_milestones
+    - provider_evidence_observation
+    - access_stage_reconciliation
+    - team_and_rejoin_persistence
+    - future_information_leak_protection
+    - diagnostics_and_migrations
 
 verification:
-  gameplay_accepted: false
-  client_launched_by_codex: true
-  limited_r5_developer_client_smoke_passed: true
-  pristine_command_free_client_smoke_passed: false
-  disposable_survival_world_loaded: true
-  exported_dedicated_server_launched_by_codex: false
-  gametest_server_launched_by_codex: true
-  full_runtime_registry_captured: false
-  owner_gametest_run: false
-  owner_multiplayer_run: false
-  spawn_audit_worlds_run: 0
-  command_free_survival_to_first_cast_copper_run: false
-  final_0_0_3_artifacts_built: true
-  final_0_0_3_hashes_recorded: true
-  coordinated_build_snapshot:
-    exact_tested_source_commit: 84b5b81c1a6b629c9382a493418cad5857bd0bb2
-    final_documentation_and_evidence_snapshot: validated_in_clean_detached_worktree
-    final_snapshot_gametests: pass_15_of_15
-    final_branch_ci: pass
-    build_command: pwsh -NoProfile -ExecutionPolicy Bypass -File .\tools\BUILD_AND_EXPORT.ps1 -Online
-    repository_validation: pass_574_tracked_source_files
-    deterministic_generated_files: pass_89
-    progression_policy: pass_22_of_22
-    pack_content_python: pass_51_of_51
-    online_provider_validation: pass_17_pins_80_indexed_pack_files
-    gradle_build: pass_java_21
-    gametests: pass_15_of_15_on_exact_tested_source
-    gametest_stage_definitions_loaded: 18
-    deterministic_double_build_and_inspection: pass
-    canonical_artifact_third_party_jar_count: 0
-    client_provider_references: 17
-    server_provider_references: 14
-    r5_fresh_prism_import: pass
-    r5_disposable_world_stage_definitions: 18
-    r5_disposable_world_quest_chapters: 8
-    r5_disposable_world_quest_nodes: 61
-    r5_initial_emi_entries: pass_exact_4_no_source_fluids
-    r5_natural_loose_stone_pickup: pass_worldgen_resource
-    r5_projected_stages: pass_awakened_and_stone_knowledge
-    r5_live_emi_reveal: pass_exact_6_after_120_ms
-    r5_same_jvm_rejoin: pass_exact_6_and_completed_quest_after_48_ms
-    r5_disconnects: pass_2_clean_disconnects_and_normal_quit
-    r5_settings_restored: pass_normal_and_distributed_defaults
-    r5_limitation: non_pristine_automation_calibration_death_and_temporary_controls_and_peaceful_fully_restored
-  artifacts:
-    mrpack_path: dist/SevTech-But-Better-0.0.3-prealpha.mrpack
-    mrpack_sha256: b289b0353d5793b82c0f2757523058f61e9f074ea637afd0f77cde0cfb645dac
-    server_zip_path: dist/SevTech-But-Better-0.0.3-prealpha-server.zip
-    server_zip_sha256: 48ecc88df310f270ac9b8d63cd3e666e42722b49b9e1327b3e38c3d2f98c73b4
-    core_jar_path: dist/sbb_core-0.0.3-prealpha.jar
-    core_jar_sha256: ca18ea599f97611bff3a9b45553e2db4ac26d0d7e5d5d43329ddc0ab088aa50b
-    checksums_path: dist/SHA256SUMS.txt
-    checksums_sha256: 8860669b97da3c275abb0cfab7f04c36de857067f6323f972e46bc9315555689
+  current_v0_0_4_online_automated_suite: pass_122_of_122
+  current_v0_0_4_java_unit_tests: pass_47_of_47_across_16_suites
+  current_v0_0_4_pack_tests: pass_70_of_70
+  retired_stale_progression_spec_policy_tests: 22_v0_0_1_later_age_checks_removed_from_active_pipeline_and_not_counted
+  retired_stale_progression_spec_files: schema_vertical_slice_prototype_snapshot_validator_and_tests_deleted
+  current_progression_manifest: progression-spec/stone-age-v0.0.2.json
+  current_progression_validator: tools/validate_stone_age.py
+  current_v0_0_4_gametests: pass_5_of_5
+  current_v0_0_4_total_automated_tests: pass_122_of_122
+  last_completed_pre_food_route_fix_pack_tests: pass_65
+  historical_pre_food_route_fix_progression_tests: 22_stale_later_age_contract_not_current_evidence
+  last_completed_pre_food_route_fix_java_unit_tests: pass_43_of_43
+  focused_simple_knapping_dedicated_seam_tests: pass_10_of_10
+  focused_pack_dedicated_seam_tests: pass_2_of_2
+  historical_pre_food_route_fix_total_automated_tests: pass_135_of_135_included_retired_stale_policy_contract
+  current_v0_0_4_exact_provider_metadata: pass_24
+  current_v0_0_4_packwiz_lock_index: pass_24_files_116_indexed_sources
+  current_v0_0_4_packwiz_index_sha256: D66E0902FF506A18E6711A889D04D0408B4F17C2A6F8050778B0099B3EE17F12
+  current_v0_0_4_repository_validation: pass_386_release_candidate_source_files_owner_untracked_excluded
+  current_v0_0_4_isolated_packwiz_export: pass
+  current_v0_0_4_live_downloaded_provider_asset_checks: pass_6
+  last_completed_pre_food_route_fix_gametests: pass_5_of_5
+  last_completed_pre_food_route_fix_gametest_stage_definitions_loaded: 13
+  last_completed_pre_food_route_fix_gametest_errors: 0
+  current_v0_0_4_gametest_rerun: pass_5_of_5
+  current_v0_0_4_gametest_run_time: 2026-08-30T11_32_54_local
+  current_v0_0_4_gametest_duration_ms: 264.3
+  current_v0_0_4_gametest_build: successful
+  current_v0_0_4_gametest_marker: core/sbb_core/build/gametest-run/logs/latest.log
+  core_only_optional_mixin_warnings: expected_class_not_found_butchercraft_friendly_or_not_this_rocks
+  first_integrated_client_launch: failed_non_private_static_helper_in_butchercraft_angry_goal_mixin
+  client_startup_root_cause_fix: butchercraft_goal_policy_moved_completely_to_dev_sbb_core_compat
+  provider_config_schema_corrections_observed: 6
+  provider_canonical_tomls_copied_back: 6
+  focused_provider_config_regression: added
+  post_config_correction_integrated_client_launch: pass_main_menu_only
+  current_v0_0_4_client_runtime_log_scan: pass_179_lines_zero_correcting_error_fatal_or_mixin_failure
+  second_clean_world_launch: failed_08_27_37_non_private_helper_in_friendly_or_not_species_mixin
+  second_client_root_cause_fix: friendly_or_not_species_policy_moved_to_dev_sbb_core_compat
+  mixin_structure_regression: source_scans_every_mixin_java_for_non_private_helpers
+  third_clean_world_entry: pass_08_32
+  third_clean_world_empty_inventory: pass
+  third_clean_world_ftb_root_count: pass_exact_1
+  third_clean_world_spawn_emi: fail_5_entries_expected_4_extra_butchercraft_blood
+  third_clean_world_stop: saved_and_exited_without_collecting_items
+  source_fluid_viewer_hide: current_source_static_pass_and_pre_cleanup_runtime_pass_exact_4_spawn_entries_blood_absent
+  reviewed_pre_fix_live_feedback_pngs: 4
+  pre_cleanup_runtime_evidence_core_jar_bytes: 147537
+  pre_cleanup_runtime_evidence_core_jar_sha256: 740C47EFE283976274A9CE2DB46C27D3F8EC866E3901A0D656EDC667173FCD59
+  pre_cleanup_runtime_evidence_core_is_current_source_binary: false
+  intermediate_pre_food_route_fix_core_jar_bytes: 140152
+  intermediate_pre_food_route_fix_core_jar_sha256: 60C8FEA5B8FC0EC7AE700A90F89C445CFD3BAC12368FFAF046B305B522F5057A
+  intermediate_pre_food_route_fix_core_is_current_source_binary: false
+  intermediate_pre_food_route_fix_core_jar_entries: 164
+  intermediate_pre_food_route_fix_core_bundled_provider_classes: 0
+  intermediate_pre_food_route_fix_core_legacy_root_advancements: 0
+  intermediate_pre_food_route_fix_core_stone_age_advancements: 14
+  intermediate_pre_dead_code_cleanup_core_jar_bytes: 140560
+  intermediate_pre_dead_code_cleanup_core_jar_sha256: 7C063D5D5C7EB2949C395F7405A38CF5C94FED31C62A3186277CCBB17A36835C
+  intermediate_pre_dead_code_cleanup_core_is_current_source_binary: false
+  pre_final_snow_core_identity_reproduced_by_final_data_only_source: true
+  historical_pre_final_snow_core_jar_bytes: 139072
+  historical_pre_final_snow_core_jar_sha256: FE484C613455AE50E7FD0AD1654802B8060295FFD63C41FC6F45A665C19A9F6F
+  historical_pre_final_snow_core_jar_entries: 160
+  historical_pre_final_snow_core_source_resources_match_at_build_time: pass_49_of_49
+  current_v0_0_4_core_jar_bytes: 137358
+  current_v0_0_4_core_jar_sha256: FB145FD1513F39B8D13211CCFC12609211A36605C982B0BFAD1F8E0BB2EEC5D8
+  current_v0_0_4_core_jar_entries: 159
+  current_v0_0_4_core_bundled_provider_classes: 0
+  current_v0_0_4_core_legacy_root_advancements: 0
+  current_v0_0_4_core_stone_age_advancements: 14
+  current_v0_0_4_core_source_resources_match: pass_49_of_49
+  current_v0_0_4_core_this_rocks_snow_policy_classes: 0
+  current_v0_0_4_core_this_rocks_shape_mixin_classes: exactly_2
+  current_v0_0_4_core_this_rocks_shape_mixin_handlers: one_private_getshape_handler_each_no_cansurvive_handler
+  current_v0_0_4_core_gametest_evidence: pass_5_of_5_source_run
+  current_v0_0_4_core_client_dedicated_evidence: exact_final_client_basic_smoke_pass_dedicated_pending
+  exact_final_client_mrpack_sha256: 47F5987883A5D0F6F50612D4BADA1DCA07ED3B2E616628E0530F8243E1F4C46F
+  exact_final_client_bundled_core: pass_137358_bytes_sha256_FB145FD1513F39B8D13211CCFC12609211A36605C982B0BFAD1F8E0BB2EEC5D8
+  exact_final_client_launcher: fresh_isolated_prism_instance
+  exact_final_client_menu: pass_neoforge_21_1_249_29_mods
+  exact_final_client_world: SBB_v0_0_4_Exact_Smoke
+  exact_final_client_world_settings: survival_normal_allow_commands_off
+  exact_final_client_spawn: minecraft_forest_x2_5_y63_z8_5_full_health_full_hunger_empty_hotbar
+  exact_final_client_spawn_emi: pass_page_1_of_1_exact_4_stick_flint_cobblestone_splitter_ftb_quest_book
+  exact_final_client_ftb_quest: pass_read_the_ground_exact_description
+  exact_final_client_save_quit_reload: pass_clean_save_world_list_survival_same_forest_view_second_clean_save
+  exact_final_client_session_one: joined_11_41_36_829_left_11_46_59_336_approximately_5m22_5s
+  exact_final_client_session_two: joined_11_47_48_074_left_11_48_18_725_approximately_30_7s
+  exact_final_client_total_in_world: approximately_5m53s
+  exact_final_client_kubejs: startup_1_of_1_client_1_of_1_server_5_of_5_zero_errors_zero_warnings
+  exact_final_client_log_error_lines: 0
+  exact_final_client_shutdown: normal_all_dimensions_save
+  exact_final_client_expected_warnings: dev_refmaps_optional_jei_carryon_compat_skipped_replaced_recipes_upstream_butchercraft_tags_progressivestages_provider_override_restore
+  exact_final_client_route_progress: 0_of_12_quests_no_material_or_provider_mechanic_proof
+  pre_final_snow_refresh_fresh_survival_client_start: pass_1_jungle_targeted
+  pre_final_snow_refresh_fresh_survival_allow_commands: visibly_off
+  pre_final_snow_refresh_fresh_survival_modded_datapack_warning: accepted
+  pre_final_snow_refresh_fresh_survival_loaded_mods: 29
+  pre_final_snow_refresh_fresh_survival_exact_core_and_provider_pins: pass_FE484C_plus_24
+  pre_final_snow_refresh_fresh_survival_route_completion: pending
+  pre_final_snow_refresh_fresh_survival_movement_automation: blocked_all_synthetic_key_and_mouse_paths
+  pre_final_snow_refresh_fresh_survival_stationary_xyz: 0.698_95.000000_1.434
+  pre_final_snow_refresh_fresh_survival_controls_restored_before_quit: S
+  pre_final_snow_refresh_fresh_survival_exit: saved_and_quit_cleanly
+  pre_final_snow_refresh_fresh_survival_session_duration: approximately_21_minutes
+  pre_final_snow_refresh_fresh_survival_world: SBB_v0_0_4_Final_Acceptance_5
+  pre_final_snow_refresh_fresh_survival_screenshot: docs/live-feedback/v0.0.4/05-exact-current-jungle-start-commands-off.png
+  pre_final_snow_refresh_fresh_survival_screenshot_bytes: 2142937
+  pre_final_snow_refresh_fresh_survival_screenshot_sha256: 82EB5961C17134573BFAF0D4C36433000F5078966850415B6886564AF9773C32
+  latest_live_route_jade_blocker: progressivestages_jade_stage_lock_and_stage_lock_entity_duplicate_enforcement
+  jade_plugin_config_owner: pack_config_jade_plugins_json
+  jade_progressivestages_stage_lock: false
+  jade_progressivestages_stage_lock_entity: false
+  jade_fix_fresh_live_retest: pending
+  primitive_fishing_rod_recipe: shapeless_2_sticks_2_primitive_start_twine_true_2x2_hand_craft
+  primitive_fishing_rod_fresh_live_retest: pending
+  food_milestone_condition_id_and_fish_cooked_path_blockers: observed_live_route_and_fixed_in_current_source_build
+  food_advancement_resource_ids: food_route_fish_food_route_forage_food_route_hunt
+  food_milestone_condition_ids: food_from_water_food_from_forage_food_from_hunt
+  forage_raw_kelp_pickup_food_route_bridge: built_static_live_retest_pending
+  vanilla_campfire_dried_kelp_cooked_meal_bridge: built_static_live_retest_pending
+  coherent_food_path_fresh_live_retest: pending
+  rocks_oak_stick_overworld_gap_fallback: built_exact_blacklist_excludes_all_provider_owned_stick_biomes_and_oceans_static_pack_test_pass_live_retest_pending
+  this_rocks_thin_snow_support_adapter: configured_feature_target_admits_exactly_air_or_minecraft_snow_at_native_heightmap_candidate
+  this_rocks_thin_snow_support_heightmap: vanilla_motion_blocking_no_leaves_candidate_unchanged
+  this_rocks_thin_snow_support_placement: vanilla_simple_block_feature_calls_provider_can_survive_at_same_cell_and_replaces_thin_snow
+  this_rocks_thin_snow_support_provider_semantics: provider_sees_actual_substrate_below_and_y0_model_remains_ground_level
+  this_rocks_thin_snow_support_custom_can_survive_injections: retired
+  this_rocks_shape_only_mixins: retained_compact_ground_rock_and_branch_selection_footprints
+  this_rocks_thin_snow_support_non_goals: no_density_biome_ownership_air_above_snow_survival_model_offset_or_snow_preservation
+  this_rocks_thin_snow_support_configured_overrides: 11_total_2_rocks_9_overworld_sticks
+  this_rocks_thin_snow_support_placed_overrides: 11_preserve_rarity2_count2_motion_blocking_no_leaves_biome
+  this_rocks_thin_snow_support_nether_behavior: unchanged_native_crimson_and_warped_nylium_predicates
+  this_rocks_thin_snow_support_provider_weights: retained_128_tries_0_spreads
+  this_rocks_thin_snow_support_static_tests: pass_validator_6_seam_tests_validate_pack_targeted_compile_and_mixin_structure
+  this_rocks_thin_snow_support_fresh_chunk_live_retest: pending
+  simple_knapping_dedicated_seam: resolved_exact_provider_pin_and_dedicated_only_cancellable_head_mixin
+  pre_cleanup_runtime_dedicated_fresh_restart_reload_cycles: pass
+  pre_cleanup_runtime_dedicated_recipe_count: 1638
+  pre_cleanup_runtime_dedicated_reload_recipe_delta: 2_added_391_removed_0_failed
+  pre_cleanup_runtime_dedicated_stage_definitions: 13
+  pre_cleanup_runtime_dedicated_corrections_or_errors: 0
+  pre_cleanup_runtime_untouched_fresh_survival_client_start: pass
+  pre_cleanup_runtime_untouched_fresh_survival_client_spawn_emi: pass_exact_4_stick_flint_cobblestone_splitter_ftb_quest_book
+  pre_cleanup_runtime_untouched_fresh_survival_client_blood_leak: absent
+  pre_cleanup_runtime_untouched_fresh_survival_client_ftb_root_count: pass_exact_1
+  pre_cleanup_runtime_untouched_fresh_survival_client_read_the_ground_prose: pass
+  static_safety_cleanup: pass_legacy_root_advancements_and_pit_kiln_fish_trap_manifest_entries_removed
+  core_readme_current_boundary: rewritten
+  dormant_persisted_legacy_schema: mob_profile_override_player_expertise_reputation_join_grace_and_crime_restitution_records
+  dormant_persisted_legacy_schema_normal_gameplay_activation: none_from_normal_events_spawn_director_or_transfer_policy
+  dormant_persisted_legacy_schema_repair_command: permission_2_sbb_repair_may_inspect_or_normalize_legacy_tombstone_state_without_projecting_current_tokens
+  dormant_persisted_legacy_schema_status: migration_and_retirement_debt_not_active_gameplay
+  current_v0_0_4_command_free_first_tree_route: unverified
+  current_v0_0_4_twenty_fresh_starts: 1_of_20_exact_final_forest_startup_basic_ui_only_remaining_19
+  current_v0_0_4_targeted_biome_starts: partial_exact_final_forest_start_only_no_material_or_route_viability
+  current_v0_0_4_dedicated_server_start_and_restart: pre_cleanup_runtime_pass_exact_final_artifact_repetition_pending
+  current_v0_0_4_two_player_and_late_join: unverified
+  current_v0_0_4_basic_world_save_reload: pass_exact_final_forest_view_returned_second_clean_save
+  current_v0_0_4_save_rejoin_progression: unverified_stage_item_quest_transition_persistence
+  current_v0_0_4_gui_scale_and_visual_matrix: unverified
+  current_v0_0_4_owner_acceptance: false
+  current_v0_0_4_audited_source_core_built: true_exact_137358_bytes_sha256_FB145FD1513F39B8D13211CCFC12609211A36605C982B0BFAD1F8E0BB2EEC5D8
+  current_v0_0_4_final_artifacts_built: true_deterministic_inspector_and_bounded_client_smoke_pass_route_and_server_acceptance_pending
+  current_v0_0_4_mrpack_bytes: 179259
+  current_v0_0_4_mrpack_sha256: 47F5987883A5D0F6F50612D4BADA1DCA07ED3B2E616628E0530F8243E1F4C46F
+  current_v0_0_4_server_zip_bytes: 185110
+  current_v0_0_4_server_zip_sha256: 2E49A4431FB1B36F5D58DE5CC992BAD668A763407DF94E57C312A4658B7A8E63
+  current_v0_0_4_sha256sums_bytes: 312
+  current_v0_0_4_sha256sums_sha256: 26D3F14386B725D8148E10567E536A4F8774FB7AE6905B37D5A9B3B72F0FF35B
+  current_v0_0_4_artifact_inspector: pass_client_24_server_21_pack_owned_92_third_party_bundled_0
+  current_v0_0_4_server_eula: false
+  current_v0_0_4_exported_server_executed: false
+  historical_pre_final_snow_mrpack_bytes: 175474
+  historical_pre_final_snow_mrpack_sha256: AD01F730108C00478CBC5AA97253F5317BF1E694266A23B2183CF2DB87B786E9
+  historical_pre_final_snow_server_zip_bytes: 181507
+  historical_pre_final_snow_server_zip_sha256: C228F853E7BFF7394EC00C619594494426A78D1361F97F82A53453144CC41E43
+  current_v0_0_4_final_artifacts_imported_or_runtime_tested: exact_mrpack_client_basic_smoke_pass_server_zip_not_executed_full_route_unverified
+  release_or_tag_created: false
+  pull_request_merged: false
 
-implementation_boundaries:
-  physical_stone_age_chain: automated_validated_opening_resource_live_smoke_passed_full_route_unverified
-  spawn_audit_command: compiled_headless_read_only_50_world_matrix_not_run
-  quest_book_recovery: right_bracket_open_passed_physical_book_inventory_button_and_emergency_recovery_matrix_pending
-  butchery: isolated_live_probe_passed_integrated_progression_and_multiplayer_unverified
-  tannery_version_identity: provider_1_0_3_internal_mod_metadata_1_0_2
-  stolen_item_provenance: not_end_to_end_runtime_wired
-  group_laundering: not_end_to_end_runtime_wired
-  external_automation_transfers: not_comprehensively_intercepted_or_runtime_tested
-  village_trade_consequences: incomplete_and_runtime_unverified
-  village_golem_consequences: source_candidate_not_owner_executed
-  sparse_story_site: sealed_hearth_marker_source_candidate_1_in_192_chunks_runtime_unverified
-  generated_multi_age_ruin: not_implemented
-  emi_visibility: r5_exact_4_opening_and_exact_6_live_reveal_and_same_jvm_persistence_passed_later_stages_and_bypass_surfaces_pending
-  full_survival_route: not_run
-  exported_dedicated_restart: not_run
-  two_player_matrix: not_run
-  gui_scale_1_to_4_matrix: not_run
+historical_evidence_boundary:
+  v0_0_3_baseline: acf4c2746549dcb8a40bb59bbb9dc4570ebec45a
+  note: v0.0.3_automated_GameTest_r5_and_artifact_results_do_not_validate_the_rebuilt_v0.0.4_route
 
-first_vertical_slice:
-  codename: Age 0 - Stone and Flame
-  target: 0.0.3-prealpha
-  capstone: copper_dawn
-  acceptance_handoff: docs/MANUAL_TEST_HANDOFF_v0.0.3.md
-  live_report: docs/LIVE_TEST_REPORT_v0.0.3.md
-  phase_5_exit_passed: false
+current_reports:
+  architecture_audit: docs/MOD_FIRST_AUDIT_v0.0.4.md
+  deletion_report: docs/PRIMITIVE_DELETION_REPORT_v0.0.4.md
+  design: docs/PRIMITIVE_FOUNDATION_DESIGN_v0.0.4.md
+  live_report: docs/LIVE_TEST_REPORT_v0.0.4.md
+  acceptance_handoff: docs/MANUAL_TEST_HANDOFF_v0.0.4.md
+  known_issues: docs/KNOWN_ISSUES_v0.0.4.md

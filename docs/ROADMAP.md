@@ -2,7 +2,7 @@
 
 The project advances by exit gates, not calendar promises. Later ages do not begin because enough time has passed; they begin when the previous layer is coherent and tested.
 
-**Current gate:** Phase 5, `0.0.3-prealpha` Stone Age live polish. The deterministic build and automated suite pass, and a fresh r5 client passed the bounded opening reveal/rejoin smoke. The complete solo route, multiplayer, seed, dedicated-server restart, targeted-world, and adversarial matrices below are not complete. Phase 5 has **not** exited.
+**Current gate:** Phase 5, `0.0.4-prealpha` Primitive Foundation. The working tree has been rebuilt around focused providers; exact-current automation passes 122/122, excluding the retired 22-test v0.0.1 later-age contract. Exact provider metadata covers 24 pins/116 indexed sources, and repository validation covers 386 release-candidate files. Final inspected outputs are core `FB145F…`, MRPACK `47F598…`, server ZIP `2E49A4…`, and manifest `26D3F1…`. The exact MRPACK passed fresh Prism import, forest startup/basic UI, exact-four EMI/quest rendering, and basic save/reload. The route remains 0/12 quests and the exact-final start matrix is 1/20. Jade/fishing/food/deadfall/snow gameplay, remaining starts/biomes, exact dedicated runtime, multiplayer, progression persistence, complete live visuals, migration, and owner acceptance remain unverified. Phase 5 has **not** exited.
 
 ## Phase 0 — Repository and legal foundation
 
@@ -102,52 +102,49 @@ Architecture Decision Records select the stage authority, technology backbone di
 
 An intentionally unclassified item or leaking recipe fails validation, and state survives a dedicated-server restart.
 
-## Phase 5 — Active candidate 0.0.3: Stone and Flame
+## Phase 5 — Active candidate 0.0.4: Primitive Foundation
 
 ### Current evidence
 
-- The authored layer contains 8 chapters, 61 quests, 18 ProgressiveStages definitions (17 earned access tokens plus one never-granted future lock), 61 presentation-hidden milestone advancements, and 89 deterministic generated files.
-- The full repository/progression/pack/provider/Java build suite passes with 17 provider locks, 80 indexed pack files, 72 bypass assertions, 22 progression tests, and 51 pack/Stone Age/butchery tests.
-- Fifteen of fifteen GameTests passed on the current core source while loading all 18 stage definitions.
-- Clean-client r3 exposed key-default, initial-EMI, and disconnect defects. Fresh import r4 proved the corrected controls and quest access but exposed water, lava, and milk beside the intended four EMI entries. Fresh import r5 passed the bounded opening transition: exact initial four, natural loose-stone pickup, immediate six-entry reveal, same-save stage/quest/inventory persistence, and two clean disconnects. The run remains limited developer smoke evidence because automation calibration caused one pre-progression zombie death and temporarily used Peaceful before restoring and saving Normal; it is not the full command-free survival route or owner acceptance.
-- Deterministic client/server/core exports exist with checksums. This is build evidence, not gameplay acceptance.
+- `STATIC`: the working tree selects one focused owner for ground resources, knapping, primitive fiber/tools, first fire, tree felling, carcasses, livestock retaliation, and low-level village law.
+- `STATIC`: overlapping SBB player-facing systems are removed or retired, leaving state/evidence/staging/reconciliation and thin provider adapters.
+- `STATIC`: the opening contains 5 chapters, exactly 12 required quests, and 13 stage definitions (12 earned access tokens plus one never-granted future lock).
+- `AUTOMATED`: exact-current 122/122 passes: core 47 across 16 suites, pack 70, and GameTests 5. The stale 22-test v0.0.1 later-age contract is excluded. Focused dedicated seam checks pass 10/10 core and 2/2 pack in the earlier suite. Exact 24-provider metadata/116 indexed sources, 386 release-candidate repository source files, isolated Packwiz export, and six live-downloaded asset checks also pass.
+- `SERVER-RUN (GameTest only)`: all 13 stages load and 5/5 GameTests pass with no `ERROR`.
+- `CLIENT-RUN (exact-final bounded smoke)`: a fresh isolated `47F598…` Prism import verified core `FB145F…`, 29 mods, Survival/Normal/commands-OFF forest startup, exact-four EMI, Read the Ground prose, clean save/reload to the same view, and zero error lines. It completed 0/12 quests and did not test materials or provider mechanics.
+- `SERVER-RUN (pre-cleanup disposable evidence)`: exact Simple Knapping pin `LYGihTdT` plus the dedicated-only cancellable `HEAD` mixin passed fresh/start, restart, and reload cycles with 1,638 recipes, 2 added/391 removed/0 failed, 13 stages, and zero corrections/errors.
+- `CLIENT-RUN (pre-final-snow-refresh startup only)`: one dense bamboo-jungle/jungle FE484C startup remains historical and is not counted in the exact-final start matrix.
+- `STATIC/AUTOMATED; LIVE RETEST PENDING`: pack-owned Jade config disables ProgressiveStages block/entity stage locks; the primitive fishing rod is a true 2×2 hand craft from two sticks plus two twine; corrected food IDs/kelp routes and the bounded oak-stick Overworld fallback pass the exact-current automated suite. The fallback's exact blacklist excludes every provider-owned stick biome plus oceans.
+- `UNVERIFIED`: exact-export dedicated runtime, quest transitions, command-free route, remaining 19 starts/targeted biomes, multiplayer, quest/stage/item persistence, full live visuals, migration, and owner acceptance. Basic exact-final client startup/UI/world reload is no longer in this unverified set.
+- v0.0.3 automated/r5/artifact evidence is historical and does not validate this implementation.
 
 ### Content boundary
 
-- Spawn with normal hunger.
-- Viable food discovery in supported spawn classes.
-- Loose resources and cutting edge.
-- Physical knapping, deliberate tree felling, and stump-separated wood products.
-- Primitive fishing/forage/hunting.
-- Narrow Butchercraft carcass/meat-hook and Tannery seams, proven in isolated live probes but still gated on integrated progression and multiplayer acceptance.
-- Protected fire and first meal.
-- Temperature-only environmental pressure.
-- First night without sleeping.
-- Repeatable food.
-- Bedroll.
-- Village outsider state, hospitality, theft, consequences, restitution.
-- Pottery and pit kiln.
-- Charcoal, high heat, prospecting, copper preparation, crucible/mold, and first cast proof.
-- Proper bed.
-- First sparse sealed-hearth or selected vanilla archaeology observation recorded in the shared archive and journal; the sealed hearth is a source candidate, not an accepted ruin complex.
+- Natural This Rocks ground stone/flint and deadfall.
+- Simple Knapping knife blade, Primitive Start knife, plant fiber, and twine.
+- One of forage, fish, or Butchercraft hunting, with at least two routes live-proved during acceptance.
+- Friendly or Not adult cow/pig retaliation and one Butchercraft carcass-processing proof.
+- Physically built and primitively ignited Build Your Campfire campfire, cooked food, and one full night without a bed.
+- Simple Knapping axe head, Primitive Start flint hatchet, and the first ordinary tree felled through HT's TreeChop.
+- Stop. Pottery, charcoal, copper, permanent hearths, proper beds, and later settlement work are excluded.
 
 ### Tests
 
-- Final clean imported-client startup, controls, quest access, journal, EMI visibility/reveal, resource rendering, translations, and toast behavior.
-- A 50-seed Modern Vanilla spawn/resource matrix. No legacy terrain-preset matrix is required.
-- One complete command-free survival route through the first cast copper/Age 1 handoff.
-- Exported dedicated-server startup, save/restart persistence, and join-in-progress.
-- Two-player shared progression, resource contention, handoff, sleep, and crime/restitution behavior.
-- Targeted biome, village, tree-felling, kiln, copper, loot/fishing/mob-drop, structure-shortcut, automation, and out-of-order/adversarial paths.
-- GUI scales 1–4, including quest/EMI legibility and supported desktop/mobile-window layouts.
+- Current automated/data/KubeJS/Packwiz/build/GameTest suite.
+- Clean imported-client startup, logs, controls, quest/EMI visibility/reveal, provider interactions, save/reload, and visuals.
+- One complete command-free survival route through the first tree.
+- At least 20 fresh starts across plains, forest, jungle, taiga, savanna, swamp, snowy edge, coast, and desert edge; jungle is mandatory.
+- Exported dedicated-server startup, controlled shutdown, restart persistence, and join-in-progress.
+- Two-player shared progression, handoff, duplicate-evidence resistance, provider cooperation, and cross-team isolation.
+- GUI scales 1–4 and in-world model/texture/collision/particle/feedback review.
 
 ### Exit gate
 
-Blind players can complete the slice without an external wiki, adversarial players cannot bypass it through known official content, and multiplayer state remains coherent.
+Blind players can complete the first-tree slice without an external wiki, no accepted start class deadlocks, future content remains absent, and server/multiplayer state stays coherent.
 
 ## Phase 6 — Age 1 controlled heat and prospecting
 
-Begin only after the complete `0.0.3` Phase 5 acceptance matrix passes:
+Begin only after the complete `0.0.4` Phase 5 acceptance matrix passes:
 
 - Replace the hidden `sbb:controlled_heat_future` placeholder with accepted gameplay and projection rules.
 - Reproducible copper and tin prospecting instead of exposed vanilla ore progression.
