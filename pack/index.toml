@@ -1,8 +1,12 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/butchercraft-common.toml"
+hash = "e0a7462a33b33b07e222bebe2be17732435dd99085b34eb67ab81ab1b55424cd"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/age_0_stone_and_flame.snbt"
-hash = "bdc6f5d0656ff921e738a12033a8ca6b4950bf3c8a85be7f5838706aa77925c8"
+hash = "d847246c5d523eda7d3e8291f0c5bad89bf2266f748b9912e52592d65beed1e9"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -69,8 +73,20 @@ file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/stranger_a
 hash = "7a3f08671811792d70d9363c7523a4c5771fb18d4241d8a02a76707fc2b9938d"
 
 [[files]]
+file = "kubejs/data/butchercrafttannery/tags/item/scraping_tools.json"
+hash = "b8bf0315e7bf15ef116e7c01cc7f74aeee57906c547b52f3cd9230bf6d241f47"
+
+[[files]]
+file = "kubejs/data/c/tags/item/tools/knife.json"
+hash = "248e4471114933acb11c3b97c722dbd1c8da521a3cc4ed41d49f600b2340d797"
+
+[[files]]
+file = "kubejs/data/sbb/loot_table/butchery/primitive_carcass.json"
+hash = "9b89a89edcfdeaa4f1cf599034e56e14d048af65e772f725acc3cb1493bc4082"
+
+[[files]]
 file = "kubejs/data/sbb/patchouli_books/field_journal/book.json"
-hash = "0b9563af0305de6758fcd78b16673aeed988bdc9ed22d60264fc044cb5ed22d9"
+hash = "1b8a970c106f5bca8be755e9f2f74c527d9a1ecf12035015aef57c855d89b43d"
 
 [[files]]
 file = "kubejs/data/sbb/progressivestages/stages/age_1_dawn.toml"
@@ -86,15 +102,15 @@ hash = "8767a4712b6b75d867ac69234ede18d44bcb889a9920d714f0b0ae2f1ba71b4c"
 
 [[files]]
 file = "kubejs/data/sbb/progressivestages/stages/clay_knowledge.toml"
-hash = "f86ee49115c5daafcccb8962dc18d54bcabb5827953962b9a991bbce55537886"
+hash = "ceb50c7a669a5c2dc54d8a2c041811d88dccda3c6a391191f53226fb418ba495"
 
 [[files]]
 file = "kubejs/data/sbb/progressivestages/stages/controlled_heat_future.toml"
-hash = "4031ebcecd96ffa62ec5a7efcd0f0c84c708ce16c065376a93f050abc031aad8"
+hash = "691301c6ddb356cbd5e3fd66eb363ef94735fe15ccb3c8ff440fec912643deca"
 
 [[files]]
 file = "kubejs/data/sbb/progressivestages/stages/copperwork_knowledge.toml"
-hash = "087c43243c8a6c1fa312e552cb0ba94385f84b7b01bf88db122c362e567d7719"
+hash = "da19f7cfa743b98988a970ea93b7df6e79862b02b5c2933a3314df97a763a1fc"
 
 [[files]]
 file = "kubejs/data/sbb/progressivestages/stages/edge_knowledge.toml"
@@ -106,19 +122,19 @@ hash = "cf2a49d6fb9950ed0f238270d7e2003224fb721d23a80ce3473a2e5b934e96f8"
 
 [[files]]
 file = "kubejs/data/sbb/progressivestages/stages/food_knowledge.toml"
-hash = "c7ab1b717be5a59a37bc617f5285bcc7aa87b73a3e2c4b5863c5201a000bc768"
+hash = "b0640657bdcbb3b6186b4b724e1567ffe4403f87b0a4d3cbd176665571e2d67c"
 
 [[files]]
 file = "kubejs/data/sbb/progressivestages/stages/hearth_knowledge.toml"
-hash = "09b49d4984316db6743d463d216e10eb9c7dedbbc7d6cf9bdbe80c9ac2cc10bb"
+hash = "bef5979399b5654599385e90490d8dba67033185ab247eda7c6c23a0d4c7fb8f"
 
 [[files]]
 file = "kubejs/data/sbb/progressivestages/stages/knife_knowledge.toml"
-hash = "2879d11a2dc7c082161e6963235c0a6b4fbaaa5826dc7f58c889c92c17f9187c"
+hash = "e36aad1a89a9dcaabe23e427be91ebc236d62be8f8f86c7266621dcef856529b"
 
 [[files]]
 file = "kubejs/data/sbb/progressivestages/stages/pottery_knowledge.toml"
-hash = "9fa6c27bedd36e6c51f7420fddb4674fff3c21a7c0610f1a95b879add9f7c02d"
+hash = "8fdc18c8a3d16aedb0b73520e64c7db2e3d978588b6df2ea40ea57f74ed6b091"
 
 [[files]]
 file = "kubejs/data/sbb/progressivestages/stages/prospecting_knowledge.toml"
@@ -130,7 +146,7 @@ hash = "e7e4812415ecd79df2d55b639c2b87b24910aa58b10df9e22bc35b0a33b02020"
 
 [[files]]
 file = "kubejs/data/sbb/progressivestages/stages/stone_knowledge.toml"
-hash = "4abfe558cbf4d64bf710ddaca509e20b4f3e3020a569158b496b1312e248a1e1"
+hash = "4646ed208de27177cf1977572a233e564edee30834d89f3f2b76fedc2d5ccb8f"
 
 [[files]]
 file = "kubejs/data/sbb/progressivestages/stages/stone_tool_knowledge.toml"
@@ -138,15 +154,43 @@ hash = "2dbcb6e48ee019a861de4f1379b0dd9a4ad98a0263bf76c619090e77b0fcd171"
 
 [[files]]
 file = "kubejs/data/sbb/progressivestages/stages/woodcraft_knowledge.toml"
-hash = "52bf57114e1392fdb20cdcffe6cd39eabb3b0cb2c46abbba52d143950138c4f4"
+hash = "df204451792c8983e4c7809e52a5db5cbd7855ac09e9da7fabe6a0ce07f3d245"
+
+[[files]]
+file = "kubejs/data/sbb/recipe/finish_treated_hide.json"
+hash = "8d02dc2a1c0beefa4963c53cefa3a24e787c2a29ce4cfc17984f05617b15d3a8"
+
+[[files]]
+file = "kubejs/data/sbb/recipe/primitive_carcass_on_hook.json"
+hash = "63744106224cfae4c22d001370b02ed713cb591771e8c79dbc82299490d49d33"
+
+[[files]]
+file = "kubejs/data/sbb/recipe/primitive_meat_hook.json"
+hash = "da24efcc57f2f960330af6666701a9b00d800dbf517ba22805c3f6bc57eaa42c"
+
+[[files]]
+file = "kubejs/data/sbb/recipe/primitive_tanning_rack.json"
+hash = "facbddcbc7831a8ce2d1ac267f12b821859c54b5d37699b0d310284b1a7c3105"
+
+[[files]]
+file = "kubejs/data/sbb/recipe/scrape_raw_hide.json"
+hash = "357f448cc6300e5f3098d705589261d5a3b98cc5c7d50dfceefd145b6ec54e44"
+
+[[files]]
+file = "kubejs/data/sbb/recipe/tan_scraped_hide.json"
+hash = "2a10f2197d9bbddea7cdde6a482a74eb1875d2985806049052d28cba573c78fd"
 
 [[files]]
 file = "kubejs/server_scripts/sbb_animal_loot_gates.js"
 hash = "885670266929f30d329db46e24f050fa4d0739903d13fdcf166139c2c4d308b0"
 
 [[files]]
+file = "kubejs/server_scripts/sbb_butchery_tannery_gates.js"
+hash = "d851051da793260f1de6f62682853af9a8fd558e0f98f95c59acfa40f502cf61"
+
+[[files]]
 file = "kubejs/server_scripts/sbb_opening_recipe_gates.js"
-hash = "2d5062b0a753b5927ab4d7feb2b09bdec9ba190f74801b429c9d00838ea11b91"
+hash = "b37cabd9bf9a8b8608b5c497ad4f65c9d6fc4e3c174f2a245af1fa8608e352e7"
 
 [[files]]
 file = "kubejs/server_scripts/sbb_recipe_viewer_gates.js"
@@ -159,6 +203,16 @@ hash = "0061f453d7e31b08b78250ea35f76178dd65c1206d9748ff6eb52865688d5c2c"
 [[files]]
 file = "mods/architectury-api.pw.toml"
 hash = "187eafde5974beee1263538b462b7b8fe2fc8948c5d413980d9796d55928580b"
+metafile = true
+
+[[files]]
+file = "mods/butchercraft-tannery.pw.toml"
+hash = "c84c052b558acd0eb1fa9e0bfd0e0054785a4a18ca06ca7fcc51d74a904631e8"
+metafile = true
+
+[[files]]
+file = "mods/butchercraft.pw.toml"
+hash = "949dec8eacc2ee6bcd9f00cc2cfbfe79c2042168a4f6f94aa657b06f247b2dc8"
 metafile = true
 
 [[files]]
