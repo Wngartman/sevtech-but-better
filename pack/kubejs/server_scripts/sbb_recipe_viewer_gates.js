@@ -36,17 +36,3 @@ RecipeViewerEvents.removeEntriesCompletely('item', function (event) {
     event.remove(entry);
   });
 });
-
-// KubeJS/EMI does not expose the canonical sbb_core civilization state to this
-// static startup event. Hide the authored settlement recipes rather than leak
-// them during the prologue. Their stage-locked journal pages remain the owned
-// discovery surface; owner client acceptance must verify a later dynamic bridge.
-RecipeViewerEvents.removeRecipes(function (event) {
-  [
-    'sbb:settlement_oak_planks',
-    'sbb:settlement_crafting_table',
-    'sbb:settlement_proper_bed'
-  ].forEach(function (recipe) {
-    event.remove(recipe);
-  });
-});
