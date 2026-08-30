@@ -135,6 +135,21 @@ MARKERS = (
 )
 
 
+# These are successful loader/debug operations whose method names, signatures, or
+# jar filenames can contain words such as "failed", "exception", or "ftbquests".
+# Keep the exclusions tied to the emitting logger, level, and complete diagnostic
+# shape so similarly worded real failures still reach the fatal markers above.
+BENIGN_DIAGNOSTICS = tuple(re.compile(expression) for expression in (
+    r"/TRACE\] \[net\.neoforged\.fml\.loading\.moddiscovery\.locators\.JarInJarDependencyLocator/\]: Failed to load resource META-INF[\\/]jarjar[\\/]metadata\.json from \S+, it does not contain dependency information\.\s*$",
+    r"/DEBUG\] \[net\.neoforged\.fml\.javafmlmod\.AutomaticEventSubscriber/LOADING\]: Subscribing method .+ to the event bus of mod \S+\s*$",
+    r"/DEBUG\] \[mixin/\]: Renaming synthetic method .+ in \S+\.mixins\.json:\S+ from mod \S+\s*$",
+))
+
+
+def _is_benign_diagnostic(line: str) -> bool:
+    return any(expression.search(line) for expression in BENIGN_DIAGNOSTICS)
+
+
 def scan_paths(
     paths: Iterable[Path],
     *,
@@ -161,6 +176,8 @@ def scan_paths(
             with path.open("r", encoding="utf-8", errors="replace") as stream:
                 for line_number, line in enumerate(stream, start=1):
                     scanned_lines += 1
+                    if _is_benign_diagnostic(line):
+                        continue
                     for marker in MARKERS:
                         if marker.expression.search(line):
                             findings.append(Finding(marker.category, marker.code, path.as_posix(), line_number))

@@ -19,6 +19,8 @@ from typing import Any, Iterable
 
 from generate_stone_age_content import (
     ADVANCEMENT_ROOT_REL,
+    EMI_HIDDEN_FLUID_TAG_REL,
+    EMI_PERMANENTLY_HIDDEN_FLUID_IDS,
     ENCRYPTED_STAGES,
     FUTURE_STAGE_ID,
     FIBER_PLANT_NATURAL_DROP_IDS,
@@ -1102,6 +1104,16 @@ def validate_stages(repo: Path, manifest: dict[str, Any]) -> tuple[list[str], di
         errors.append(
             f"EMI snapshots cover {len(snapshots)} states, expected {expected_snapshot_count}"
         )
+    for state, snapshot in snapshots.items():
+        if snapshot["visible_non_item_entries"]:
+            errors.append(
+                f"EMI {state} snapshot leaks non-item entries: "
+                f"{snapshot['visible_non_item_entries']}"
+            )
+        if snapshot["visible_entry_count"] != snapshot["visible_item_count"]:
+            errors.append(
+                f"EMI {state} total-entry count differs from its item count"
+            )
 
     return errors, {
         "stage_tomls": len(parsed),
@@ -1111,8 +1123,36 @@ def validate_stages(repo: Path, manifest: dict[str, Any]) -> tuple[list[str], di
         "emi_item_snapshot_counts": {
             state: snapshot["visible_item_count"] for state, snapshot in snapshots.items()
         },
+        "emi_entry_snapshot_counts": {
+            state: snapshot["visible_entry_count"] for state, snapshot in snapshots.items()
+        },
         "emi_item_snapshots": snapshots,
     }, parsed
+
+
+def validate_emi_presentation(repo: Path) -> tuple[list[str], dict[str, Any]]:
+    """Validate the exact presentation-only filter for EMI's source fluids."""
+    errors: list[str] = []
+    path = repo / EMI_HIDDEN_FLUID_TAG_REL
+    expected = {
+        "replace": False,
+        "values": sorted(EMI_PERMANENTLY_HIDDEN_FLUID_IDS),
+    }
+    try:
+        actual = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        errors.append(
+            f"{EMI_HIDDEN_FLUID_TAG_REL.as_posix()}: invalid EMI fluid visibility tag: {exc}"
+        )
+        actual = None
+    if actual is not None and actual != expected:
+        errors.append(
+            "EMI hidden-fluid tag differs from the pinned water/lava/milk contract: "
+            f"expected={expected!r} actual={actual!r}"
+        )
+    return errors, {
+        "emi_permanently_hidden_fluid_entries": len(EMI_PERMANENTLY_HIDDEN_FLUID_IDS),
+    }
 
 
 def _source_registry_names(repo: Path) -> tuple[set[str], set[str]]:
@@ -1397,6 +1437,8 @@ def validate(repo: Path, manifest_path: Path) -> tuple[list[str], dict[str, Any]
     errors.extend(quest_errors)
     stage_errors, stage_summary, stages = validate_stages(repo, manifest)
     errors.extend(stage_errors)
+    emi_errors, emi_summary = validate_emi_presentation(repo)
+    errors.extend(emi_errors)
     advancement_errors, advancement_summary = validate_advancements(repo, manifest)
     errors.extend(advancement_errors)
     resource_errors, resource_summary = validate_resources(repo, manifest, stages)
@@ -1408,6 +1450,7 @@ def validate(repo: Path, manifest_path: Path) -> tuple[list[str], dict[str, Any]
         **parity_summary,
         **quest_summary,
         **stage_summary,
+        **emi_summary,
         **advancement_summary,
         **resource_summary,
         "runtime_validation": "not_run_static_only",

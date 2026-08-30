@@ -12,6 +12,8 @@ sys.path.insert(0, str(REPO / "tools"))
 
 from build_artifacts import CLIENT_NAME, CORE_NAME, SERVER_NAME, VERSION  # noqa: E402
 from generate_stone_age_content import (  # noqa: E402
+    EMI_HIDDEN_FLUID_TAG_REL,
+    EMI_PERMANENTLY_HIDDEN_FLUID_IDS,
     FIBER_PLANT_NATURAL_DROP_IDS,
     FUTURE_STAGE_ID,
     MANIFEST_REL,
@@ -49,6 +51,8 @@ class StoneAgeGeneratedContentTests(unittest.TestCase):
         self.assertEqual(18, summary["access_stages"])
         self.assertEqual(61, summary["hidden_advancements"])
         self.assertEqual(4, summary["emi_spawn_allowlist_count"])
+        self.assertEqual(3, summary["emi_permanently_hidden_fluid_entries"])
+        self.assertEqual(4, summary["emi_entry_snapshot_counts"]["spawn"])
         self.assertEqual(44, summary["emi_cross_stage_process_items"])
 
     def test_generator_is_byte_deterministic(self) -> None:
@@ -164,6 +168,13 @@ class StoneAgeGeneratedContentTests(unittest.TestCase):
             },
             {state: snapshot["visible_item_count"] for state, snapshot in snapshots.items()},
         )
+        self.assertEqual(
+            {state: snapshot["visible_item_count"] for state, snapshot in snapshots.items()},
+            {state: snapshot["visible_entry_count"] for state, snapshot in snapshots.items()},
+        )
+        self.assertTrue(
+            all(not snapshot["visible_non_item_entries"] for snapshot in snapshots.values())
+        )
         self.assertTrue(
             set(OVERWORLD_LOG_ITEM_IDS).isdisjoint(snapshots["spawn"]["visible_items"])
         )
@@ -190,6 +201,20 @@ class StoneAgeGeneratedContentTests(unittest.TestCase):
             "minecraft:raw_copper_block",
         ):
             self.assertNotIn(hidden_copper_item, future["unlocks_items"])
+
+    def test_emi_source_fluids_use_the_standard_presentation_only_tag(self) -> None:
+        fluid_tag = json.loads((REPO / EMI_HIDDEN_FLUID_TAG_REL).read_text(encoding="utf-8"))
+        self.assertEqual(
+            {
+                "replace": False,
+                "values": sorted(EMI_PERMANENTLY_HIDDEN_FLUID_IDS),
+            },
+            fluid_tag,
+        )
+        self.assertEqual(
+            {"minecraft:lava", "minecraft:milk", "minecraft:water"},
+            set(fluid_tag["values"]),
+        )
 
     def test_registry_classification_drives_exact_new_item_locks(self) -> None:
         rules = build_stage_rules(self.manifest)

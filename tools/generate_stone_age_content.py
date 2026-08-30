@@ -22,6 +22,9 @@ ADVANCEMENT_ROOT_REL = Path(
     "core/sbb_core/src/main/resources/data/sbb_core/advancement/stone_age"
 )
 STAGE_ROOT_REL = Path("pack/config/progressivestages/stages")
+EMI_HIDDEN_FLUID_TAG_REL = Path(
+    "pack/kubejs/data/c/tags/fluid/hidden_from_recipe_viewers.json"
+)
 FTB_FILE_VERSION = 13
 ID_SEED_PREFIX = "sbb:v0.0.2"
 FUTURE_STAGE_ID = "sbb:controlled_heat_future"
@@ -37,6 +40,20 @@ SPAWN_EMI_ITEM_ALLOWLIST = frozenset(
         "minecraft:stick",
         "sbb_core:loose_stone",
         "sbb_core:plant_fiber",
+    }
+)
+
+# EMI 1.1.24 adds every source fluid in the client registry to its index.  The
+# pinned KubeJS 7 build enables NeoForge's milk fluid, so the clean 1.21.1
+# registry contributes exactly these three non-item entries.  They are hidden
+# presentation-only through the standard c:hidden_from_recipe_viewers fluid
+# tag; ProgressiveStages fluid locks would also enforce buckets, flow, and
+# submersion in gameplay and are intentionally not used here.
+EMI_PERMANENTLY_HIDDEN_FLUID_IDS = frozenset(
+    {
+        "minecraft:lava",
+        "minecraft:milk",
+        "minecraft:water",
     }
 )
 
@@ -517,13 +534,15 @@ def build_emi_item_snapshots(
     manifest: dict[str, Any],
     stage_rules: dict[str, dict[str, list[str]]] | None = None,
 ) -> dict[str, dict[str, Any]]:
-    """Return exact configured-item visibility for spawn and each access stage.
+    """Return exact configured EMI visibility for spawn and each access stage.
 
     The bounded universe is every exact item named by the generated stage plan,
     the expanded 1.21.1 log family, and the spawn allowlist.  Runtime registry
     entries outside that contract are all hidden by the future-stage `all:*`;
     this function deliberately does not pretend to count a client registry
-    without launching Minecraft.
+    without launching Minecraft.  The pinned runtime's three source-fluid
+    entries are accounted for separately and must all be hidden by the static
+    recipe-viewer tag validated by ``validate_stone_age.py``.
     """
     rules = stage_rules or build_stage_rules(manifest)
     universe = set(SPAWN_EMI_ITEM_ALLOWLIST) | set(OVERWORLD_LOG_ITEM_IDS)
@@ -578,6 +597,8 @@ def build_emi_item_snapshots(
             "owned_stages": sorted(owned),
             "visible_item_count": len(visible),
             "visible_items": visible,
+            "visible_non_item_entries": [],
+            "visible_entry_count": len(visible),
         }
 
     snapshots = {"spawn": snapshot(set())}

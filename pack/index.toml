@@ -193,6 +193,10 @@ file = "kubejs/data/butchercrafttannery/tags/item/scraping_tools.json"
 hash = "b8bf0315e7bf15ef116e7c01cc7f74aeee57906c547b52f3cd9230bf6d241f47"
 
 [[files]]
+file = "kubejs/data/c/tags/fluid/hidden_from_recipe_viewers.json"
+hash = "0a3080a236a79fc722f67a0014021fd9c6824e0daabf1f3c8d070bf91f3f2930"
+
+[[files]]
 file = "kubejs/data/c/tags/item/tools/knife.json"
 hash = "248e4471114933acb11c3b97c722dbd1c8da521a3cc4ed41d49f600b2340d797"
 

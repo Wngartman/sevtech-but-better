@@ -80,6 +80,24 @@ class PackPolicyTests(unittest.TestCase):
         self.assertFalse(config["client"]["show_inventory_button"])
         self.assertEqual(150, len(flatten_toml_scalars(config)))
 
+    def test_emi_source_fluids_are_hidden_without_gameplay_fluid_locks(self) -> None:
+        hidden = json.loads(
+            (
+                self.pack
+                / "kubejs/data/c/tags/fluid/hidden_from_recipe_viewers.json"
+            ).read_text(encoding="utf-8")
+        )
+        self.assertEqual(
+            {
+                "replace": False,
+                "values": ["minecraft:lava", "minecraft:milk", "minecraft:water"],
+            },
+            hidden,
+        )
+        for stage_path in (self.pack / "config/progressivestages/stages").glob("*.toml"):
+            stage = stage_path.read_text(encoding="utf-8")
+            self.assertNotIn("[fluids]", stage)
+
     def test_authored_stages_ship_in_the_native_config_loader_path(self) -> None:
         import tomllib
 
@@ -319,6 +337,21 @@ class PackPolicyTests(unittest.TestCase):
             self.assertIn("KUBEJS_FAILED_RECIPE_COUNT", {item.code for item in findings})
             self.assertIn("MIXIN_APPLY_FAILURE", {item.code for item in findings})
             self.assertIn("RECIPE_VIEWER_RELOAD_FAILURE", {item.code for item in findings})
+            findings, input_errors, scanned_lines = scan_runtime_logs([clean])
+            self.assertEqual([], findings)
+            self.assertEqual([], input_errors)
+            self.assertEqual(4, scanned_lines)
+
+    def test_runtime_log_scanner_ignores_benign_loader_and_debug_diagnostics(self) -> None:
+        benign_lines = "\n".join((
+            r"[29Aug2026 23:35:38.935] [main/TRACE] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Failed to load resource META-INF\jarjar\metadata.json from ftb-quests-neoforge-2101.1.34.jar, it does not contain dependency information.",
+            r"[29Aug2026 23:35:38.935] [main/TRACE] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Failed to load resource META-INF\jarjar\metadata.json from lootjs-neoforge-1.21.1-3.7.0.jar, it does not contain dependency information.",
+            "[29Aug2026 23:35:44.998] [modloading-worker-0/DEBUG] [net.neoforged.fml.javafmlmod.AutomaticEventSubscriber/LOADING]: Subscribing method public static void dev.latvian.mods.kubejs.client.KubeJSClientEventHandler.registerCoreShaders(net.neoforged.neoforge.client.event.RegisterShadersEvent) throws java.io.IOException to the event bus of mod kubejs",
+            r"[29Aug2026 23:40:06.496] [Render thread/DEBUG] [mixin/]: Renaming synthetic method lambda$lootjs$runLootTableEventJS$1()Ljava/lang/IllegalStateException; to md21e312$lootjs$lambda$lootjs$runLootTableEventJS$1$0 in lootjs.mixins.json:ReloadableServerRegistriesMixin from mod lootjs",
+        ))
+        with tempfile.TemporaryDirectory() as temporary:
+            clean = Path(temporary) / "debug.log"
+            clean.write_text(benign_lines + "\n", encoding="utf-8")
             findings, input_errors, scanned_lines = scan_runtime_logs([clean])
             self.assertEqual([], findings)
             self.assertEqual([], input_errors)
