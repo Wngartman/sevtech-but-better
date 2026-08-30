@@ -1,6 +1,6 @@
 # ADR-0002: Custom Progression Authority with a Replaceable Access Projection
 
-- **Status:** Amended and provisionally accepted for 0.0.2-prealpha
+- **Status:** Superseded by [ADR-0006](ADR-0006-progression-authority-and-projection.md)
 - **Decision date:** 2026-08-29
 - **Evidence date:** 2026-08-29
 - **Supersedes:** the unexecuted three-way proposal previously in this file
@@ -18,7 +18,7 @@ The custom model owns:
 - authoritative access decisions for reveal, obtain, possess/transfer, use/interact, process, loot/trade, and automation;
 - stage-aware difficulty profile selection.
 
-FTB Quests `2101.1.34` is the canonical progression-map UI. FTB Teams `2101.1.11` supplies shared identity for projected tokens, with FTB Library `2101.1.35` and Architectury `13.0.11` as required libraries. KubeJS, LootJS, EMI, Jade, Patchouli, and future integrations remain consumers/adapters. No integration may originate a civilization transition or reinterpret a token as canonical world state.
+FTB Quests `2101.1.34` is the canonical progression-map UI. FTB Teams `2101.1.11` supplies shared identity for projected tokens, with FTB Library `2101.1.35` and Architectury `13.0.11+neoforge` as required libraries. KubeJS, LootJS, EMI, Jade, Patchouli, and future integrations remain consumers/adapters. No integration may originate a civilization transition or reinterpret a token as canonical world state.
 
 This decision is provisional because no Minecraft client or persistent dedicated server was launched during the Codex implementation. Compilation/static/unit evidence and later owner-run GameTests/manual multiplayer evidence must remain distinct.
 
@@ -141,7 +141,7 @@ Only a complete evidence packet can supersede this ADR. Feature breadth or proje
 - The first slice can implement its exact shared/personal semantics without a second database.
 - `sbb_core` carries the burden of every selected integration and must not claim complete future-mod coverage.
 - The current transfer/provenance and external-automation rows remain design contracts until runtime adapters and two-player/machine evidence exist. Static manifest validation cannot close them.
-- Village refusal and nearby golem anger/calm are source-wired but unexecuted; stolen provenance, group laundering, trade prices, generated custom ruins, and live EMI refresh remain unimplemented.
+- Village refusal and nearby golem anger/calm are source-wired but unexecuted; stolen provenance, group laundering, trade prices, a full generated multi-age ruin complex, and live EMI refresh remain unimplemented. Current source has only the sparse, runtime-unverified `sbb_core:sealed_hearth_marker` first story layer.
 - ProgressiveStages is admitted only as the access-token/enforcement/viewer projection. Its source-visible breadth is useful, but its token data is non-canonical and must be regenerable from `sbb_core`.
 - FTB Quests is the single progression-map UI; Better Advancements was removed. FTB Teams identifies token-sharing groups but does not define civilization membership or advancement causes.
 - The exact stack and config have static source/metadata validation only. Client launch, live EMI refresh, quest/token synchronization, restart/reconnect, and two-player team behavior remain owner acceptance gates.

@@ -100,15 +100,16 @@ Architecture Decision Records select the stage authority, technology backbone di
 
 An intentionally unclassified item or leaking recipe fails validation, and state survives a dedicated-server restart.
 
-## Phase 5 — Vertical slice 0.0.1: The Hungry Night
+## Phase 5 — Source candidate 0.0.2: Stone and Flame
 
 ### Content boundary
 
 - Spawn with normal hunger.
 - Viable food discovery in supported spawn classes.
 - Loose resources and cutting edge.
+- Physical knapping, deliberate tree felling, and stump-separated wood products.
 - Primitive fishing/forage/hunting.
-- Carcass processing.
+- Narrow Butchercraft carcass/meat-hook and Tannery seams, statically admitted but runtime-unverified.
 - Protected fire and first meal.
 - Temperature-only environmental pressure.
 - First night without sleeping.
@@ -116,8 +117,9 @@ An intentionally unclassified item or leaking recipe fails validation, and state
 - Bedroll.
 - Village outsider state, hospitality, theft, consequences, restitution.
 - Pottery and pit kiln.
+- Charcoal, high heat, prospecting, copper preparation, crucible/mold, and first cast proof.
 - Proper bed.
-- First vanilla ruin or archaeology observation recorded in the shared archive and journal.
+- First sparse sealed-hearth or selected vanilla archaeology observation recorded in the shared archive and journal; the sealed hearth is a source candidate, not an accepted ruin complex.
 
 ### Tests
 
@@ -128,36 +130,32 @@ An intentionally unclassified item or leaking recipe fails validation, and state
 - EMI/journal leaks.
 - Dedicated restart and join-in-progress.
 - Modern Vanilla worldgen.
+- No legacy terrain-preset matrix; default Modern Vanilla is the only supported world contract.
 
 ### Exit gate
 
 Blind players can complete the slice without an external wiki, adversarial players cannot bypass it through known official content, and multiplayer state remains coherent.
 
-## Phase 6 — Age 0 settlement
+## Phase 6 — Age 1 controlled heat and prospecting
 
-Expand the slice into a complete settlement age:
+Begin only after the complete `0.0.2` owner matrix passes:
 
-- Farming and food preservation.
-- Textiles/hides.
-- Constructed kiln and charcoal.
-- Village contracts/specialties.
-- Shared archive.
-- Settlement capstone.
-- First controlled metalworking discovery.
+- Replace the hidden `sbb:controlled_heat_future` placeholder with accepted gameplay and projection rules.
+- Reproducible copper and tin prospecting instead of exposed vanilla ore progression.
+- Constructed masonry heat, reusable fired vessels, and improved batch production.
+- First bronze-alloy proof with explicit fuel, temperature, vessel, and recovery behavior.
 
 ### Exit gate
 
-The settlement permanently changes the player’s daily life and establishes the need for metallurgy.
+Controlled heat and alloying become reproducible without opening ordinary furnace or iron shortcuts.
 
-## Phase 7 — Age 1 metallurgy
+## Phase 7 — Age 1 bronze civilization
 
-- Prospecting and deposit model.
-- Copper/tin/bronze.
-- Casting and material quality.
-- Durable tools/fittings.
-- Regional trade and expeditions.
-- Advancement and lore layer.
-- Age 2 transition.
+- Durable bronze tools, fittings, containers, and material-quality choices.
+- Regional exchange, village contracts and specialties, and transport pressure.
+- Expeditions that reuse prospecting and settlement infrastructure.
+- Advancement, archive, and lore layers that explain the demand for mechanical scale.
+- A bounded Age 2 transition with no Create or other mechanical stack pre-admitted.
 
 ### Exit gate
 
@@ -255,7 +253,7 @@ A completed server has substantial authored objectives across building, engineer
 - Solo, LAN, and dedicated servers.
 - Join-in-progress at every age.
 - Adversarial progression breaking.
-- Randomized seeds and all official world presets.
+- Randomized seeds on the supported default Modern Vanilla world contract.
 - Save/restart/crash/migration.
 - Performance profiling.
 - Accessibility and keybinding review.

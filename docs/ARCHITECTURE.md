@@ -1,5 +1,8 @@
 # Prototype Architecture
 
+> [!CAUTION]
+> **Historical and superseded:** this describes the bounded `0.0.1-prealpha` architecture snapshot. The current authority/projection boundary is [ADR-0006](decisions/ADR-0006-progression-authority-and-projection.md); current evidence limits are in [Known Limitations — 0.0.2](KNOWN_LIMITATIONS_v0.0.2.md).
+
 This document describes the implemented `0.0.1-prealpha` candidate. It is not a promise that later-age systems already exist.
 
 ## Authority and data flow
@@ -59,7 +62,7 @@ Pure unit tests cover serializable state, progression decisions, village/mob pol
 - Pack scripts may adapt recipes, loot, or viewer presentation but may not infer or persist stages.
 - `MobProfileDirector` accepts the civilization profile rather than world age, leaving a narrow future bridge to authored encounter rules.
 - Village hooks intentionally form a small prototype: witnessed property use, hospitality, restitution, reputation bands, reputation-based villager interaction warning/refusal, and nearby golem anger/calm hooks. These trade/golem paths are source-wired but have not been executed in Minecraft; price modifiers, stable regional ownership, item provenance, and group laundering are later work.
-- The ruin proof observes a narrow set of vanilla archaeology/ruin blocks. A custom multi-age structure is not yet generated.
+- This historical snapshot’s ruin proof observes a narrow set of vanilla archaeology/ruin blocks and has no full multi-age structure. Current `0.0.2` source adds only a sparse `sbb_core:sealed_hearth_marker` block-pile layer; generation and discovery remain unverified.
 
 ## Known architectural limits
 

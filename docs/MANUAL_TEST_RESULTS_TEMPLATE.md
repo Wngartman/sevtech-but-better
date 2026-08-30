@@ -1,5 +1,8 @@
 # 0.0.1-prealpha Manual Test Results
 
+> [!CAUTION]
+> **Historical and superseded:** retain this only for old `0.0.1-prealpha` evidence. Record current results in [0.0.2-prealpha Manual Test Results](MANUAL_TEST_RESULTS_v0.0.2.md).
+
 Return this file with the relevant logs. Do not include account tokens, launcher credentials, or unrelated personal paths.
 
 ## Build and environment

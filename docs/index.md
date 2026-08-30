@@ -5,15 +5,17 @@ title: SevTech But Better
 
 # SevTech But Better
 
-This is the documentation landing page for the `0.0.1-prealpha` candidate. Safe compilation/static checks do not replace the pending owner gameplay test.
+This is the documentation landing page for the built and statically validated `0.0.2-prealpha` Stone Age candidate. The coordinated artifacts are checksummed; owner gameplay acceptance is pending. Twelve GameTests compile-register in the recorded final source snapshot but were not executed.
 
 - [Canonical README](../README.md)
-- [Installation](INSTALLATION.md)
-- [Manual Test Handoff](MANUAL_TEST_HANDOFF.md)
-- [Prototype Guide](PROTOTYPE_GUIDE.md)
-- [Implementation Status](IMPLEMENTATION_STATUS.md)
-- [Architecture](ARCHITECTURE.md)
-- [Test Matrix](TEST_MATRIX.md)
+- [Stone Age Design](STONE_AGE_DESIGN.md)
+- [Stone Age Quest Graph](STONE_AGE_QUEST_GRAPH.md)
+- [Stone Age Mod Admission](STONE_AGE_MOD_ADMISSION.md)
+- [Stone Age Balance Targets](STONE_AGE_BALANCE_TARGETS.md)
+- [Information Gating](INFORMATION_GATING.md)
+- [0.0.2 Manual Test Handoff](MANUAL_TEST_HANDOFF_v0.0.2.md)
+- [0.0.2 Manual Test Results](MANUAL_TEST_RESULTS_v0.0.2.md)
+- [0.0.2 Known Limitations](KNOWN_LIMITATIONS_v0.0.2.md)
 - [Project Scope](PROJECT_SCOPE.md)
 - [Progression Causality](PROGRESSION_CAUSALITY.md)
 - [Mod Candidates](MOD_CANDIDATES.md)
@@ -27,3 +29,5 @@ This is the documentation landing page for the `0.0.1-prealpha` candidate. Safe 
 - [Research Sources](RESEARCH_SOURCES.md)
 
 > Working title only. Not affiliated with the original SevTech project.
+
+The older `0.0.1-prealpha` installation, prototype, architecture, implementation-status, test-matrix, manual-handoff, and results-template files are historical and superseded. Each is labeled directly and intentionally omitted from current Pages guidance.

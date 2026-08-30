@@ -1,5 +1,8 @@
 # Owner Manual Test Handoff
 
+> [!CAUTION]
+> **Historical and superseded:** this handoff targets `0.0.1-prealpha`. Do not run it against the current candidate. Use [0.0.2-prealpha Manual Test Handoff](MANUAL_TEST_HANDOFF_v0.0.2.md).
+
 ## Acceptance state
 
 The repository is a compiled and statically validated `0.0.1-prealpha` candidate. Codex did not launch Minecraft, start a server, run the NeoForge GameTest server, accept the EULA, operate a launcher, or perform visual/gameplay acceptance. The owner must complete this document before any gameplay-verified release claim.

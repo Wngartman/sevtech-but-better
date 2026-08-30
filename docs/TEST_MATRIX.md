@@ -1,4 +1,7 @@
-# Test Matrix
+# Test Matrix — Historical 0.0.1 Snapshot
+
+> [!CAUTION]
+> **Historical and superseded:** the counts and surfaces below record the bounded `0.0.1-prealpha` snapshot, including its three compile-registered and unexecuted GameTests. They are not current `0.0.2` evidence. Use the [0.0.2 manual test handoff](MANUAL_TEST_HANDOFF_v0.0.2.md), [0.0.2 results template](MANUAL_TEST_RESULTS_v0.0.2.md), and the current `tools/RUN_AUTOMATED_TESTS.ps1`, `tools/validate_stone_age.py`, and `tools/validate_pack.py` outputs.
 
 Status vocabulary:
 

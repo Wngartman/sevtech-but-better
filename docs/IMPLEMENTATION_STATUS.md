@@ -1,5 +1,8 @@
 # Implementation Status
 
+> [!CAUTION]
+> **Historical and superseded:** this records the bounded `0.0.1-prealpha` snapshot. It is not current implementation status. See [Known Limitations — 0.0.2](KNOWN_LIMITATIONS_v0.0.2.md) and the [0.0.2 results template](MANUAL_TEST_RESULTS_v0.0.2.md).
+
 **Candidate:** `0.0.1-prealpha — The Hungry Night`<br>
 **Snapshot:** 2026-08-29<br>
 **State:** compiled candidate awaiting owner gameplay acceptance
@@ -30,7 +33,7 @@ This page separates implemented code from checks that have actually run. A succe
 - Stolen-item provenance on item stacks, runtime `TransferPolicy` calls, and group-laundering attribution. The existing transfer policy is a pure unit-tested design hook only.
 - Interception of external storage, hopper, pipe, mod-machine, or fake-player transfers. Player inventory classification/quarantine does not prove those paths closed.
 - Villager price modification or regional trade/gossip consequences. Reputation-based interaction warning/refusal and nearby golem anger/calm are source-wired, narrower hooks.
-- A generated custom multi-age ruin. The current discovery hook only recognizes selected vanilla ruin/archaeology blocks.
+- A full generated custom multi-age ruin. This historical snapshot’s discovery hook recognizes selected vanilla ruin/archaeology blocks; current `0.0.2` source adds only a sparse, runtime-unverified sealed-hearth block pile.
 - Live stage-driven EMI refresh or post-stage reveal. The current KubeJS viewer exclusions run statically at startup.
 
 ## Implemented but not runtime verified

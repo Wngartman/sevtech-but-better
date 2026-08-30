@@ -2,7 +2,7 @@
 
 > **Working title:** a modern, multiplayer-first reconstruction of the design philosophy that made early *SevTech: Ages* exceptional—then carried with equal depth through industry, information technology, space, and a long-lived postgame.
 
-**Status:** `0.0.1-prealpha` compiled/validated candidate; awaiting owner gameplay acceptance
+**Status:** `0.0.2-prealpha` built/static-validated candidate; owner gameplay acceptance pending
 **Target:** Minecraft **1.21.1**, **NeoForge**<br>
 **Research snapshot:** 2026-08-29<br>
 **Canonical rule:** This README is the source of truth for high-level project decisions. Detailed specifications live in [`docs/`](docs/).
@@ -15,13 +15,13 @@
 On Windows with Java 21, Python 3.11+, and PowerShell 7.4+:
 
 ```powershell
-pwsh -NoProfile -ExecutionPolicy Bypass -File .\tools\BUILD_AND_EXPORT.ps1
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\tools\BUILD_AND_EXPORT.ps1 -Online
 ```
 
-The command compiles `sbb_core`, runs safe unit/static validation, validates the Packwiz lock, and produces checksummed client/server candidate artifacts. It does **not** launch Minecraft or a server. Read [`docs/MANUAL_TEST_HANDOFF.md`](docs/MANUAL_TEST_HANDOFF.md) before accepting the candidate.
+The recorded build at source commit `bcc827d` compiled `sbb_core`, ran bounded unit/static and online-provider validation, double-built/inspected the exports, and produced checksummed `0.0.2-prealpha` client/server candidate artifacts. It did **not** launch Minecraft, run a server/GameTest, or accept the EULA. Read [`docs/MANUAL_TEST_HANDOFF_v0.0.2.md`](docs/MANUAL_TEST_HANDOFF_v0.0.2.md) before accepting the candidate.
 
 > [!NOTE]
-> The long-term rules below are design contracts, not a claim that every surface is wired in `0.0.1`. The current slice has source hooks for reputation-based villager interaction refusal and nearby golem response, but they have not run in Minecraft. It has no runtime stolen-item provenance, group-laundering logic, external hopper/pipe/fake-player transfer interception, generated custom ruin, or live stage-driven EMI refresh. EMI exclusions are static at startup.
+> The long-term rules below are design contracts, not a claim that every surface is live in `0.0.2`. The 61-node Stone Age graph, projected access stack, and physical candidates have build/static evidence only. Eighty-one JUnit tests passed, and 12 GameTests compile-register, but no GameTest or Minecraft runtime was executed. The slice has no end-to-end stolen-item provenance, group-laundering logic, comprehensive external hopper/pipe/fake-player interception, full generated ruin complex, or proven live EMI refresh. One sparse `sbb_core:sealed_hearth_marker` story-site feature is built but remains unverified for generation, rendering, discovery, and persistence.
 
 ---
 
@@ -200,7 +200,7 @@ The vanilla furnace remains unavailable until the player has earned reliable mas
 
 A village is somebody’s home. The player remains free to trespass or steal, but actions carry persistent consequences.
 
-This section defines the long-term village contract. The `0.0.1` implementation is deliberately narrower: witnessed crime/restitution state plus source-wired villager refusal and nearby golem anger hooks, without item provenance, group laundering, trade-price adjustment, regional ownership, or completed runtime acceptance.
+This section defines the long-term village contract. The `0.0.2` source candidate is deliberately narrower: witnessed crime/restitution state plus source-wired villager refusal and nearby golem anger hooks, without end-to-end item provenance, group laundering, trade-price adjustment, regional ownership, or completed runtime acceptance.
 
 ### Reputation states
 
@@ -293,7 +293,7 @@ There is no countdown, permanent quest arrow, or required wall of dialogue.
 - Discovery order can vary without breaking the central story.
 - Villages have regional specialties and needs.
 - Food, power, transport, and settlement choices depend on geography.
-- Modern Vanilla and one supported legacy terrain preset produce different settlement problems.
+- Modern Vanilla geography produces different settlement problems without a second supported terrain contract.
 - Branch order within an age is flexible.
 - Choices change infrastructure and consequences without permanently deleting most content.
 
@@ -525,7 +525,9 @@ See [`docs/MOB_DIFFICULTY.md`](docs/MOB_DIFFICULTY.md).
 ```text
 progression-spec/       Canonical stages, capabilities, visibility, acquisition, use, and automation policy
 core/sbb_core/          Server authority, custom triggers, integrations, audits, migrations, villages, story, difficulty
-custom-only authority   One `SbbWorldData` state owner; no second staging database
+canonical authority     One `SbbWorldData` state owner; projected tokens are rebuildable, not a second authority
+ProgressiveStages       Access-token and enforcement/viewer projection only
+FTB Teams / Quests      Shared token identity and the canonical progression-map UI
 KubeJS / LootJS         Recipes, tags, loot, and rapid integration scripting
 Datapacks               Advancements, structures, loot, world features, and data-driven content
 Field journal           Pack-owned evolving documentation and shared archive
@@ -567,20 +569,20 @@ No official release ships with a known campaign-bypassing leak or future-informa
 
 ## 12. Current mod research shortlist
 
-This remains a **test bench**, not the final mod list. The prototype runtime is deliberately narrow: EMI, KubeJS, LootJS, Jade, Better Advancements, Patchouli, FerriteCore, and ModernFix, plus the required Rhino library. Exact provider files, hashes, environments, licenses, and purposes are locked in [`pack/runtime-mods.lock.json`](pack/runtime-mods.lock.json). Create and the larger survival/technology candidates are not installed.
+This remains a **test bench**, not the final mod list. The prototype statically admits 15 exact third-party files: EMI, ProgressiveStages, Architectury, FTB Library, FTB Teams, FTB Quests, FerriteCore, Rhino, KubeJS, LootJS, Jade, Patchouli, ModernFix, Butchercraft, and Butchercraft: Tannery. Exact provider IDs, hashes, environments, licenses, dependencies, and purposes are locked in [`pack/runtime-mods.lock.json`](pack/runtime-mods.lock.json). Better Advancements was removed; XMod Compat, Create, and larger survival/technology candidates are not installed. Static admission does not prove that the butchery stack launches or behaves correctly.
 
 ### Foundation candidates
 
 | Candidate | Proposed purpose | Current disposition |
 |---|---|---|
 | Packwiz | Reproducible pack manifest, Git workflow, exports | Selected build layer |
-| KubeJS | Narrow recipe and viewer adapters | Installed; not stage authority |
-| LootJS | Narrow animal and structure loot rewriting | Installed adapter |
-| Patchouli | Sparse advancement-gated field journal | Installed presentation layer |
-| EMI | Recipe and item viewer | Installed with static startup exclusions; live stage-driven refresh/reveal is not implemented |
-| Better Advancements | Advancement UI presentation | Installed; beta client file remains an acceptance gate |
+| KubeJS | Narrow recipe and viewer adapters | Locked in the source pack; not stage authority |
+| LootJS | Narrow animal and structure loot rewriting | Locked adapter; live behavior unverified |
+| Patchouli | Sparse advancement-gated field journal | Locked presentation layer; live behavior unverified |
+| EMI | Recipe and item viewer | Locked with ProgressiveStages hiding configured; live refresh remains unverified |
 | AStages | Broad restrictions and integrations | Not selected for this slice |
-| ProgressiveStages | Staged content/editor/validation | Not selected for this slice |
+| ProgressiveStages | Access-token/enforcement/viewer projection | Locked beneath `sbb_core`; not civilization authority |
+| FTB Quests / Teams | Canonical progression UI and shared token identity | Locked; live client/team behavior unverified |
 
 ### Survival and society candidates
 
@@ -588,10 +590,10 @@ This remains a **test bench**, not the final mod list. The prototype runtime is 
 |---|---|---|
 | Cold Sweat | Temperature only | Deferred; configuration and live restraint unproven |
 | Farmer’s Delight | Cooking workstations, knives, meals, agriculture substrate | Deferred pending full loot/recipe/trade audit |
-| Butchercraft | Data-driven carcass/butchery loop | Watchlist; opening proof replaced by custom code |
+| Butchercraft `2.6.5` / Tannery provider `1.0.3` | Physical carcass, meat-hook, and tanning seams | Statically admitted narrowly; runtime/multiplayer gate. Tannery embeds version `1.0.2`, which does not match its provider version. |
 | Fisherman’s Trap | Primitive passive fishing substrate | Replaced by narrow custom fish-trap block |
 | Thief | Witnessed village crime and vanilla reputation foundation | Watchlist; opening proof replaced by custom hooks |
-| Moderner Beta | Optional legacy terrain preset | Deferred until generation compatibility tests |
+| Moderner Beta | Legacy terrain replacement | Removed from supported scope by ADR-0007 |
 
 ### Technology candidates
 
@@ -645,7 +647,7 @@ The first playable target is a finished vertical slice:
 
 ### First architecture-spike results
 
-1. **Progression authority:** custom-only `sbb_core` state is selected provisionally; AStages and ProgressiveStages failed specific ownership/automation requirements. See ADR-0002.
+1. **Progression authority:** `sbb_core` remains canonical; ProgressiveStages is admitted only as a rebuildable access/enforcement projection, with FTB Quests as UI and FTB Teams as identity. See ADR-0006.
 2. **Opening survival:** narrow custom mechanics replaced unproven broad stacks; Cold Sweat and Farmer's Delight remain deferred.
 3. **Technology spine:** Create → Modern Industrialization → AE2 remains a future isolated sandbox and is absent from this runtime.
 4. **Mob director:** one stage-aware vanilla-zombie equipment profile and a no-restart operator toggle compile in the slice.
@@ -674,7 +676,7 @@ See [`docs/ROADMAP.md`](docs/ROADMAP.md) and [`NEXT_ACTIONS.md`](NEXT_ACTIONS.md
 - Continuance Era forever-world advancements.
 - Solo and cooperative shared progression.
 - Mostly vanilla terrain and mobs.
-- Modern Vanilla plus one supported legacy terrain preset.
+- Modern Vanilla as the only supported terrain preset.
 - Temperature without thirst or wetness.
 - Village ownership, law, reputation, contracts, and redemption.
 - Passive environmental story and field journal.
@@ -726,6 +728,11 @@ README.md                         Canonical high-level project specification
 NEXT_ACTIONS.md                   Immediate execution queue
 docs/PROJECT_SCOPE.md             Detailed inclusions, exclusions, and quality gates
 docs/PROGRESSION_CAUSALITY.md     Problem → capability → reward → next limitation map
+docs/STONE_AGE_DESIGN.md          0.0.2 milestone contract and evidence boundary
+docs/STONE_AGE_QUEST_GRAPH.md     Generated 61-node graph and timed routes
+docs/STONE_AGE_MOD_ADMISSION.md   Exact admitted stack and held-candidate gaps
+docs/INFORMATION_GATING.md        Viewer, loot, transfer, and automation bypass matrix
+docs/MANUAL_TEST_HANDOFF_v0.0.2.md Owner runtime script and evidence return list
 docs/MOD_CANDIDATES.md            Current mod audit and decision status
 docs/ROADMAP.md                   Development phases and exit gates
 docs/FOREVER_WORLD.md             Continuance Era achievement system
