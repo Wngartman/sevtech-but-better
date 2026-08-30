@@ -1,0 +1,20 @@
+{
+  "type": "rocks:add_features_with_blacklist",
+  "blacklist": [
+    "#c:is_cherry_grove",
+    "#c:is_dark_forest",
+    "#c:is_mangrove_swamp",
+    "#c:is_plains",
+    "#c:is_swamp",
+    "#minecraft:is_forest",
+    "#minecraft:is_jungle",
+    "#minecraft:is_ocean",
+    "#minecraft:is_savanna",
+    "#minecraft:is_taiga"
+  ],
+  "features": "rocks:oak_stick",
+  "step": "top_layer_modification",
+  "whitelist": [
+    "#minecraft:is_overworld"
+  ]
+}

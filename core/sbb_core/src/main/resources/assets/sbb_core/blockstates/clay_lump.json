@@ -1,8 +1,0 @@
-{
-  "variants": {
-    "facing=north": {"model": "sbb_core:block/clay_lump"},
-    "facing=east": {"model": "sbb_core:block/clay_lump", "y": 90},
-    "facing=south": {"model": "sbb_core:block/clay_lump", "y": 180},
-    "facing=west": {"model": "sbb_core:block/clay_lump", "y": 270}
-  }
-}
