@@ -10,6 +10,7 @@ import dev.sbb.core.state.CivilizationStage;
 import dev.sbb.core.state.MobProfile;
 import dev.sbb.core.state.SbbStateService;
 import dev.sbb.core.state.SbbWorldData;
+import dev.sbb.core.world.SpawnResourceAudit;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -30,7 +31,8 @@ public final class SbbCommands {
                         .then(Commands.literal("inspect").executes(SbbCommands::inspectStage))
                         .then(Commands.literal("grant")
                                 .then(Commands.argument("stage", StringArgumentType.word()).executes(SbbCommands::grantStage))))
-                .then(Commands.literal("audit").executes(SbbCommands::audit))
+                .then(Commands.literal("audit").executes(SbbCommands::audit)
+                        .then(Commands.literal("spawn").executes(SbbCommands::auditSpawn)))
                 .then(Commands.literal("repair").executes(SbbCommands::repair))
                 .then(Commands.literal("registry")
                         .then(Commands.literal("unclassified").executes(SbbCommands::unclassified)))
@@ -87,6 +89,14 @@ public final class SbbCommands {
         }
         findings.forEach(finding -> context.getSource().sendFailure(Component.literal("AUDIT: " + finding)));
         return 0;
+    }
+
+    private static int auditSpawn(CommandContext<CommandSourceStack> context) {
+        var result = SpawnResourceAudit.scan(context.getSource().getServer().overworld(), 24);
+        Component message = Component.literal(result.summary());
+        if (result.passed()) context.getSource().sendSuccess(() -> message, false);
+        else context.getSource().sendFailure(message);
+        return result.passed() ? 1 : 0;
     }
 
     private static int repair(CommandContext<CommandSourceStack> context) {
