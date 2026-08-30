@@ -1,12 +1,12 @@
 name = "SevTech But Better"
 author = "SevTech But Better contributors"
-version = "0.0.3-prealpha"
+version = "0.0.4-prealpha"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "779ed2e9d6c4fd90e179f2abc5b27e2c00999d1d804433704a56f43970fca423"
+hash = "d66e0902ff506a18e6711a889d04d0408b4f17c2a6f8050778b0099b3ee17f12"
 
 [versions]
 minecraft = "1.21.1"

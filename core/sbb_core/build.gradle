@@ -164,9 +164,16 @@ dependencies {
     runtimeOnly 'dev.ftb.mods:ftb-library-neoforge:2101.1.35'
     runtimeOnly 'dev.ftb.mods:ftb-teams-neoforge:2101.1.11'
     runtimeOnly 'dev.ftb.mods:ftb-quests-neoforge:2101.1.34'
+    compileOnly 'maven.modrinth:treechop:0.19.3'
+    runtimeOnly 'maven.modrinth:treechop:0.19.3'
+    // Exact Modrinth version ID for Simple Knapping 1.1.0. The human version is reused by
+    // an incompatible Java 25 artifact, so the version ID is the reproducible coordinate.
+    compileOnly 'maven.modrinth:simple-knapping:LYGihTdT'
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testImplementation 'com.google.code.gson:gson:2.11.0'
+    testImplementation 'org.ow2.asm:asm:9.7.1'
+    testImplementation 'maven.modrinth:simple-knapping:LYGihTdT'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 

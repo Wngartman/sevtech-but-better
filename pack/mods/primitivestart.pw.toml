@@ -1,0 +1,13 @@
+name = "Primitive Start"
+filename = "primitivestart-1.0.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/QjLiFqvQ/versions/o84WrqT4/primitivestart-1.0.0.jar"
+hash-format = "sha512"
+hash = "ff36289b391366b2258d6bd93cc3aa3e565f8a732b1cecf28ece4824316de5a000fa39e98db947b38742aad3b3a7d168575efc55fba769968bacaabe7536836f"
+
+[update]
+[update.modrinth]
+mod-id = "QjLiFqvQ"
+version = "o84WrqT4"
