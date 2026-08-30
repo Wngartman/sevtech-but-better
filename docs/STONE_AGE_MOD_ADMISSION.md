@@ -1,7 +1,7 @@
 # Stone Age Mod Admission
 
 > [!CAUTION]
-> **Historical v0.0.3 snapshot:** the accepted-pin table below predates the Primitive Foundation rebuild. Use the [v0.0.4 mod-first audit](MOD_FIRST_AUDIT_v0.0.4.md) and current runtime lock source for ownership. v0.0.4 exact-current automation passes 122/122 with 24 provider pins/116 indexed sources and 386 release-candidate repository files. Final outputs are core `FB145F…`, MRPACK `47F598…`, server ZIP `2E49A4…`, and manifest `26D3F1…`; exact-final client startup/basic UI/save-reload passes. Exact dedicated runtime and the full route remain open; pre-refresh evidence is historical.
+> **Historical v0.0.3 snapshot:** the accepted-pin table below predates the Primitive Foundation rebuild. Use the [v0.0.4 mod-first audit](MOD_FIRST_AUDIT_v0.0.4.md) and current runtime lock source for ownership. v0.0.4 exact-current automation passes 122/122 with 24 provider pins/116 indexed sources and 386 release-candidate repository files. Final outputs are core `FB145F…`, MRPACK `A6EB09…`, server ZIP `69B389…`, and manifest `F84981…`; the canonical fresh meadow client startup/basic UI/two-reload smoke passes, with 0/12 quests and a 1/20 meadow-only current matrix. The exact server ZIP is unexecuted and the full route remains open; prior forest/jungle evidence is historical and not counted.
 
 **Target:** Minecraft `1.21.1`, NeoForge `21.1.249`
 

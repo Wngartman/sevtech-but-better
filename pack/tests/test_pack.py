@@ -133,6 +133,21 @@ class PackPolicyTests(unittest.TestCase):
             expected_metafiles,
             {entry["file"] for entry in index["files"] if entry.get("metafile") is True},
         )
+        canonical_lf_suffixes = {".json", ".js", ".md", ".snbt", ".toml", ".txt"}
+        intentional_crlf = {"config/progressivestages/progressivestages.toml"}
+        for relative, entry in index_entries.items():
+            payload = (self.pack / relative).read_bytes()
+            self.assertEqual(
+                hashlib.sha256(payload).hexdigest(),
+                entry["hash"],
+                f"Packwiz index hash is stale for {relative}",
+            )
+            if Path(relative).suffix in canonical_lf_suffixes and relative not in intentional_crlf:
+                self.assertNotIn(
+                    b"\r\n",
+                    payload,
+                    f"Packwiz-indexed text must use canonical LF bytes: {relative}",
+                )
         for slug in mods:
             relative = f"mods/{slug}.pw.toml"
             entry = index_entries[relative]

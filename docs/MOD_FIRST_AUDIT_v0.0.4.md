@@ -2,7 +2,7 @@
 
 **Evidence level:** source-tree review plus online automated and headless GameTest validation on 2026-08-30<br>
 **Baseline:** `acf4c2746549dcb8a40bb59bbb9dc4570ebec45a`<br>
-**Acceptance:** not granted; exact-current automation and final deterministic build/inspection pass, and bounded pre-refresh dedicated/client evidence exists, while the Jade/fishing/food/deadfall/snow live retest, the full route, and higher gates remain open
+**Acceptance:** not granted; exact-current automation and final deterministic build/inspection pass, and the canonical client has only a bounded 1/20 meadow startup/basic-UI/two-reload smoke with 0/12 quests. Earlier dedicated evidence used pre-refresh builds; the exact server ZIP, Jade/fishing/food/deadfall/snow gameplay, full route, and higher gates remain open
 
 ## Binding architecture decision
 
@@ -37,7 +37,7 @@ Generic gameplay mechanics are implemented in this order:
 | Access projection and viewer enforcement | ProgressiveStages `3.0.3` | Rebuildable projection from persisted SBB milestones, not authority. |
 | Quest presentation | FTB Quests `2101.1.34` | Five chapters and 12 required quests; evidence-backed UI only. |
 | Team identity | FTB Teams `2101.1.11` | Shared token/team identity beneath SBB reconciliation. |
-| Recipe/item viewer | EMI `1.1.24+1.21.1+neoforge` | Static snapshots are sparse and monotonic. The exact-final forest smoke repeated the corrected exact-four Page 1 of 1 surface with Blood absent. Later live transitions and progression persistence remain unverified. |
+| Recipe/item viewer | EMI `1.1.24+1.21.1+neoforge` | Static snapshots are sparse and monotonic. The canonical fresh meadow smoke repeated the corrected exact-four Page 1 of 1 surface with Blood absent before and after reload. Later live transitions and progression persistence remain unverified. |
 | In-world overlay | Jade `15.10.6+neoforge` | Presentation only. Pack-owned `config/jade/plugins.json` disables ProgressiveStages `stage_lock` and `stage_lock_entity` after live testing exposed that duplicate enforcement path as a blocker. Fresh exact-export retest remains pending. |
 | Fishing food option | Vanilla fishing rod with Primitive Start inputs | Pack recipe is now a shapeless true-2×2 hand craft using two sticks plus two twine. The command-free food-route retest remains pending. |
 | Narrow data integration | KubeJS/LootJS | Recipe, loot, datapack, and viewer seams only; neither is progression authority. |
@@ -48,7 +48,7 @@ The current working tree removes or retires SBB ground-resource blocks/worldgen,
 
 Dormant persisted legacy schema remains for migration compatibility: mob-profile override, player expertise/reputation/join-grace, and crime/restitution records still serialize/deserialize and retain low-level model/service APIs. Normal gameplay events, the spawn director, and transfer policy do not activate those retired behaviors. Permission-2 `/sbb repair` may inspect or normalize retained legacy tombstone state—including pit-kiln/charcoal/copper tombstones implied by loaded legacy heat—but does not project current access tokens or create a normal gameplay route. Treat this as migration/retirement debt, not active later-age gameplay or a fallback mechanic.
 
-Exact-current automation passes 122/122: core 47 across 16 suites, pack 70, and GameTests 5; the stale 22-test v0.0.1 later-age progression-spec contract is retired and excluded. Exact provider metadata covers 24 pins/116 indexed sources, and repository validation covers 386 release-candidate files. Final inspected outputs are core `FB145F…`, MRPACK `47F598…`, server ZIP `2E49A4…`, and manifest `26D3F1…`. The exact-final MRPACK passed fresh import, forest startup/basic UI, exact-four EMI/quest rendering, and basic save/reload. No exact-output dedicated repetition, completed provider gameplay route, multiplayer, progression persistence, full visual matrix, migration, or owner acceptance is implied.
+Exact-current automation passes 122/122: core 47 across 16 suites, pack 70, and GameTests 5; the stale 22-test v0.0.1 later-age progression-spec contract is retired and excluded. Exact provider metadata covers 24 pins/116 indexed sources, and repository validation covers 386 release-candidate files. Final inspected outputs are core `FB145F…`, MRPACK `A6EB09…`, server ZIP `69B389…`, and manifest `F84981…`. The canonical MRPACK passed fresh isolated import, 29-mod Survival/Normal/commands-off meadow startup at `-2.5 / 110 / 6.5`, exact-four EMI/Read the Ground rendering, and two basic save/reloads. It ran about 3m39 in-world over about 5m02 wall time and completed 0/12 quests. The matrix is 1/20 meadow startup/basic UI only; the exact server ZIP is unexecuted, and no completed provider gameplay route, multiplayer, progression persistence, full visual matrix, migration, or owner acceptance is implied.
 
 ## Rejected overlap policy
 

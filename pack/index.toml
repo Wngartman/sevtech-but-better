@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/better_campfires-common.toml"
-hash = "4edac01caf60156a582fb598c61d61dce4410f8ff48c9858240c3502ac2787d5"
+hash = "efa169b009a95e331f6b042c795cecc8d32eb110c32c4724225e260462cb622c"
 
 [[files]]
 file = "config/butchercraft-common.toml"
@@ -54,7 +54,7 @@ hash = "d2b560ce31b766417a14ade0194a7ac77296522bb1e01a28c03c7cb00f2dc26b"
 
 [[files]]
 file = "config/primitivestart-common.toml"
-hash = "4cdc85c830e1c22ddf9e706e89870277876b7a0f661e1043fa62326511515fd2"
+hash = "ede19bbd0e64b220714e99e1eec4d0dcbc38f90717061f78e66dc918b51a4749"
 
 [[files]]
 file = "config/progressivestages/progressivestages.toml"
@@ -114,19 +114,19 @@ hash = "17afddbd8704639910997dbb6929f38e6d6686e0e0c8761fda8d793ef833edc3"
 
 [[files]]
 file = "config/rocks-common.toml"
-hash = "ccebca8cbbac5a5c199de3c352967fad7df1489958b9b513b4b8f6b7769df4ef"
+hash = "08951e8af347f0779d17ec75e64da3580f58e2f2812665339a01a6b9b6c57da3"
 
 [[files]]
 file = "config/simpleknapping-common.toml"
-hash = "a866158e990c5d60361b7523d102dc6f8f3010b2376ea00f59d5b9e1124fe83f"
+hash = "95fd37530daa0269d82a08fbe30223afc88b7d4313665c6390c4b88c2742648c"
 
 [[files]]
 file = "config/treechop-client.toml"
-hash = "49de115b1997e11d1a812dd60bd18cdd8369dc3d59fbe7ed0a85f77b19494245"
+hash = "cb8fd60a5fa07c89208e0316852bd7ba2e8a9e3338efe1380f97d6ef5d89e5e6"
 
 [[files]]
 file = "config/treechop-common.toml"
-hash = "c2701d78619281a68fd9ddf4b8cdc532ba43de4fef1680a5bbd8d89e2030817b"
+hash = "e059213db92b85f7b293c272b8f3bdf965cc6136d3bf8f0adfd2d5fa4467afef"
 
 [[files]]
 file = "kubejs/assets/butchercraft/blockstates/blood_fluid_block.json"
