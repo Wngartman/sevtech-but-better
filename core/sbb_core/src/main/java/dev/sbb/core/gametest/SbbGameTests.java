@@ -22,6 +22,7 @@ import dev.sbb.core.process.PitKilnProcess;
 import dev.sbb.core.registry.SbbBlocks;
 import dev.sbb.core.registry.SbbItems;
 import dev.sbb.core.registry.SbbTags;
+import dev.sbb.core.world.GroundResourceBlock;
 import dev.sbb.core.world.PitKilnBlockEntity;
 import dev.sbb.core.world.WovenBasketBlockEntity;
 import dev.sbb.core.state.CivilizationStage;
@@ -33,6 +34,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.InteractionHand;
@@ -186,6 +188,37 @@ public final class SbbGameTests {
         SbbGameEvents.onFiberPlantBreak(new BlockEvent.BreakEvent(helper.getLevel(), helper.absolutePos(plant),
                 helper.getBlockState(plant), gatherer));
         helper.assertItemEntityPresent(SbbItems.PLANT_FIBER.get());
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void groundResourceFacingPersistsAndControlsSelectionShape(GameTestHelper helper) {
+        BlockPos branchPos = new BlockPos(1, 1, 1);
+        BlockState north = SbbBlocks.FALLEN_BRANCH.get().defaultBlockState();
+        helper.assertTrue(north.getValue(GroundResourceBlock.FACING) == Direction.NORTH,
+                "legacy states without a facing property must resolve to the stable north default");
+        helper.setBlock(branchPos, north);
+        BlockState loadedNorth = helper.getBlockState(branchPos);
+        helper.assertTrue(loadedNorth.getValue(GroundResourceBlock.FACING) == Direction.NORTH,
+                "placed branch orientation must persist in block state");
+        var northShape = loadedNorth.getShape(helper.getLevel(), helper.absolutePos(branchPos));
+        helper.assertTrue(northShape.min(Direction.Axis.X) == 1.0D / 16.0D
+                        && northShape.max(Direction.Axis.X) == 15.0D / 16.0D
+                        && northShape.min(Direction.Axis.Z) == 7.0D / 16.0D
+                        && northShape.max(Direction.Axis.Z) == 9.0D / 16.0D,
+                "north branch outline must match its visible X-oriented model");
+
+        BlockState east = north.rotate(Rotation.CLOCKWISE_90);
+        helper.setBlock(branchPos, east);
+        BlockState loadedEast = helper.getBlockState(branchPos);
+        helper.assertTrue(loadedEast.getValue(GroundResourceBlock.FACING) == Direction.EAST,
+                "rotating a branch must rotate its saved presentation state");
+        var eastShape = loadedEast.getShape(helper.getLevel(), helper.absolutePos(branchPos));
+        helper.assertTrue(eastShape.min(Direction.Axis.X) == 7.0D / 16.0D
+                        && eastShape.max(Direction.Axis.X) == 9.0D / 16.0D
+                        && eastShape.min(Direction.Axis.Z) == 1.0D / 16.0D
+                        && eastShape.max(Direction.Axis.Z) == 15.0D / 16.0D,
+                "east branch outline must match its visible Z-oriented model");
         helper.succeed();
     }
 
