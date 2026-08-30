@@ -45,8 +45,11 @@ public final class SbbBlocks {
             "sbb_core:loose_flint", 1, GroundResourceBlock.Profile.FLINT, SoundType.STONE, Milestone.READ_THE_LAND);
     public static final DeferredBlock<GroundResourceBlock> FALLEN_BRANCH = groundResource("fallen_branch",
             "minecraft:stick", 2, GroundResourceBlock.Profile.BRANCH, SoundType.WOOD, Milestone.FALLEN_WOOD);
-    public static final DeferredBlock<GroundResourceBlock> FIBER_TUFT = groundResource("fiber_tuft",
-            "sbb_core:plant_fiber", 2, GroundResourceBlock.Profile.TUFT, SoundType.GRASS, Milestone.FIBERS_OF_LIFE);
+    public static final DeferredBlock<GroundResourceBlock> FIBER_TUFT = BLOCKS.register("fiber_tuft",
+            () -> new GroundResourceBlock(groundResourceProperties(SoundType.GRASS),
+                    ResourceLocation.parse("sbb_core:plant_fiber"), 2,
+                    ResourceLocation.parse("sbb_core:wild_roots"), 2,
+                    GroundResourceBlock.Profile.TUFT, Milestone.FIBERS_OF_LIFE));
     public static final DeferredBlock<GroundResourceBlock> CLAY_LUMP = groundResource("clay_lump",
             "minecraft:clay_ball", 2, GroundResourceBlock.Profile.LUMP, SoundType.GRAVEL, Milestone.CLAY_AT_WATERLINE);
 
@@ -56,6 +59,11 @@ public final class SbbBlocks {
         return BLOCKS.register(name, () -> new GroundResourceBlock(BlockBehaviour.Properties.of()
                 .noCollission().noOcclusion().instabreak().sound(sound).pushReaction(PushReaction.DESTROY),
                 ResourceLocation.parse(pickupItem), count, profile, milestone));
+    }
+
+    private static BlockBehaviour.Properties groundResourceProperties(SoundType sound) {
+        return BlockBehaviour.Properties.of().noCollission().noOcclusion().instabreak().sound(sound)
+                .pushReaction(PushReaction.DESTROY);
     }
 
     private SbbBlocks() {}

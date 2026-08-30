@@ -48,15 +48,29 @@ public final class GroundResourceBlock extends Block {
 
     private final ResourceLocation pickupItem;
     private final int pickupCount;
+    @Nullable
+    private final ResourceLocation secondaryPickupItem;
+    private final int secondaryPickupCount;
     private final Profile profile;
     private final Milestone pickupMilestone;
 
     public GroundResourceBlock(Properties properties, ResourceLocation pickupItem, int pickupCount, Profile profile,
                                Milestone pickupMilestone) {
+        this(properties, pickupItem, pickupCount, null, 0, profile, pickupMilestone);
+    }
+
+    public GroundResourceBlock(Properties properties, ResourceLocation pickupItem, int pickupCount,
+                               @Nullable ResourceLocation secondaryPickupItem, int secondaryPickupCount,
+                               Profile profile, Milestone pickupMilestone) {
         super(properties);
         if (pickupCount < 1) throw new IllegalArgumentException("ground resource pickup count must be positive");
+        if ((secondaryPickupItem == null) != (secondaryPickupCount == 0)) {
+            throw new IllegalArgumentException("secondary ground resource pickup requires both an item and a positive count");
+        }
         this.pickupItem = pickupItem;
         this.pickupCount = pickupCount;
+        this.secondaryPickupItem = secondaryPickupItem;
+        this.secondaryPickupCount = secondaryPickupCount;
         this.profile = profile;
         this.pickupMilestone = pickupMilestone;
     }
@@ -90,7 +104,17 @@ public final class GroundResourceBlock extends Block {
             SbbCore.LOGGER.error("Ground resource {} has missing pickup item {}", BuiltInRegistries.BLOCK.getKey(this), pickupItem);
             return InteractionResult.FAIL;
         }
+        Item secondaryItem = secondaryPickupItem == null ? Items.AIR
+                : BuiltInRegistries.ITEM.getOptional(secondaryPickupItem).orElse(Items.AIR);
+        if (secondaryPickupItem != null && secondaryItem == Items.AIR) {
+            SbbCore.LOGGER.error("Ground resource {} has missing secondary pickup item {}",
+                    BuiltInRegistries.BLOCK.getKey(this), secondaryPickupItem);
+            return InteractionResult.FAIL;
+        }
         ItemTransfer.giveOrDrop(player, new ItemStack(item, pickupCount));
+        if (secondaryItem != Items.AIR) {
+            ItemTransfer.giveOrDrop(player, new ItemStack(secondaryItem, secondaryPickupCount));
+        }
         level.removeBlock(pos, false);
         level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.25F, 1.35F);
         if (player instanceof ServerPlayer serverPlayer) {

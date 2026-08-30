@@ -111,12 +111,15 @@ class ResourceContractTest {
                 "dried meat must be physical fired-vessel preservation, not a free grid recipe");
         assertNull(ResourceContractTest.class.getClassLoader().getResourceAsStream("data/sbb_core/recipe/treated_hide.json"),
                 "finished hide belongs to the admitted tanning route, not a core shortcut recipe");
-        Set<String> tuftDrops = json("data/sbb_core/loot_table/blocks/fiber_tuft.json").getAsJsonArray("pools")
-                .get(0).getAsJsonObject().getAsJsonArray("entries").asList().stream()
+        JsonObject fiberTuft = json("data/sbb_core/loot_table/blocks/fiber_tuft.json");
+        Set<String> tuftDrops = fiberTuft.getAsJsonArray("pools").asList().stream()
+                .flatMap(pool -> pool.getAsJsonObject().getAsJsonArray("entries").asList().stream())
                 .map(entry -> entry.getAsJsonObject().get("name").getAsString())
                 .collect(java.util.stream.Collectors.toSet());
         assertEquals(Set.of("sbb_core:plant_fiber", "sbb_core:wild_roots"), tuftDrops,
                 "the visible spawn-safe tuft must provide both fiber and the finite forage input");
+        assertEquals(2, fiberTuft.getAsJsonArray("pools").size(),
+                "fiber and roots must use independent guaranteed rolls rather than compete in one pool");
     }
 
     @Test

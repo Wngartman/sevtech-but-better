@@ -5,7 +5,6 @@ import dev.sbb.core.policy.ProgressionPolicy;
 import dev.sbb.core.policy.KnappingPolicy;
 import dev.sbb.core.policy.TreeFellingPolicy;
 import dev.sbb.core.policy.AuthoredCraftPolicy;
-import dev.sbb.core.policy.ForagePolicy;
 import dev.sbb.core.policy.FireIgnitionPolicy;
 import dev.sbb.core.policy.FoodEvidencePolicy;
 import dev.sbb.core.policy.CopperCastingPolicy;
@@ -75,10 +74,6 @@ public final class SbbGameTests {
                 "proper-bed proof must match the pack-authored recipe matrix");
         helper.assertFalse(ProgressionPolicy.canCompleteMilestone(Milestone.FIRST_COOKED_MEAL, Set.of(), false).allowed(),
                 "a supplied cooked item must not skip cutting-edge and protected-hearth causality");
-        helper.assertTrue(ForagePolicy.forSurface("minecraft:sand").isPresent(),
-                "desert spawns must retain a finite fiber-and-roots forage route");
-        helper.assertTrue(ForagePolicy.belowSnowLayer("minecraft:grass_block").isPresent(),
-                "snow-layer spawns must retain a finite ground-forage route");
         helper.assertTrue(AutomaticStagePolicy.nextStage(CivilizationStage.SETTLEMENT, HeatTier.CONTROLLED_COPPER,
                 Set.of(Milestone.COPPER_PROOF)).isEmpty(),
                 "optional copper proof must not unlock out-of-scope metallurgy");
@@ -155,6 +150,8 @@ public final class SbbGameTests {
         helper.assertTrue(gatherer.getInventory().countItem(SbbItems.LOOSE_FLINT.get()) >= 1, "flint pickup missing");
         helper.assertTrue(gatherer.getInventory().countItem(Items.STICK) >= 2, "branch pickup missing");
         helper.assertTrue(gatherer.getInventory().countItem(SbbItems.PLANT_FIBER.get()) >= 2, "fiber pickup missing");
+        helper.assertTrue(gatherer.getInventory().countItem(SbbItems.WILD_ROOTS.get()) >= 2,
+                "the finite visible tuft must guarantee one knife-gated forage input");
         helper.assertTrue(gatherer.getInventory().countItem(Items.CLAY_BALL) >= 2, "clay pickup missing");
         helper.succeed();
     }
