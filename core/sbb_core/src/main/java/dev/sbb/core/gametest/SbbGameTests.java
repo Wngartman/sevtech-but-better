@@ -1,6 +1,7 @@
 package dev.sbb.core.gametest;
 
 import dev.sbb.core.SbbCore;
+import dev.sbb.core.event.SbbGameEvents;
 import dev.sbb.core.policy.ProgressionPolicy;
 import dev.sbb.core.policy.KnappingPolicy;
 import dev.sbb.core.policy.TreeFellingPolicy;
@@ -20,6 +21,7 @@ import dev.sbb.core.process.PitKilnMode;
 import dev.sbb.core.process.PitKilnProcess;
 import dev.sbb.core.registry.SbbBlocks;
 import dev.sbb.core.registry.SbbItems;
+import dev.sbb.core.registry.SbbTags;
 import dev.sbb.core.world.PitKilnBlockEntity;
 import dev.sbb.core.world.WovenBasketBlockEntity;
 import dev.sbb.core.state.CivilizationStage;
@@ -40,6 +42,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.event.level.BlockEvent;
 
 import dev.sbb.core.state.Milestone;
 import dev.sbb.core.state.MobProfile;
@@ -157,6 +160,32 @@ public final class SbbGameTests {
         helper.assertTrue(gatherer.getInventory().countItem(SbbItems.WILD_ROOTS.get()) >= 2,
                 "the finite visible tuft must guarantee one knife-gated forage input");
         helper.assertTrue(gatherer.getInventory().countItem(Items.CLAY_BALL) >= 2, "clay pickup missing");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void openingMaterialTagsStayNarrowAndBiomeIndependent(GameTestHelper helper) {
+        helper.assertTrue(new ItemStack(Items.STICK).is(SbbTags.Items.FALLEN_BRANCHES),
+                "a vanilla stick gathered from leaves or dead brush must count as legitimate fallen wood");
+        helper.assertFalse(new ItemStack(Items.BLAZE_ROD).is(SbbTags.Items.FALLEN_BRANCHES),
+                "unrelated rods must not bypass fallen wood");
+        helper.assertTrue(new ItemStack(SbbItems.PLANT_FIBER.get()).is(SbbTags.Items.PLANT_FIBERS),
+                "the authored fiber must satisfy the canonical recipe and pickup tag");
+        helper.assertTrue(Blocks.VINE.defaultBlockState().is(SbbTags.Blocks.FIBER_PLANTS),
+                "jungle vines must provide a real vegetation-to-fiber route");
+        helper.assertTrue(Blocks.DEAD_BUSH.defaultBlockState().is(SbbTags.Blocks.FIBER_PLANTS),
+                "dry starts must provide a real vegetation-to-fiber route");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void ordinaryVegetationDropsCanonicalFiber(GameTestHelper helper) {
+        BlockPos plant = new BlockPos(1, 1, 1);
+        helper.setBlock(plant, Blocks.SHORT_GRASS);
+        Player gatherer = helper.makeMockPlayer(GameType.SURVIVAL);
+        SbbGameEvents.onFiberPlantBreak(new BlockEvent.BreakEvent(helper.getLevel(), helper.absolutePos(plant),
+                helper.getBlockState(plant), gatherer));
+        helper.assertItemEntityPresent(SbbItems.PLANT_FIBER.get());
         helper.succeed();
     }
 

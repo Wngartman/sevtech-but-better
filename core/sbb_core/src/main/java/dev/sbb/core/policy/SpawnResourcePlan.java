@@ -8,9 +8,8 @@ import java.util.Set;
 
 /** Deterministic, bounded candidate plan used by the non-destructive first-login spawn safety hook. */
 public final class SpawnResourcePlan {
-    private static final int[][] DIRECTIONS = {
-            {1, 0}, {1, 1}, {0, 1}, {-1, 1}, {-1, 0}, {-1, -1}, {0, -1}, {1, -1}
-    };
+    public static final int MIN_RADIUS = 4;
+    public static final int MAX_RADIUS = 24;
 
     public enum Resource {
         LOOSE_STONE(true),
@@ -38,15 +37,24 @@ public final class SpawnResourcePlan {
     }
 
     public static List<Offset> candidates(Resource resource) {
-        List<Offset> offsets = new ArrayList<>(64);
-        int phase = resource.ordinal() * 3;
-        for (int radius = 4; radius <= 18; radius += 2) {
-            for (int step = 0; step < DIRECTIONS.length; step++) {
-                int[] direction = DIRECTIONS[(step + phase) % DIRECTIONS.length];
-                offsets.add(new Offset(direction[0] * radius, direction[1] * radius));
+        List<Offset> offsets = new ArrayList<>((MAX_RADIUS * 2 + 1) * (MAX_RADIUS * 2 + 1));
+        for (int radius = MIN_RADIUS; radius <= MAX_RADIUS; radius++) {
+            List<Offset> ring = ring(radius);
+            int phase = Math.floorMod(resource.ordinal() * 17, ring.size());
+            for (int step = 0; step < ring.size(); step++) {
+                offsets.add(ring.get((step + phase) % ring.size()));
             }
         }
         return List.copyOf(offsets);
+    }
+
+    private static List<Offset> ring(int radius) {
+        List<Offset> ring = new ArrayList<>(radius * 8);
+        for (int x = -radius; x <= radius; x++) ring.add(new Offset(x, -radius));
+        for (int z = -radius + 1; z <= radius; z++) ring.add(new Offset(radius, z));
+        for (int x = radius - 1; x >= -radius; x--) ring.add(new Offset(x, radius));
+        for (int z = radius - 1; z > -radius; z--) ring.add(new Offset(-radius, z));
+        return ring;
     }
 
     public record Offset(int x, int z) {

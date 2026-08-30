@@ -4,7 +4,7 @@
   "ingredients": [
     {"item": "sbb_core:sharp_flake"},
     {"item": "sbb_core:cordage"},
-    {"item": "minecraft:stick"}
+    {"tag": "sbb_core:fallen_branches"}
   ],
   "result": {"id": "sbb_core:hafted_knife", "count": 1}
 }

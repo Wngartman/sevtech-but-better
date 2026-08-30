@@ -3,7 +3,7 @@
   "category": "misc",
   "pattern": ["FF", "CC"],
   "key": {
-    "F": {"item": "sbb_core:plant_fiber"},
+    "F": {"tag": "sbb_core:plant_fibers"},
     "C": {"item": "sbb_core:cordage"}
   },
   "result": {"id": "sbb_core:bedroll", "count": 1}

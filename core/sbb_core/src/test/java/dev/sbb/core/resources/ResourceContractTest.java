@@ -10,6 +10,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.zip.GZIPInputStream;
 
@@ -31,10 +32,39 @@ class ResourceContractTest {
     void protectedCampfireRequiresTinderFuelAndStone() {
         JsonObject recipe = json("data/sbb_core/recipe/protected_campfire.json");
         Set<String> ingredients = recipe.getAsJsonArray("ingredients").asList().stream()
-                .map(element -> element.getAsJsonObject().get("item").getAsString())
+                .map(ResourceContractTest::ingredientSelector)
                 .collect(java.util.stream.Collectors.toSet());
-        assertEquals(Set.of("minecraft:stick", "sbb_core:wood_billet", "sbb_core:plant_fiber", "sbb_core:loose_stone"), ingredients);
+        assertEquals(Set.of("#sbb_core:fallen_branches", "sbb_core:wood_billet",
+                "#sbb_core:plant_fibers", "sbb_core:loose_stone"), ingredients);
         assertEquals("minecraft:campfire", recipe.getAsJsonObject("result").get("id").getAsString());
+    }
+
+    @Test
+    void openingRecipesShareCanonicalBranchAndFiberTags() {
+        JsonObject branches = json("data/sbb_core/tags/item/fallen_branches.json");
+        assertEquals(Set.of("minecraft:stick"), stringValues(branches),
+                "only the legitimate vanilla stick is admitted; generic rods would broaden the opening gate");
+        JsonObject fibers = json("data/sbb_core/tags/item/plant_fibers.json");
+        assertEquals(Set.of("sbb_core:plant_fiber"), stringValues(fibers));
+
+        for (String recipeId : List.of("hafted_knife", "primitive_axe", "firestarter", "fish_trap",
+                "protected_campfire")) {
+            assertTrue(recipeSelectors(recipeId).contains("#sbb_core:fallen_branches"), recipeId);
+        }
+        for (String recipeId : List.of("cordage", "bedroll", "protected_campfire")) {
+            assertTrue(recipeSelectors(recipeId).contains("#sbb_core:plant_fibers"), recipeId);
+        }
+    }
+
+    @Test
+    void jungleAndVegetationHaveOpeningResourceRoutes() {
+        assertTrue(stringValues(json("data/sbb_core/tags/worldgen/biome/fallen_branches.json"))
+                .contains("#minecraft:is_jungle"));
+        assertTrue(stringValues(json("data/sbb_core/tags/worldgen/biome/fiber_tufts.json"))
+                .contains("#minecraft:is_overworld"));
+        Set<String> plants = stringValues(json("data/sbb_core/tags/block/fiber_plants.json"));
+        assertTrue(plants.containsAll(Set.of("minecraft:short_grass", "minecraft:fern", "minecraft:vine",
+                "minecraft:sugar_cane", "minecraft:seagrass", "minecraft:dead_bush")));
     }
 
     @Test
@@ -105,9 +135,9 @@ class ResourceContractTest {
         }
         JsonObject recipe = json("data/sbb_core/recipe/firestarter.json");
         Set<String> ingredients = recipe.getAsJsonArray("ingredients").asList().stream()
-                .map(element -> element.getAsJsonObject().get("item").getAsString())
+                .map(ResourceContractTest::ingredientSelector)
                 .collect(java.util.stream.Collectors.toSet());
-        assertEquals(Set.of("minecraft:stick", "sbb_core:cordage", "sbb_core:firewood"), ingredients);
+        assertEquals(Set.of("#sbb_core:fallen_branches", "sbb_core:cordage", "sbb_core:firewood"), ingredients);
         assertEquals("sbb_core:firestarter", recipe.getAsJsonObject("result").get("id").getAsString());
         assertNull(ResourceContractTest.class.getClassLoader().getResourceAsStream("data/sbb_core/recipe/dried_meat.json"),
                 "dried meat must be physical fired-vessel preservation, not a free grid recipe");
@@ -276,6 +306,30 @@ class ResourceContractTest {
         assertNotNull(conditions);
         assertTrue(conditions.asList().stream().anyMatch(element -> "neoforge:false".equals(
                 element.getAsJsonObject().get("type").getAsString())));
+    }
+
+    private static Set<String> recipeSelectors(String id) {
+        JsonObject recipe = json("data/sbb_core/recipe/" + id + ".json");
+        java.util.stream.Stream<com.google.gson.JsonElement> ingredients;
+        if (recipe.has("ingredients")) {
+            ingredients = recipe.getAsJsonArray("ingredients").asList().stream();
+        } else {
+            ingredients = recipe.getAsJsonObject("key").entrySet().stream().map(Map.Entry::getValue);
+        }
+        return ingredients.map(ResourceContractTest::ingredientSelector)
+                .collect(java.util.stream.Collectors.toSet());
+    }
+
+    private static String ingredientSelector(com.google.gson.JsonElement element) {
+        JsonObject ingredient = element.getAsJsonObject();
+        return ingredient.has("item") ? ingredient.get("item").getAsString()
+                : "#" + ingredient.get("tag").getAsString();
+    }
+
+    private static Set<String> stringValues(JsonObject tag) {
+        return tag.getAsJsonArray("values").asList().stream()
+                .map(value -> value.getAsString())
+                .collect(java.util.stream.Collectors.toSet());
     }
 
     private static JsonObject json(String path) {

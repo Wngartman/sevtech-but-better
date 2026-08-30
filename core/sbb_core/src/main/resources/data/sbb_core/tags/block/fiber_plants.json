@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:short_grass",
+    "minecraft:tall_grass",
+    "minecraft:fern",
+    "minecraft:large_fern",
+    "minecraft:vine",
+    "minecraft:sugar_cane",
+    "minecraft:seagrass",
+    "minecraft:tall_seagrass",
+    "minecraft:dead_bush"
+  ]
+}

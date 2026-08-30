@@ -26,9 +26,9 @@ class SpawnResourcePlanTest {
             var second = SpawnResourcePlan.candidates(resource);
             assertEquals(first, second, resource.name());
             assertEquals(first.size(), new HashSet<>(first).size(), resource.name());
-            assertTrue(first.size() >= 32, resource.name());
-            assertTrue(first.stream().allMatch(offset -> offset.chebyshevRadius() >= 4
-                    && offset.chebyshevRadius() <= 18), resource.name());
+            assertTrue(first.size() >= 2_000, resource.name());
+            assertTrue(first.stream().allMatch(offset -> offset.chebyshevRadius() >= SpawnResourcePlan.MIN_RADIUS
+                    && offset.chebyshevRadius() <= SpawnResourcePlan.MAX_RADIUS), resource.name());
         }
     }
 }

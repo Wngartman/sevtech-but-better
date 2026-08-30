@@ -3,7 +3,7 @@
   "category": "misc",
   "pattern": ["SC", "CS"],
   "key": {
-    "S": {"item": "minecraft:stick"},
+    "S": {"tag": "sbb_core:fallen_branches"},
     "C": {"item": "sbb_core:cordage"}
   },
   "result": {"id": "sbb_core:fish_trap", "count": 1}

@@ -15,10 +15,11 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 import java.util.EnumSet;
+import java.util.List;
 
 /** Adds one recoverable opening set near shared spawn without overwriting terrain or player blocks. */
 public final class SpawnResourceSeeder {
-    public static final String ARCHIVE_MARKER = "spawn_ground_resources_seeded_v1";
+    public static final String ARCHIVE_MARKER = "spawn_ground_resources_seeded_v2";
 
     private SpawnResourceSeeder() {}
 
@@ -41,20 +42,30 @@ public final class SpawnResourceSeeder {
     }
 
     private static boolean ensureOne(ServerLevel level, BlockPos spawn, SpawnResourcePlan.Resource resource, Block block) {
-        for (SpawnResourcePlan.Offset offset : SpawnResourcePlan.candidates(resource)) {
-            int x = spawn.getX() + offset.x();
-            int z = spawn.getZ() + offset.z();
-            if (!level.hasChunk(SectionPos.blockToSectionCoord(x), SectionPos.blockToSectionCoord(z))) continue;
-            int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
-            if (y <= level.getMinBuildHeight() || y >= level.getMaxBuildHeight()) continue;
-            BlockPos target = new BlockPos(x, y, z);
-            if (level.getBlockState(target).is(block)) return true;
+        List<SpawnResourcePlan.Offset> candidates = SpawnResourcePlan.candidates(resource);
+        for (SpawnResourcePlan.Offset offset : candidates) {
+            BlockPos target = surfaceTarget(level, spawn, offset);
+            if (target != null && level.getBlockState(target).is(block)) return true;
+        }
+        for (SpawnResourcePlan.Offset offset : candidates) {
+            BlockPos target = surfaceTarget(level, spawn, offset);
+            if (target == null) continue;
             if (!level.isEmptyBlock(target) || !level.getFluidState(target).isEmpty()) continue;
             if (!block.defaultBlockState().canSurvive(level, target)) continue;
             if (resource == SpawnResourcePlan.Resource.CLAY_LUMP && !isClaySite(level, target)) continue;
             if (level.setBlock(target, block.defaultBlockState(), Block.UPDATE_ALL)) return true;
         }
         return false;
+    }
+
+    @org.jetbrains.annotations.Nullable
+    private static BlockPos surfaceTarget(ServerLevel level, BlockPos spawn, SpawnResourcePlan.Offset offset) {
+        int x = spawn.getX() + offset.x();
+        int z = spawn.getZ() + offset.z();
+        if (!level.hasChunk(SectionPos.blockToSectionCoord(x), SectionPos.blockToSectionCoord(z))) return null;
+        int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+        if (y <= level.getMinBuildHeight() || y >= level.getMaxBuildHeight()) return null;
+        return new BlockPos(x, y, z);
     }
 
     private static boolean isClaySite(ServerLevel level, BlockPos target) {

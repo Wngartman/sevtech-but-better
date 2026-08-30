@@ -16,6 +16,7 @@ import dev.sbb.core.policy.LogHarvestPolicy;
 import dev.sbb.core.policy.MobProfileDirector;
 import dev.sbb.core.policy.NightWatchPolicy;
 import dev.sbb.core.policy.MobSpawnGracePolicy;
+import dev.sbb.core.policy.OpeningMaterialPolicy;
 import dev.sbb.core.policy.ProgressionPolicy;
 import dev.sbb.core.policy.ReactiveLivestockPolicy;
 import dev.sbb.core.policy.ShelterPolicy;
@@ -87,6 +88,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.util.TriState;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
@@ -166,6 +168,18 @@ public final class SbbGameEvents {
         if (isVillageProperty(event.getState()) && findWitness(level, event.getPos(), player) != null) {
             recordVillageCrime(player, event.getPos(), CrimeType.PROPERTY_DAMAGE);
         }
+    }
+
+    /**
+     * Converts ordinary gatherable vegetation into the same fiber used by ground tufts. LOWEST
+     * priority prevents a canceled protection/gating event from producing a free duplicate drop.
+     */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onFiberPlantBreak(BlockEvent.BreakEvent event) {
+        if (event.isCanceled() || !(event.getLevel() instanceof ServerLevel level)
+                || event.getPlayer().isCreative() || event.getPlayer().isSpectator()
+                || !event.getState().is(SbbTags.Blocks.FIBER_PLANTS)) return;
+        Block.popResource(level, event.getPos(), new ItemStack(SbbItems.PLANT_FIBER.get()));
     }
 
     @SubscribeEvent
@@ -362,6 +376,13 @@ public final class SbbGameEvents {
                 original.getCount(), currentId, current.getCount());
         if (picked > 0) {
             SbbMilestones.complete(player.server, Milestone.FOOD_FROM_HUNT, player);
+        }
+        int openingMaterialPicked = original.getCount()
+                - (!current.isEmpty() && current.is(original.getItem()) ? current.getCount() : 0);
+        for (Milestone milestone : OpeningMaterialPolicy.pickupMilestones(
+                original.is(SbbTags.Items.FALLEN_BRANCHES),
+                original.is(SbbTags.Items.PLANT_FIBERS), openingMaterialPicked)) {
+            SbbMilestones.complete(player.server, milestone, player);
         }
     }
 

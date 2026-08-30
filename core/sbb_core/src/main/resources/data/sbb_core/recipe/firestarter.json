@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "tools",
   "ingredients": [
-    {"item": "minecraft:stick"},
+    {"tag": "sbb_core:fallen_branches"},
     {"item": "sbb_core:cordage"},
     {"item": "sbb_core:firewood"}
   ],

@@ -2,9 +2,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {"item": "sbb_core:plant_fiber"},
-    {"item": "sbb_core:plant_fiber"},
-    {"item": "sbb_core:plant_fiber"}
+    {"tag": "sbb_core:plant_fibers"},
+    {"tag": "sbb_core:plant_fibers"},
+    {"tag": "sbb_core:plant_fibers"}
   ],
   "result": {"id": "sbb_core:cordage", "count": 1}
 }
