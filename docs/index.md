@@ -5,13 +5,20 @@ title: SevTech But Better
 
 # SevTech But Better
 
-This is the documentation landing page for the built and statically validated `0.0.2-prealpha` Stone Age candidate. The coordinated artifacts are checksummed; owner gameplay acceptance is pending. Twelve GameTests compile-register in the recorded final source snapshot but were not executed.
+This is the documentation landing page for the `0.0.3-prealpha` Stone Age live-polish candidate. The automated repository, progression, pack, provider, and Java build suite passes, deterministic checksummed artifacts exist, and bounded GameTest/client evidence has been collected. The final clean-client `r3` smoke and the full seed, survival-route, dedicated-server, two-player, and adversarial acceptance matrices remain pending; this is not a completed gameplay milestone or public release.
 
 - [Canonical README](../README.md)
 - [Stone Age Design](STONE_AGE_DESIGN.md)
 - [Stone Age Quest Graph](STONE_AGE_QUEST_GRAPH.md)
 - [Stone Age Mod Admission](STONE_AGE_MOD_ADMISSION.md)
 - [Stone Age Balance Targets](STONE_AGE_BALANCE_TARGETS.md)
+- [0.0.3 Stone Age Progression Contract](STONE_AGE_PROGRESSION_v0.0.3.md)
+- [0.0.3 Quest Style Guide](QUEST_STYLE_GUIDE.md)
+- [0.0.3 Mod-First Audit](MOD_FIRST_AUDIT_v0.0.3.md)
+- [0.0.3 Asset Audit](ASSET_AUDIT_v0.0.3.md)
+- [0.0.3 Start Safety Report](START_SAFETY_REPORT_v0.0.3.md)
+- [0.0.3 Live Test Report](LIVE_TEST_REPORT_v0.0.3.md)
+- [0.0.3 Manual Test Handoff](MANUAL_TEST_HANDOFF_v0.0.3.md)
 - [Information Gating](INFORMATION_GATING.md)
 - [0.0.2 Manual Test Handoff](MANUAL_TEST_HANDOFF_v0.0.2.md)
 - [0.0.2 Manual Test Results](MANUAL_TEST_RESULTS_v0.0.2.md)
@@ -28,6 +35,6 @@ This is the documentation landing page for the built and statically validated `0
 - [Mob Difficulty](MOB_DIFFICULTY.md)
 - [Research Sources](RESEARCH_SOURCES.md)
 
-> Working title only. Not affiliated with the original SevTech project.
+> Working title only. Not affiliated with the original SevTech project. No merge, tag, release, Pages deployment, CurseForge publication, or EULA acceptance is represented here.
 
-The older `0.0.1-prealpha` installation, prototype, architecture, implementation-status, test-matrix, manual-handoff, and results-template files are historical and superseded. Each is labeled directly and intentionally omitted from current Pages guidance.
+The `0.0.1-prealpha` documents and the `0.0.2` handoff/results/known-limitations set remain historical evidence. Use the `0.0.3` live report and manual handoff for current acceptance status.

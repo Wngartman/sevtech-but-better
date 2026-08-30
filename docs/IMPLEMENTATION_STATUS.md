@@ -1,46 +1,52 @@
 # Implementation Status
 
-> [!CAUTION]
-> **Historical and superseded:** this records the bounded `0.0.1-prealpha` snapshot. It is not current implementation status. See [Known Limitations — 0.0.2](KNOWN_LIMITATIONS_v0.0.2.md) and the [0.0.2 results template](MANUAL_TEST_RESULTS_v0.0.2.md).
-
-**Candidate:** `0.0.1-prealpha — The Hungry Night`<br>
+**Candidate:** `0.0.3-prealpha — Stone and Flame live polish`<br>
 **Snapshot:** 2026-08-29<br>
-**State:** compiled candidate awaiting owner gameplay acceptance
+**State:** automated suite passed; final clean-client `r3` smoke and milestone acceptance pending
 
-This page separates implemented code from checks that have actually run. A successful Java build or static policy check is not a Minecraft gameplay result.
+This page separates implemented source, evidence already collected, and unrun acceptance work. A passing build, isolated mod probe, or earlier client run is not evidence that the final export passed the complete gameplay matrix.
 
-## Implemented in the candidate
+## Implemented in the current candidate
 
-- Java 21 / NeoForge 21.1.249 `sbb_core` with one Overworld `SavedData` authority for the shared civilization stage, heat tier, milestones, archive, mob profile, and per-player expertise/reputation records.
-- Finite world gathering, stone/flint shaping, cordage and hafting, primitive wood processing, fish trap, carcass processing, protected first hearth, bedroll, physical pit kiln, charcoal and copper-heat proofs, proper-bed gate, village witness/restitution state, reputation-based villager interaction warning/refusal hooks, nearby golem anger/restitution-calming hooks, selected-vanilla-block archaeology discovery, and one stage-aware vanilla-zombie equipment transition.
-- Permission-gated status, stage, audit, repair, registry, and mob-profile commands.
-- Packwiz metadata for eight gameplay/foundation mods plus Rhino; KubeJS, LootJS, EMI, Patchouli, Jade, and advancement/config adapters; deliberate opening recipe/loot restrictions and static EMI exclusions.
-- Machine-readable progression schema/manifest, declared registry snapshot, unclassified report, deterministic client/server export, local Packwiz bootstrap, and artifact inspection.
-- Responsive static project site, pinned GitHub Actions workflows, issue/PR templates, dependency/license register, and owner-only GameTest/server/manual acceptance scripts.
+- Java 21 / NeoForge 21.1.249 `sbb_core` remains the server-owned authority for civilization stage, heat tier, milestones, archive, mob profile, and personal expertise/reputation records.
+- The generated Stone Age presentation has 8 chapters and 61 quests: 36 required, 14 optional, 6 mastery, and 5 invisible story nodes. Ordinary dependent quests hide until startable, task icons are explicit, and all 61 legacy milestone advancements are presentation-hidden to avoid duplicate advancement/quest UI.
+- Seventeen canonical ProgressiveStages definitions now live in the mod's native config path. Bundled showcase stages are excluded, EMI lock presentation is configured, and settlement recipe visibility is stage-owned instead of permanently removed by KubeJS.
+- Opening gathering uses canonical branch/fiber tags, broader biome coverage, and a bounded non-destructive spawn fallback. Loose resources save/render orientation, loose stone has a low three-dimensional model, and the bedroll uses a three-dimensional wool-and-strap model.
+- Six opening-item proxies were replaced with original 16×16 RGBA textures: plant fiber, sharp flake, hafted knife, cordage, unfired vessel, and fired vessel.
+- Default Options 21.1.8 plus Balm 21.0.65 seed conflict-free first-run controls without overwriting later player changes: Space is Jump, FTB Quests Recenter is unbound, and Open Quests is Right Bracket.
+- Patchouli 93 and Butchercraft 2.6.5 use exact known config schemas. Narrow reference-only resource adapters cover confirmed upstream Butchercraft model gaps without bundling or copying third-party textures.
+- Runtime-log validation fails on config correction, model/texture load failures, showcase-stage fallback, nonzero KubeJS failed-recipe counts, and fatal KubeJS contexts. The firestarter recipe now uses the valid `equipment` crafting-book category discovered by the second clean-client run.
+- The exact runtime lock contains 17 provider-referenced files. No third-party JAR is committed or bundled in the exported artifacts.
 
-## Verified without launching Minecraft
+## Evidence collected
 
-- `sbb_core` compiled and its latest isolated JUnit run completed 45 tests with zero failures, errors, or skips.
-- Three NeoForge GameTest methods compile and package with the empty test structure. They have **not** been executed because they start a Minecraft test server.
-- Progression validation completed 22 tests and pack/adapter validation completed 17 tests, all passing.
-- Online metadata validation matched all nine locked Modrinth files to Minecraft 1.21.1 and NeoForge, and the Packwiz index contains 27 owned/provider metadata entries.
-- The repository scan covered 281 source files and passed local Markdown links, secret patterns, machine-specific path checks, site structure, Node syntax, and the pinned Gradle wrapper/distribution hashes.
-- Deterministic double-build and artifact inspection passed: nine client provider references, seven server provider references, all 18 pack-owned files and three embedded owner tools matched byte-for-byte, zero third-party JARs were bundled, and no EULA or claimed Minecraft/server execution state was present. The canonical artifacts also byte-matched the independent clean-checkout Windows CI build.
-- The declared registry snapshot has zero current findings but remains `ACTION_REQUIRED` because only a live owner-run world can capture the complete runtime registry.
+- `RUN_AUTOMATED_TESTS.ps1 -Online` passed after the authored-stage and firestarter fixes: 566 source files, 88 deterministic generated files, 61 quests, 17 stages, 61 hidden advancements, 52 bypass assertions, 17 provider files, and 78 indexed pack files.
+- The same run passed 22 progression tests, 47 pack/Stone Age tests, online-provider validation, and the Java/Gradle build.
+- Fifteen of fifteen GameTests passed on the preceding source snapshot, including runtime ground-resource orientation and opening branch/fiber guarantees. Because config placement and the firestarter recipe changed afterward, the final post-fix GameTest rerun remains pending.
+- A clean imported `r2` client passed the pre-world log gate, loaded a disposable survival world, loaded 17 stage definitions, cached 17 stages, and loaded 8 quest chapters/61 quests. The run was stopped after the log scanner exposed the invalid firestarter category; that defect is fixed in source and exports, but the final `r3` run has not yet passed.
+- Deterministic double-build and artifact inspection passed with 17 client provider references, 14 server provider references, and zero bundled third-party JARs:
+  - `SevTech-But-Better-0.0.3-prealpha.mrpack`: `ea6d22484d1ce882f6b9ee29dc7b0f0fa26a1693bc36789df62de97d16b1d288`
+  - `SevTech-But-Better-0.0.3-prealpha-server.zip`: `6e39d0c3d5da05cfed8cb9218ebd39c709c6e51400d8faec473ea2405263e464`
+  - `sbb_core-0.0.3-prealpha.jar`: `1082aa61672fa5f672a1f7b29b2b43a47c587542f7fd39bbcae70c499c7c89d3`
+- Isolated exact-version probes established conditional mod-first findings: HT TreeChop can provide shared persisted multi-hit felling but needs a thin SBB adapter; Thief exposes usable crime events but still needs real-village/integrated acceptance; Butchercraft/Tannery produced a native cow carcass and exercised the scrape/tan route but still needs progression and multiplayer acceptance. These results did not change the shipping ownership manifest.
 
-## Not implemented in `0.0.1`
+## Required before Phase 5 acceptance
 
-- Stolen-item provenance on item stacks, runtime `TransferPolicy` calls, and group-laundering attribution. The existing transfer policy is a pure unit-tested design hook only.
-- Interception of external storage, hopper, pipe, mod-machine, or fake-player transfers. Player inventory classification/quarantine does not prove those paths closed.
-- Villager price modification or regional trade/gossip consequences. Reputation-based interaction warning/refusal and nearby golem anger/calm are source-wired, narrower hooks.
-- A full generated custom multi-age ruin. This historical snapshot’s discovery hook recognizes selected vanilla ruin/archaeology blocks; current `0.0.2` source adds only a sparse, runtime-unverified sealed-hearth block pile.
-- Live stage-driven EMI refresh or post-stage reveal. The current KubeJS viewer exclusions run statically at startup.
+- Pass the final clean imported-client `r3` startup/world log scan after the firestarter fix.
+- Verify clean-instance controls, inventory-button/Right-Bracket/physical-journal quest access, quest visibility/prose, initial EMI disclosure, resource rendering, first-resource updates, bare-hand tree denial, translations, models, textures, and toast behavior.
+- Run the 50-seed Modern Vanilla spawn/resource matrix.
+- Complete a command-free survival route through first cast copper and the Age 1 handoff.
+- Launch the exported dedicated server and verify save/restart persistence and join-in-progress.
+- Complete the two-player shared-progression, resource, sleep, handoff, village-crime, and restitution matrix.
+- Exercise targeted biome, village, tree-felling, kiln, copper, loot, structure, automation, and out-of-order/adversarial paths.
+- Review the UI at GUI scales 1–4 and complete the remaining asset/particle/proxy audit.
 
-## Implemented but not runtime verified
+## Known implementation boundaries
 
-- Client launch, resource rendering, sounds, tooltips, static EMI/Patchouli/Jade presentation, advancement visibility, or the feel and pacing of primitive interactions.
-- Fresh-world spawn safety across seeds/biomes, structure and village bypasses in generated worlds, restart persistence, integrated-server behavior, or a real dedicated-server lifecycle.
-- Two-player synchronization, player handoff/quarantine behavior, join-in-progress grace, sleep percentage, live village witness attribution, villager refusal, or golem response.
-- GameTests, full runtime registry capture, dynamic post-stage recipe/loot restoration, or compatibility of the provider-marked beta/client files.
+- Stolen-item provenance, group-laundering attribution, comprehensive hopper/pipe/mod-machine/fake-player interception, village price/regional gossip, and a generated multi-age ruin complex are not implemented end to end.
+- The live registry remains incomplete and report-only outside named critical shortcuts.
+- The sparse sealed-hearth story site still lacks the required generation, discovery, rendering, and persistence matrix.
+- The final live EMI refresh/reveal path and full client accessibility matrix are not yet accepted.
+- Tannery's provider version is `1.0.3`, while its embedded mod metadata reports `1.0.2`.
 
-The exact owner route, evidence locations, pass criteria, and known limitations are in [MANUAL_TEST_HANDOFF.md](MANUAL_TEST_HANDOFF.md). Do not publish a final gameplay release or tag until those results are returned and reviewed.
+The current evidence and remaining manual route belong in [LIVE_TEST_REPORT_v0.0.3.md](LIVE_TEST_REPORT_v0.0.3.md) and [MANUAL_TEST_HANDOFF_v0.0.3.md](MANUAL_TEST_HANDOFF_v0.0.3.md). Until those gates pass, keep the pull request draft and do not merge, tag, release, deploy Pages, publish to CurseForge, or accept a server EULA on behalf of the owner.

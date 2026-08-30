@@ -74,7 +74,7 @@ Complete at least two routes:
 
 Then:
 
-1. Confirm the protected campfire recipe is exactly one stick, one wood billet, one plant fiber, and one loose stone in a 2x2 shapeless grid.
+1. Confirm the protected campfire recipe is exactly two fallen branches, one plant fiber, and one loose stone in a 2x2 shapeless grid.
 2. Before crafting and placing that hearth, use a supplied SBB cooked item or a found/village campfire. It must not award the first-meal milestone.
 3. Place the authored hearth, verify light and local Hearth Warmth, and cook cod or processed meat.
 4. Cod must resolve to `sbb_core:prepared_fish`; processed meat to `sbb_core:cooked_meat`. Vanilla cooked-food recipes must not race or substitute.

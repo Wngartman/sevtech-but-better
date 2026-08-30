@@ -45,7 +45,7 @@ Use loose flint or stone against an appropriate solid surface to shape a cutting
 
 The fish trap must be placed adjacent to water and produces a modest fish on a timer. Forage provides a second route. Livestock drops a carcass instead of ready food; process it with the sharp flake or hafted knife, then cook the resulting cuts on the authored protected campfire.
 
-The protected campfire recipe uses tinder/fiber, sticks, a wood billet, and loose stone. A lit hearth provides cooking, light, and a local warmth marker without adding thirst, wetness, or clothing chores.
+The protected campfire recipe uses tinder/fiber, two fallen branches, and loose stone. The friction firestarter uses two more branches and cordage, so the first hearth no longer depends on post-night tree processing. A lit hearth provides cooking, light, and a local warmth marker without adding thirst, wetness, or clothing chores.
 
 The bedroll sets respawn and never skips time. A normal bed cannot be used until settlement progression has earned proper sleep. This includes beds found in villages.
 

@@ -2,7 +2,7 @@
 
 > **Working title:** a modern, multiplayer-first reconstruction of the design philosophy that made early *SevTech: Ages* exceptional—then carried with equal depth through industry, information technology, space, and a long-lived postgame.
 
-**Status:** `0.0.2-prealpha` built/static-validated candidate; owner gameplay acceptance pending
+**Status:** `0.0.3-prealpha` automated/build-validated live-polish candidate; final clean-client smoke and acceptance matrices pending
 **Target:** Minecraft **1.21.1**, **NeoForge**<br>
 **Research snapshot:** 2026-08-29<br>
 **Canonical rule:** This README is the source of truth for high-level project decisions. Detailed specifications live in [`docs/`](docs/).
@@ -18,10 +18,10 @@ On Windows with Java 21, Python 3.11+, and PowerShell 7.4+:
 pwsh -NoProfile -ExecutionPolicy Bypass -File .\tools\BUILD_AND_EXPORT.ps1 -Online
 ```
 
-The recorded build at source commit `bcc827d` compiled `sbb_core`, ran bounded unit/static and online-provider validation, double-built/inspected the exports, and produced checksummed `0.0.2-prealpha` client/server candidate artifacts. It did **not** launch Minecraft, run a server/GameTest, or accept the EULA. Read [`docs/MANUAL_TEST_HANDOFF_v0.0.2.md`](docs/MANUAL_TEST_HANDOFF_v0.0.2.md) before accepting the candidate.
+The current `0.0.3-prealpha` working candidate compiles `sbb_core`, passes the bounded repository, progression, pack, and online-provider suite, and has deterministic double-built/inspected client and server exports. Fifteen GameTests passed on the preceding source snapshot, and a clean imported client reached a disposable world with the expected 17 stages and 61 quests. That live run also found an invalid firestarter recipe category; the source and exports were corrected, but the final clean-client `r3` smoke and post-fix GameTest rerun are still pending. No exported dedicated-server, two-player, 50-seed, complete survival-route, EULA, tag, or release acceptance is claimed.
 
 > [!NOTE]
-> The long-term rules below are design contracts, not a claim that every surface is live in `0.0.2`. The 61-node Stone Age graph, projected access stack, and physical candidates have build/static evidence only. Eighty-one JUnit tests passed, and 12 GameTests compile-register, but no GameTest or Minecraft runtime was executed. The slice has no end-to-end stolen-item provenance, group-laundering logic, comprehensive external hopper/pipe/fake-player interception, full generated ruin complex, or proven live EMI refresh. One sparse `sbb_core:sealed_hearth_marker` story-site feature is built but remains unverified for generation, rendering, discovery, and persistence.
+> The long-term rules below are design contracts, not a claim that every surface is accepted in `0.0.3`. The generated Stone Age layer now contains 8 chapters, 61 quests, 17 access stages, 61 hidden milestone advancements, and 88 deterministic files; the automated suite passes, and a bounded clean-client probe loaded the expected stage and quest counts. Final UI/EMI behavior, full route pacing, 50-seed spawn coverage, dedicated restart, and two-player behavior remain unverified. The slice still has no end-to-end stolen-item provenance, group-laundering logic, comprehensive external hopper/pipe/fake-player interception, or full generated ruin complex.
 
 ---
 
@@ -200,7 +200,7 @@ The vanilla furnace remains unavailable until the player has earned reliable mas
 
 A village is somebody’s home. The player remains free to trespass or steal, but actions carry persistent consequences.
 
-This section defines the long-term village contract. The `0.0.2` source candidate is deliberately narrower: witnessed crime/restitution state plus source-wired villager refusal and nearby golem anger hooks, without end-to-end item provenance, group laundering, trade-price adjustment, regional ownership, or completed runtime acceptance.
+This section defines the long-term village contract. The `0.0.3` source candidate is deliberately narrower: witnessed crime/restitution state plus source-wired villager refusal and nearby golem anger hooks, without end-to-end item provenance, group laundering, trade-price adjustment, regional ownership, or completed runtime acceptance.
 
 ### Reputation states
 
@@ -569,7 +569,7 @@ No official release ships with a known campaign-bypassing leak or future-informa
 
 ## 12. Current mod research shortlist
 
-This remains a **test bench**, not the final mod list. The prototype statically admits 15 exact third-party files: EMI, ProgressiveStages, Architectury, FTB Library, FTB Teams, FTB Quests, FerriteCore, Rhino, KubeJS, LootJS, Jade, Patchouli, ModernFix, Butchercraft, and Butchercraft: Tannery. Exact provider IDs, hashes, environments, licenses, dependencies, and purposes are locked in [`pack/runtime-mods.lock.json`](pack/runtime-mods.lock.json). Better Advancements was removed; XMod Compat, Create, and larger survival/technology candidates are not installed. Static admission does not prove that the butchery stack launches or behaves correctly.
+This remains a **test bench**, not the final mod list. The prototype admits 17 exact third-party files: EMI, Default Options, Balm, ProgressiveStages, Architectury, FTB Library, FTB Teams, FTB Quests, FerriteCore, Rhino, KubeJS, LootJS, Jade, Patchouli, ModernFix, Butchercraft, and Butchercraft: Tannery. Exact provider IDs, hashes, environments, licenses, dependencies, and purposes are locked in [`pack/runtime-mods.lock.json`](pack/runtime-mods.lock.json). Better Advancements was removed; XMod Compat, Create, and larger survival/technology candidates are not installed. Isolated Butchercraft/Tannery probes succeeded, but that does not replace the pending final integrated client and multiplayer acceptance.
 
 ### Foundation candidates
 
@@ -578,11 +578,12 @@ This remains a **test bench**, not the final mod list. The prototype statically 
 | Packwiz | Reproducible pack manifest, Git workflow, exports | Selected build layer |
 | KubeJS | Narrow recipe and viewer adapters | Locked in the source pack; not stage authority |
 | LootJS | Narrow animal and structure loot rewriting | Locked adapter; live behavior unverified |
-| Patchouli | Sparse advancement-gated field journal | Locked presentation layer; live behavior unverified |
-| EMI | Recipe and item viewer | Locked with ProgressiveStages hiding configured; live refresh remains unverified |
+| Patchouli | Sparse advancement-gated field journal | Locked presentation layer with exact client schema; final journal UI smoke pending |
+| EMI | Recipe and item viewer | Locked with ProgressiveStages recipe/item hiding configured; final visibility and reveal smoke pending |
+| Default Options / Balm | Seed conflict-free clean-instance controls without overwriting later player changes | Locked for Space = Jump, FTB Quests Recenter = unbound, and Open Quests = Right Bracket; final Controls-screen smoke pending |
 | AStages | Broad restrictions and integrations | Not selected for this slice |
-| ProgressiveStages | Access-token/enforcement/viewer projection | Locked beneath `sbb_core`; not civilization authority |
-| FTB Quests / Teams | Canonical progression UI and shared token identity | Locked; live client/team behavior unverified |
+| ProgressiveStages | Access-token/enforcement/viewer projection | Locked beneath `sbb_core`; canonical stages now load from native config paths without bundled showcase stages |
+| FTB Quests / Teams | Canonical progression UI and shared token identity | Locked; quest counts loaded in a disposable client world, while final UI and two-player behavior remain pending |
 
 ### Survival and society candidates
 
@@ -590,7 +591,7 @@ This remains a **test bench**, not the final mod list. The prototype statically 
 |---|---|---|
 | Cold Sweat | Temperature only | Deferred; configuration and live restraint unproven |
 | Farmer’s Delight | Cooking workstations, knives, meals, agriculture substrate | Deferred pending full loot/recipe/trade audit |
-| Butchercraft `2.6.5` / Tannery provider `1.0.3` | Physical carcass, meat-hook, and tanning seams | Statically admitted narrowly; runtime/multiplayer gate. Tannery embeds version `1.0.2`, which does not match its provider version. |
+| Butchercraft `2.6.5` / Tannery provider `1.0.3` | Physical carcass, meat-hook, and tanning seams | Isolated live probes produced a native cow carcass and exercised scrape/tan data; integrated progression and multiplayer gates remain. Tannery embeds version `1.0.2`, which does not match its provider version. |
 | Fisherman’s Trap | Primitive passive fishing substrate | Replaced by narrow custom fish-trap block |
 | Thief | Witnessed village crime and vanilla reputation foundation | Watchlist; opening proof replaced by custom hooks |
 | Moderner Beta | Legacy terrain replacement | Removed from supported scope by ADR-0007 |
@@ -728,11 +729,13 @@ README.md                         Canonical high-level project specification
 NEXT_ACTIONS.md                   Immediate execution queue
 docs/PROJECT_SCOPE.md             Detailed inclusions, exclusions, and quality gates
 docs/PROGRESSION_CAUSALITY.md     Problem → capability → reward → next limitation map
-docs/STONE_AGE_DESIGN.md          0.0.2 milestone contract and evidence boundary
+docs/STONE_AGE_DESIGN.md          Stone Age milestone contract and evidence boundary
 docs/STONE_AGE_QUEST_GRAPH.md     Generated 61-node graph and timed routes
 docs/STONE_AGE_MOD_ADMISSION.md   Exact admitted stack and held-candidate gaps
 docs/INFORMATION_GATING.md        Viewer, loot, transfer, and automation bypass matrix
-docs/MANUAL_TEST_HANDOFF_v0.0.2.md Owner runtime script and evidence return list
+docs/STONE_AGE_PROGRESSION_v0.0.3.md Current authored progression and safety contract
+docs/LIVE_TEST_REPORT_v0.0.3.md   Current live evidence and explicitly unrun matrices
+docs/MANUAL_TEST_HANDOFF_v0.0.3.md Exact remaining owner acceptance route
 docs/MOD_CANDIDATES.md            Current mod audit and decision status
 docs/ROADMAP.md                   Development phases and exit gates
 docs/FOREVER_WORLD.md             Continuance Era achievement system

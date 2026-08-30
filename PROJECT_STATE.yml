@@ -1,7 +1,7 @@
 project:
   working_title: SevTech But Better
-  milestone: 0.0.2-prealpha
-  status: built_and_static_validated_candidate_awaiting_owner_gameplay
+  milestone: 0.0.3-prealpha
+  status: automated_suite_passed_final_r3_live_smoke_and_acceptance_matrices_pending
   snapshot_date: 2026-08-29
   public_name_cleared: false
   repository_license_decided: false
@@ -41,15 +41,20 @@ prototype_decisions:
   quest_ui: ftb_quests_2101.1.34
   shared_token_identity: ftb_teams_2101.1.11
   field_journal: patchouli_presentation_with_sbb_core_authority
-  locked_third_party_files: 15
+  locked_third_party_files: 17
+  clean_instance_defaults: default_options_21.1.8_with_balm_21.0.65
+  progressivestages_definition_path: config/progressivestages/stages
+  bundled_showcase_stages: false
   default_worldgen_replacement: none
   legacy_terrain_preset: removed_from_scope
   create_installed: false
-  butchercraft_status: statically_admitted_owner_runtime_gate
-  butchercraft_tannery_status: statically_admitted_owner_runtime_gate_version_metadata_mismatch
+  butchercraft_status: isolated_live_probe_passed_integrated_and_multiplayer_gates_pending
+  butchercraft_tannery_status: isolated_live_probe_passed_integrated_gate_pending_version_metadata_mismatch
 
 statically_admitted_runtime_pins:
   emi: 1.1.24+1.21.1+neoforge
+  default_options: 21.1.8+neoforge-1.21.1
+  balm: 21.0.65+neoforge-1.21.1
   progressivestages: 3.0.3
   architectury_api: 13.0.11+neoforge
   ftb_library: 2101.1.35
@@ -76,51 +81,58 @@ generated_stone_age:
   access_stages: 17
   hidden_advancements: 61
   bypass_assertions: 52
-  deterministic_generated_files: 81
-  runtime_status: generated_and_static_validated_runtime_unverified
+  deterministic_generated_files: 88
+  runtime_status: automated_validated_r2_counts_loaded_final_r3_pending
 
 verification:
   gameplay_accepted: false
-  client_launched_by_codex: false
-  server_launched_by_codex: false
+  client_launched_by_codex: true
+  final_r3_clean_client_smoke_passed: false
+  disposable_survival_world_loaded: true
+  exported_dedicated_server_launched_by_codex: false
+  gametest_server_launched_by_codex: true
   full_runtime_registry_captured: false
   owner_gametest_run: false
   owner_multiplayer_run: false
   spawn_audit_worlds_run: 0
-  final_0_0_2_artifacts_built: true
-  final_0_0_2_hashes_recorded: true
+  command_free_survival_to_first_cast_copper_run: false
+  final_0_0_3_artifacts_built: true
+  final_0_0_3_hashes_recorded: true
   coordinated_build_snapshot:
-    source_artifact_commit: bcc827d2fae676ce5e36726adbdb881f5037bb31
+    source_artifact_commit: pending_final_commit
     build_command: pwsh -NoProfile -ExecutionPolicy Bypass -File .\tools\BUILD_AND_EXPORT.ps1 -Online
-    repository_validation: pass_528_source_files_site_node_wrapper
-    rhino_validation: pass_5_scripts
+    repository_validation: pass_566_source_files
+    deterministic_generated_files: pass_88
     progression_policy: pass_22_of_22
-    pack_content_python: pass_37_of_37
-    online_provider_validation: pass_15_pins_65_indexed_source_files
+    pack_content_python: pass_47_of_47
+    online_provider_validation: pass_17_pins_78_indexed_pack_files
     gradle_build: pass_java_21
-    junit_suites: 21
-    junit: 81_pass_0_fail_0_error_0_skip
-    compile_registered_gametests: 12
-    gametests_executed: false
+    gametests: pass_15_of_15_on_preceding_source_snapshot
+    post_fix_gametest_rerun: pending
     deterministic_double_build_and_inspection: pass
     canonical_artifact_third_party_jar_count: 0
-    packwiz_scratch_diagnostic_embedded_hash_verified_ftb_files: 3
-    minecraft_client_server_or_gametest_launched: false
+    client_provider_references: 17
+    server_provider_references: 14
+    r2_clean_client_pre_world_log_scan: pass
+    r2_disposable_world_stage_definitions: 17
+    r2_disposable_world_quest_chapters: 8
+    r2_disposable_world_quests: 61
+    r2_runtime_defect: invalid_firestarter_tools_category_fixed_after_run
+    r3_final_client_smoke: pending
   artifacts:
-    mrpack_path: dist/SevTech-But-Better-0.0.2-prealpha.mrpack
-    mrpack_sha256: b5aec7cf6774ed2be0de61a4df654574a093ebdb6be3ba6104832c23895839e1
-    server_zip_path: dist/SevTech-But-Better-0.0.2-prealpha-server.zip
-    server_zip_sha256: 50703e63fe4094e3a61ce005106dacfca75fdd3514e7db6099c1cd8d7434c406
-    core_jar_path: dist/sbb_core-0.0.2-prealpha.jar
-    core_jar_sha256: 17ac63d719b60a9a7947e5fbcd9e3da861b55278b0c1cbe7434211e5706b5115
+    mrpack_path: dist/SevTech-But-Better-0.0.3-prealpha.mrpack
+    mrpack_sha256: ea6d22484d1ce882f6b9ee29dc7b0f0fa26a1693bc36789df62de97d16b1d288
+    server_zip_path: dist/SevTech-But-Better-0.0.3-prealpha-server.zip
+    server_zip_sha256: 6e39d0c3d5da05cfed8cb9218ebd39c709c6e51400d8faec473ea2405263e464
+    core_jar_path: dist/sbb_core-0.0.3-prealpha.jar
+    core_jar_sha256: 1082aa61672fa5f672a1f7b29b2b43a47c587542f7fd39bbcae70c499c7c89d3
     checksums_path: dist/SHA256SUMS.txt
-    checksums_sha256: 756fc54f153780f1142c96bbc38c569a12703006824f301382683fba54e24ef3
 
 implementation_boundaries:
-  physical_stone_age_chain: compiled_and_unit_static_validated_runtime_unverified
+  physical_stone_age_chain: automated_validated_bounded_client_world_loaded_full_route_unverified
   spawn_audit_command: compiled_headless_read_only_50_world_matrix_not_run
-  quest_book_recovery: ftb_quests_emergency_items_300_tick_configured_runtime_unverified
-  butchery: statically_admitted_third_party_stack_runtime_and_multiplayer_unverified
+  quest_book_recovery: ftb_quests_emergency_items_300_tick_configured_final_client_ui_smoke_pending
+  butchery: isolated_live_probe_passed_integrated_progression_and_multiplayer_unverified
   tannery_version_identity: provider_1_0_3_internal_mod_metadata_1_0_2
   stolen_item_provenance: not_end_to_end_runtime_wired
   group_laundering: not_end_to_end_runtime_wired
@@ -129,11 +141,16 @@ implementation_boundaries:
   village_golem_consequences: source_candidate_not_owner_executed
   sparse_story_site: sealed_hearth_marker_source_candidate_1_in_192_chunks_runtime_unverified
   generated_multi_age_ruin: not_implemented
-  emi_visibility: progressivestages_hiding_configured_live_refresh_unverified
+  emi_visibility: progressivestages_hiding_configured_final_visibility_and_refresh_smoke_pending
+  full_survival_route: not_run
+  exported_dedicated_restart: not_run
+  two_player_matrix: not_run
+  gui_scale_1_to_4_matrix: not_run
 
 first_vertical_slice:
   codename: Age 0 - Stone and Flame
-  target: 0.0.2-prealpha
+  target: 0.0.3-prealpha
   capstone: copper_dawn
-  acceptance_handoff: docs/MANUAL_TEST_HANDOFF_v0.0.2.md
-  result_template: docs/MANUAL_TEST_RESULTS_v0.0.2.md
+  acceptance_handoff: docs/MANUAL_TEST_HANDOFF_v0.0.3.md
+  live_report: docs/LIVE_TEST_REPORT_v0.0.3.md
+  phase_5_exit_passed: false

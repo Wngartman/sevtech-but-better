@@ -2,6 +2,8 @@
 
 The project advances by exit gates, not calendar promises. Later ages do not begin because enough time has passed; they begin when the previous layer is coherent and tested.
 
+**Current gate:** Phase 5, `0.0.3-prealpha` Stone Age live polish. The deterministic build and automated suite pass, and bounded GameTest/client evidence exists, but the final clean-client smoke and the major solo, multiplayer, seed, restart, and adversarial matrices below are not complete. Phase 5 has **not** exited.
+
 ## Phase 0 — Repository and legal foundation
 
 ### Deliverables
@@ -100,7 +102,15 @@ Architecture Decision Records select the stage authority, technology backbone di
 
 An intentionally unclassified item or leaking recipe fails validation, and state survives a dedicated-server restart.
 
-## Phase 5 — Source candidate 0.0.2: Stone and Flame
+## Phase 5 — Active candidate 0.0.3: Stone and Flame
+
+### Current evidence
+
+- The authored layer contains 8 chapters, 61 quests, 17 canonical access stages, 61 presentation-hidden milestone advancements, and 88 deterministic generated files.
+- The full repository/progression/pack/provider/Java build suite passes against 566 source files, 17 provider locks, and 78 indexed pack files.
+- Fifteen GameTests passed on the preceding source snapshot. The final post-config/stage/firestarter rerun remains pending.
+- A clean imported candidate reached a disposable world and loaded the expected 17 stages and 61 quests. That run found an invalid firestarter recipe category; the source and artifacts were corrected, but the final `r3` client smoke remains pending.
+- Deterministic client/server/core exports exist with checksums. This is build evidence, not gameplay acceptance.
 
 ### Content boundary
 
@@ -109,7 +119,7 @@ An intentionally unclassified item or leaking recipe fails validation, and state
 - Loose resources and cutting edge.
 - Physical knapping, deliberate tree felling, and stump-separated wood products.
 - Primitive fishing/forage/hunting.
-- Narrow Butchercraft carcass/meat-hook and Tannery seams, statically admitted but runtime-unverified.
+- Narrow Butchercraft carcass/meat-hook and Tannery seams, proven in isolated live probes but still gated on integrated progression and multiplayer acceptance.
 - Protected fire and first meal.
 - Temperature-only environmental pressure.
 - First night without sleeping.
@@ -123,14 +133,13 @@ An intentionally unclassified item or leaking recipe fails validation, and state
 
 ### Tests
 
-- All vanilla structure shortcuts.
-- Village bed/crop/chest/golem shortcuts.
-- Loot/fishing/mob-drop paths.
-- Multiplayer handoff and crime.
-- EMI/journal leaks.
-- Dedicated restart and join-in-progress.
-- Modern Vanilla worldgen.
-- No legacy terrain-preset matrix; default Modern Vanilla is the only supported world contract.
+- Final clean imported-client startup, controls, quest access, journal, EMI visibility/reveal, resource rendering, translations, and toast behavior.
+- A 50-seed Modern Vanilla spawn/resource matrix. No legacy terrain-preset matrix is required.
+- One complete command-free survival route through the first cast copper/Age 1 handoff.
+- Exported dedicated-server startup, save/restart persistence, and join-in-progress.
+- Two-player shared progression, resource contention, handoff, sleep, and crime/restitution behavior.
+- Targeted biome, village, tree-felling, kiln, copper, loot/fishing/mob-drop, structure-shortcut, automation, and out-of-order/adversarial paths.
+- GUI scales 1–4, including quest/EMI legibility and supported desktop/mobile-window layouts.
 
 ### Exit gate
 
@@ -138,7 +147,7 @@ Blind players can complete the slice without an external wiki, adversarial playe
 
 ## Phase 6 — Age 1 controlled heat and prospecting
 
-Begin only after the complete `0.0.2` owner matrix passes:
+Begin only after the complete `0.0.3` Phase 5 acceptance matrix passes:
 
 - Replace the hidden `sbb:controlled_heat_future` placeholder with accepted gameplay and projection rules.
 - Reproducible copper and tin prospecting instead of exposed vanilla ore progression.
