@@ -156,6 +156,22 @@ class ResourceContractTest {
     }
 
     @Test
+    void sealedHearthSiteIsSparsePersistentAndNonLooting() {
+        JsonObject configured = json("data/sbb_core/worldgen/configured_feature/sealed_hearth_marker.json");
+        assertEquals("minecraft:block_pile", configured.get("type").getAsString());
+        assertEquals("sbb_core:sealed_hearth_marker", configured.getAsJsonObject("config")
+                .getAsJsonObject("state_provider").getAsJsonObject("state").get("Name").getAsString());
+        JsonObject placed = json("data/sbb_core/worldgen/placed_feature/sealed_hearth_marker.json");
+        JsonObject rarity = placed.getAsJsonArray("placement").asList().stream()
+                .map(value -> value.getAsJsonObject())
+                .filter(value -> "minecraft:rarity_filter".equals(value.get("type").getAsString()))
+                .findFirst().orElseThrow();
+        assertEquals(192, rarity.get("chance").getAsInt());
+        assertTrue(json("data/sbb_core/loot_table/blocks/sealed_hearth_marker.json")
+                .getAsJsonArray("pools").isEmpty(), "the shared story marker must not be consumable loot");
+    }
+
+    @Test
     void gameTestTemplateIsGeneratedAsCompressedNbt() throws Exception {
         try (InputStream raw = resource("data/sbb_core/structure/empty.nbt");
              DataInputStream nbt = new DataInputStream(new GZIPInputStream(raw))) {

@@ -8,6 +8,7 @@ import dev.sbb.core.policy.AuthoredCraftPolicy;
 import dev.sbb.core.policy.ForagePolicy;
 import dev.sbb.core.policy.FireIgnitionPolicy;
 import dev.sbb.core.policy.FoodEvidencePolicy;
+import dev.sbb.core.policy.CopperCastingPolicy;
 import dev.sbb.core.policy.AutomaticStagePolicy;
 import dev.sbb.core.policy.MobProfileDirector;
 import dev.sbb.core.policy.MobSpawnGracePolicy;
@@ -20,6 +21,8 @@ import dev.sbb.core.process.PitKilnMode;
 import dev.sbb.core.process.PitKilnProcess;
 import dev.sbb.core.registry.SbbBlocks;
 import dev.sbb.core.registry.SbbItems;
+import dev.sbb.core.world.PitKilnBlockEntity;
+import dev.sbb.core.world.WovenBasketBlockEntity;
 import dev.sbb.core.state.CivilizationStage;
 import dev.sbb.core.state.HeatTier;
 import net.minecraft.core.BlockPos;
@@ -66,8 +69,9 @@ public final class SbbGameTests {
         helper.assertTrue(ProgressionPolicy.canUseProperBed(CivilizationStage.SETTLEMENT, HeatTier.CHARCOAL, true).allowed(),
                 "the exact authored proper-bed craft must satisfy the final bed gate");
         helper.assertTrue(AuthoredCraftPolicy.isProperBed(List.of(
-                        "sbb_core:bedroll", "sbb_core:bedroll", "sbb_core:bedroll",
-                        "minecraft:oak_planks", "minecraft:oak_planks", "minecraft:oak_planks", "", "", "")),
+                        "sbb_core:treated_hide", "sbb_core:treated_hide", "sbb_core:treated_hide",
+                        "sbb_core:cordage", "sbb_core:fired_vessel", "sbb_core:cordage",
+                        "minecraft:oak_planks", "minecraft:oak_planks", "minecraft:oak_planks")),
                 "proper-bed proof must match the pack-authored recipe matrix");
         helper.assertFalse(ProgressionPolicy.canCompleteMilestone(Milestone.FIRST_COOKED_MEAL, Set.of(), false).allowed(),
                 "a supplied cooked item must not skip cutting-edge and protected-hearth causality");
@@ -92,6 +96,23 @@ public final class SbbGameTests {
         helper.assertTrue(process.tick(false, true, false, false) == PitKilnProcess.TickResult.PAUSED_INVALID_STRUCTURE,
                 "kiln must not progress without earth walls");
         helper.assertTrue(process.progressTicks() == 0, "invalid kiln structure must not accumulate progress");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void highHeatKilnAndBasketOwnDistinctRuntimeState(GameTestHelper helper) {
+        BlockPos kilnPos = new BlockPos(0, 1, 0);
+        BlockPos basketPos = new BlockPos(1, 1, 0);
+        helper.setBlock(kilnPos, SbbBlocks.HIGH_HEAT_KILN.get());
+        helper.setBlock(basketPos, SbbBlocks.WOVEN_BASKET.get());
+        helper.assertTrue(helper.getLevel().getBlockEntity(helper.absolutePos(kilnPos)) instanceof PitKilnBlockEntity,
+                "the distinct high-heat block must instantiate the persisted kiln process");
+        helper.assertTrue(helper.getLevel().getBlockEntity(helper.absolutePos(basketPos)) instanceof WovenBasketBlockEntity basket
+                        && basket.getContainerSize() == WovenBasketBlockEntity.SLOT_COUNT,
+                "woven storage must instantiate its recoverable nine-slot container");
+        helper.assertFalse(CopperCastingPolicy.canStart(false,
+                        Set.of(Milestone.HIGH_HEAT_KILN, Milestone.PREPARED_COPPER), true, true, true, true).allowed(),
+                "an ordinary pit kiln must never accept the prepared-copper casting contract");
         helper.succeed();
     }
 

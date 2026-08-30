@@ -24,7 +24,7 @@ public final class WildRootsItem extends Item {
         InteractionHand toolHand = hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
         ItemStack edge = player.getItemInHand(toolHand);
         boolean knife = edge.is(SbbItems.HAFTED_KNIFE.get());
-        if (roots.getCount() < 2 || (!knife && !edge.is(SbbItems.SHARP_FLAKE.get()))) {
+        if (roots.getCount() < 2 || !knife) {
             if (!level.isClientSide) player.displayClientMessage(Component.translatable("message.sbb_core.roots.needs_edge"), true);
             return InteractionResultHolder.fail(roots);
         }
@@ -32,8 +32,7 @@ public final class WildRootsItem extends Item {
         if (!(player instanceof ServerPlayer serverPlayer)) return InteractionResultHolder.fail(roots);
         if (!player.getAbilities().instabuild) {
             roots.shrink(2);
-            if (knife) ItemTransfer.damageOne(edge);
-            else edge.shrink(1);
+            ItemTransfer.damageOne(edge);
         }
         ItemTransfer.giveOrDrop(player, new ItemStack(SbbItems.PREPARED_ROOTS.get()));
         player.displayClientMessage(Component.translatable("message.sbb_core.roots.prepared"), true);

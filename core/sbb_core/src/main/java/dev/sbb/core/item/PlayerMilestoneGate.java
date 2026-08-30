@@ -17,4 +17,10 @@ public final class PlayerMilestoneGate {
         return ProgressionPolicy.canCompleteMilestone(milestone, world.teamMilestones(teamId),
                 world.sharedArchive().contains("protected_hearth_placed"));
     }
+
+    public static boolean hasCompleted(ServerPlayer player, Milestone milestone) {
+        var world = SbbStateService.model(player.server);
+        var teamId = TeamProvider.getInstance().getTeamId(player);
+        return world.teamMilestones(teamId).contains(milestone);
+    }
 }

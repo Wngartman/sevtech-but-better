@@ -8,6 +8,8 @@ import dev.sbb.core.world.KnappingSurfaceBlock;
 import dev.sbb.core.world.PitKilnBlock;
 import dev.sbb.core.world.ProcessingStumpBlock;
 import dev.sbb.core.world.GroundResourceBlock;
+import dev.sbb.core.world.SealedHearthMarkerBlock;
+import dev.sbb.core.world.WovenBasketBlock;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -28,8 +30,15 @@ public final class SbbBlocks {
             () -> new FellingLogBlock(BlockBehaviour.Properties.of().strength(1.5F).sound(SoundType.WOOD).noOcclusion()));
     public static final DeferredBlock<PitKilnBlock> PIT_KILN = BLOCKS.register("pit_kiln",
             () -> new PitKilnBlock(BlockBehaviour.Properties.of().strength(1.5F).sound(SoundType.GRAVEL)));
+    public static final DeferredBlock<PitKilnBlock> HIGH_HEAT_KILN = BLOCKS.register("high_heat_kiln",
+            () -> new PitKilnBlock(BlockBehaviour.Properties.of().strength(2.5F).sound(SoundType.DEEPSLATE_BRICKS)));
     public static final DeferredBlock<FishTrapBlock> FISH_TRAP = BLOCKS.register("fish_trap",
             () -> new FishTrapBlock(BlockBehaviour.Properties.of().strength(0.8F).sound(SoundType.BAMBOO_WOOD).noOcclusion()));
+    public static final DeferredBlock<WovenBasketBlock> WOVEN_BASKET = BLOCKS.register("woven_basket",
+            () -> new WovenBasketBlock(BlockBehaviour.Properties.of().strength(0.6F).sound(SoundType.BAMBOO_WOOD).noOcclusion()));
+    public static final DeferredBlock<SealedHearthMarkerBlock> SEALED_HEARTH_MARKER = BLOCKS.register("sealed_hearth_marker",
+            () -> new SealedHearthMarkerBlock(BlockBehaviour.Properties.of().strength(-1.0F, 3_600_000.0F)
+                    .sound(SoundType.TUFF_BRICKS)));
     public static final DeferredBlock<GroundResourceBlock> LOOSE_STONE = groundResource("loose_stone",
             "sbb_core:loose_stone", 1, GroundResourceBlock.Profile.PEBBLES, SoundType.STONE, Milestone.READ_THE_LAND);
     public static final DeferredBlock<GroundResourceBlock> LOOSE_FLINT = groundResource("loose_flint",
@@ -39,7 +48,7 @@ public final class SbbBlocks {
     public static final DeferredBlock<GroundResourceBlock> FIBER_TUFT = groundResource("fiber_tuft",
             "sbb_core:plant_fiber", 2, GroundResourceBlock.Profile.TUFT, SoundType.GRASS, Milestone.FIBERS_OF_LIFE);
     public static final DeferredBlock<GroundResourceBlock> CLAY_LUMP = groundResource("clay_lump",
-            "minecraft:clay_ball", 2, GroundResourceBlock.Profile.LUMP, SoundType.GRAVEL, Milestone.READ_THE_LAND);
+            "minecraft:clay_ball", 2, GroundResourceBlock.Profile.LUMP, SoundType.GRAVEL, Milestone.CLAY_AT_WATERLINE);
 
     private static DeferredBlock<GroundResourceBlock> groundResource(String name, String pickupItem, int count,
                                                                       GroundResourceBlock.Profile profile, SoundType sound,

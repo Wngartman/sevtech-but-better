@@ -17,12 +17,12 @@ public final class MilestoneDependencyPolicy {
         }
     }
 
-    private static final Map<Milestone, Requirement> REQUIRED = requiredRoute();
+    private static final Map<Milestone, Requirement> COMPLETION_REQUIREMENTS = completionRequirements();
 
     private MilestoneDependencyPolicy() {}
 
     public static AccessDecision canComplete(Milestone requested, Set<Milestone> completed) {
-        Requirement requirement = REQUIRED.get(requested);
+        Requirement requirement = COMPLETION_REQUIREMENTS.get(requested);
         if (requirement == null) return AccessDecision.allow();
         if (!completed.containsAll(requirement.all())) {
             EnumSet<Milestone> missing = EnumSet.copyOf(requirement.all());
@@ -77,6 +77,18 @@ public final class MilestoneDependencyPolicy {
         put(route, Milestone.COPPER_PROOF, Milestone.HIGH_HEAT_KILN, Milestone.CRUCIBLE_AND_MOLD, Milestone.CHARCOAL);
         put(route, Milestone.COPPER_DAWN, Milestone.COPPER_PROOF, Milestone.PROPER_BED);
         return Map.copyOf(route);
+    }
+
+    private static Map<Milestone, Requirement> completionRequirements() {
+        EnumMap<Milestone, Requirement> requirements = new EnumMap<>(Milestone.class);
+        requirements.putAll(requiredRoute());
+        // These three route proofs remain optional alternatives in the quest graph, but each one
+        // still happens after the authored hafted knife. This prevents pickup/use events from
+        // satisfying Food from the Land before the physical food branch is actually available.
+        put(requirements, Milestone.FOOD_FROM_WATER, Milestone.PRIMITIVE_KNIFE);
+        put(requirements, Milestone.FOOD_FROM_FORAGE, Milestone.PRIMITIVE_KNIFE);
+        put(requirements, Milestone.FOOD_FROM_HUNT, Milestone.PRIMITIVE_KNIFE);
+        return Map.copyOf(requirements);
     }
 
     private static void put(Map<Milestone, Requirement> route, Milestone milestone, Milestone... all) {

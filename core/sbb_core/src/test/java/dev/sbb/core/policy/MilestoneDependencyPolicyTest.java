@@ -25,6 +25,14 @@ class MilestoneDependencyPolicyTest {
     }
 
     @Test
+    void everyOptionalFoodRouteStillRequiresTheAuthoredKnife() {
+        for (Milestone route : Set.of(Milestone.FOOD_FROM_WATER, Milestone.FOOD_FROM_FORAGE, Milestone.FOOD_FROM_HUNT)) {
+            assertFalse(MilestoneDependencyPolicy.canComplete(route, Set.of()).allowed());
+            assertTrue(MilestoneDependencyPolicy.canComplete(route, Set.of(Milestone.PRIMITIVE_KNIFE)).allowed());
+        }
+    }
+
+    @Test
     void capstoneCannotSkipEitherSettlementOrCastingProof() {
         assertFalse(MilestoneDependencyPolicy.canComplete(Milestone.COPPER_DAWN,
                 Set.of(Milestone.COPPER_PROOF)).allowed());

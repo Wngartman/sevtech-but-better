@@ -38,10 +38,30 @@ class PitKilnProcessTest {
     }
 
     @Test
+    void copperProofRequiresAuthoredHighHeatAndMold() {
+        PitKilnProcess process = new PitKilnProcess();
+        process.insert(PitKilnMode.COPPER_PROOF);
+        assertEquals(PitKilnProcess.TickResult.PAUSED_INSUFFICIENT_HEAT,
+                process.tick(true, true, false, true, true, true));
+        assertEquals(PitKilnProcess.TickResult.PAUSED_MISSING_MOLD,
+                process.tick(true, true, true, true, true, false));
+        assertEquals(PitKilnProcess.TickResult.PROGRESSED,
+                process.tick(true, true, true, true, true, true));
+    }
+
+    @Test
     void secondPotteryShapePersistsAsDistinctCrucibleOutput() {
         PitKilnProcess process = new PitKilnProcess();
         assertTrue(process.insert(PitKilnMode.CRUCIBLE));
         process.restore(PitKilnMode.CRUCIBLE, PitKilnMode.CRUCIBLE.requiredTicks(), true);
         assertEquals(PitKilnMode.CRUCIBLE, process.extractCompleted());
+    }
+
+    @Test
+    void thirdPotteryShapePersistsAsDistinctMoldOutput() {
+        PitKilnProcess process = new PitKilnProcess();
+        assertTrue(process.insert(PitKilnMode.MOLD));
+        process.restore(PitKilnMode.MOLD, PitKilnMode.MOLD.requiredTicks(), true);
+        assertEquals(PitKilnMode.MOLD, process.extractCompleted());
     }
 }

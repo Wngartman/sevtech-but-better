@@ -219,6 +219,12 @@ public final class SbbGameEvents {
             }
             player.server.tell(new TickTask(player.server.getTickCount() + 1,
                     () -> registerAuthoredHearthPlacement(level, placedAt, actorId, actorName)));
+        } else if (event.getPlacedBlock().is(SbbBlocks.WOVEN_BASKET.get())) {
+            SbbMilestones.complete(player.server, Milestone.WOVEN_STORAGE, player);
+        } else if (event.getPlacedBlock().is(SbbBlocks.PIT_KILN.get())) {
+            SbbMilestones.complete(player.server, Milestone.PIT_KILN_BUILT, player);
+        } else if (event.getPlacedBlock().is(SbbBlocks.HIGH_HEAT_KILN.get())) {
+            SbbMilestones.complete(player.server, Milestone.HIGH_HEAT_KILN, player);
         }
     }
 
@@ -317,9 +323,12 @@ public final class SbbGameEvents {
         var world = SbbStateService.model(player.server);
         AccessDecision decision = ProgressionPolicy.canUseProperBed(world.stage(), world.heatTier(),
                 world.sharedArchive().contains("proper_bed_crafted"));
+        if (decision.allowed()) decision = PlayerMilestoneGate.canComplete(player, Milestone.PROPER_BED);
         if (!decision.allowed()) {
             event.setProblem(Player.BedSleepingProblem.OTHER_PROBLEM);
             player.displayClientMessage(Component.literal(decision.reason()), true);
+        } else {
+            SbbMilestones.complete(player.server, Milestone.PROPER_BED, player);
         }
     }
 
@@ -359,7 +368,7 @@ public final class SbbGameEvents {
     @SubscribeEvent
     public static void onFinishedUsingItem(LivingEntityUseItemEvent.Finish event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
-        if (event.getItem().is(SbbItems.COOKED_MEAT.get()) || event.getItem().is(SbbItems.PREPARED_FISH.get())) {
+        if (isAuthoredCookedMeal(event.getItem())) {
             SbbMilestones.complete(player.server, Milestone.FIRST_COOKED_MEAL, player);
         }
     }
@@ -374,10 +383,14 @@ public final class SbbGameEvents {
             player.displayClientMessage(Component.literal(denied), true);
             return;
         }
-        if (event.getItem().is(SbbItems.COOKED_MEAT.get()) || event.getItem().is(SbbItems.PREPARED_FISH.get())) {
-            var world = SbbStateService.model(player.server);
-            AccessDecision mealDecision = ProgressionPolicy.canCompleteMilestone(Milestone.FIRST_COOKED_MEAL,
-                    world.milestones(), world.sharedArchive().contains("protected_hearth_placed"));
+        if (isAuthoredCookedMeal(event.getItem())) {
+            if (!PlayerMilestoneGate.hasCompleted(player, Milestone.FIRST_COOKED_MEAL)
+                    && !AuthoredHearthService.hasFrictionLitHearthNear(player.serverLevel(), player.blockPosition(), 4.5D)) {
+                event.setCanceled(true);
+                player.displayClientMessage(Component.translatable("message.sbb_core.meal.needs_hearth"), true);
+                return;
+            }
+            AccessDecision mealDecision = PlayerMilestoneGate.canComplete(player, Milestone.FIRST_COOKED_MEAL);
             if (!mealDecision.allowed()) {
                 event.setCanceled(true);
                 player.displayClientMessage(Component.literal(mealDecision.reason()), true);
@@ -567,7 +580,8 @@ public final class SbbGameEvents {
             consumeInteraction(event);
             return true;
         }
-        if (state.is(SbbBlocks.PIT_KILN.get()) && level.getBlockEntity(pos) instanceof PitKilnBlockEntity kiln) {
+        if ((state.is(SbbBlocks.PIT_KILN.get()) || state.is(SbbBlocks.HIGH_HEAT_KILN.get()))
+                && level.getBlockEntity(pos) instanceof PitKilnBlockEntity kiln) {
             boolean handled = kiln.process().complete() ? kiln.retrieve(player) : kiln.insert(player, held);
             if (!handled) {
                 boolean precise = SbbStateService.model(player.server).player(player.getUUID()).hasExpertise(Expertise.KILN_SENSE);
@@ -698,7 +712,7 @@ public final class SbbGameEvents {
     }
 
     private static void validateAuthoredHearths(MinecraftServer server) {
-        if (server.getTickCount() % 2 != 0) return;
+        if (server.getTickCount() % 20 != 0) return;
         for (HearthLocation location : List.copyOf(SbbStateService.model(server).authoredHearths())) {
             for (ServerLevel level : server.getAllLevels()) {
                 if (!location.dimension().equals(level.dimension().location().toString())) continue;
@@ -954,6 +968,11 @@ public final class SbbGameEvents {
         return item == Items.BEEF || item == Items.COOKED_BEEF || item == Items.PORKCHOP || item == Items.COOKED_PORKCHOP
                 || item == Items.CHICKEN || item == Items.COOKED_CHICKEN || item == Items.MUTTON || item == Items.COOKED_MUTTON
                 || item == Items.RABBIT || item == Items.COOKED_RABBIT || item == Items.LEATHER || item == Items.RABBIT_HIDE;
+    }
+
+    private static boolean isAuthoredCookedMeal(ItemStack stack) {
+        return stack.is(SbbItems.COOKED_MEAT.get()) || stack.is(SbbItems.PREPARED_FISH.get())
+                || stack.is(SbbItems.ROASTED_ROOTS.get());
     }
 
     private static void quarantineDeniedInventory(ServerPlayer player) {

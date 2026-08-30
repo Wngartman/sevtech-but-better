@@ -48,19 +48,6 @@ public final class ProgressionPolicy {
         };
     }
 
-    public static AccessDecision canMakeCopperProof(HeatTier heatTier, boolean hasCharcoal, boolean hasFiredCrucible) {
-        if (!heatTier.atLeast(HeatTier.CHARCOAL)) {
-            return AccessDecision.deny("The pit has not demonstrated charcoal heat.");
-        }
-        if (!hasCharcoal) {
-            return AccessDecision.deny("A charcoal charge is required for the copper proof.");
-        }
-        if (!hasFiredCrucible) {
-            return AccessDecision.deny("A pit-fired crucible is required and remains reusable after the proof.");
-        }
-        return AccessDecision.allow();
-    }
-
     public static AccessDecision canCompleteMilestone(Milestone requested, Set<Milestone> completed,
                                                        boolean protectedHearthPlaced) {
         AccessDecision causal = MilestoneDependencyPolicy.canComplete(requested, completed);
@@ -81,6 +68,6 @@ public final class ProgressionPolicy {
         if (!base.allowed()) return base;
         return authoredBedCrafted
                 ? AccessDecision.allow()
-                : AccessDecision.deny("Craft the authored proper bed from three bedrolls and three oak planks before any bed can skip time.");
+                : AccessDecision.deny("Craft the authored proper bed from treated hide, cordage, fired pottery, and an oak frame before any bed can skip time.");
     }
 }

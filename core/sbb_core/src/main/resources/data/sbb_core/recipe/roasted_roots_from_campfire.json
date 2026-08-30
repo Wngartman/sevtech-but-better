@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {"item": "sbb_core:prepared_roots"},
+  "result": {"id": "sbb_core:roasted_roots"},
+  "experience": 0.0,
+  "cookingtime": 200
+}

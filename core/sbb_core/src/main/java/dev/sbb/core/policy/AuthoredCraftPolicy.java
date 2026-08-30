@@ -6,8 +6,6 @@ import java.util.Map;
 
 /** Exact server-side ingredient proofs for progression-critical authored recipes. */
 public final class AuthoredCraftPolicy {
-    private static final String EMPTY = "";
-
     private AuthoredCraftPolicy() {}
 
     public static boolean isProtectedHearth(List<String> slots) {
@@ -21,18 +19,11 @@ public final class AuthoredCraftPolicy {
     }
 
     public static boolean isProperBed(List<String> slots) {
-        if (slots.size() != 9) return false;
-        return matchesBedRows(slots, 0) || matchesBedRows(slots, 1);
-    }
-
-    private static boolean matchesBedRows(List<String> slots, int topRow) {
-        for (int index = 0; index < 9; index++) {
-            int row = index / 3;
-            String expected = row == topRow ? "sbb_core:bedroll"
-                    : row == topRow + 1 ? "minecraft:oak_planks" : EMPTY;
-            if (!expected.equals(slots.get(index))) return false;
-        }
-        return true;
+        return slots.size() == 9 && slots.equals(List.of(
+                "sbb_core:treated_hide", "sbb_core:treated_hide", "sbb_core:treated_hide",
+                "sbb_core:cordage", "sbb_core:fired_vessel", "sbb_core:cordage",
+                "minecraft:oak_planks", "minecraft:oak_planks", "minecraft:oak_planks"
+        ));
     }
 
     private static Map<String, Integer> occupiedCounts(List<String> slots) {

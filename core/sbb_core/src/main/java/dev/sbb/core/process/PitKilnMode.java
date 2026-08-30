@@ -7,6 +7,7 @@ public enum PitKilnMode {
     EMPTY("empty", 0),
     POTTERY("pottery", 20 * 60),
     CRUCIBLE("crucible", 20 * 60),
+    MOLD("mold", 20 * 60),
     CHARCOAL("charcoal", 20 * 90),
     COPPER_PROOF("copper_proof", 20 * 120);
 

@@ -18,17 +18,13 @@ class AuthoredCraftPolicyTest {
     }
 
     @Test
-    void properBedRequiresThreeBedrollsOverThreeOakPlanks() {
+    void properBedRequiresTannedCoverFrameCordageAndFiredPottery() {
         assertTrue(AuthoredCraftPolicy.isProperBed(List.of(
-                "sbb_core:bedroll", "sbb_core:bedroll", "sbb_core:bedroll",
-                "minecraft:oak_planks", "minecraft:oak_planks", "minecraft:oak_planks",
-                "", "", "")));
-        assertTrue(AuthoredCraftPolicy.isProperBed(List.of(
-                "", "", "",
-                "sbb_core:bedroll", "sbb_core:bedroll", "sbb_core:bedroll",
+                "sbb_core:treated_hide", "sbb_core:treated_hide", "sbb_core:treated_hide",
+                "sbb_core:cordage", "sbb_core:fired_vessel", "sbb_core:cordage",
                 "minecraft:oak_planks", "minecraft:oak_planks", "minecraft:oak_planks")));
         assertFalse(AuthoredCraftPolicy.isProperBed(List.of(
-                "minecraft:white_wool", "minecraft:white_wool", "minecraft:white_wool",
+                "sbb_core:bedroll", "sbb_core:bedroll", "sbb_core:bedroll",
                 "minecraft:oak_planks", "minecraft:oak_planks", "minecraft:oak_planks",
                 "", "", "")));
     }

@@ -52,14 +52,6 @@ class ProgressionPolicyTest {
     }
 
     @Test
-    void copperProofRequiresCharcoalTierChargeAndFiredCrucible() {
-        assertFalse(ProgressionPolicy.canMakeCopperProof(HeatTier.PIT_FIRED, true, true).allowed());
-        assertFalse(ProgressionPolicy.canMakeCopperProof(HeatTier.CHARCOAL, false, true).allowed());
-        assertFalse(ProgressionPolicy.canMakeCopperProof(HeatTier.CHARCOAL, true, false).allowed());
-        assertTrue(ProgressionPolicy.canMakeCopperProof(HeatTier.CHARCOAL, true, true).allowed());
-    }
-
-    @Test
     void suppliedCookedItemCannotSkipCuttingEdgeOrProtectedHearth() {
         assertFalse(ProgressionPolicy.canCompleteMilestone(Milestone.FIRST_COOKED_MEAL, Set.of(), false).allowed());
         assertFalse(ProgressionPolicy.canCompleteMilestone(Milestone.FIRST_COOKED_MEAL,
