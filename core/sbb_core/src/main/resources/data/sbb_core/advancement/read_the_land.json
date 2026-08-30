@@ -1,4 +1,0 @@
-{
-  "criteria": {"earned": {"trigger": "sbb_core:milestone", "conditions": {"milestone": "read_the_land"}}},
-  "requirements": [["earned"]]
-}

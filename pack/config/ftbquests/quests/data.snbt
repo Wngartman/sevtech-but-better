@@ -12,11 +12,11 @@
   emergency_items_cooldown: 300
   fallback_locale: "en_us"
   grid_scale: 0.5d
-  hide_excluded_quests: false
+  hide_excluded_quests: true
   lock_message: "The way forward is still hidden."
   pause_game: false
   progression_mode: "linear"
-  show_lock_icons: true
+  show_lock_icons: false
   suppress_all_autoclaiming: true
   verify_on_load: true
   version: 13

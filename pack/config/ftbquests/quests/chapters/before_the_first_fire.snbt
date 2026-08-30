@@ -4,7 +4,7 @@
   default_hide_dependency_lines: false
   filename: "before_the_first_fire"
   group: ""
-  icon: {id: "sbb_core:sharp_flake"}
+  icon: {id: "rocks:cobblestone_splitter"}
   id: "52447FF2AE543E75"
   order_index: 0
   progression_mode: "linear"
@@ -12,35 +12,18 @@
   hide_quest_until_deps_complete: true
   quests: [
     {
-      id: "6FF81E82DC9676A2"
+      id: "06D8EFDB32580B18"
       x: 0
       y: 0
       shape: "rsquare"
-      icon: {id: "ftbquests:book"}
-      tags: ["sbb_required", "sbb_milestone/awakened", "sbb_access_stage/sbb/awakened"]
-      tasks: [
-        {
-          id: "663AF40F1EAD727B"
-          type: "advancement"
-          icon: {id: "ftbquests:book"}
-          advancement: "sbb_core:stone_age/awakened_empty_handed"
-          criterion: "earned"
-        }
-      ]
-    },
-    {
-      id: "06D8EFDB32580B18"
-      x: 2
-      y: -2
-      shape: "rsquare"
-      icon: {id: "sbb_core:loose_stone"}
+      icon: {id: "rocks:cobblestone_splitter"}
+      hide_lock_icon: true
       tags: ["sbb_required", "sbb_milestone/read_the_land", "sbb_access_stage/sbb/stone_knowledge"]
-      dependencies: ["6FF81E82DC9676A2"]
       tasks: [
         {
           id: "4E12DE8B0FD248DC"
           type: "advancement"
-          icon: {id: "sbb_core:loose_stone"}
+          icon: {id: "rocks:cobblestone_splitter"}
           advancement: "sbb_core:stone_age/read_the_ground"
           criterion: "earned"
         }
@@ -52,256 +35,15 @@
       y: 0
       shape: "rsquare"
       icon: {id: "minecraft:stick"}
+      hide_lock_icon: true
       tags: ["sbb_required", "sbb_milestone/fallen_wood"]
-      dependencies: ["6FF81E82DC9676A2"]
+      dependencies: ["06D8EFDB32580B18"]
       tasks: [
         {
           id: "54389D94B2E24B23"
           type: "advancement"
           icon: {id: "minecraft:stick"}
           advancement: "sbb_core:stone_age/fallen_wood"
-          criterion: "earned"
-        }
-      ]
-    },
-    {
-      id: "78D0F3F696420A8A"
-      x: 2
-      y: 2
-      shape: "rsquare"
-      icon: {id: "sbb_core:plant_fiber"}
-      tags: ["sbb_required", "sbb_milestone/fibers_of_life", "sbb_access_stage/sbb/fiber_knowledge"]
-      dependencies: ["6FF81E82DC9676A2"]
-      tasks: [
-        {
-          id: "03B30937BB3DA9C4"
-          type: "advancement"
-          icon: {id: "sbb_core:plant_fiber"}
-          advancement: "sbb_core:stone_age/fibers_of_life"
-          criterion: "earned"
-        }
-      ]
-    },
-    {
-      id: "6730EB80A5C4239A"
-      x: 4
-      y: -4
-      shape: "circle"
-      icon: {id: "minecraft:andesite"}
-      tags: ["sbb_optional", "sbb_milestone/stone_lore"]
-      dependencies: ["06D8EFDB32580B18"]
-      optional: true
-      tasks: [
-        {
-          id: "051EE53A954AAF28"
-          type: "advancement"
-          icon: {id: "minecraft:andesite"}
-          advancement: "sbb_core:stone_age/stone_lore"
-          criterion: "earned"
-        }
-      ]
-    },
-    {
-      id: "73F62B7AD862B381"
-      x: 4
-      y: -2
-      shape: "rsquare"
-      icon: {id: "sbb_core:loose_flint"}
-      tags: ["sbb_required", "sbb_milestone/cutting_edge", "sbb_access_stage/sbb/edge_knowledge"]
-      dependencies: ["06D8EFDB32580B18"]
-      tasks: [
-        {
-          id: "28B05C143A3BBFBB"
-          type: "advancement"
-          icon: {id: "sbb_core:loose_flint"}
-          advancement: "sbb_core:stone_age/first_edge"
-          criterion: "earned"
-        }
-      ]
-    },
-    {
-      id: "2B7DC5D747BF2A36"
-      x: 4
-      y: 2
-      shape: "rsquare"
-      icon: {id: "sbb_core:cordage"}
-      tags: ["sbb_required", "sbb_milestone/twist_and_bind"]
-      dependencies: ["78D0F3F696420A8A"]
-      tasks: [
-        {
-          id: "69ED8B77F10B96AB"
-          type: "advancement"
-          icon: {id: "sbb_core:cordage"}
-          advancement: "sbb_core:stone_age/twist_and_bind"
-          criterion: "earned"
-        }
-      ]
-    },
-    {
-      id: "63C66A9A267B88C9"
-      x: 4
-      y: 4
-      shape: "circle"
-      icon: {id: "minecraft:sweet_berries"}
-      tags: ["sbb_optional", "sbb_milestone/foragers_eye"]
-      dependencies: ["78D0F3F696420A8A"]
-      optional: true
-      tasks: [
-        {
-          id: "247F06B481262E2A"
-          type: "advancement"
-          icon: {id: "minecraft:sweet_berries"}
-          advancement: "sbb_core:stone_age/foragers_eye"
-          criterion: "earned"
-        }
-      ]
-    },
-    {
-      id: "4B89BAE64B4AD153"
-      x: 6
-      y: 0
-      shape: "rsquare"
-      icon: {id: "sbb_core:hafted_knife"}
-      tags: ["sbb_required", "sbb_milestone/primitive_knife", "sbb_access_stage/sbb/knife_knowledge"]
-      dependencies: ["73F62B7AD862B381", "2B7DC5D747BF2A36", "610EB7C211E049B8"]
-      tasks: [
-        {
-          id: "2D0333BCD5BC3532"
-          type: "advancement"
-          icon: {id: "sbb_core:hafted_knife"}
-          advancement: "sbb_core:stone_age/tool_not_a_rock"
-          criterion: "earned"
-        }
-      ]
-    },
-    {
-      id: "386072C77A0FFF1E"
-      x: 8
-      y: -2
-      shape: "circle"
-      icon: {id: "sbb_core:fish_trap"}
-      tags: ["sbb_optional", "sbb_milestone/food_from_water"]
-      dependencies: ["4B89BAE64B4AD153"]
-      optional: true
-      tasks: [
-        {
-          id: "33D093C764F8CB7C"
-          type: "advancement"
-          icon: {id: "sbb_core:fish_trap"}
-          advancement: "sbb_core:stone_age/food_route_fish"
-          criterion: "earned"
-        }
-      ]
-    },
-    {
-      id: "2F180A97ECAD7157"
-      x: 8
-      y: 0
-      shape: "circle"
-      icon: {id: "sbb_core:wild_roots"}
-      tags: ["sbb_optional", "sbb_milestone/food_from_forage"]
-      dependencies: ["4B89BAE64B4AD153"]
-      optional: true
-      tasks: [
-        {
-          id: "459EDE46D393BBEE"
-          type: "advancement"
-          icon: {id: "sbb_core:wild_roots"}
-          advancement: "sbb_core:stone_age/food_route_forage"
-          criterion: "earned"
-        }
-      ]
-    },
-    {
-      id: "663A9D6818DF194C"
-      x: 8
-      y: 2
-      shape: "circle"
-      icon: {id: "sbb_core:carcass"}
-      tags: ["sbb_optional", "sbb_milestone/food_from_hunt"]
-      dependencies: ["4B89BAE64B4AD153"]
-      optional: true
-      tasks: [
-        {
-          id: "2F7352805A015999"
-          type: "advancement"
-          icon: {id: "sbb_core:carcass"}
-          advancement: "sbb_core:stone_age/food_route_hunt"
-          criterion: "earned"
-        }
-      ]
-    },
-    {
-      id: "09CCBA61553CD7E1"
-      x: 10
-      y: -3
-      shape: "circle"
-      icon: {id: "sbb_core:fish_trap"}
-      tags: ["sbb_optional", "sbb_milestone/trap_tender"]
-      dependencies: ["386072C77A0FFF1E"]
-      optional: true
-      tasks: [
-        {
-          id: "6ADD5E92F9C56173"
-          type: "advancement"
-          icon: {id: "sbb_core:fish_trap"}
-          advancement: "sbb_core:stone_age/trap_tender"
-          criterion: "earned"
-        }
-      ]
-    },
-    {
-      id: "2DA10431E450D4A5"
-      x: 10
-      y: 0
-      shape: "rsquare"
-      icon: {id: "sbb_core:cooked_meat"}
-      tags: ["sbb_required", "sbb_milestone/food_from_land", "sbb_access_stage/sbb/food_knowledge"]
-      dependencies: ["386072C77A0FFF1E", "2F180A97ECAD7157", "663A9D6818DF194C"]
-      dependency_requirement: "one_completed"
-      tasks: [
-        {
-          id: "3F54DD8C77E4E42E"
-          type: "advancement"
-          icon: {id: "sbb_core:cooked_meat"}
-          advancement: "sbb_core:stone_age/food_from_land"
-          criterion: "earned"
-        }
-      ]
-    },
-    {
-      id: "7D72AC6A21614FD9"
-      x: 10
-      y: 3
-      shape: "circle"
-      icon: {id: "sbb_core:hafted_knife"}
-      tags: ["sbb_optional", "sbb_milestone/clean_cuts"]
-      dependencies: ["663A9D6818DF194C"]
-      optional: true
-      tasks: [
-        {
-          id: "330CC18960D53C25"
-          type: "advancement"
-          icon: {id: "sbb_core:hafted_knife"}
-          advancement: "sbb_core:stone_age/clean_cuts"
-          criterion: "earned"
-        }
-      ]
-    },
-    {
-      id: "5370CB1859410740"
-      x: 12
-      y: 0
-      shape: "rsquare"
-      icon: {id: "minecraft:campfire"}
-      tags: ["sbb_required", "sbb_milestone/fire_by_design", "sbb_access_stage/sbb/hearth_knowledge"]
-      dependencies: ["2DA10431E450D4A5", "610EB7C211E049B8"]
-      tasks: [
-        {
-          id: "4A1FC4EF1B6D34D3"
-          type: "advancement"
-          icon: {id: "minecraft:campfire"}
-          advancement: "sbb_core:stone_age/fire_by_design"
           criterion: "earned"
         }
       ]

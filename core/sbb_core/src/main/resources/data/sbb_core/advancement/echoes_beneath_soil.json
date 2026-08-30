@@ -1,5 +1,0 @@
-{
-  "parent": "sbb_core:stranger_at_gate",
-  "criteria": {"earned": {"trigger": "sbb_core:milestone", "conditions": {"milestone": "ruin_discovery"}}},
-  "requirements": [["earned"]]
-}

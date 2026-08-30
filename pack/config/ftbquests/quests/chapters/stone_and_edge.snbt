@@ -1,0 +1,55 @@
+{
+  always_invisible: false
+  default_quest_shape: "rsquare"
+  default_hide_dependency_lines: false
+  filename: "stone_and_edge"
+  group: ""
+  icon: {id: "simpleknapping:flint_knife_blade"}
+  id: "0B27DEB7F2BDEFA4"
+  order_index: 1
+  progression_mode: "linear"
+  hide_quest_details_until_startable: true
+  hide_quest_until_deps_complete: true
+  quests: [
+    {
+      id: "73F62B7AD862B381"
+      x: 0
+      y: 0
+      shape: "rsquare"
+      icon: {id: "simpleknapping:flint_knife_blade"}
+      hide_lock_icon: true
+      tags: ["sbb_required", "sbb_milestone/cutting_edge", "sbb_access_stage/sbb/edge_knowledge"]
+      dependencies: ["610EB7C211E049B8"]
+      tasks: [
+        {
+          id: "28B05C143A3BBFBB"
+          type: "advancement"
+          icon: {id: "simpleknapping:flint_knife_blade"}
+          advancement: "sbb_core:stone_age/first_edge"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "4B89BAE64B4AD153"
+      x: 2
+      y: 0
+      shape: "rsquare"
+      icon: {id: "primitivestart:flint_knife"}
+      hide_lock_icon: true
+      tags: ["sbb_required", "sbb_milestone/primitive_knife", "sbb_access_stage/sbb/knife_knowledge"]
+      dependencies: ["73F62B7AD862B381"]
+      tasks: [
+        {
+          id: "2D0333BCD5BC3532"
+          type: "advancement"
+          icon: {id: "primitivestart:flint_knife"}
+          advancement: "sbb_core:stone_age/tool_not_a_rock"
+          criterion: "earned"
+        }
+      ]
+    }
+  ]
+  quest_links: []
+  images: []
+}

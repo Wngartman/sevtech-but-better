@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Generate the canonical Stone Age FTB Quests and ProgressiveStages config.
+"""Generate the deterministic v0.0.4 first-hour progression adapters.
 
-The human-authored source of truth is ``progression-spec/stone-age-v0.0.2.json``.
-This script deliberately has no third-party dependencies so CI and pack export can
-reproduce the exact same bytes on Windows and Linux.
+The human-authored source of truth remains
+``progression-spec/stone-age-v0.0.2.json`` so surviving quest slugs retain the
+same SHA-256-derived FTB IDs.  Generated files are deliberately dependency-free
+and byte-identical on Windows and Linux.
 """
 
 from __future__ import annotations
@@ -13,7 +14,7 @@ import hashlib
 import json
 import sys
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterable
 
 
 MANIFEST_REL = Path("progression-spec/stone-age-v0.0.2.json")
@@ -25,498 +26,377 @@ STAGE_ROOT_REL = Path("pack/config/progressivestages/stages")
 EMI_HIDDEN_FLUID_TAG_REL = Path(
     "pack/kubejs/data/c/tags/fluid/hidden_from_recipe_viewers.json"
 )
+EMI_HIDDEN_ITEM_TAG_REL = Path(
+    "pack/kubejs/data/c/tags/item/hidden_from_recipe_viewers.json"
+)
 FTB_FILE_VERSION = 13
 ID_SEED_PREFIX = "sbb:v0.0.2"
 FUTURE_STAGE_ID = "sbb:controlled_heat_future"
 
-# ProgressiveStages 3.0.3 hides only registry entries that resolve to a lock.
-# The future stage therefore supplies a provider-native deny-by-default item
-# selector, while its per-stage [unlocks] table carves out the complete current
-# slice.  These are the only item entries intentionally visible before the
-# player owns any access token.
-SPAWN_EMI_ITEM_ALLOWLIST = frozenset(
-    {
-        "ftbquests:book",
-        "minecraft:stick",
-        "sbb_core:loose_stone",
-        "sbb_core:plant_fiber",
-    }
-)
-
-# EMI 1.1.24 adds every source fluid in the client registry to its index.  The
-# pinned KubeJS 7 build enables NeoForge's milk fluid, so the clean 1.21.1
-# registry contributes exactly these three non-item entries.  They are hidden
-# presentation-only through the standard c:hidden_from_recipe_viewers fluid
-# tag; ProgressiveStages fluid locks would also enforce buckets, flow, and
-# submersion in gameplay and are intentionally not used here.
 EMI_PERMANENTLY_HIDDEN_FLUID_IDS = frozenset(
     {
+        "butchercraft:blood_fluid",
         "minecraft:lava",
         "minecraft:milk",
         "minecraft:water",
     }
 )
 
-# #minecraft:logs_that_burn in the pinned 1.21.1 registry.  ProgressiveStages
-# accepts a tag selector for the microstage lock, but [unlocks].items is exact-ID
-# only, so the future-stage carve-out must expand the tag deterministically.
+SPAWN_EMI_ITEM_ALLOWLIST = frozenset(
+    {
+        "ftbquests:book",
+        "minecraft:flint",
+        "minecraft:stick",
+        "rocks:cobblestone_splitter",
+    }
+)
+
+GROUND_STICK_BLOCK_IDS = frozenset(
+    {
+        "rocks:acacia_stick",
+        "rocks:bamboo_stick",
+        "rocks:birch_stick",
+        "rocks:cherry_stick",
+        "rocks:crimson_stick",
+        "rocks:dark_oak_stick",
+        "rocks:jungle_stick",
+        "rocks:mangrove_stick",
+        "rocks:oak_stick",
+        "rocks:spruce_stick",
+        "rocks:warped_stick",
+    }
+)
+GROUND_ROCK_BLOCK_IDS = frozenset({"rocks:gravel_rock", "rocks:rock"})
+
 OVERWORLD_LOG_ITEM_IDS = frozenset(
+    f"minecraft:{wood}_log"
+    for wood in (
+        "acacia",
+        "birch",
+        "cherry",
+        "dark_oak",
+        "jungle",
+        "mangrove",
+        "oak",
+        "spruce",
+    )
+)
+
+VANILLA_RAW_FOOD_IDS = frozenset(
     {
+        "minecraft:apple",
+        "minecraft:beetroot",
+        "minecraft:carrot",
+        "minecraft:cod",
+        "minecraft:glow_berries",
+        "minecraft:kelp",
+        "minecraft:melon_slice",
+        "minecraft:potato",
+        "minecraft:pufferfish",
+        "minecraft:salmon",
+        "minecraft:sweet_berries",
+        "minecraft:tropical_fish",
+    }
+)
+VANILLA_COOKED_FOOD_IDS = frozenset(
+    {
+        "minecraft:baked_potato",
+        "minecraft:cooked_cod",
+        "minecraft:cooked_salmon",
+        "minecraft:dried_kelp",
+    }
+)
+BUTCHERCRAFT_CARCASS_IDS = frozenset(
+    {
+        "butchercraft:black_rabbit_carcass",
+        "butchercraft:brown_rabbit_carcass",
+        "butchercraft:chicken_carcass",
+        "butchercraft:cow_carcass",
+        "butchercraft:gold_rabbit_carcass",
+        "butchercraft:goat_carcass",
+        "butchercraft:pig_carcass",
+        "butchercraft:salt_rabbit_carcass",
+        "butchercraft:sheep_carcass",
+        "butchercraft:splotched_rabbit_carcass",
+        "butchercraft:white_rabbit_carcass",
+    }
+)
+BUTCHERCRAFT_RAW_FOOD_IDS = frozenset(
+    {
+        "butchercraft:beef_ribs",
+        "butchercraft:chicken_breast",
+        "butchercraft:goat_chop",
+        "butchercraft:lamb_roast",
+        "butchercraft:pork_roast",
+        "butchercraft:rabbit_leg",
+    }
+)
+BUTCHERCRAFT_COOKED_FOOD_IDS = frozenset(
+    {
+        "butchercraft:cooked_beef_ribs",
+        "butchercraft:cooked_chicken_breast",
+        "butchercraft:cooked_goat_chop",
+        "butchercraft:cooked_lamb_roast",
+        "butchercraft:cooked_pork_roast",
+        "butchercraft:cooked_rabbit_leg",
+    }
+)
+
+# These route-valid variants remain collectable and usable, but add no distinct
+# first-hour knowledge.  The common viewer tag keeps EMI focused on one example
+# per interaction while ProgressiveStages still protects the physical items.
+EMI_PERMANENTLY_HIDDEN_ITEM_IDS = frozenset(
+    {
+        "butchercraft:black_rabbit_carcass",
+        "butchercraft:gold_rabbit_carcass",
+        "butchercraft:salt_rabbit_carcass",
+        "butchercraft:splotched_rabbit_carcass",
+        "butchercraft:white_rabbit_carcass",
+        "butchercraft:chicken_breast",
+        "butchercraft:goat_chop",
+        "butchercraft:lamb_roast",
+        "butchercraft:pork_roast",
+        "butchercraft:rabbit_leg",
+        "butchercraft:cooked_chicken_breast",
+        "butchercraft:cooked_goat_chop",
+        "butchercraft:cooked_lamb_roast",
+        "butchercraft:cooked_pork_roast",
+        "butchercraft:cooked_rabbit_leg",
         "minecraft:acacia_log",
-        "minecraft:acacia_wood",
         "minecraft:birch_log",
-        "minecraft:birch_wood",
         "minecraft:cherry_log",
-        "minecraft:cherry_wood",
         "minecraft:dark_oak_log",
-        "minecraft:dark_oak_wood",
         "minecraft:jungle_log",
-        "minecraft:jungle_wood",
         "minecraft:mangrove_log",
-        "minecraft:mangrove_wood",
-        "minecraft:oak_log",
-        "minecraft:oak_wood",
         "minecraft:spruce_log",
-        "minecraft:spruce_wood",
-        "minecraft:stripped_acacia_log",
-        "minecraft:stripped_acacia_wood",
-        "minecraft:stripped_birch_log",
-        "minecraft:stripped_birch_wood",
-        "minecraft:stripped_cherry_log",
-        "minecraft:stripped_cherry_wood",
-        "minecraft:stripped_dark_oak_log",
-        "minecraft:stripped_dark_oak_wood",
-        "minecraft:stripped_jungle_log",
-        "minecraft:stripped_jungle_wood",
-        "minecraft:stripped_mangrove_log",
-        "minecraft:stripped_mangrove_wood",
-        "minecraft:stripped_oak_log",
-        "minecraft:stripped_oak_wood",
-        "minecraft:stripped_spruce_log",
-        "minecraft:stripped_spruce_wood",
+        "minecraft:pufferfish",
+        "minecraft:tropical_fish",
     }
 )
 
-# Exact block-item forms accepted by PitKilnBlockEntity.hasEarthWalls() in the
-# pinned 1.21.1 runtime: the complete #minecraft:dirt block tag plus the
-# separately accepted clay block.  They become available with clay knowledge,
-# before pottery knowledge asks the player to complete a firing.
-PIT_KILN_EARTH_ITEM_IDS = frozenset(
+FUTURE_HEAT_ITEM_IDS = frozenset(
     {
-        "minecraft:clay",
-        "minecraft:coarse_dirt",
-        "minecraft:dirt",
-        "minecraft:grass_block",
-        "minecraft:moss_block",
-        "minecraft:mud",
-        "minecraft:muddy_mangrove_roots",
-        "minecraft:mycelium",
-        "minecraft:podzol",
-        "minecraft:rooted_dirt",
+        "minecraft:anvil",
+        "minecraft:blast_furnace",
+        "minecraft:bucket",
+        "minecraft:cauldron",
+        "minecraft:chipped_anvil",
+        "minecraft:damaged_anvil",
+        "minecraft:deepslate_iron_ore",
+        "minecraft:flint_and_steel",
+        "minecraft:furnace",
+        "minecraft:hopper",
+        "minecraft:iron_axe",
+        "minecraft:iron_block",
+        "minecraft:iron_boots",
+        "minecraft:iron_chestplate",
+        "minecraft:iron_door",
+        "minecraft:iron_helmet",
+        "minecraft:iron_hoe",
+        "minecraft:iron_ingot",
+        "minecraft:iron_leggings",
+        "minecraft:iron_nugget",
+        "minecraft:iron_ore",
+        "minecraft:iron_pickaxe",
+        "minecraft:iron_shovel",
+        "minecraft:iron_sword",
+        "minecraft:iron_trapdoor",
+        "minecraft:raw_iron",
+        "minecraft:raw_iron_block",
+        "minecraft:shears",
+        "minecraft:shield",
+        "minecraft:smoker",
     }
 )
-
-# The ordinary no-tool drops produced alongside the canonical plant_fiber
-# bonus.  Gating these at fiber knowledge lets the first fiber pickup grant the
-# stage, then permits the colocated vanilla drops on the following pickup tick
-# instead of leaving permanently denied item entities around the opening area.
-FIBER_PLANT_NATURAL_DROP_IDS = frozenset(
+FUTURE_HEAT_BLOCK_IDS = frozenset(
     {
-        "minecraft:sugar_cane",
-        "minecraft:wheat_seeds",
+        "minecraft:anvil",
+        "minecraft:blast_furnace",
+        "minecraft:cauldron",
+        "minecraft:chipped_anvil",
+        "minecraft:damaged_anvil",
+        "minecraft:deepslate_iron_ore",
+        "minecraft:furnace",
+        "minecraft:hopper",
+        "minecraft:iron_block",
+        "minecraft:iron_door",
+        "minecraft:iron_ore",
+        "minecraft:iron_trapdoor",
+        "minecraft:raw_iron_block",
+        "minecraft:smoker",
     }
 )
 
+EARNED_STAGE_ORDER = (
+    "sbb:awakened",
+    "sbb:stone_knowledge",
+    "sbb:edge_knowledge",
+    "sbb:knife_knowledge",
+    "sbb:fiber_knowledge",
+    "sbb:twine_knowledge",
+    "sbb:food_knowledge",
+    "sbb:firecraft_knowledge",
+    "sbb:cooking_knowledge",
+    "sbb:night_knowledge",
+    "sbb:hatchet_knowledge",
+    "sbb:woodcraft_knowledge",
+)
 
-# Locks are attached to the stage that makes the content available.  In
-# particular, none of these lists contains the physical proof used to earn its
-# own stage.  Repeated entries across stages intentionally mean "requires all"
-# in ProgressiveStages (the hafted tools require both edge and fiber knowledge).
+# A content entry is locked by the stage that makes it available.  The proof
+# for each stage is therefore available under its direct predecessor.
 STAGE_RULES: dict[str, dict[str, list[str]]] = {
     "sbb:awakened": {},
     "sbb:stone_knowledge": {
-        "items": ["sbb_core:loose_flint", "sbb_core:sharp_flake"],
-        "blocks": ["sbb_core:knapping_surface"],
-    },
-    "sbb:fiber_knowledge": {
-        "items": [
-            *sorted(FIBER_PLANT_NATURAL_DROP_IDS),
-            "tag:minecraft:logs_that_burn",
-            "sbb_core:cordage",
-            "sbb_core:field_journal",
-            "sbb_core:hafted_knife",
-            "sbb_core:primitive_axe",
-        ],
-        "recipe_items": [
-            "sbb_core:cordage",
-            "sbb_core:hafted_knife",
-            "sbb_core:primitive_axe",
-        ],
+        "items": ["simpleknapping:flint_knife_blade"],
+        "recipe_items": ["simpleknapping:flint_knife_blade"],
     },
     "sbb:edge_knowledge": {
-        "items": [
-            "tag:minecraft:logs_that_burn",
-            "sbb_core:hafted_knife",
-            "sbb_core:primitive_axe",
-        ],
-        "recipe_items": ["sbb_core:hafted_knife", "sbb_core:primitive_axe"],
+        "items": ["primitivestart:flint_knife"],
+        "recipe_items": ["primitivestart:flint_knife"],
     },
     "sbb:knife_knowledge": {
+        "items": ["primitivestart:plant_fiber"],
+        "loot": ["primitivestart:plant_fiber"],
+    },
+    "sbb:fiber_knowledge": {
+        "items": ["primitivestart:twine"],
+        "recipe_items": ["primitivestart:twine"],
+    },
+    "sbb:twine_knowledge": {
         "items": [
+            *sorted(VANILLA_RAW_FOOD_IDS),
+            *sorted(BUTCHERCRAFT_CARCASS_IDS),
+            *sorted(BUTCHERCRAFT_RAW_FOOD_IDS),
             "butchercraft:meat_hook_item",
-            "butchercrafttannery:raw_hide",
-            "butchercrafttannery:scraped_hide",
-            "minecraft:cod",
-            "sbb_core:carcass",
-            "sbb_core:dried_meat",
-            "sbb_core:prepared_fish",
-            "sbb_core:raw_cut_meat",
-            "sbb_core:treated_hide",
-            "sbb_core:wild_roots",
+            "minecraft:fishing_rod",
         ],
-        "blocks": ["butchercraft:meat_hook", "sbb_core:fish_trap"],
-        "recipe_items": [
-            "butchercraft:meat_hook_item",
-            "butchercrafttannery:scraped_hide",
-            "sbb_core:dried_meat",
-            "sbb_core:fish_trap",
-            "sbb_core:prepared_fish",
-            "sbb_core:treated_hide",
-        ],
-        "loot": ["sbb_core:carcass", "sbb_core:raw_cut_meat"],
+        "blocks": ["butchercraft:meat_hook"],
+        "recipe_items": ["butchercraft:meat_hook_item", "minecraft:fishing_rod"],
+        "loot": [*sorted(BUTCHERCRAFT_CARCASS_IDS)],
     },
     "sbb:food_knowledge": {
-        "items": ["minecraft:campfire", "sbb_core:firestarter"],
+        "items": ["better_campfires:firewood", "minecraft:campfire"],
         "blocks": ["minecraft:campfire"],
-        "recipe_items": ["minecraft:campfire", "sbb_core:firestarter"],
+        "recipe_items": ["better_campfires:firewood", "minecraft:campfire"],
     },
-    "sbb:hearth_knowledge": {
-        "items": ["sbb_core:cooked_meat"],
-        "recipe_items": ["sbb_core:cooked_meat"],
+    "sbb:firecraft_knowledge": {
+        "items": [
+            *sorted(VANILLA_COOKED_FOOD_IDS),
+            *sorted(BUTCHERCRAFT_COOKED_FOOD_IDS),
+        ],
+        "recipe_items": [
+            *sorted(VANILLA_COOKED_FOOD_IDS),
+            *sorted(BUTCHERCRAFT_COOKED_FOOD_IDS),
+        ],
     },
+    "sbb:cooking_knowledge": {},
     "sbb:night_knowledge": {
-        "items": ["sbb_core:bedroll"],
-        "recipe_items": ["sbb_core:bedroll"],
-    },
-    "sbb:woodcraft_knowledge": {
         "items": [
-            "sbb_core:bark",
-            "sbb_core:field_journal",
-            "sbb_core:firewood",
-            "sbb_core:wood_billet",
-            "sbb_core:woven_basket",
+            "primitivestart:flint_hatchet",
+            "simpleknapping:flint_axe_head",
         ],
-        "blocks": ["sbb_core:processing_stump", "sbb_core:woven_basket"],
-        "recipe_ids": ["sbb_core:field_journal"],
-        "recipe_items": [
-            "sbb_core:wood_billet",
-            "sbb_core:woven_basket",
-        ],
+        "recipe_items": ["primitivestart:flint_hatchet"],
     },
-    "sbb:stone_tool_knowledge": {
-        "items": [
-            "minecraft:gravel",
-            "sbb_core:handstone",
-            "sbb_core:stone_adze",
-            "sbb_core:stone_hammer",
-        ],
-        "recipe_items": ["sbb_core:handstone", "sbb_core:stone_adze", "sbb_core:stone_hammer"],
+    "sbb:hatchet_knowledge": {
+        "items": [*sorted(OVERWORLD_LOG_ITEM_IDS)],
+        "blocks": ["tag:minecraft:logs"],
     },
-    "sbb:clay_knowledge": {
-        "items": [
-            *sorted(PIT_KILN_EARTH_ITEM_IDS),
-            "minecraft:clay_ball",
-            "sbb_core:pit_kiln",
-            "sbb_core:unfired_vessel",
-        ],
-        "blocks": ["sbb_core:clay_lump", "sbb_core:pit_kiln"],
-        "recipe_items": ["sbb_core:pit_kiln", "sbb_core:unfired_vessel"],
-    },
-    "sbb:pottery_knowledge": {
-        "items": [
-            "butchercrafttannery:tanning_rack",
-            "minecraft:leather",
-            "sbb_core:dried_meat",
-            "sbb_core:fired_vessel",
-            "sbb_core:treated_hide",
-        ],
-        "blocks": ["butchercrafttannery:tanning_rack"],
-        "recipe_items": [
-            "butchercrafttannery:tanning_rack",
-            "minecraft:leather",
-            "sbb_core:dried_meat",
-            "sbb_core:fired_vessel",
-            "sbb_core:treated_hide",
-        ],
-    },
-    "sbb:settlement_knowledge": {
-        "items": [
-            "minecraft:black_bed",
-            "minecraft:blue_bed",
-            "minecraft:brown_bed",
-            "minecraft:cyan_bed",
-            "minecraft:gray_bed",
-            "minecraft:green_bed",
-            "minecraft:light_blue_bed",
-            "minecraft:light_gray_bed",
-            "minecraft:lime_bed",
-            "minecraft:magenta_bed",
-            "minecraft:orange_bed",
-            "minecraft:pink_bed",
-            "minecraft:purple_bed",
-            "minecraft:red_bed",
-            "minecraft:white_bed",
-            "minecraft:yellow_bed",
-            "minecraft:crafting_table",
-            "minecraft:oak_planks",
-        ],
-        "recipe_ids": [
-            "sbb:settlement_oak_planks",
-            "sbb:settlement_crafting_table",
-            "sbb:settlement_proper_bed",
-        ],
-        "blocks": [
-            "minecraft:black_bed",
-            "minecraft:blue_bed",
-            "minecraft:brown_bed",
-            "minecraft:cyan_bed",
-            "minecraft:gray_bed",
-            "minecraft:green_bed",
-            "minecraft:light_blue_bed",
-            "minecraft:light_gray_bed",
-            "minecraft:lime_bed",
-            "minecraft:magenta_bed",
-            "minecraft:orange_bed",
-            "minecraft:pink_bed",
-            "minecraft:purple_bed",
-            "minecraft:red_bed",
-            "minecraft:white_bed",
-            "minecraft:yellow_bed",
-            "minecraft:crafting_table",
-            "minecraft:oak_planks",
-        ],
-        "recipe_items": [
-            "minecraft:black_bed",
-            "minecraft:blue_bed",
-            "minecraft:brown_bed",
-            "minecraft:cyan_bed",
-            "minecraft:gray_bed",
-            "minecraft:green_bed",
-            "minecraft:light_blue_bed",
-            "minecraft:light_gray_bed",
-            "minecraft:lime_bed",
-            "minecraft:magenta_bed",
-            "minecraft:orange_bed",
-            "minecraft:pink_bed",
-            "minecraft:purple_bed",
-            "minecraft:red_bed",
-            "minecraft:white_bed",
-            "minecraft:yellow_bed",
-            "minecraft:crafting_table",
-            "minecraft:oak_planks",
-        ],
-    },
-    "sbb:charcoal_knowledge": {
-        "items": ["minecraft:charcoal", "sbb_core:high_heat_kiln"],
-        "blocks": ["sbb_core:high_heat_kiln"],
-        "recipe_items": ["minecraft:charcoal", "sbb_core:high_heat_kiln"],
-        "loot": ["minecraft:charcoal"],
-    },
-    "sbb:prospecting_knowledge": {
-        "items": [
-            "sbb_core:copper_sample",
-            "sbb_core:prepared_copper",
-        ],
-        "blocks": [
-            "minecraft:copper_ore",
-            "minecraft:deepslate_copper_ore",
-        ],
-        "recipe_items": ["sbb_core:prepared_copper"],
-        "loot": ["sbb_core:copper_sample"],
-    },
-    "sbb:copperwork_knowledge": {
-        "items": [
-            "sbb_core:casting_mold",
-            "sbb_core:copper_bead",
-            "sbb_core:fired_crucible",
-            "sbb_core:unfired_crucible",
-        ],
-        "recipe_items": [
-            "sbb_core:casting_mold",
-            "sbb_core:copper_bead",
-            "sbb_core:fired_crucible",
-            "sbb_core:unfired_crucible",
-        ],
-    },
-    "sbb:age_1_dawn": {},
+    "sbb:woodcraft_knowledge": {},
     FUTURE_STAGE_ID: {
-        "items": [
-            "all:*",
-            "mod:butchercraft",
-            "mod:butchercrafttannery",
-            "minecraft:anvil",
-            "minecraft:blast_furnace",
-            "minecraft:bucket",
-            "minecraft:cauldron",
-            "minecraft:chipped_anvil",
-            "minecraft:damaged_anvil",
-            "minecraft:deepslate_iron_ore",
-            "minecraft:flint_and_steel",
-            "minecraft:furnace",
-            "minecraft:hopper",
-            "minecraft:iron_axe",
-            "minecraft:iron_block",
-            "minecraft:iron_boots",
-            "minecraft:iron_chestplate",
-            "minecraft:iron_door",
-            "minecraft:iron_helmet",
-            "minecraft:iron_hoe",
-            "minecraft:iron_ingot",
-            "minecraft:iron_leggings",
-            "minecraft:iron_nugget",
-            "minecraft:iron_ore",
-            "minecraft:iron_pickaxe",
-            "minecraft:iron_shovel",
-            "minecraft:iron_sword",
-            "minecraft:iron_trapdoor",
-            "minecraft:raw_iron",
-            "minecraft:raw_iron_block",
-            "minecraft:shears",
-            "minecraft:shield",
-            "minecraft:smoker",
-        ],
-        "items_always_unlocked": [
-            "butchercraft:meat_hook_item",
-            "butchercrafttannery:raw_hide",
-            "butchercrafttannery:scraped_hide",
-            "butchercrafttannery:tanning_rack",
-        ],
-        "blocks": [
-            "mod:butchercraft",
-            "mod:butchercrafttannery",
-            "minecraft:anvil",
-            "minecraft:blast_furnace",
-            "minecraft:cauldron",
-            "minecraft:chipped_anvil",
-            "minecraft:damaged_anvil",
-            "minecraft:deepslate_iron_ore",
-            "minecraft:furnace",
-            "minecraft:hopper",
-            "minecraft:iron_block",
-            "minecraft:iron_door",
-            "minecraft:iron_ore",
-            "minecraft:iron_trapdoor",
-            "minecraft:raw_iron_block",
-            "minecraft:smoker",
-        ],
-        "blocks_always_unlocked": [
-            "butchercraft:meat_hook",
-            "butchercrafttannery:tanning_rack",
-        ],
-        "recipe_items": [
-            "minecraft:anvil",
-            "minecraft:blast_furnace",
-            "minecraft:bucket",
-            "minecraft:cauldron",
-            "minecraft:flint_and_steel",
-            "minecraft:furnace",
-            "minecraft:hopper",
-            "minecraft:iron_axe",
-            "minecraft:iron_block",
-            "minecraft:iron_boots",
-            "minecraft:iron_chestplate",
-            "minecraft:iron_door",
-            "minecraft:iron_helmet",
-            "minecraft:iron_hoe",
-            "minecraft:iron_ingot",
-            "minecraft:iron_leggings",
-            "minecraft:iron_pickaxe",
-            "minecraft:iron_shovel",
-            "minecraft:iron_sword",
-            "minecraft:iron_trapdoor",
-            "minecraft:shears",
-            "minecraft:shield",
-            "minecraft:smoker",
-        ],
+        "items": ["all:*", *sorted(FUTURE_HEAT_ITEM_IDS)],
+        "blocks": [*sorted(FUTURE_HEAT_BLOCK_IDS)],
+        "recipe_items": ["all:*", *sorted(FUTURE_HEAT_ITEM_IDS)],
         "loot": [
             "minecraft:iron_ingot",
             "minecraft:iron_nugget",
             "minecraft:raw_iron",
+            "mod:sbb_core",
         ],
     },
 }
 
 STAGE_LOCK_SURFACES = {"items", "blocks", "recipe_ids", "recipe_items", "loot"}
-CURRENT_SLICE_ITEM_REFERENCE_SURFACES = ("items", "recipe_items", "loot")
 EMI_VISIBILITY_LOCK_SURFACES = ("items", "recipe_items")
 
 
+def stable_id(kind: str, slug: str) -> str:
+    """Return an FTB-safe positive signed-long ID as exactly 16 hex digits."""
+    digest = hashlib.sha256(f"{ID_SEED_PREFIX}:{kind}:{slug}".encode("utf-8")).digest()
+    value = int.from_bytes(digest[:8], "big") & 0x7FFF_FFFF_FFFF_FFFF
+    return f"{value or 1:016X}"
+
+
+def _string(value: str) -> str:
+    return json.dumps(value, ensure_ascii=False)
+
+
+def _selector(value: str) -> str:
+    return value if value.startswith(("all:", "id:", "mod:", "tag:", "name:")) else f"id:{value}"
+
+
 def _exact_selector_id(selector: str) -> str | None:
-    """Return an exact registry ID, excluding every broad selector form."""
     if selector.startswith("id:"):
         selector = selector[3:]
     elif selector.startswith(("all:", "mod:", "tag:", "name:", "#")):
         return None
     namespace, separator, path = selector.partition(":")
-    if not separator or not namespace or not path:
-        return None
-    return selector
+    return selector if separator and namespace and path else None
 
 
-def _current_slice_external_items(
-    rules: dict[str, dict[str, list[str]]],
+def _quest_tasks(quest: dict[str, Any]) -> list[dict[str, str]]:
+    tasks = quest.get("tasks")
+    if tasks:
+        return [dict(task) for task in tasks]
+    return [
+        {
+            "slug": quest["slug"],
+            "criterion": "earned",
+            "milestone": quest["milestone"],
+            "icon": quest["icon"],
+        }
+    ]
+
+
+def _current_manifest_icons(manifest: dict[str, Any]) -> set[str]:
+    icons = {chapter["icon"] for chapter in manifest["quest_chapters"]}
+    for quest in manifest["quests"]:
+        icons.add(quest["icon"])
+        icons.update(task["icon"] for task in _quest_tasks(quest))
+    for stage in manifest["access_stages"]:
+        if stage["id"] != FUTURE_STAGE_ID:
+            icons.add(stage["icon"])
+    return icons
+
+
+def _current_slice_items(
+    manifest: dict[str, Any], rules: dict[str, dict[str, list[str]]]
 ) -> list[str]:
-    """Build exact future-stage carve-outs from the generated current slice."""
-    items = {item for item in SPAWN_EMI_ITEM_ALLOWLIST if not item.startswith("sbb_core:")}
+    items = set(SPAWN_EMI_ITEM_ALLOWLIST) | _current_manifest_icons(manifest)
     for stage_id, stage_rules in rules.items():
         if stage_id == FUTURE_STAGE_ID:
             continue
-        for surface in CURRENT_SLICE_ITEM_REFERENCE_SURFACES:
+        for surface in ("items", "recipe_items", "loot"):
             for selector in stage_rules.get(surface, []):
                 if selector == "tag:minecraft:logs_that_burn":
                     items.update(OVERWORLD_LOG_ITEM_IDS)
                     continue
                 item_id = _exact_selector_id(selector)
-                if item_id is not None and not item_id.startswith("sbb_core:"):
+                if item_id is not None:
                     items.add(item_id)
-    return sorted(items)
+    # No SBB item belongs to this provider-owned first-hour route.
+    return sorted(item for item in items if not item.startswith("sbb_core:"))
 
 
 def build_stage_rules(manifest: dict[str, Any]) -> dict[str, dict[str, list[str]]]:
-    """Merge exact manifest registry classifications into the generated plan."""
     rules = {
         stage_id: {surface: list(values) for surface, values in stage_rules.items()}
         for stage_id, stage_rules in STAGE_RULES.items()
     }
-    classification = manifest.get("registry_classification", {})
-    entries = classification.get("stage_locked", []) if isinstance(classification, dict) else []
-    if not isinstance(entries, list):
-        return rules
-    for entry in entries:
-        if not isinstance(entry, dict):
-            continue
-        stage_id = entry.get("stage")
-        resource_id = entry.get("id")
-        surfaces = entry.get("surfaces", [])
-        if stage_id not in rules or not isinstance(resource_id, str) or not isinstance(surfaces, list):
-            continue
-        for surface in surfaces:
-            if surface in STAGE_LOCK_SURFACES:
-                rules[stage_id].setdefault(surface, []).append(resource_id)
-    # `all:*` is intentionally strict.  The owning future stage is never
-    # granted in this milestone, and its native per-stage carve-outs remove
-    # only current-slice entries from that one catch-all gate.  All sbb_core
-    # entries are carved out as a namespace so their more precise microstage
-    # locks remain authoritative; validation fails if a source item is neither
-    # microstage-gated nor explicitly spawn-visible.
-    future = rules[FUTURE_STAGE_ID]
-    future["unlocks_items"] = _current_slice_external_items(rules)
-    future["unlocks_mods"] = ["mod:sbb_core"]
+    rules[FUTURE_STAGE_ID]["unlocks_items"] = _current_slice_items(manifest, rules)
     return rules
 
 
 def _selector_targets(selector: str, universe: set[str]) -> set[str]:
-    """Expand the bounded selector vocabulary used by EMI snapshot tests."""
     item_id = _exact_selector_id(selector)
     if item_id is not None:
         return {item_id} if item_id in universe else set()
@@ -534,24 +414,12 @@ def build_emi_item_snapshots(
     manifest: dict[str, Any],
     stage_rules: dict[str, dict[str, list[str]]] | None = None,
 ) -> dict[str, dict[str, Any]]:
-    """Return exact configured EMI visibility for spawn and each access stage.
-
-    The bounded universe is every exact item named by the generated stage plan,
-    the expanded 1.21.1 log family, and the spawn allowlist.  Runtime registry
-    entries outside that contract are all hidden by the future-stage `all:*`;
-    this function deliberately does not pretend to count a client registry
-    without launching Minecraft.  The pinned runtime's three source-fluid
-    entries are accounted for separately and must all be hidden by the static
-    recipe-viewer tag validated by ``validate_stone_age.py``.
-    """
+    """Model the exact bounded item visibility after each monotonic route step."""
     rules = stage_rules or build_stage_rules(manifest)
     universe = set(SPAWN_EMI_ITEM_ALLOWLIST) | set(OVERWORLD_LOG_ITEM_IDS)
+    universe.update(_current_manifest_icons(manifest))
     for stage_rules_for_id in rules.values():
-        for surface in (
-            *CURRENT_SLICE_ITEM_REFERENCE_SURFACES,
-            "items_always_unlocked",
-            "unlocks_items",
-        ):
+        for surface in ("items", "recipe_items", "loot", "unlocks_items"):
             for selector in stage_rules_for_id.get(surface, []):
                 item_id = _exact_selector_id(selector)
                 if item_id is not None:
@@ -563,20 +431,9 @@ def build_emi_item_snapshots(
             for selector in stage_rules_for_id.get(surface, []):
                 for item_id in _selector_targets(selector, universe):
                     gating[item_id].add(stage_id)
-        # [items].always_unlocked applies only to this stage's item-category
-        # gate.  [unlocks] removes the owning stage from both items and recipe
-        # output gates, exactly as ProgressiveStages 3.0.3 does server-side.
-        for selector in stage_rules_for_id.get("items_always_unlocked", []):
-            item_id = _exact_selector_id(selector)
-            if item_id in gating:
-                gating[item_id].discard(stage_id)
-        unlocked = set()
         for selector in stage_rules_for_id.get("unlocks_items", []):
-            unlocked.update(_selector_targets(selector, universe))
-        for selector in stage_rules_for_id.get("unlocks_mods", []):
-            unlocked.update(_selector_targets(selector, universe))
-        for item_id in unlocked:
-            gating[item_id].discard(stage_id)
+            for item_id in _selector_targets(selector, universe):
+                gating[item_id].discard(stage_id)
 
     stage_by_id = {stage["id"]: stage for stage in manifest["access_stages"]}
 
@@ -592,7 +449,11 @@ def build_emi_item_snapshots(
         return owned
 
     def snapshot(owned: set[str]) -> dict[str, Any]:
-        visible = sorted(item for item, required in gating.items() if required <= owned)
+        visible = sorted(
+            item
+            for item, required in gating.items()
+            if required <= owned and item not in EMI_PERMANENTLY_HIDDEN_ITEM_IDS
+        )
         return {
             "owned_stages": sorted(owned),
             "visible_item_count": len(visible),
@@ -607,43 +468,8 @@ def build_emi_item_snapshots(
     return snapshots
 
 
-ENCRYPTED_STAGES = {"sbb:prospecting_knowledge", "sbb:controlled_heat_future"}
-QUEST_SHAPES = {
-    "required": "rsquare",
-    "optional": "circle",
-    "mastery": "diamond",
-    "story": "hexagon",
-}
-
-
-def stable_id(kind: str, slug: str) -> str:
-    """Return an FTB-safe, positive signed-long ID as exactly 16 hex digits."""
-    digest = hashlib.sha256(f"{ID_SEED_PREFIX}:{kind}:{slug}".encode("utf-8")).digest()
-    value = int.from_bytes(digest[:8], "big") & 0x7FFF_FFFF_FFFF_FFFF
-    if value == 0:
-        value = 1
-    return f"{value:016X}"
-
-
-def _string(value: str) -> str:
-    return json.dumps(value, ensure_ascii=False)
-
-
-def _selector(value: str) -> str:
-    return value if value.startswith(("all:", "id:", "mod:", "tag:", "name:")) else f"id:{value}"
-
-
-def _toml_array(values: list[str]) -> list[str]:
-    if not values:
-        return ["[]"]
-    result = ["["]
-    result.extend(f"  {_string(value)}," for value in values)
-    result.append("]")
-    return result
-
-
 def _quest_tags(quest: dict[str, Any], milestone_stages: dict[str, str]) -> list[str]:
-    tags = [f"sbb_{quest['kind']}", f"sbb_milestone/{quest['milestone']}"]
+    tags = ["sbb_required", f"sbb_milestone/{quest['milestone']}"]
     stage_id = milestone_stages.get(quest["milestone"])
     if stage_id:
         tags.append("sbb_access_stage/" + stage_id.replace(":", "/"))
@@ -651,9 +477,6 @@ def _quest_tags(quest: dict[str, Any], milestone_stages: dict[str, str]) -> list
 
 
 def render_data_snbt() -> str:
-    # ftbquests:book remains in inventory on death and is also the only emergency
-    # recovery item.  The normal FTB Quests key/menu remains available even if the
-    # physical copy is misplaced.
     return """{
   default_autoclaim_rewards: \"disabled\"
   default_consume_items: false
@@ -668,11 +491,11 @@ def render_data_snbt() -> str:
   emergency_items_cooldown: 300
   fallback_locale: \"en_us\"
   grid_scale: 0.5d
-  hide_excluded_quests: false
+  hide_excluded_quests: true
   lock_message: \"The way forward is still hidden.\"
   pause_game: false
   progression_mode: \"linear\"
-  show_lock_icons: true
+  show_lock_icons: false
   suppress_all_autoclaiming: true
   verify_on_load: true
   version: 13
@@ -689,14 +512,13 @@ def render_chapter_snbt(manifest: dict[str, Any], chapter: dict[str, Any], order
         for stage in manifest["access_stages"]
         if stage.get("milestone")
     }
-
     lines = [
         "{",
         "  always_invisible: false",
-        f"  default_quest_shape: {_string('rsquare')}",
+        "  default_quest_shape: \"rsquare\"",
         "  default_hide_dependency_lines: false",
         f"  filename: {_string(chapter['slug'])}",
-        f"  group: {_string('')}",
+        "  group: \"\"",
         f"  icon: {{id: {_string(chapter['icon'])}}}",
         f"  id: {_string(chapter_id)}",
         f"  order_index: {order_index}",
@@ -705,62 +527,56 @@ def render_chapter_snbt(manifest: dict[str, Any], chapter: dict[str, Any], order
         "  hide_quest_until_deps_complete: true",
         "  quests: [",
     ]
-
     for index, placement in enumerate(chapter["quests"]):
         quest = quests_by_slug[placement["slug"]]
-        quest_id = quest_ids[quest["slug"]]
-        task_id = stable_id("task", quest["slug"])
-        shape = "octagon" if quest["slug"] == "copper_dawn" else QUEST_SHAPES[quest["kind"]]
         lines.extend(
             [
                 "    {",
-                f"      id: {_string(quest_id)}",
+                f"      id: {_string(quest_ids[quest['slug']])}",
                 f"      x: {placement['x']}",
                 f"      y: {placement['y']}",
-                f"      shape: {_string(shape)}",
+                "      shape: \"rsquare\"",
                 f"      icon: {{id: {_string(quest['icon'])}}}",
+                "      hide_lock_icon: true",
                 "      tags: ["
                 + ", ".join(_string(tag) for tag in _quest_tags(quest, milestone_stages))
                 + "]",
             ]
         )
-        if quest["slug"] == "copper_dawn":
-            lines.append("      size: 2.0d")
         if quest["deps"]:
             lines.append(
                 "      dependencies: ["
                 + ", ".join(_string(quest_ids[dep]) for dep in quest["deps"])
                 + "]"
             )
-        if quest.get("dependency_requirement"):
-            lines.append(f"      dependency_requirement: {_string(quest['dependency_requirement'])}")
-        if quest["kind"] != "required":
-            lines.append("      optional: true")
-        if quest["kind"] == "story":
-            lines.extend(["      invisible: true", "      hide_dependent_lines: true"])
+        if quest.get("one_completed"):
+            lines.append("      one_completed: true")
+        tasks = _quest_tasks(quest)
+        lines.append("      tasks: [")
+        for task_index, task in enumerate(tasks):
+            lines.extend(
+                [
+                    "        {",
+                    f"          id: {_string(stable_id('task', task['slug']))}",
+                    "          type: \"advancement\"",
+                    f"          icon: {{id: {_string(task['icon'])}}}",
+                    f"          advancement: {_string('sbb_core:stone_age/' + task['slug'])}",
+                    f"          criterion: {_string(task['criterion'])}",
+                    "        }" + ("," if task_index < len(tasks) - 1 else ""),
+                ]
+            )
         lines.extend(
             [
-                "      tasks: [",
-                "        {",
-                f"          id: {_string(task_id)}",
-                "          type: \"advancement\"",
-                f"          icon: {{id: {_string(quest['icon'])}}}",
-                f"          advancement: {_string('sbb_core:stone_age/' + quest['slug'])}",
-                "          criterion: \"earned\"",
-                "        }",
                 "      ]",
                 "    }" + ("," if index < len(chapter["quests"]) - 1 else ""),
             ]
         )
-
     lines.extend(["  ]", "  quest_links: []", "  images: []", "}", ""])
     return "\n".join(lines)
 
 
 def render_lang_snbt(manifest: dict[str, Any]) -> str:
-    entries: dict[str, str | list[str]] = {
-        "file.0000000000000001.title": "SevTech But Better",
-    }
+    entries: dict[str, str | list[str]] = {"file.0000000000000001.title": "SevTech But Better"}
     for chapter in manifest["quest_chapters"]:
         chapter_id = stable_id("chapter", chapter["slug"])
         entries[f"chapter.{chapter_id}.title"] = chapter["title"]
@@ -768,94 +584,78 @@ def render_lang_snbt(manifest: dict[str, Any]) -> str:
     for quest in manifest["quests"]:
         quest_id = stable_id("quest", quest["slug"])
         entries[f"quest.{quest_id}.title"] = quest["title"]
-        if quest["kind"] == "required":
-            entries[f"quest.{quest_id}.quest_desc"] = [
-                quest["problem"],
-                quest["action"],
-                quest["unlock"],
-            ]
-        else:
-            entries[f"quest.{quest_id}.quest_desc"] = [quest["description"]]
-
+        entries[f"quest.{quest_id}.quest_desc"] = [quest["description"]]
     lines = ["{"]
     ordered = sorted(entries.items())
     for index, (key, value) in enumerate(ordered):
-        if isinstance(value, list):
-            rendered = "[" + ", ".join(_string(item) for item in value) + "]"
-        else:
-            rendered = _string(value)
+        rendered = (
+            "[" + ", ".join(_string(item) for item in value) + "]"
+            if isinstance(value, list)
+            else _string(value)
+        )
         lines.append(f"  {_string(key)}: {rendered}" + ("," if index < len(ordered) - 1 else ""))
     lines.extend(["}", ""])
     return "\n".join(lines)
 
 
-def render_advancement(quest: dict[str, Any]) -> str:
-    # No display block means the advancement is never a competing player-facing
-    # progression graph.  FTB Quests watches its single physical criterion.
+def render_advancement(task: dict[str, str]) -> str:
     value = {
         "criteria": {
-            "earned": {
+            task["criterion"]: {
                 "trigger": "sbb_core:milestone",
-                "conditions": {"milestone": quest["milestone"]},
+                "conditions": {"milestone": task["milestone"]},
             }
         },
-        "requirements": [["earned"]],
+        "requirements": [[task["criterion"]]],
     }
     return json.dumps(value, indent=2, ensure_ascii=False) + "\n"
 
 
 def render_stage_toml(stage: dict[str, Any], stage_rules: dict[str, dict[str, list[str]]]) -> str:
-    stage_id = stage["id"]
-    rules = stage_rules[stage_id]
+    rules = stage_rules[stage["id"]]
     lines = [
         "# Generated from progression-spec/stone-age-v0.0.2.json. Do not edit by hand.",
         "[stage]",
-        f"id = {_string(stage_id)}",
+        f"id = {_string(stage['id'])}",
         f"display_name = {_string(stage['name'])}",
-        f"description = {_string('Internal progression state')}",
+        'description = "Internal first-hour access state"',
         f"icon = {_string(stage['icon'])}",
-        f"category = {_string('Age 0 — Stone and Flame')}",
-        f"tags = [{_string('sbb')}, {_string('stone_age_v2')}, {_string('access_token')}]",
+        'category = "The First Hour"',
+        'tags = ["sbb", "stone_age_v4", "access_token"]',
     ]
     if stage.get("depends"):
-        deps = sorted(stage["depends"])
-        lines.append("dependency = " + "[" + ", ".join(_string(dep) for dep in deps) + "]")
+        lines.append("dependency = [" + ", ".join(_string(dep) for dep in stage["depends"]) + "]")
     if stage.get("hidden"):
         lines.append("hidden = true")
-
     lines.extend(
         [
             "",
             "[display]",
-            "display_as_unknown_item = true",
-            "obscure_icon = true",
+            "display_as_unknown_item = false",
+            "obscure_icon = false",
             "show_tooltip = false",
             "show_description_on_tooltip = false",
         ]
     )
-    if stage_id in ENCRYPTED_STAGES:
-        lines.extend(["encrypt_blocks = true", "encrypt_as = \"minecraft:stone\""])
-
-    for toml_section, fields in (
-        ("items", (("locked", "items"), ("always_unlocked", "items_always_unlocked"))),
-        ("blocks", (("locked", "blocks"), ("always_unlocked", "blocks_always_unlocked"))),
+    for section, fields in (
+        ("items", (("locked", "items"),)),
+        ("blocks", (("locked", "blocks"),)),
         ("recipes", (("locked_ids", "recipe_ids"), ("locked_items", "recipe_items"))),
         ("loot", (("locked", "loot"),)),
-        ("unlocks", (("items", "unlocks_items"), ("mods", "unlocks_mods"))),
+        ("unlocks", (("items", "unlocks_items"),)),
     ):
-        rendered_fields = []
+        rendered: list[tuple[str, list[str]]] = []
         for toml_key, rule_key in fields:
             values = sorted({_selector(value) for value in rules.get(rule_key, [])})
             if values:
-                rendered_fields.append((toml_key, values))
-        if not rendered_fields:
+                rendered.append((toml_key, values))
+        if not rendered:
             continue
-        lines.extend(["", f"[{toml_section}]"])
-        for toml_key, values in rendered_fields:
+        lines.extend(["", f"[{section}]"])
+        for toml_key, values in rendered:
             lines.append(f"{toml_key} = [")
             lines.extend(f"  {_string(value)}," for value in values)
             lines.append("]")
-
     lines.append("")
     return "\n".join(lines)
 
@@ -876,8 +676,12 @@ def build_outputs(repo: Path, manifest_path: Path | None = None) -> dict[Path, b
         outputs[repo / QUEST_ROOT_REL / "chapters" / f"{chapter['slug']}.snbt"] = render_chapter_snbt(
             manifest, chapter, order_index
         ).encode("utf-8")
+    advancement_tasks: dict[str, dict[str, str]] = {}
     for quest in manifest["quests"]:
-        outputs[repo / ADVANCEMENT_ROOT_REL / f"{quest['slug']}.json"] = render_advancement(quest).encode("utf-8")
+        for task in _quest_tasks(quest):
+            advancement_tasks[task["slug"]] = task
+    for slug, task in sorted(advancement_tasks.items()):
+        outputs[repo / ADVANCEMENT_ROOT_REL / f"{slug}.json"] = render_advancement(task).encode("utf-8")
     for stage in manifest["access_stages"]:
         slug = stage["id"].split(":", 1)[1]
         outputs[repo / STAGE_ROOT_REL / f"{slug}.toml"] = render_stage_toml(stage, stage_rules).encode("utf-8")
@@ -891,15 +695,13 @@ def _owned_paths(repo: Path) -> set[Path]:
         path = quest_root / relative
         if path.is_file():
             paths.add(path)
-    chapter_root = quest_root / "chapters"
-    if chapter_root.is_dir():
-        paths.update(path for path in chapter_root.glob("*.snbt") if path.is_file())
-    advancement_root = repo / ADVANCEMENT_ROOT_REL
-    if advancement_root.is_dir():
-        paths.update(path for path in advancement_root.glob("*.json") if path.is_file())
-    stage_root = repo / STAGE_ROOT_REL
-    if stage_root.is_dir():
-        paths.update(path for path in stage_root.glob("*.toml") if path.is_file())
+    for root, pattern in (
+        (quest_root / "chapters", "*.snbt"),
+        (repo / ADVANCEMENT_ROOT_REL, "*.json"),
+        (repo / STAGE_ROOT_REL, "*.toml"),
+    ):
+        if root.is_dir():
+            paths.update(path for path in root.glob(pattern) if path.is_file())
     return paths
 
 
@@ -930,17 +732,15 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--manifest", type=Path)
-    parser.add_argument("--check", action="store_true", help="fail if committed outputs differ")
+    parser.add_argument("--check", action="store_true", help="fail if generated outputs differ")
     args = parser.parse_args(argv)
-
     repo = args.repo.resolve()
     manifest_path = args.manifest.resolve() if args.manifest else repo / MANIFEST_REL
     try:
         outputs = build_outputs(repo, manifest_path)
-    except (OSError, ValueError, KeyError, json.JSONDecodeError) as exc:
+    except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
         print(f"ERROR: cannot generate Stone Age content: {exc}", file=sys.stderr)
         return 1
-
     if args.check:
         errors = compare_outputs(repo, outputs)
         if errors:
@@ -949,7 +749,6 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         print(f"Stone Age generated content is deterministic and current: {len(outputs)} files PASS")
         return 0
-
     write_outputs(repo, outputs)
     print(f"Generated {len(outputs)} deterministic Stone Age content files")
     return 0

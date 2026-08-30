@@ -1,0 +1,89 @@
+{
+  always_invisible: false
+  default_quest_shape: "rsquare"
+  default_hide_dependency_lines: false
+  filename: "fiber_and_food"
+  group: ""
+  icon: {id: "primitivestart:plant_fiber"}
+  id: "41B8B3D4B8EC0C34"
+  order_index: 2
+  progression_mode: "linear"
+  hide_quest_details_until_startable: true
+  hide_quest_until_deps_complete: true
+  quests: [
+    {
+      id: "78D0F3F696420A8A"
+      x: 0
+      y: 0
+      shape: "rsquare"
+      icon: {id: "primitivestart:plant_fiber"}
+      hide_lock_icon: true
+      tags: ["sbb_required", "sbb_milestone/fibers_of_life", "sbb_access_stage/sbb/fiber_knowledge"]
+      dependencies: ["4B89BAE64B4AD153"]
+      tasks: [
+        {
+          id: "03B30937BB3DA9C4"
+          type: "advancement"
+          icon: {id: "primitivestart:plant_fiber"}
+          advancement: "sbb_core:stone_age/fibers_of_life"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "2B7DC5D747BF2A36"
+      x: 2
+      y: 0
+      shape: "rsquare"
+      icon: {id: "primitivestart:twine"}
+      hide_lock_icon: true
+      tags: ["sbb_required", "sbb_milestone/twist_and_bind", "sbb_access_stage/sbb/twine_knowledge"]
+      dependencies: ["78D0F3F696420A8A"]
+      tasks: [
+        {
+          id: "69ED8B77F10B96AB"
+          type: "advancement"
+          icon: {id: "primitivestart:twine"}
+          advancement: "sbb_core:stone_age/twist_and_bind"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "2DA10431E450D4A5"
+      x: 4
+      y: 0
+      shape: "rsquare"
+      icon: {id: "minecraft:apple"}
+      hide_lock_icon: true
+      tags: ["sbb_required", "sbb_milestone/food_from_land", "sbb_access_stage/sbb/food_knowledge"]
+      dependencies: ["2B7DC5D747BF2A36"]
+      one_completed: true
+      tasks: [
+        {
+          id: "459EDE46D393BBEE"
+          type: "advancement"
+          icon: {id: "minecraft:apple"}
+          advancement: "sbb_core:stone_age/food_route_forage"
+          criterion: "earned"
+        },
+        {
+          id: "33D093C764F8CB7C"
+          type: "advancement"
+          icon: {id: "minecraft:fishing_rod"}
+          advancement: "sbb_core:stone_age/food_route_fish"
+          criterion: "earned"
+        },
+        {
+          id: "2F7352805A015999"
+          type: "advancement"
+          icon: {id: "butchercraft:cow_carcass"}
+          advancement: "sbb_core:stone_age/food_route_hunt"
+          criterion: "earned"
+        }
+      ]
+    }
+  ]
+  quest_links: []
+  images: []
+}

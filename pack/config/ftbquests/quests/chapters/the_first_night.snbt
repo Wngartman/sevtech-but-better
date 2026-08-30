@@ -6,80 +6,64 @@
   group: ""
   icon: {id: "minecraft:campfire"}
   id: "685D08E132F46B28"
-  order_index: 1
+  order_index: 3
   progression_mode: "linear"
   hide_quest_details_until_startable: true
   hide_quest_until_deps_complete: true
   quests: [
     {
-      id: "31FFC50955955D9B"
+      id: "5370CB1859410740"
       x: 0
       y: 0
       shape: "rsquare"
-      icon: {id: "sbb_core:cooked_meat"}
-      tags: ["sbb_required", "sbb_milestone/first_cooked_meal"]
-      dependencies: ["5370CB1859410740", "2DA10431E450D4A5"]
+      icon: {id: "minecraft:campfire"}
+      hide_lock_icon: true
+      tags: ["sbb_required", "sbb_milestone/fire_by_design", "sbb_access_stage/sbb/firecraft_knowledge"]
+      dependencies: ["2DA10431E450D4A5"]
+      tasks: [
+        {
+          id: "4A1FC4EF1B6D34D3"
+          type: "advancement"
+          icon: {id: "minecraft:campfire"}
+          advancement: "sbb_core:stone_age/fire_by_design"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "31FFC50955955D9B"
+      x: 2
+      y: 0
+      shape: "rsquare"
+      icon: {id: "butchercraft:cooked_beef_ribs"}
+      hide_lock_icon: true
+      tags: ["sbb_required", "sbb_milestone/first_cooked_meal", "sbb_access_stage/sbb/cooking_knowledge"]
+      dependencies: ["5370CB1859410740"]
       tasks: [
         {
           id: "0D304E6104D28069"
           type: "advancement"
-          icon: {id: "sbb_core:cooked_meat"}
+          icon: {id: "butchercraft:cooked_beef_ribs"}
           advancement: "sbb_core:stone_age/cooked_not_raw"
           criterion: "earned"
         }
       ]
     },
     {
-      id: "2009C4491B461027"
-      x: 0
-      y: 3
-      shape: "circle"
-      icon: {id: "minecraft:campfire"}
-      tags: ["sbb_optional", "sbb_milestone/firekeeper"]
-      dependencies: ["5370CB1859410740"]
-      optional: true
-      tasks: [
-        {
-          id: "727A19D4E289C43E"
-          type: "advancement"
-          icon: {id: "minecraft:campfire"}
-          advancement: "sbb_core:stone_age/firekeeper"
-          criterion: "earned"
-        }
-      ]
-    },
-    {
       id: "4CA73392171B3C0E"
-      x: 2
+      x: 4
       y: 0
       shape: "rsquare"
-      icon: {id: "minecraft:clock"}
+      icon: {id: "minecraft:campfire"}
+      hide_lock_icon: true
       tags: ["sbb_required", "sbb_milestone/hungry_night", "sbb_access_stage/sbb/night_knowledge"]
       dependencies: ["31FFC50955955D9B"]
       tasks: [
         {
           id: "44566F1118813748"
           type: "advancement"
-          icon: {id: "minecraft:clock"}
+          icon: {id: "minecraft:campfire"}
           advancement: "sbb_core:stone_age/hungry_night"
-          criterion: "earned"
-        }
-      ]
-    },
-    {
-      id: "7DFEFE8611095967"
-      x: 4
-      y: 0
-      shape: "rsquare"
-      icon: {id: "sbb_core:bedroll"}
-      tags: ["sbb_required", "sbb_milestone/bedroll"]
-      dependencies: ["4CA73392171B3C0E", "2B7DC5D747BF2A36"]
-      tasks: [
-        {
-          id: "3E095B609D501819"
-          type: "advancement"
-          icon: {id: "sbb_core:bedroll"}
-          advancement: "sbb_core:stone_age/place_to_return"
           criterion: "earned"
         }
       ]

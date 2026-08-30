@@ -1,5 +1,0 @@
-{
-  "parent":"sbb_core:first_tree",
-  "criteria":{"earned":{"trigger":"sbb_core:milestone","conditions":{"milestone":"working_stump"}}},
-  "requirements":[["earned"]]
-}

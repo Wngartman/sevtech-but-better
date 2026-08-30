@@ -2,23 +2,23 @@
 [stage]
 id = "sbb:food_knowledge"
 display_name = "Food Knowledge"
-description = "Internal progression state"
-icon = "sbb_core:cooked_meat"
-category = "Age 0 — Stone and Flame"
-tags = ["sbb", "stone_age_v2", "access_token"]
-dependency = ["sbb:knife_knowledge"]
+description = "Internal first-hour access state"
+icon = "minecraft:apple"
+category = "The First Hour"
+tags = ["sbb", "stone_age_v4", "access_token"]
+dependency = ["sbb:twine_knowledge"]
 hidden = true
 
 [display]
-display_as_unknown_item = true
-obscure_icon = true
+display_as_unknown_item = false
+obscure_icon = false
 show_tooltip = false
 show_description_on_tooltip = false
 
 [items]
 locked = [
+  "id:better_campfires:firewood",
   "id:minecraft:campfire",
-  "id:sbb_core:firestarter",
 ]
 
 [blocks]
@@ -28,6 +28,6 @@ locked = [
 
 [recipes]
 locked_items = [
+  "id:better_campfires:firewood",
   "id:minecraft:campfire",
-  "id:sbb_core:firestarter",
 ]

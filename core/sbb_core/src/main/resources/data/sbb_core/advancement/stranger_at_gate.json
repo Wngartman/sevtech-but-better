@@ -1,5 +1,0 @@
-{
-  "parent": "sbb_core:read_the_land",
-  "criteria": {"earned": {"trigger": "sbb_core:milestone", "conditions": {"milestone": "village_contact"}}},
-  "requirements": [["earned"]]
-}

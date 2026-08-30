@@ -1,0 +1,33 @@
+# Generated from progression-spec/stone-age-v0.0.2.json. Do not edit by hand.
+[stage]
+id = "sbb:hatchet_knowledge"
+display_name = "Hatchet Knowledge"
+description = "Internal first-hour access state"
+icon = "primitivestart:flint_hatchet"
+category = "The First Hour"
+tags = ["sbb", "stone_age_v4", "access_token"]
+dependency = ["sbb:night_knowledge"]
+hidden = true
+
+[display]
+display_as_unknown_item = false
+obscure_icon = false
+show_tooltip = false
+show_description_on_tooltip = false
+
+[items]
+locked = [
+  "id:minecraft:acacia_log",
+  "id:minecraft:birch_log",
+  "id:minecraft:cherry_log",
+  "id:minecraft:dark_oak_log",
+  "id:minecraft:jungle_log",
+  "id:minecraft:mangrove_log",
+  "id:minecraft:oak_log",
+  "id:minecraft:spruce_log",
+]
+
+[blocks]
+locked = [
+  "tag:minecraft:logs",
+]

@@ -2,14 +2,14 @@
 [stage]
 id = "sbb:awakened"
 display_name = "Awakened"
-description = "Internal progression state"
+description = "Internal first-hour access state"
 icon = "ftbquests:book"
-category = "Age 0 — Stone and Flame"
-tags = ["sbb", "stone_age_v2", "access_token"]
+category = "The First Hour"
+tags = ["sbb", "stone_age_v4", "access_token"]
 hidden = true
 
 [display]
-display_as_unknown_item = true
-obscure_icon = true
+display_as_unknown_item = false
+obscure_icon = false
 show_tooltip = false
 show_description_on_tooltip = false

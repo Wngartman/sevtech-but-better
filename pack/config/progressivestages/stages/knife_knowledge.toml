@@ -2,52 +2,25 @@
 [stage]
 id = "sbb:knife_knowledge"
 display_name = "Knife Knowledge"
-description = "Internal progression state"
-icon = "sbb_core:hafted_knife"
-category = "Age 0 — Stone and Flame"
-tags = ["sbb", "stone_age_v2", "access_token"]
-dependency = ["sbb:edge_knowledge", "sbb:fiber_knowledge"]
+description = "Internal first-hour access state"
+icon = "primitivestart:flint_knife"
+category = "The First Hour"
+tags = ["sbb", "stone_age_v4", "access_token"]
+dependency = ["sbb:edge_knowledge"]
 hidden = true
 
 [display]
-display_as_unknown_item = true
-obscure_icon = true
+display_as_unknown_item = false
+obscure_icon = false
 show_tooltip = false
 show_description_on_tooltip = false
 
 [items]
 locked = [
-  "id:butchercraft:meat_hook_item",
-  "id:butchercrafttannery:raw_hide",
-  "id:butchercrafttannery:scraped_hide",
-  "id:minecraft:cod",
-  "id:sbb_core:carcass",
-  "id:sbb_core:dried_meat",
-  "id:sbb_core:prepared_fish",
-  "id:sbb_core:prepared_roots",
-  "id:sbb_core:raw_cut_meat",
-  "id:sbb_core:treated_hide",
-  "id:sbb_core:wild_roots",
-]
-
-[blocks]
-locked = [
-  "id:butchercraft:meat_hook",
-  "id:sbb_core:fish_trap",
-]
-
-[recipes]
-locked_items = [
-  "id:butchercraft:meat_hook_item",
-  "id:butchercrafttannery:scraped_hide",
-  "id:sbb_core:dried_meat",
-  "id:sbb_core:fish_trap",
-  "id:sbb_core:prepared_fish",
-  "id:sbb_core:treated_hide",
+  "id:primitivestart:plant_fiber",
 ]
 
 [loot]
 locked = [
-  "id:sbb_core:carcass",
-  "id:sbb_core:raw_cut_meat",
+  "id:primitivestart:plant_fiber",
 ]

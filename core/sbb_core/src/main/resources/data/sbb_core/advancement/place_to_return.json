@@ -1,5 +1,0 @@
-{
-  "parent": "sbb_core:hungry_night",
-  "criteria": {"earned": {"trigger": "sbb_core:milestone", "conditions": {"milestone": "bedroll"}}},
-  "requirements": [["earned"]]
-}

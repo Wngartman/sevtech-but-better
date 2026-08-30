@@ -1,235 +1,221 @@
 {
-  "schema_version": 2,
-  "milestone_version": "stone_age_v2",
+  "schema_version": 3,
+  "milestone_version": "stone_age_v4_first_hour",
   "chapter": {
-    "slug": "age_0_stone_and_flame",
-    "title": "Age 0 — Stone and Flame",
+    "slug": "age_0_first_hour",
+    "title": "The First Hour",
     "subtitle": [
-      "Follow a clear trail from empty hands to hearth, home, and cast copper.",
-      "Side paths reward craft, curiosity, and old stories without barring the way forward."
+      "Read the ground, make an edge, survive the night, and fell your first tree."
     ],
-    "root": "awakened_empty_handed"
+    "root": "read_the_ground"
   },
   "quest_chapters": [
     {
       "slug": "before_the_first_fire",
-      "title": "Before the First Fire",
-      "subtitle": ["Empty hands are not helpless. Read the ground, shape an edge, and find something worth cooking."],
-      "icon": "sbb_core:sharp_flake",
+      "title": "Read the Ground",
+      "subtitle": ["Begin with the small things weather has already loosened."],
+      "icon": "rocks:cobblestone_splitter",
       "quests": [
-        {"slug":"awakened_empty_handed","x":0,"y":0},
-        {"slug":"read_the_ground","x":2,"y":-2},
-        {"slug":"fallen_wood","x":2,"y":0},
-        {"slug":"fibers_of_life","x":2,"y":2},
-        {"slug":"stone_lore","x":4,"y":-4},
-        {"slug":"first_edge","x":4,"y":-2},
-        {"slug":"twist_and_bind","x":4,"y":2},
-        {"slug":"foragers_eye","x":4,"y":4},
-        {"slug":"tool_not_a_rock","x":6,"y":0},
-        {"slug":"food_route_fish","x":8,"y":-2},
-        {"slug":"food_route_forage","x":8,"y":0},
-        {"slug":"food_route_hunt","x":8,"y":2},
-        {"slug":"trap_tender","x":10,"y":-3},
-        {"slug":"food_from_land","x":10,"y":0},
-        {"slug":"clean_cuts","x":10,"y":3},
-        {"slug":"fire_by_design","x":12,"y":0}
+        {"slug": "read_the_ground", "x": 0, "y": 0},
+        {"slug": "fallen_wood", "x": 2, "y": 0}
+      ]
+    },
+    {
+      "slug": "stone_and_edge",
+      "title": "Make an Edge",
+      "subtitle": ["Shape loose flint before asking it to become a tool."],
+      "icon": "simpleknapping:flint_knife_blade",
+      "quests": [
+        {"slug": "first_edge", "x": 0, "y": 0},
+        {"slug": "tool_not_a_rock", "x": 2, "y": 0}
+      ]
+    },
+    {
+      "slug": "fiber_and_food",
+      "title": "Fiber and Food",
+      "subtitle": ["A knife turns plants into binding and opens several ways to eat."],
+      "icon": "primitivestart:plant_fiber",
+      "quests": [
+        {"slug": "fibers_of_life", "x": 0, "y": 0},
+        {"slug": "twist_and_bind", "x": 2, "y": 0},
+        {"slug": "food_from_land", "x": 4, "y": 0}
       ]
     },
     {
       "slug": "the_first_night",
-      "title": "The First Night",
-      "subtitle": ["A flame becomes a meal, then a promise that you can see the morning."],
+      "title": "Fire and Night",
+      "subtitle": ["Prepared flame and cooked food make one sleepless night possible."],
       "icon": "minecraft:campfire",
       "quests": [
-        {"slug":"cooked_not_raw","x":0,"y":0},
-        {"slug":"firekeeper","x":0,"y":3},
-        {"slug":"hungry_night","x":2,"y":0},
-        {"slug":"place_to_return","x":4,"y":0}
+        {"slug": "fire_by_design", "x": 0, "y": 0},
+        {"slug": "cooked_not_raw", "x": 2, "y": 0},
+        {"slug": "hungry_night", "x": 4, "y": 0}
       ]
     },
     {
       "slug": "wood_and_shelter",
-      "title": "Wood and Shelter",
-      "subtitle": ["With a safe return point behind you, begin the work of making one place your own."],
-      "icon": "sbb_core:primitive_axe",
+      "title": "The First Tree",
+      "subtitle": ["A hafted edge finally puts standing timber within reach."],
+      "icon": "primitivestart:flint_hatchet",
       "quests": [
-        {"slug":"hatchet","x":0,"y":0},
-        {"slug":"first_tree","x":2,"y":0},
-        {"slug":"working_stump","x":4,"y":0},
-        {"slug":"billet_bark_firewood","x":6,"y":0},
-        {"slug":"tools_for_stone","x":6,"y":-3},
-        {"slug":"grind_and_crush","x":8,"y":-3},
-        {"slug":"no_wasted_timber","x":8,"y":-1},
-        {"slug":"woven_storage","x":8,"y":1},
-        {"slug":"hearth_under_cover","x":10,"y":0},
-        {"slug":"shelter_builder","x":12,"y":2}
-      ]
-    },
-    {
-      "slug": "clay_and_hearthcraft",
-      "title": "Clay and Hearthcraft",
-      "subtitle": ["Earth holds a shape. Patient fire makes that shape endure."],
-      "icon": "sbb_core:fired_vessel",
-      "quests": [
-        {"slug":"clay_at_waterline","x":0,"y":0},
-        {"slug":"shape_the_earth","x":2,"y":0},
-        {"slug":"pit_kiln","x":4,"y":0},
-        {"slug":"vessel_that_lasts","x":6,"y":0},
-        {"slug":"cook_in_batches","x":8,"y":0},
-        {"slug":"hearth_cook","x":10,"y":2}
-      ]
-    },
-    {
-      "slug": "a_place_to_live",
-      "title": "A Place to Live",
-      "subtitle": ["A camp becomes a home when food, stores, hidework, and rest can all be renewed."],
-      "icon": "sbb_core:bedroll",
-      "quests": [
-        {"slug":"keep_what_you_catch","x":0,"y":0},
-        {"slug":"hideworker","x":2,"y":-2},
-        {"slug":"safe_stores","x":2,"y":2},
-        {"slug":"sustainable_table","x":2,"y":0},
-        {"slug":"real_bed","x":4,"y":0}
-      ]
-    },
-    {
-      "slug": "charcoal_and_copper",
-      "title": "Charcoal and Copper",
-      "subtitle": ["Seal fire away from air, read the stone beneath you, and make the first metal flow."],
-      "icon": "sbb_core:copper_bead",
-      "quests": [
-        {"slug":"bury_the_fire","x":0,"y":0},
-        {"slug":"black_fuel","x":2,"y":0},
-        {"slug":"hotter_than_hearth","x":4,"y":0},
-        {"slug":"hidden_vein","x":6,"y":0},
-        {"slug":"prospectors_eye","x":6,"y":3},
-        {"slug":"stone_to_powder","x":8,"y":0},
-        {"slug":"crucible_and_mold","x":10,"y":0},
-        {"slug":"first_metal","x":12,"y":0},
-        {"slug":"copper_dawn","x":14,"y":0}
-      ]
-    },
-    {
-      "slug": "ways_of_knowing",
-      "title": "Ways of Knowing",
-      "subtitle": ["Practice reveals detail that necessity alone cannot teach."],
-      "icon": "minecraft:writable_book",
-      "quests": [
-        {"slug":"knapping_rhythm","x":0,"y":0},
-        {"slug":"long_dark","x":2,"y":0},
-        {"slug":"toolmaker","x":4,"y":0},
-        {"slug":"kiln_sense","x":6,"y":0},
-        {"slug":"no_ore_wasted","x":8,"y":0},
-        {"slug":"full_cycle_potter","x":10,"y":0}
-      ]
-    },
-    {
-      "slug": "echoes",
-      "title": "Echoes",
-      "subtitle": ["Some knowledge appears only after the world gives you a reason to ask."],
-      "icon": "minecraft:brush",
-      "story": true,
-      "quests": [
-        {"slug":"village_watches","x":0,"y":0},
-        {"slug":"gift_freely_given","x":2,"y":-2},
-        {"slug":"price_for_taking","x":2,"y":0},
-        {"slug":"restitution","x":4,"y":0},
-        {"slug":"marks_beneath_soil","x":2,"y":2}
+        {"slug": "hatchet", "x": 0, "y": 0},
+        {"slug": "first_tree", "x": 2, "y": 0}
       ]
     }
   ],
   "registry_classification": {
-    "stage_locked": [
-      {"id":"sbb_core:prepared_roots","kind":"item","stage":"sbb:knife_knowledge","surfaces":["items"]},
-      {"id":"sbb_core:roasted_roots","kind":"item","stage":"sbb:hearth_knowledge","surfaces":["items","recipe_items"]},
-      {"id":"sbb_core:unfired_mold","kind":"item","stage":"sbb:copperwork_knowledge","surfaces":["items","recipe_items"]}
+    "spawn_visible_items": [
+      "ftbquests:book",
+      "minecraft:flint",
+      "minecraft:stick",
+      "rocks:cobblestone_splitter"
     ],
-    "intentional_world_story_visible": [
-      {"id":"sbb_core:sealed_hearth_marker","kind":"block","reason":"Block-only sparse ruined-hearth story-site marker; intentional world visibility is required for discovery and no BlockItem exists."}
-    ]
+    "spawn_world_blocks": [
+      "rocks:acacia_stick",
+      "rocks:bamboo_stick",
+      "rocks:birch_stick",
+      "rocks:cherry_stick",
+      "rocks:crimson_stick",
+      "rocks:dark_oak_stick",
+      "rocks:gravel_rock",
+      "rocks:jungle_stick",
+      "rocks:mangrove_stick",
+      "rocks:oak_stick",
+      "rocks:rock",
+      "rocks:spruce_stick",
+      "rocks:warped_stick"
+    ],
+    "intentional_world_story_visible": []
   },
   "access_stages": [
-    {"id":"sbb:awakened","milestone":"awakened","name":"Awakened","icon":"ftbquests:book","depends":[],"reveal":"always","hidden":true},
-    {"id":"sbb:stone_knowledge","milestone":"read_the_land","name":"Stone Knowledge","icon":"sbb_core:loose_stone","depends":["sbb:awakened"],"hidden":true},
-    {"id":"sbb:fiber_knowledge","milestone":"fibers_of_life","name":"Fiber Knowledge","icon":"sbb_core:plant_fiber","depends":["sbb:awakened"],"hidden":true},
-    {"id":"sbb:edge_knowledge","milestone":"cutting_edge","name":"Edge Knowledge","icon":"sbb_core:sharp_flake","depends":["sbb:stone_knowledge"],"hidden":true},
-    {"id":"sbb:knife_knowledge","milestone":"primitive_knife","name":"Knife Knowledge","icon":"sbb_core:hafted_knife","depends":["sbb:edge_knowledge","sbb:fiber_knowledge"],"hidden":true},
-    {"id":"sbb:food_knowledge","milestone":"food_from_land","name":"Food Knowledge","icon":"sbb_core:cooked_meat","depends":["sbb:knife_knowledge"],"hidden":true},
-    {"id":"sbb:hearth_knowledge","milestone":"fire_by_design","name":"Hearth Knowledge","icon":"minecraft:campfire","depends":["sbb:food_knowledge"],"hidden":true},
-    {"id":"sbb:night_knowledge","milestone":"hungry_night","name":"Night Knowledge","icon":"sbb_core:bedroll","depends":["sbb:hearth_knowledge"],"hidden":true},
-    {"id":"sbb:woodcraft_knowledge","milestone":"first_tree","name":"Woodcraft Knowledge","icon":"sbb_core:wood_billet","depends":["sbb:edge_knowledge","sbb:fiber_knowledge"],"hidden":true},
-    {"id":"sbb:stone_tool_knowledge","milestone":"wood_products","name":"Stone Tool Knowledge","icon":"sbb_core:stone_hammer","depends":["sbb:woodcraft_knowledge"],"hidden":true},
-    {"id":"sbb:clay_knowledge","milestone":"grind_and_crush","name":"Clay Knowledge","icon":"minecraft:clay_ball","depends":["sbb:hearth_knowledge","sbb:stone_tool_knowledge"],"hidden":true},
-    {"id":"sbb:pottery_knowledge","milestone":"pit_kiln_built","name":"Pottery Knowledge","icon":"sbb_core:fired_vessel","depends":["sbb:clay_knowledge"],"hidden":true},
-    {"id":"sbb:settlement_knowledge","milestone":"sustainable_food","name":"Settlement Knowledge","icon":"sbb_core:bedroll","depends":["sbb:pottery_knowledge","sbb:woodcraft_knowledge"],"hidden":true},
-    {"id":"sbb:charcoal_knowledge","milestone":"charcoal_pit_built","name":"Charcoal Knowledge","icon":"minecraft:charcoal","depends":["sbb:pottery_knowledge"],"hidden":true},
-    {"id":"sbb:prospecting_knowledge","milestone":"high_heat_kiln","name":"Prospecting Knowledge","icon":"sbb_core:copper_sample","depends":["sbb:charcoal_knowledge","sbb:stone_tool_knowledge"],"hidden":true},
-    {"id":"sbb:copperwork_knowledge","milestone":"prepared_copper","name":"Copperwork Knowledge","icon":"sbb_core:fired_crucible","depends":["sbb:prospecting_knowledge","sbb:pottery_knowledge"],"hidden":true},
-    {"id":"sbb:age_1_dawn","milestone":"copper_dawn","name":"Copper Dawn","icon":"sbb_core:copper_bead","depends":["sbb:copperwork_knowledge","sbb:settlement_knowledge"],"hidden":true},
-    {"id":"sbb:controlled_heat_future","milestone":null,"name":"Controlled Heat","icon":"minecraft:iron_ingot","depends":["sbb:age_1_dawn"],"hidden":true}
+    {"id": "sbb:awakened", "name": "Awakened", "milestone": "awakened", "icon": "ftbquests:book", "depends": [], "hidden": true},
+    {"id": "sbb:stone_knowledge", "name": "Stone Knowledge", "milestone": "read_the_land", "icon": "rocks:cobblestone_splitter", "depends": ["sbb:awakened"], "hidden": true},
+    {"id": "sbb:edge_knowledge", "name": "Edge Knowledge", "milestone": "cutting_edge", "icon": "simpleknapping:flint_knife_blade", "depends": ["sbb:stone_knowledge"], "hidden": true},
+    {"id": "sbb:knife_knowledge", "name": "Knife Knowledge", "milestone": "primitive_knife", "icon": "primitivestart:flint_knife", "depends": ["sbb:edge_knowledge"], "hidden": true},
+    {"id": "sbb:fiber_knowledge", "name": "Fiber Knowledge", "milestone": "fibers_of_life", "icon": "primitivestart:plant_fiber", "depends": ["sbb:knife_knowledge"], "hidden": true},
+    {"id": "sbb:twine_knowledge", "name": "Twine Knowledge", "milestone": "twist_and_bind", "icon": "primitivestart:twine", "depends": ["sbb:fiber_knowledge"], "hidden": true},
+    {"id": "sbb:food_knowledge", "name": "Food Knowledge", "milestone": "food_from_land", "icon": "minecraft:apple", "depends": ["sbb:twine_knowledge"], "hidden": true},
+    {"id": "sbb:firecraft_knowledge", "name": "Firecraft Knowledge", "milestone": "fire_by_design", "icon": "minecraft:campfire", "depends": ["sbb:food_knowledge"], "hidden": true},
+    {"id": "sbb:cooking_knowledge", "name": "Cooking Knowledge", "milestone": "first_cooked_meal", "icon": "butchercraft:cooked_beef_ribs", "depends": ["sbb:firecraft_knowledge"], "hidden": true},
+    {"id": "sbb:night_knowledge", "name": "Night Knowledge", "milestone": "hungry_night", "icon": "minecraft:campfire", "depends": ["sbb:cooking_knowledge"], "hidden": true},
+    {"id": "sbb:hatchet_knowledge", "name": "Hatchet Knowledge", "milestone": "hatchet", "icon": "primitivestart:flint_hatchet", "depends": ["sbb:night_knowledge"], "hidden": true},
+    {"id": "sbb:woodcraft_knowledge", "name": "Woodcraft Knowledge", "milestone": "first_tree", "icon": "minecraft:oak_log", "depends": ["sbb:hatchet_knowledge"], "hidden": true},
+    {"id": "sbb:controlled_heat_future", "name": "Controlled Heat Future", "milestone": null, "icon": "minecraft:iron_ingot", "depends": ["sbb:woodcraft_knowledge"], "hidden": true}
   ],
   "quests": [
-    {"slug":"awakened_empty_handed","kind":"required","title":"Empty Hands","milestone":"awakened","deps":[],"icon":"ftbquests:book","x":0,"y":0,"problem":"You have no tools, but the ground is full of useful things.","action":"Search for loose stone, fallen branches, and plants that yield fiber.","unlock":"Together, they are enough to shape your first tools."},
-    {"slug":"read_the_ground","kind":"required","title":"Read the Ground","milestone":"read_the_land","deps":["awakened_empty_handed"],"icon":"sbb_core:loose_stone","x":2,"y":-2,"problem":"Weather has already freed workable stone from the earth.","action":"Pick up a loose stone or piece of flint from the ground.","unlock":"Stone in hand, you can begin shaping a cutting edge."},
-    {"slug":"fallen_wood","kind":"required","title":"Gather Deadfall","milestone":"fallen_wood","deps":["awakened_empty_handed"],"icon":"minecraft:stick","x":2,"y":0,"problem":"Living trunks are too tough to work by hand, but every forest sheds wood.","action":"Search beneath trees for a fallen branch, or gather a stick from broken leaves.","unlock":"Dry wood can become a handle, tinder, or a simple frame."},
-    {"slug":"fibers_of_life","kind":"required","title":"Tough Fibers","milestone":"fibers_of_life","deps":["awakened_empty_handed"],"icon":"sbb_core:plant_fiber","x":2,"y":2,"problem":"Stone and wood need a binding that will hold under strain.","action":"Gather fiber from grass, ferns, vines, reeds, or other useful plants.","unlock":"Twisted fibers can become strong cordage."},
-    {"slug":"first_edge","kind":"required","title":"Sharp Enough","milestone":"cutting_edge","deps":["read_the_ground"],"icon":"sbb_core:loose_flint","x":4,"y":-2,"problem":"A rounded stone cannot cut food, fiber, or hide.","action":"Set flint on a knapping surface and strike away material until a sharp flake breaks free.","unlock":"That edge can become the heart of your first knife."},
-    {"slug":"twist_and_bind","kind":"required","title":"Twist and Bind","milestone":"twist_and_bind","deps":["fibers_of_life"],"icon":"sbb_core:cordage","x":4,"y":2,"problem":"Loose fibers pull apart as soon as they are strained.","action":"Twist gathered plant fiber into cordage.","unlock":"Cordage can bind tools, traps, shelter, and bedding."},
-    {"slug":"tool_not_a_rock","kind":"required","title":"The First Knife","milestone":"primitive_knife","deps":["first_edge","twist_and_bind","fallen_wood"],"icon":"sbb_core:hafted_knife","x":6,"y":0,"problem":"A sharp flake cuts well, but it is awkward and dangerous to grip.","action":"Bind the edge to a branch with cordage.","unlock":"Your first knife can prepare food, cut fiber, and dress an animal."},
-    {"slug":"food_from_land","kind":"required","title":"The First Food","milestone":"food_from_land","deps":["food_route_fish","food_route_forage","food_route_hunt"],"dependency_requirement":"one_completed","icon":"sbb_core:cooked_meat","x":10,"y":0,"problem":"Hunger will not wait for better tools or kinder weather.","action":"Choose a route: fish, forage, or hunt, then prepare what you find.","unlock":"Once you have food to cook, a lasting fire is worth the work."},
-    {"slug":"fire_by_design","kind":"required","title":"Keep a Flame","milestone":"fire_by_design","deps":["food_from_land","fallen_wood"],"icon":"minecraft:campfire","x":12,"y":0,"problem":"A cold camp and raw food will not carry you through the night.","action":"Gather tinder and fuel, then use a friction firestarter to light a sheltered hearth.","unlock":"A steady flame brings warmth, cooked food, and safety after dark."},
-    {"slug":"cooked_not_raw","kind":"required","title":"A Hot Meal","milestone":"first_cooked_meal","deps":["fire_by_design","food_from_land"],"icon":"sbb_core:cooked_meat","x":14,"y":0,"problem":"Raw food gives little comfort and may make you ill.","action":"Cook fish, meat, or gathered food at the hearth, then eat it.","unlock":"A hot meal gives you strength for the night ahead."},
-    {"slug":"hungry_night","kind":"required","title":"Through the Night","milestone":"hungry_night","deps":["cooked_not_raw"],"icon":"minecraft:clock","x":16,"y":0,"problem":"Darkness must be faced once before it can be escaped.","action":"Stay alive from dusk until dawn without sleeping.","unlock":"After a full night awake, you can make a rough bedroll."},
-    {"slug":"place_to_return","kind":"required","title":"A Place to Return","milestone":"bedroll","deps":["hungry_night","twist_and_bind"],"icon":"sbb_core:bedroll","x":18,"y":0,"problem":"A wandering camp offers no safe way back after death.","action":"Place and use a bedroll to set your return point. It cannot skip the night.","unlock":"Now you can range farther without losing your camp."},
-    {"slug":"hatchet","kind":"required","title":"The First Hatchet","milestone":"hatchet","deps":["place_to_return","first_edge","twist_and_bind","fallen_wood"],"icon":"sbb_core:primitive_axe","x":8,"y":-4,"problem":"Living wood is too tough for a knife.","action":"Knap a broad axe head, then bind it firmly to a branch.","unlock":"Your hatchet can finally bite into a standing tree."},
-    {"slug":"first_tree","kind":"required","title":"Fell a Tree","milestone":"first_tree","deps":["hatchet"],"icon":"minecraft:oak_log","x":10,"y":-4,"problem":"Deadfall cannot supply a lasting shelter on its own.","action":"Choose an ordinary tree and bring it down with your hatchet.","unlock":"One trunk supplies enough wood to begin building in earnest."},
-    {"slug":"working_stump","kind":"required","title":"A Working Stump","milestone":"working_stump","deps":["first_tree"],"icon":"sbb_core:primitive_axe","x":12,"y":-4,"problem":"Fresh logs are still too rough for careful work.","action":"Keep the base of a felled tree as a sturdy chopping stump.","unlock":"At the stump, you can split, strip, and shape wood."},
-    {"slug":"billet_bark_firewood","kind":"required","title":"Use Every Part","milestone":"wood_products","deps":["working_stump"],"icon":"sbb_core:wood_billet","x":14,"y":-4,"problem":"A log holds several useful materials beneath its bark.","action":"Work the trunk at your stump to separate billets, bark, and firewood.","unlock":"Each part now serves fuel, tools, shelter, or craftwork."},
-    {"slug":"woven_storage","kind":"required","title":"A Woven Basket","milestone":"woven_storage","deps":["billet_bark_firewood","twist_and_bind"],"icon":"sbb_core:woven_basket","x":16,"y":-4,"problem":"As your camp grows, loose supplies become hard to manage.","action":"Weave a basket and place it beside your work area.","unlock":"It keeps materials close without requiring finished boards."},
-    {"slug":"hearth_under_cover","kind":"required","title":"A Roof Over Fire","milestone":"hearth_under_cover","deps":["fire_by_design","billet_bark_firewood"],"icon":"minecraft:campfire","x":18,"y":-4,"problem":"An exposed fire is a poor heart for a lasting camp.","action":"Build walls and a roof around a working hearth.","unlock":"A sheltered worksite can grow into a true home."},
-    {"slug":"tools_for_stone","kind":"required","title":"Heavier Tools","milestone":"stone_tools","deps":["working_stump","first_edge"],"icon":"sbb_core:stone_hammer","x":14,"y":-7,"problem":"A knife cannot crush stone or shape heavy materials.","action":"Make a stone hammer, adze, or digging tool for harder work.","unlock":"These tools let you prepare clay, stone, and eventually ore."},
-    {"slug":"grind_and_crush","kind":"required","title":"The Handstone","milestone":"grind_and_crush","deps":["tools_for_stone"],"icon":"sbb_core:handstone","x":16,"y":-7,"problem":"Food, clay temper, and ore all benefit from careful grinding.","action":"Build a handstone or mortar and use it to grind something.","unlock":"One simple tool opens many kinds of preparation."},
-    {"slug":"clay_at_waterline","kind":"required","title":"Find the Clay","milestone":"clay_at_waterline","deps":["hearth_under_cover","grind_and_crush"],"icon":"minecraft:clay_ball","x":20,"y":-5,"problem":"Fire alone cannot hold water or keep food.","action":"Search damp ground near water and gather a lump of clay.","unlock":"Soft clay can be cleaned and shaped by hand."},
-    {"slug":"shape_the_earth","kind":"required","title":"Shape a Vessel","milestone":"unfired_vessel","deps":["clay_at_waterline"],"icon":"sbb_core:unfired_vessel","x":22,"y":-5,"problem":"Loose clay is workable, but it cannot hold anything yet.","action":"Prepare the clay and shape an unfired vessel.","unlock":"It is ready for a slow firing, but not yet for use."},
-    {"slug":"pit_kiln","kind":"required","title":"Build a Pit Kiln","milestone":"pit_kiln_built","deps":["shape_the_earth","fire_by_design"],"icon":"sbb_core:pit_kiln","x":24,"y":-5,"problem":"Wet clay cannot survive the sudden heat of an open flame.","action":"Pack the vessel into a fuel-filled pit, cover it with earth, and light the pit.","unlock":"A sealed firing holds steady heat long enough to harden clay."},
-    {"slug":"vessel_that_lasts","kind":"required","title":"Fired Through","milestone":"pit_kiln","deps":["pit_kiln"],"icon":"sbb_core:fired_vessel","x":26,"y":-5,"problem":"Clay must survive a full firing before it can be trusted.","action":"Let the kiln burn out and cool before uncovering the vessel.","unlock":"Fired pottery can hold food and return safely to the hearth."},
-    {"slug":"cook_in_batches","kind":"required","title":"One Pot, Many Meals","milestone":"batch_cooking","deps":["vessel_that_lasts","cooked_not_raw"],"icon":"sbb_core:fired_vessel","x":28,"y":-5,"problem":"Cooking one piece at a time steals hours from a settled camp.","action":"Use a fired vessel at the hearth to cook a full batch.","unlock":"One pot makes steady meals and food preservation practical."},
-    {"slug":"keep_what_you_catch","kind":"required","title":"Keep What You Catch","milestone":"preservation","deps":["cook_in_batches","tool_not_a_rock"],"icon":"sbb_core:dried_meat","x":30,"y":-5,"problem":"Fresh food will not stay fresh for long.","action":"Dry, smoke, or seal prepared food with the tools in your camp.","unlock":"Preserved food can carry you through travel and lean days."},
-    {"slug":"sustainable_table","kind":"required","title":"Food That Returns","milestone":"sustainable_food","deps":["keep_what_you_catch"],"icon":"sbb_core:fish_trap","x":32,"y":-5,"problem":"One lucky meal cannot support a permanent home.","action":"Establish a renewable supply through fishing, crops, animals, or fair village trade.","unlock":"Reliable food leaves time for work that lasts more than a day."},
-    {"slug":"real_bed","kind":"required","title":"A Proper Bed","milestone":"proper_bed","deps":["sustainable_table","vessel_that_lasts","hearth_under_cover"],"icon":"minecraft:white_bed","x":34,"y":-5,"problem":"True rest belongs in a home that can feed, warm, and shelter you.","action":"Build a sturdy bed from a wooden frame and treated hide or cloth.","unlock":"A proper bed lets you sleep through the night at last."},
-    {"slug":"bury_the_fire","kind":"required","title":"Seal the Timber","milestone":"charcoal_pit_built","deps":["real_bed","vessel_that_lasts","billet_bark_firewood"],"icon":"sbb_core:pit_kiln","x":28,"y":-9,"problem":"Open flame consumes wood before it can become dense fuel.","action":"Pack prepared timber into a pit or mound, then seal it from the air.","unlock":"A slow, covered burn turns wood to charcoal instead of ash."},
-    {"slug":"black_fuel","kind":"required","title":"Black Fuel","milestone":"charcoal","deps":["bury_the_fire"],"icon":"minecraft:charcoal","x":30,"y":-9,"problem":"A charcoal pit must finish and cool before it is opened.","action":"Wait for the smoke to fade, then uncover the black fuel inside.","unlock":"Charcoal burns hotter and longer than ordinary firewood."},
-    {"slug":"hotter_than_hearth","kind":"required","title":"Concentrated Heat","milestone":"high_heat_kiln","deps":["black_fuel","vessel_that_lasts","tools_for_stone"],"icon":"sbb_core:high_heat_kiln","x":32,"y":-9,"problem":"A cooking hearth lets too much heat escape to work metal.","action":"Build a charcoal-fired kiln with a narrow chamber and controlled draft.","unlock":"Concentrated heat can prepare ore and melt copper."},
-    {"slug":"hidden_vein","kind":"required","title":"Signs of Copper","milestone":"prospecting","deps":["hotter_than_hearth","grind_and_crush"],"icon":"sbb_core:copper_sample","x":34,"y":-9,"problem":"Metal hides inside stone that once looked ordinary.","action":"Follow surface signs with a prospecting tool until you identify copper.","unlock":"Copper-bearing stone now stands out from the rock around it."},
-    {"slug":"stone_to_powder","kind":"required","title":"Prepare the Ore","milestone":"prepared_copper","deps":["hidden_vein","grind_and_crush"],"icon":"sbb_core:prepared_copper","x":36,"y":-9,"problem":"Rough copper ore holds too much waste stone to melt well.","action":"Crush and concentrate it with a hammer and handstone.","unlock":"The prepared charge is fine enough for a small crucible."},
-    {"slug":"crucible_and_mold","kind":"required","title":"Crucible and Mold","milestone":"crucible_and_mold","deps":["stone_to_powder","vessel_that_lasts"],"icon":"sbb_core:fired_crucible","x":38,"y":-9,"problem":"Molten metal needs one vessel to hold it and another to receive it.","action":"Shape and fire a crucible along with a simple casting mold.","unlock":"Once both survive firing, you are ready to cast."},
-    {"slug":"first_metal","kind":"required","title":"The First Copper","milestone":"copper_proof","deps":["hotter_than_hearth","crucible_and_mold","black_fuel"],"icon":"sbb_core:copper_bead","x":40,"y":-9,"problem":"Fuel, ore, crucible, and mold are ready. Only the pour remains.","action":"Melt the prepared copper over charcoal and pour it into the mold.","unlock":"For the first time, stone has yielded metal to your hands."},
-    {"slug":"copper_dawn","kind":"required","title":"Copper Dawn","milestone":"copper_dawn","deps":["first_metal","real_bed"],"icon":"sbb_core:copper_bead","x":42,"y":-7,"problem":"One successful casting matters only if your home can make another.","action":"Complete every step from finding copper to pouring it in your settled camp.","unlock":"Stone and Flame ends here. Copper Dawn begins."},
-
-    {"slug":"foragers_eye","kind":"optional","title":"Forager’s Eye","milestone":"foragers_eye","deps":["fibers_of_life"],"icon":"minecraft:sweet_berries","x":5,"y":5,"description":"Learn several edible wild plants so you can find a meal wherever green things grow."},
-    {"slug":"knapping_rhythm","kind":"mastery","title":"Knapping Rhythm","milestone":"knapping_rhythm","deps":["first_edge"],"icon":"sbb_core:sharp_flake","x":5,"y":-5,"description":"Shape several clean flakes while wasting as little stone as possible."},
-    {"slug":"stone_lore","kind":"optional","title":"Stone Lore","milestone":"stone_lore","deps":["read_the_ground"],"icon":"minecraft:andesite","x":3,"y":-5,"description":"Collect the common stones around you to learn how their uses differ."},
-    {"slug":"food_route_fish","kind":"optional","title":"From the Water","milestone":"food_from_water","deps":["tool_not_a_rock"],"icon":"sbb_core:fish_trap","x":8,"y":-2,"description":"Make a line, spear, basket, or trap, then prepare the catch before it spoils."},
-    {"slug":"food_route_forage","kind":"optional","title":"From the Wild","milestone":"food_from_forage","deps":["tool_not_a_rock"],"icon":"sbb_core:wild_roots","x":8,"y":0,"description":"Gather and prepare enough wild food to make one honest meal from the land."},
-    {"slug":"food_route_hunt","kind":"optional","title":"From the Hunt","milestone":"food_from_hunt","deps":["tool_not_a_rock"],"icon":"sbb_core:carcass","x":8,"y":2,"description":"Hunt suitable prey, survive its defense, and dress the carcass with your knife."},
-    {"slug":"firekeeper","kind":"optional","title":"Tend the Fire","milestone":"firekeeper","deps":["fire_by_design"],"icon":"minecraft:campfire","x":13,"y":3,"description":"Keep your hearth burning from dusk to dawn, then learn to relight it with less effort."},
-    {"slug":"trap_tender","kind":"optional","title":"Trap Tender","milestone":"trap_tender","deps":["food_route_fish"],"icon":"sbb_core:fish_trap","x":10,"y":-3,"description":"Bait, check, and reset a trap through several clear cycles without abandoning the catch."},
-    {"slug":"clean_cuts","kind":"optional","title":"Clean Cuts","milestone":"clean_cuts","deps":["food_route_hunt"],"icon":"sbb_core:hafted_knife","x":10,"y":3,"description":"Dress a whole carcass carefully and recover each useful cut without waste."},
-    {"slug":"long_dark","kind":"mastery","title":"The Long Dark","milestone":"long_dark","deps":["hungry_night"],"icon":"minecraft:black_candle","x":17,"y":3,"description":"Survive several nights without sleep and learn how darkness changes the land."},
-    {"slug":"toolmaker","kind":"mastery","title":"A Toolmaker’s Set","milestone":"toolmaker","deps":["tools_for_stone"],"icon":"sbb_core:stone_adze","x":15,"y":-9,"description":"Complete the primitive tool family and keep each tool in working order."},
-    {"slug":"no_wasted_timber","kind":"optional","title":"Waste No Timber","milestone":"no_wasted_timber","deps":["billet_bark_firewood"],"icon":"sbb_core:bark","x":15,"y":-2,"description":"Find a use for the bark, billets, and firewood taken from a single tree."},
-    {"slug":"shelter_builder","kind":"optional","title":"A Better Shelter","milestone":"shelter_builder","deps":["hearth_under_cover"],"icon":"minecraft:oak_slab","x":19,"y":-2,"description":"Turn your rough cover into a complete home without being forced into one shape."},
-    {"slug":"kiln_sense","kind":"mastery","title":"Kiln Sense","milestone":"kiln_sense","deps":["vessel_that_lasts"],"icon":"sbb_core:fired_vessel","x":27,"y":-2,"description":"Pack and fire a full kiln cleanly enough to read its progress with confidence."},
-    {"slug":"hideworker","kind":"optional","title":"Working the Hide","milestone":"hideworker","deps":["keep_what_you_catch","food_route_hunt","vessel_that_lasts"],"icon":"sbb_core:treated_hide","x":27,"y":1,"description":"Scrape and tan a raw hide until it becomes durable material rather than another scrap of meat."},
-    {"slug":"hearth_cook","kind":"optional","title":"Hearth Cook","milestone":"hearth_cook","deps":["cook_in_batches"],"icon":"sbb_core:fired_vessel","x":29,"y":-2,"description":"Prepare several distinct meals and learn which vessel and heat suit each one."},
-    {"slug":"safe_stores","kind":"optional","title":"Safe Stores","milestone":"safe_stores","deps":["keep_what_you_catch","woven_storage","vessel_that_lasts"],"icon":"sbb_core:woven_basket","x":27,"y":3,"description":"Give food, fuel, tools, and raw materials sensible places in baskets and vessels."},
-    {"slug":"village_watches","kind":"story","title":"The Village Watches","milestone":"village_contact","deps":["hearth_under_cover"],"icon":"minecraft:bell","x":22,"y":3,"description":"You entered a village as a stranger. Its people notice what is offered, borrowed, broken, and taken."},
-    {"slug":"gift_freely_given","kind":"story","title":"A Gift Freely Given","milestone":"village_guest","deps":["village_watches","cook_in_batches"],"icon":"sbb_core:fired_vessel","x":24,"y":4,"description":"A useful gift or honest service can turn suspicion into welcome."},
-    {"slug":"price_for_taking","kind":"story","title":"The Price of Taking","milestone":"village_crime","deps":["village_watches"],"icon":"minecraft:iron_golem_spawn_egg","x":24,"y":2,"description":"Someone saw what you took. The village remembers the act and the person responsible."},
-    {"slug":"restitution","kind":"story","title":"Making Amends","milestone":"village_restitution","deps":["price_for_taking"],"icon":"minecraft:emerald","x":26,"y":2,"description":"Return more than you cost, bring needed supplies, or defend the people whose trust you lost."},
-    {"slug":"marks_beneath_soil","kind":"story","title":"Marks Beneath the Soil","milestone":"ruin_discovery","deps":["vessel_that_lasts","hearth_under_cover"],"icon":"minecraft:decorated_pot","x":25,"y":6,"description":"An old sealed hearth lies beneath the soil. Its soot points toward a heat you do not yet understand."},
-    {"slug":"prospectors_eye","kind":"optional","title":"Prospector’s Eye","milestone":"prospectors_eye","deps":["hidden_vein"],"icon":"sbb_core:copper_sample","x":35,"y":-12,"description":"Compare several surface signs until you can narrow a copper search without guessing."},
-    {"slug":"no_ore_wasted","kind":"mastery","title":"Waste No Ore","milestone":"no_ore_wasted","deps":["stone_to_powder"],"icon":"sbb_core:prepared_copper","x":37,"y":-12,"description":"Prepare a copper sample carefully enough to carry nearly all of it into the crucible."},
-    {"slug":"full_cycle_potter","kind":"mastery","title":"A Potter’s Full Kiln","milestone":"full_cycle_potter","deps":["crucible_and_mold","pit_kiln"],"icon":"sbb_core:fired_crucible","x":39,"y":-12,"description":"Fire a vessel, crucible, and mold together in one well-packed cycle."}
+    {
+      "slug": "read_the_ground",
+      "title": "Read the Ground",
+      "kind": "required",
+      "icon": "rocks:cobblestone_splitter",
+      "milestone": "read_the_land",
+      "deps": [],
+      "description": "Break low-profile rocks on the ground to gather a loose rock and flint."
+    },
+    {
+      "slug": "fallen_wood",
+      "title": "Gather Deadfall",
+      "kind": "required",
+      "icon": "minecraft:stick",
+      "milestone": "fallen_wood",
+      "deps": ["read_the_ground"],
+      "description": "Break low-profile sticks on the ground to gather deadfall."
+    },
+    {
+      "slug": "first_edge",
+      "title": "Open Knapping",
+      "kind": "required",
+      "icon": "simpleknapping:flint_knife_blade",
+      "milestone": "cutting_edge",
+      "deps": ["fallen_wood"],
+      "description": "Hold a loose rock in your main hand and flint in your offhand, then use it to open Simple Knapping."
+    },
+    {
+      "slug": "tool_not_a_rock",
+      "title": "The First Knife",
+      "kind": "required",
+      "icon": "primitivestart:flint_knife",
+      "milestone": "primitive_knife",
+      "deps": ["first_edge"],
+      "description": "Combine a Simple Knapping flint knife blade with a stick to make a primitive knife."
+    },
+    {
+      "slug": "fibers_of_life",
+      "title": "Cut Plant Fiber",
+      "kind": "required",
+      "icon": "primitivestart:plant_fiber",
+      "milestone": "fibers_of_life",
+      "deps": ["tool_not_a_rock"],
+      "description": "Use the Primitive Start knife to cut plant fiber from useful plants."
+    },
+    {
+      "slug": "twist_and_bind",
+      "title": "Twist and Bind",
+      "kind": "required",
+      "icon": "primitivestart:twine",
+      "milestone": "twist_and_bind",
+      "deps": ["fibers_of_life"],
+      "description": "Twist Primitive Start plant fiber into twine."
+    },
+    {
+      "slug": "food_from_land",
+      "title": "Choose a Meal",
+      "kind": "required",
+      "icon": "minecraft:apple",
+      "milestone": "food_from_land",
+      "deps": ["twist_and_bind"],
+      "description": "Choose one route: forage edible plants, catch fish with a fishing rod, or dress a carcass on a meat hook.",
+      "one_completed": true,
+      "tasks": [
+        {"slug": "food_route_forage", "criterion": "earned", "milestone": "food_from_forage", "icon": "minecraft:apple"},
+        {"slug": "food_route_fish", "criterion": "earned", "milestone": "food_from_water", "icon": "minecraft:fishing_rod"},
+        {"slug": "food_route_hunt", "criterion": "earned", "milestone": "food_from_hunt", "icon": "butchercraft:cow_carcass"}
+      ]
+    },
+    {
+      "slug": "fire_by_design",
+      "title": "Build Your Campfire",
+      "kind": "required",
+      "icon": "minecraft:campfire",
+      "milestone": "fire_by_design",
+      "deps": ["food_from_land"],
+      "description": "Build a campfire from four large sticks, then light it by using flint in both hands."
+    },
+    {
+      "slug": "cooked_not_raw",
+      "title": "Cook a Meal",
+      "kind": "required",
+      "icon": "butchercraft:cooked_beef_ribs",
+      "milestone": "first_cooked_meal",
+      "deps": ["fire_by_design"],
+      "description": "Cook and eat one of the foods you gathered beside the campfire."
+    },
+    {
+      "slug": "hungry_night",
+      "title": "Through the Night",
+      "kind": "required",
+      "icon": "minecraft:campfire",
+      "milestone": "hungry_night",
+      "deps": ["cooked_not_raw"],
+      "description": "Stay alive from dusk until dawn without a bed."
+    },
+    {
+      "slug": "hatchet",
+      "title": "Haft a Hatchet",
+      "kind": "required",
+      "icon": "primitivestart:flint_hatchet",
+      "milestone": "hatchet",
+      "deps": ["hungry_night"],
+      "description": "Knap a flint axe head and bind it into a Primitive Start flint hatchet."
+    },
+    {
+      "slug": "first_tree",
+      "title": "Fell the First Tree",
+      "kind": "required",
+      "icon": "minecraft:oak_log",
+      "milestone": "first_tree",
+      "deps": ["hatchet"],
+      "description": "Chop one tree with the flint hatchet until HT TreeChop brings the whole trunk down."
+    }
   ]
 }

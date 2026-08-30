@@ -1,5 +1,0 @@
-{
-  "parent": "sbb_core:first_cooked_meal",
-  "criteria": {"earned": {"trigger": "sbb_core:milestone", "conditions": {"milestone": "hungry_night"}}},
-  "requirements": [["earned"]]
-}

@@ -2,26 +2,25 @@
 [stage]
 id = "sbb:stone_knowledge"
 display_name = "Stone Knowledge"
-description = "Internal progression state"
-icon = "sbb_core:loose_stone"
-category = "Age 0 — Stone and Flame"
-tags = ["sbb", "stone_age_v2", "access_token"]
+description = "Internal first-hour access state"
+icon = "rocks:cobblestone_splitter"
+category = "The First Hour"
+tags = ["sbb", "stone_age_v4", "access_token"]
 dependency = ["sbb:awakened"]
 hidden = true
 
 [display]
-display_as_unknown_item = true
-obscure_icon = true
+display_as_unknown_item = false
+obscure_icon = false
 show_tooltip = false
 show_description_on_tooltip = false
 
 [items]
 locked = [
-  "id:sbb_core:loose_flint",
-  "id:sbb_core:sharp_flake",
+  "id:simpleknapping:flint_knife_blade",
 ]
 
-[blocks]
-locked = [
-  "id:sbb_core:knapping_surface",
+[recipes]
+locked_items = [
+  "id:simpleknapping:flint_knife_blade",
 ]

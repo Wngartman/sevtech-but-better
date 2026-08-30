@@ -47,28 +47,6 @@
       "trade_policy": "deny",
       "multiplayer_transfer_policy": "stage_gated",
       "information_policy": "stage_gated"
-    },
-    {
-      "id": "sbb_core:pit_kiln",
-      "reveal_stage": "prologue",
-      "obtain_stage": "prologue",
-      "use_stage": "prologue",
-      "automation_stage": "mechanical",
-      "loot_policy": "allow",
-      "trade_policy": "deny",
-      "multiplayer_transfer_policy": "allow",
-      "information_policy": "allow"
-    },
-    {
-      "id": "sbb_core:fish_trap",
-      "reveal_stage": "prologue",
-      "obtain_stage": "prologue",
-      "use_stage": "prologue",
-      "automation_stage": "settlement",
-      "loot_policy": "allow",
-      "trade_policy": "deny",
-      "multiplayer_transfer_policy": "allow",
-      "information_policy": "allow"
     }
   ]
 }

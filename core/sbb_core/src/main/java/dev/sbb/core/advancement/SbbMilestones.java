@@ -7,7 +7,6 @@ import dev.sbb.core.integration.ProgressiveStageBridge;
 import dev.sbb.core.policy.ProgressionPolicy;
 import dev.sbb.core.policy.AutomaticStagePolicy;
 import dev.sbb.core.state.CivilizationStage;
-import dev.sbb.core.state.Expertise;
 import dev.sbb.core.state.Milestone;
 import dev.sbb.core.state.SbbStateService;
 import dev.sbb.core.state.SbbWorldData;
@@ -42,21 +41,13 @@ public final class SbbMilestones {
         SbbWorldData data = SbbStateService.data(server);
         Set<Milestone> causalMilestones = teamId == null
                 ? data.model().milestones() : data.model().teamMilestones(teamId);
-        var causalDecision = ProgressionPolicy.canCompleteMilestone(milestone, causalMilestones,
-                data.model().sharedArchive().contains("protected_hearth_placed"));
+        var causalDecision = ProgressionPolicy.canCompleteMilestone(milestone, causalMilestones);
         if (!causalDecision.allowed()) {
             if (onlineActor != null) onlineActor.displayClientMessage(net.minecraft.network.chat.Component.literal(causalDecision.reason()), true);
             SbbCore.LOGGER.warn("Rejected non-causal milestone completion milestone={} actor={} reason={}", milestone.id(),
                     onlineActor == null ? actorId == null ? "system" : actorId : onlineActor.getGameProfile().getName(),
                     causalDecision.reason());
             return false;
-        }
-        if (milestone == Milestone.PIT_KILN && actorId != null
-                && SbbStateService.grantExpertise(server, actorId, Expertise.KILN_SENSE)) {
-            if (onlineActor != null && onlineActor.getUUID().equals(actorId)) {
-                onlineActor.sendSystemMessage(net.minecraft.network.chat.Component.translatable("message.sbb_core.expertise.kiln_sense"));
-            }
-            SbbCore.LOGGER.info("Granted personal kiln_sense actor={}", actorId);
         }
         boolean globalChanged = data.model().complete(milestone);
         boolean teamChanged = teamId != null && data.model().completeForTeam(teamId, milestone);
@@ -92,9 +83,6 @@ public final class SbbMilestones {
                 || completed == Milestone.FOOD_FROM_FORAGE
                 || completed == Milestone.FOOD_FROM_HUNT) {
             complete(server, Milestone.FOOD_FROM_LAND, actorId, teamId, onlineActor);
-        }
-        if (completed == Milestone.COPPER_PROOF || completed == Milestone.PROPER_BED) {
-            complete(server, Milestone.COPPER_DAWN, actorId, teamId, onlineActor);
         }
     }
 

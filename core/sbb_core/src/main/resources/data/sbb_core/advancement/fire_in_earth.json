@@ -1,5 +1,0 @@
-{
-  "parent": "sbb_core:place_to_return",
-  "criteria": {"earned": {"trigger": "sbb_core:milestone", "conditions": {"milestone": "pit_kiln"}}},
-  "requirements": [["earned"]]
-}

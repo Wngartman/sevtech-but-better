@@ -1,5 +1,0 @@
-{
-  "parent": "sbb_core:fire_in_earth",
-  "criteria": {"earned": {"trigger": "sbb_core:milestone", "conditions": {"milestone": "charcoal"}}},
-  "requirements": [["earned"]]
-}

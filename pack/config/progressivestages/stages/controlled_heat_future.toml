@@ -1,21 +1,19 @@
 # Generated from progression-spec/stone-age-v0.0.2.json. Do not edit by hand.
 [stage]
 id = "sbb:controlled_heat_future"
-display_name = "Controlled Heat"
-description = "Internal progression state"
+display_name = "Controlled Heat Future"
+description = "Internal first-hour access state"
 icon = "minecraft:iron_ingot"
-category = "Age 0 — Stone and Flame"
-tags = ["sbb", "stone_age_v2", "access_token"]
-dependency = ["sbb:age_1_dawn"]
+category = "The First Hour"
+tags = ["sbb", "stone_age_v4", "access_token"]
+dependency = ["sbb:woodcraft_knowledge"]
 hidden = true
 
 [display]
-display_as_unknown_item = true
-obscure_icon = true
+display_as_unknown_item = false
+obscure_icon = false
 show_tooltip = false
 show_description_on_tooltip = false
-encrypt_blocks = true
-encrypt_as = "minecraft:stone"
 
 [items]
 locked = [
@@ -50,14 +48,6 @@ locked = [
   "id:minecraft:shears",
   "id:minecraft:shield",
   "id:minecraft:smoker",
-  "mod:butchercraft",
-  "mod:butchercrafttannery",
-]
-always_unlocked = [
-  "id:butchercraft:meat_hook_item",
-  "id:butchercrafttannery:raw_hide",
-  "id:butchercrafttannery:scraped_hide",
-  "id:butchercrafttannery:tanning_rack",
 ]
 
 [blocks]
@@ -76,20 +66,18 @@ locked = [
   "id:minecraft:iron_trapdoor",
   "id:minecraft:raw_iron_block",
   "id:minecraft:smoker",
-  "mod:butchercraft",
-  "mod:butchercrafttannery",
-]
-always_unlocked = [
-  "id:butchercraft:meat_hook",
-  "id:butchercrafttannery:tanning_rack",
 ]
 
 [recipes]
 locked_items = [
+  "all:*",
   "id:minecraft:anvil",
   "id:minecraft:blast_furnace",
   "id:minecraft:bucket",
   "id:minecraft:cauldron",
+  "id:minecraft:chipped_anvil",
+  "id:minecraft:damaged_anvil",
+  "id:minecraft:deepslate_iron_ore",
   "id:minecraft:flint_and_steel",
   "id:minecraft:furnace",
   "id:minecraft:hopper",
@@ -102,10 +90,14 @@ locked_items = [
   "id:minecraft:iron_hoe",
   "id:minecraft:iron_ingot",
   "id:minecraft:iron_leggings",
+  "id:minecraft:iron_nugget",
+  "id:minecraft:iron_ore",
   "id:minecraft:iron_pickaxe",
   "id:minecraft:iron_shovel",
   "id:minecraft:iron_sword",
   "id:minecraft:iron_trapdoor",
+  "id:minecraft:raw_iron",
+  "id:minecraft:raw_iron_block",
   "id:minecraft:shears",
   "id:minecraft:shield",
   "id:minecraft:smoker",
@@ -116,85 +108,70 @@ locked = [
   "id:minecraft:iron_ingot",
   "id:minecraft:iron_nugget",
   "id:minecraft:raw_iron",
+  "mod:sbb_core",
 ]
 
 [unlocks]
 items = [
+  "id:better_campfires:firewood",
+  "id:butchercraft:beef_ribs",
+  "id:butchercraft:black_rabbit_carcass",
+  "id:butchercraft:brown_rabbit_carcass",
+  "id:butchercraft:chicken_breast",
+  "id:butchercraft:chicken_carcass",
+  "id:butchercraft:cooked_beef_ribs",
+  "id:butchercraft:cooked_chicken_breast",
+  "id:butchercraft:cooked_goat_chop",
+  "id:butchercraft:cooked_lamb_roast",
+  "id:butchercraft:cooked_pork_roast",
+  "id:butchercraft:cooked_rabbit_leg",
+  "id:butchercraft:cow_carcass",
+  "id:butchercraft:goat_carcass",
+  "id:butchercraft:goat_chop",
+  "id:butchercraft:gold_rabbit_carcass",
+  "id:butchercraft:lamb_roast",
   "id:butchercraft:meat_hook_item",
-  "id:butchercrafttannery:raw_hide",
-  "id:butchercrafttannery:scraped_hide",
-  "id:butchercrafttannery:tanning_rack",
+  "id:butchercraft:pig_carcass",
+  "id:butchercraft:pork_roast",
+  "id:butchercraft:rabbit_leg",
+  "id:butchercraft:salt_rabbit_carcass",
+  "id:butchercraft:sheep_carcass",
+  "id:butchercraft:splotched_rabbit_carcass",
+  "id:butchercraft:white_rabbit_carcass",
   "id:ftbquests:book",
   "id:minecraft:acacia_log",
-  "id:minecraft:acacia_wood",
+  "id:minecraft:apple",
+  "id:minecraft:baked_potato",
+  "id:minecraft:beetroot",
   "id:minecraft:birch_log",
-  "id:minecraft:birch_wood",
-  "id:minecraft:black_bed",
-  "id:minecraft:blue_bed",
-  "id:minecraft:brown_bed",
   "id:minecraft:campfire",
-  "id:minecraft:charcoal",
+  "id:minecraft:carrot",
   "id:minecraft:cherry_log",
-  "id:minecraft:cherry_wood",
-  "id:minecraft:clay",
-  "id:minecraft:clay_ball",
-  "id:minecraft:coarse_dirt",
   "id:minecraft:cod",
-  "id:minecraft:crafting_table",
-  "id:minecraft:cyan_bed",
+  "id:minecraft:cooked_cod",
+  "id:minecraft:cooked_salmon",
   "id:minecraft:dark_oak_log",
-  "id:minecraft:dark_oak_wood",
-  "id:minecraft:dirt",
-  "id:minecraft:grass_block",
-  "id:minecraft:gravel",
-  "id:minecraft:gray_bed",
-  "id:minecraft:green_bed",
+  "id:minecraft:dried_kelp",
+  "id:minecraft:fishing_rod",
+  "id:minecraft:flint",
+  "id:minecraft:glow_berries",
   "id:minecraft:jungle_log",
-  "id:minecraft:jungle_wood",
-  "id:minecraft:leather",
-  "id:minecraft:light_blue_bed",
-  "id:minecraft:light_gray_bed",
-  "id:minecraft:lime_bed",
-  "id:minecraft:magenta_bed",
+  "id:minecraft:kelp",
   "id:minecraft:mangrove_log",
-  "id:minecraft:mangrove_wood",
-  "id:minecraft:moss_block",
-  "id:minecraft:mud",
-  "id:minecraft:muddy_mangrove_roots",
-  "id:minecraft:mycelium",
+  "id:minecraft:melon_slice",
   "id:minecraft:oak_log",
-  "id:minecraft:oak_planks",
-  "id:minecraft:oak_wood",
-  "id:minecraft:orange_bed",
-  "id:minecraft:pink_bed",
-  "id:minecraft:podzol",
-  "id:minecraft:purple_bed",
-  "id:minecraft:red_bed",
-  "id:minecraft:rooted_dirt",
+  "id:minecraft:potato",
+  "id:minecraft:pufferfish",
+  "id:minecraft:salmon",
   "id:minecraft:spruce_log",
-  "id:minecraft:spruce_wood",
   "id:minecraft:stick",
-  "id:minecraft:stripped_acacia_log",
-  "id:minecraft:stripped_acacia_wood",
-  "id:minecraft:stripped_birch_log",
-  "id:minecraft:stripped_birch_wood",
-  "id:minecraft:stripped_cherry_log",
-  "id:minecraft:stripped_cherry_wood",
-  "id:minecraft:stripped_dark_oak_log",
-  "id:minecraft:stripped_dark_oak_wood",
-  "id:minecraft:stripped_jungle_log",
-  "id:minecraft:stripped_jungle_wood",
-  "id:minecraft:stripped_mangrove_log",
-  "id:minecraft:stripped_mangrove_wood",
-  "id:minecraft:stripped_oak_log",
-  "id:minecraft:stripped_oak_wood",
-  "id:minecraft:stripped_spruce_log",
-  "id:minecraft:stripped_spruce_wood",
-  "id:minecraft:sugar_cane",
-  "id:minecraft:wheat_seeds",
-  "id:minecraft:white_bed",
-  "id:minecraft:yellow_bed",
-]
-mods = [
-  "mod:sbb_core",
+  "id:minecraft:sweet_berries",
+  "id:minecraft:tropical_fish",
+  "id:primitivestart:flint_hatchet",
+  "id:primitivestart:flint_knife",
+  "id:primitivestart:plant_fiber",
+  "id:primitivestart:twine",
+  "id:rocks:cobblestone_splitter",
+  "id:simpleknapping:flint_axe_head",
+  "id:simpleknapping:flint_knife_blade",
 ]
