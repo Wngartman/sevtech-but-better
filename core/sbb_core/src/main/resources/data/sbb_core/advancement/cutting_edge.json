@@ -1,11 +1,5 @@
 {
   "parent": "sbb_core:read_the_land",
-  "display": {
-    "icon": {"id": "sbb_core:sharp_flake"},
-    "title": {"translate": "advancement.sbb_core.cutting_edge.title"},
-    "description": {"translate": "advancement.sbb_core.cutting_edge.description"},
-    "frame": "task", "show_toast": true, "announce_to_chat": true, "hidden": false
-  },
   "criteria": {"earned": {"trigger": "sbb_core:milestone", "conditions": {"milestone": "cutting_edge"}}},
   "requirements": [["earned"]]
 }

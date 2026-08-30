@@ -2,7 +2,7 @@
   "name": "Stranger at the Gate",
   "category": "sbb:opening",
   "icon": "minecraft:emerald",
-  "advancement": "sbb_core:stranger_at_gate",
+  "advancement": "sbb_core:stone_age/village_watches",
   "secret": true,
   "sortnum": 60,
   "pages": [

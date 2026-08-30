@@ -2,7 +2,7 @@
   "name": "Read the Land",
   "category": "sbb:opening",
   "icon": "minecraft:short_grass",
-  "advancement": "sbb_core:read_the_land",
+  "advancement": "sbb_core:stone_age/read_the_ground",
   "secret": true,
   "sortnum": 0,
   "pages": [

@@ -2,7 +2,7 @@
   "name": "The First Cooked Meal",
   "category": "sbb:opening",
   "icon": "sbb_core:prepared_fish",
-  "advancement": "sbb_core:first_cooked_meal",
+  "advancement": "sbb_core:stone_age/cooked_not_raw",
   "secret": true,
   "sortnum": 30,
   "pages": [

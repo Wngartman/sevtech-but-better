@@ -1,11 +1,5 @@
 {
   "parent": "sbb_core:charcoal",
-  "display": {
-    "icon": {"id": "sbb_core:copper_bead"},
-    "title": {"translate": "advancement.sbb_core.copper_proof.title"},
-    "description": {"translate": "advancement.sbb_core.copper_proof.description"},
-    "frame": "challenge", "show_toast": true, "announce_to_chat": true, "hidden": true
-  },
   "criteria": {"earned": {"trigger": "sbb_core:milestone", "conditions": {"milestone": "copper_proof"}}},
   "requirements": [["earned"]]
 }

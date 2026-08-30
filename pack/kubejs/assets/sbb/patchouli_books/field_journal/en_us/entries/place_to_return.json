@@ -2,7 +2,7 @@
   "name": "A Place to Return To",
   "category": "sbb:opening",
   "icon": "minecraft:compass",
-  "advancement": "sbb_core:place_to_return",
+  "advancement": "sbb_core:stone_age/place_to_return",
   "secret": true,
   "sortnum": 50,
   "pages": [

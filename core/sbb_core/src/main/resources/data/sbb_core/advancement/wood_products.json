@@ -1,6 +1,5 @@
 {
   "parent":"sbb_core:working_stump",
-  "display":{"icon":{"id":"sbb_core:wood_billet"},"title":{"translate":"advancement.sbb_core.wood_products.title"},"description":{"translate":"advancement.sbb_core.wood_products.description"},"frame":"task","show_toast":true,"announce_to_chat":true,"hidden":false},
   "criteria":{"earned":{"trigger":"sbb_core:milestone","conditions":{"milestone":"wood_products"}}},
   "requirements":[["earned"]]
 }

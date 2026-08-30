@@ -2,7 +2,7 @@
   "name": "Heat That Keeps",
   "category": "sbb:opening",
   "icon": "minecraft:charcoal",
-  "advancement": "sbb_core:charcoal",
+  "advancement": "sbb_core:stone_age/black_fuel",
   "secret": true,
   "sortnum": 75,
   "pages": [

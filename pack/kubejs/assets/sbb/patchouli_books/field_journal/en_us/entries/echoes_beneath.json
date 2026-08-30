@@ -2,7 +2,7 @@
   "name": "Echoes Beneath the Soil",
   "category": "sbb:opening",
   "icon": "minecraft:brush",
-  "advancement": "sbb_core:echoes_beneath_soil",
+  "advancement": "sbb_core:stone_age/marks_beneath_soil",
   "secret": true,
   "sortnum": 90,
   "pages": [

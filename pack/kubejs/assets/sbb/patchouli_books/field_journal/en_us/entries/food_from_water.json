@@ -2,7 +2,7 @@
   "name": "Food from the Water",
   "category": "sbb:opening",
   "icon": "minecraft:cod",
-  "advancement": "sbb_core:food_from_water",
+  "advancement": "sbb_core:stone_age/food_route_fish",
   "secret": true,
   "sortnum": 20,
   "pages": [

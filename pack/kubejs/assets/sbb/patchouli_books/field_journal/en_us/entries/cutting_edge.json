@@ -2,7 +2,7 @@
   "name": "A Cutting Edge",
   "category": "sbb:opening",
   "icon": "minecraft:flint",
-  "advancement": "sbb_core:cutting_edge",
+  "advancement": "sbb_core:stone_age/first_edge",
   "secret": true,
   "sortnum": 10,
   "pages": [

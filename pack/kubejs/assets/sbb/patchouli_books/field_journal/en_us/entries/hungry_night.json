@@ -2,7 +2,7 @@
   "name": "The Hungry Night",
   "category": "sbb:opening",
   "icon": "minecraft:clock",
-  "advancement": "sbb_core:hungry_night",
+  "advancement": "sbb_core:stone_age/hungry_night",
   "secret": true,
   "sortnum": 40,
   "pages": [

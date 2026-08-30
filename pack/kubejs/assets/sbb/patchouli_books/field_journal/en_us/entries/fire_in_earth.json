@@ -2,7 +2,7 @@
   "name": "Fire in the Earth",
   "category": "sbb:opening",
   "icon": "minecraft:brick",
-  "advancement": "sbb_core:fire_in_earth",
+  "advancement": "sbb_core:stone_age/vessel_that_lasts",
   "secret": true,
   "sortnum": 70,
   "pages": [
