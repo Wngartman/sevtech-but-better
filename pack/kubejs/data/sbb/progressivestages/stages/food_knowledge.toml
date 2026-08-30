@@ -18,18 +18,15 @@ show_description_on_tooltip = false
 locked = [
   "id:minecraft:campfire",
   "id:sbb_core:firestarter",
-  "id:sbb_core:protected_hearth",
 ]
 
 [blocks]
 locked = [
   "id:minecraft:campfire",
-  "id:sbb_core:protected_hearth",
 ]
 
 [recipes]
 locked_items = [
   "id:minecraft:campfire",
   "id:sbb_core:firestarter",
-  "id:sbb_core:protected_hearth",
 ]

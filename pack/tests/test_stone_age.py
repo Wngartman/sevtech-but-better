@@ -10,6 +10,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "tools"))
 
+from build_artifacts import CLIENT_NAME, CORE_NAME, SERVER_NAME, VERSION  # noqa: E402
 from generate_stone_age_content import (  # noqa: E402
     MANIFEST_REL,
     STAGE_RULES,
@@ -73,6 +74,31 @@ class StoneAgeGeneratedContentTests(unittest.TestCase):
             }
             with self.subTest(stage=stage_id):
                 self.assertEqual(set(), locks & MILESTONE_PROOF_RESOURCES[stage_id])
+
+    def test_generated_content_has_no_pseudo_hearth_registry_id(self) -> None:
+        outputs = build_outputs(REPO, self.manifest_path)
+        self.assertFalse(
+            any(b"sbb_core:protected_hearth" in content for content in outputs.values())
+        )
+
+    def test_release_pipeline_runs_all_static_content_gates_at_0_0_2(self) -> None:
+        automated = (REPO / "tools/RUN_AUTOMATED_TESTS.ps1").read_text(encoding="utf-8")
+        export = (REPO / "tools/BUILD_AND_EXPORT.ps1").read_text(encoding="utf-8")
+        ci = (REPO / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+        for source in (automated, export, ci):
+            for gate in (
+                "generate_stone_age_content.py",
+                "validate_stone_age.py",
+                "validate_kubejs_scripts.py",
+                "scan_runtime_log.py",
+            ):
+                self.assertIn(gate, source)
+        for source in (automated, export, ci):
+            self.assertIn("runtime-clean.txt", source)
+        self.assertEqual("0.0.2-prealpha", VERSION)
+        self.assertEqual("SevTech-But-Better-0.0.2-prealpha.mrpack", CLIENT_NAME)
+        self.assertEqual("SevTech-But-Better-0.0.2-prealpha-server.zip", SERVER_NAME)
+        self.assertEqual("sbb_core-0.0.2-prealpha.jar", CORE_NAME)
 
 
 if __name__ == "__main__":

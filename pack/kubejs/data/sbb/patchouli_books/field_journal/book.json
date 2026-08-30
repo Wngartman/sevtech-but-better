@@ -1,7 +1,7 @@
 {
   "name": "Field Journal",
   "landing_text": "At first, there is almost nothing to write. Observations appear only after the world has taught them.",
-  "version": "0.0.1-prealpha",
+  "version": "0.0.2-prealpha",
   "use_resource_pack": true,
   "dont_generate_book": true,
   "custom_book_item": "sbb_core:field_journal",

@@ -64,6 +64,7 @@ SBB_REGISTRY_CONTRACT = {
     "handstone",
     "high_heat_kiln",
     "knapping_surface",
+    "loose_flint",
     "loose_stone",
     "pit_kiln",
     "plant_fiber",
@@ -71,7 +72,6 @@ SBB_REGISTRY_CONTRACT = {
     "prepared_fish",
     "primitive_axe",
     "processing_stump",
-    "protected_hearth",
     "raw_cut_meat",
     "sharp_flake",
     "stone_adze",
@@ -95,7 +95,7 @@ MILESTONE_PROOF_RESOURCES: dict[str, set[str]] = {
     "sbb:edge_knowledge": {"sbb_core:sharp_flake"},
     "sbb:knife_knowledge": {"sbb_core:hafted_knife"},
     "sbb:food_knowledge": {"sbb_core:prepared_fish", "sbb_core:raw_cut_meat", "sbb_core:wild_roots"},
-    "sbb:hearth_knowledge": {"minecraft:campfire", "sbb_core:protected_hearth"},
+    "sbb:hearth_knowledge": {"minecraft:campfire"},
     "sbb:woodcraft_knowledge": {"minecraft:oak_log"},
     "sbb:stone_tool_knowledge": {"sbb_core:wood_billet"},
     "sbb:clay_knowledge": {"sbb_core:handstone"},
@@ -114,9 +114,8 @@ MILESTONE_PROOF_RESOURCES: dict[str, set[str]] = {
 # loot transfer, future heat, concealment, and multi-prerequisite hafting.
 BYPASS_MATRIX: dict[str, tuple[tuple[str, str, str, str], ...]] = {
     "knapping_work_surface": (
-        ("sbb:stone_knowledge", "items", "locked", "id:sbb_core:knapping_surface"),
+        ("sbb:stone_knowledge", "items", "locked", "id:sbb_core:loose_flint"),
         ("sbb:stone_knowledge", "blocks", "locked", "id:sbb_core:knapping_surface"),
-        ("sbb:stone_knowledge", "recipes", "locked_items", "id:sbb_core:knapping_surface"),
     ),
     "hafting_requires_edge_and_fiber": (
         ("sbb:edge_knowledge", "items", "locked", "id:sbb_core:hafted_knife"),
@@ -135,7 +134,6 @@ BYPASS_MATRIX: dict[str, tuple[tuple[str, str, str, str], ...]] = {
         ("sbb:food_knowledge", "recipes", "locked_items", "id:minecraft:campfire"),
     ),
     "wood_processing": (
-        ("sbb:woodcraft_knowledge", "items", "locked", "id:sbb_core:processing_stump"),
         ("sbb:woodcraft_knowledge", "blocks", "locked", "id:sbb_core:processing_stump"),
         ("sbb:woodcraft_knowledge", "recipes", "locked_items", "id:sbb_core:wood_billet"),
     ),
@@ -664,13 +662,13 @@ def validate_stages(repo: Path, manifest: dict[str, Any]) -> tuple[list[str], di
     }, parsed
 
 
-def _source_registry_names(repo: Path) -> set[str]:
-    names: set[str] = set()
+def _source_registry_names(repo: Path) -> tuple[set[str], set[str]]:
     registry_root = repo / "core/sbb_core/src/main/java/dev/sbb/core/registry"
-    pattern = re.compile(r'(?:registerSimpleItem|registerSimpleBlock|register|simple)\(\s*"([a-z0-9_]+)"')
-    for path in sorted(registry_root.glob("Sbb*.java")):
-        names.update(pattern.findall(path.read_text(encoding="utf-8")))
-    return names
+    item_source = (registry_root / "SbbItems.java").read_text(encoding="utf-8")
+    block_source = (registry_root / "SbbBlocks.java").read_text(encoding="utf-8")
+    item_pattern = re.compile(r'(?:registerSimpleItem|register|simple)\(\s*"([a-z0-9_]+)"')
+    block_pattern = re.compile(r'(?:register|groundResource)\(\s*"([a-z0-9_]+)"')
+    return set(item_pattern.findall(item_source)), set(block_pattern.findall(block_source))
 
 
 def validate_resources(
@@ -680,8 +678,10 @@ def validate_resources(
 ) -> tuple[list[str], dict[str, Any]]:
     errors: list[str] = []
     refs: set[str] = {"ftbquests:book"}
-    refs.update(quest["icon"] for quest in manifest["quests"])
-    refs.update(stage["icon"] for stage in manifest["access_stages"])
+    item_refs = {quest["icon"] for quest in manifest["quests"]}
+    item_refs.update(stage["icon"] for stage in manifest["access_stages"])
+    block_refs: set[str] = set()
+    refs.update(item_refs)
     for doc in stages.values():
         for section, field in (
             ("items", "locked"),
@@ -692,7 +692,16 @@ def validate_resources(
         ):
             for selector in doc.get(section, {}).get(field, []):
                 if selector.startswith("id:"):
-                    refs.add(selector[3:])
+                    ref = selector[3:]
+                    refs.add(ref)
+                    if (section, field) in {
+                        ("items", "locked"),
+                        ("recipes", "locked_items"),
+                        ("loot", "locked"),
+                    }:
+                        item_refs.add(ref)
+                    elif (section, field) == ("blocks", "locked"):
+                        block_refs.add(ref)
     for ref in sorted(refs):
         if not RESOURCE_ID.fullmatch(ref):
             errors.append(f"invalid registry resource identifier: {ref!r}")
@@ -700,14 +709,24 @@ def validate_resources(
     unknown_contract = sbb_refs - SBB_REGISTRY_CONTRACT
     if unknown_contract:
         errors.append(f"generated references missing from SBB registry contract: {sorted(unknown_contract)}")
-    source_names = _source_registry_names(repo)
-    source_confirmed = sbb_refs & source_names
-    planned = sbb_refs - source_names
+    source_items, source_blocks = _source_registry_names(repo)
+    sbb_item_refs = {ref.split(":", 1)[1] for ref in item_refs if ref.startswith("sbb_core:")}
+    sbb_block_refs = {ref.split(":", 1)[1] for ref in block_refs if ref.startswith("sbb_core:")}
+    unresolved_items = sbb_item_refs - source_items
+    unresolved_blocks = sbb_block_refs - source_blocks
+    if unresolved_items:
+        errors.append(f"generated item references absent from SbbItems: {sorted(unresolved_items)}")
+    if unresolved_blocks:
+        errors.append(f"generated block references absent from SbbBlocks: {sorted(unresolved_blocks)}")
+    unresolved = unresolved_items | unresolved_blocks
+    source_confirmed = sbb_refs - unresolved
     return errors, {
         "registry_refs": len(refs),
         "sbb_registry_refs": len(sbb_refs),
         "source_confirmed_sbb_refs": len(source_confirmed),
-        "planned_sbb_refs_not_yet_source_confirmed": sorted(planned),
+        "unresolved_sbb_item_refs": sorted(unresolved_items),
+        "unresolved_sbb_block_refs": sorted(unresolved_blocks),
+        "unresolved_sbb_registry_refs": sorted(unresolved),
     }
 
 

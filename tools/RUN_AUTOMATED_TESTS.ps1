@@ -36,15 +36,25 @@ Invoke-BoundedProcess -FilePath $python `
     -Arguments @((Join-Path $repo 'tools\validate_kubejs_scripts.py'), '--report', (Join-Path $reports 'pack\kubejs-rhino.json')) `
     -WorkingDirectory $repo -LogDirectory $logs -LogName 'kubejs-rhino-validation' -TimeoutSeconds 60
 
-if ($RuntimeLog.Count -gt 0) {
-    Write-Host "Scanning $($RuntimeLog.Count) supplied runtime log(s) for fatal integration markers..."
-    $runtimeLogArguments = @((Join-Path $repo 'tools\scan_runtime_log.py'), '--report', (Join-Path $reports 'pack\runtime-log-scan.json')) + @($RuntimeLog)
-    Invoke-BoundedProcess -FilePath $python -Arguments $runtimeLogArguments `
-        -WorkingDirectory $repo -LogDirectory $logs -LogName 'runtime-log-scan' -TimeoutSeconds 60
+Write-Host 'Checking deterministic Stone Age generation, quest structure, stages, registry references, and bypass matrix...'
+Invoke-BoundedProcess -FilePath $python `
+    -Arguments @((Join-Path $repo 'tools\generate_stone_age_content.py'), '--check') `
+    -WorkingDirectory $repo -LogDirectory $logs -LogName 'stone-age-generation-check' -TimeoutSeconds 60
+Invoke-BoundedProcess -FilePath $python `
+    -Arguments @((Join-Path $repo 'tools\validate_stone_age.py'), '--report', (Join-Path $reports 'progression\stone-age.json')) `
+    -WorkingDirectory $repo -LogDirectory $logs -LogName 'stone-age-validation' -TimeoutSeconds 60
+
+$runtimeLogInputs = @($RuntimeLog)
+if ($runtimeLogInputs.Count -eq 0) {
+    $runtimeLogInputs = @((Join-Path $repo 'pack\tests\fixtures\runtime-clean.txt'))
+    Write-Host 'No owner runtime log supplied; executing the scanner against the committed clean fixture.'
 }
 else {
-    Write-Host 'No runtime log supplied; scanner behavior remains covered by pack unit tests.'
+    Write-Host "Scanning $($runtimeLogInputs.Count) supplied runtime log(s) for fatal integration markers..."
 }
+$runtimeLogArguments = @((Join-Path $repo 'tools\scan_runtime_log.py'), '--report', (Join-Path $reports 'pack\runtime-log-scan.json')) + $runtimeLogInputs
+Invoke-BoundedProcess -FilePath $python -Arguments $runtimeLogArguments `
+    -WorkingDirectory $repo -LogDirectory $logs -LogName 'runtime-log-scan' -TimeoutSeconds 60
 
 function Get-PackSourceFingerprint([string]$Root) {
     $resolvedRoot = (Resolve-Path -LiteralPath $Root).Path

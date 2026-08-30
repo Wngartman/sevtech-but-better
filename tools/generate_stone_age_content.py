@@ -11,7 +11,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -34,9 +33,8 @@ ID_SEED_PREFIX = "sbb:v0.0.2"
 STAGE_RULES: dict[str, dict[str, list[str]]] = {
     "sbb:awakened": {},
     "sbb:stone_knowledge": {
-        "items": ["sbb_core:knapping_surface"],
+        "items": ["sbb_core:loose_flint"],
         "blocks": ["sbb_core:knapping_surface"],
-        "recipe_items": ["sbb_core:knapping_surface"],
     },
     "sbb:fiber_knowledge": {
         "items": ["sbb_core:cordage", "sbb_core:hafted_knife", "sbb_core:primitive_axe"],
@@ -65,9 +63,9 @@ STAGE_RULES: dict[str, dict[str, list[str]]] = {
         "loot": ["sbb_core:carcass", "sbb_core:raw_cut_meat"],
     },
     "sbb:food_knowledge": {
-        "items": ["minecraft:campfire", "sbb_core:firestarter", "sbb_core:protected_hearth"],
-        "blocks": ["minecraft:campfire", "sbb_core:protected_hearth"],
-        "recipe_items": ["minecraft:campfire", "sbb_core:firestarter", "sbb_core:protected_hearth"],
+        "items": ["minecraft:campfire", "sbb_core:firestarter"],
+        "blocks": ["minecraft:campfire"],
+        "recipe_items": ["minecraft:campfire", "sbb_core:firestarter"],
     },
     "sbb:hearth_knowledge": {
         "items": ["sbb_core:cooked_meat"],
@@ -77,13 +75,11 @@ STAGE_RULES: dict[str, dict[str, list[str]]] = {
         "items": [
             "sbb_core:bark",
             "sbb_core:firewood",
-            "sbb_core:processing_stump",
             "sbb_core:wood_billet",
             "sbb_core:woven_basket",
         ],
         "blocks": ["sbb_core:processing_stump", "sbb_core:woven_basket"],
         "recipe_items": [
-            "sbb_core:processing_stump",
             "sbb_core:wood_billet",
             "sbb_core:woven_basket",
         ],
@@ -93,7 +89,7 @@ STAGE_RULES: dict[str, dict[str, list[str]]] = {
         "recipe_items": ["sbb_core:handstone", "sbb_core:stone_adze", "sbb_core:stone_hammer"],
     },
     "sbb:clay_knowledge": {
-        "items": ["minecraft:clay_ball", "sbb_core:clay_lump", "sbb_core:pit_kiln", "sbb_core:unfired_vessel"],
+        "items": ["minecraft:clay_ball", "sbb_core:pit_kiln", "sbb_core:unfired_vessel"],
         "blocks": ["sbb_core:clay_lump", "sbb_core:pit_kiln"],
         "recipe_items": ["sbb_core:pit_kiln", "sbb_core:unfired_vessel"],
     },

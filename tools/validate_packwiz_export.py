@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import tomllib
 import zipfile
 from pathlib import Path
 from typing import Any
@@ -15,6 +16,8 @@ def validate(repo: Path, staging_pack: Path, export: Path) -> tuple[list[str], d
     errors: list[str] = []
     source_pack = repo / "pack"
     lock = json.loads((source_pack / "runtime-mods.lock.json").read_text(encoding="utf-8"))
+    with (source_pack / "pack.toml").open("rb") as stream:
+        pack_version = tomllib.load(stream)["version"]
 
     source_index = source_pack / "index.toml"
     staging_index = staging_pack / "index.toml"
@@ -47,6 +50,8 @@ def validate(repo: Path, staging_pack: Path, export: Path) -> tuple[list[str], d
             index = json.loads(archive.read("modrinth.index.json"))
             if index.get("formatVersion") != 1 or index.get("game") != "minecraft":
                 errors.append("Packwiz export is not Modrinth format version 1")
+            if index.get("versionId") != pack_version:
+                errors.append(f"Packwiz export candidate version mismatch: {index.get('versionId')!r} != {pack_version!r}")
             if index.get("dependencies") != {"minecraft": "1.21.1", "neoforge": "21.1.249"}:
                 errors.append("Packwiz export dependency pins mismatch")
 

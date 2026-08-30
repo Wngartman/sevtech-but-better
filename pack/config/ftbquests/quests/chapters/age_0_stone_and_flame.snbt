@@ -47,7 +47,7 @@
       x: 2
       y: 0
       shape: "rsquare"
-      icon: {id: "sbb_core:fallen_branch"}
+      icon: {id: "minecraft:stick"}
       tags: ["sbb_required", "sbb_milestone/fallen_wood"]
       dependencies: ["6FF81E82DC9676A2"]
       tasks: [
@@ -81,7 +81,7 @@
       x: 4
       y: -2
       shape: "rsquare"
-      icon: {id: "sbb_core:sharp_flake"}
+      icon: {id: "sbb_core:loose_flint"}
       tags: ["sbb_required", "sbb_milestone/cutting_edge", "sbb_access_stage/sbb/edge_knowledge"]
       dependencies: ["06D8EFDB32580B18"]
       tasks: [
@@ -252,7 +252,7 @@
       x: 12
       y: -4
       shape: "rsquare"
-      icon: {id: "sbb_core:processing_stump"}
+      icon: {id: "sbb_core:primitive_axe"}
       tags: ["sbb_required", "sbb_milestone/working_stump"]
       dependencies: ["6FC5DAFA5AF38F91"]
       tasks: [
