@@ -219,6 +219,19 @@ class PackPolicyTests(unittest.TestCase):
     def test_exact_version_client_configs_do_not_require_startup_correction(self) -> None:
         import tomllib
 
+        progressive_stages_path = self.pack / "config/progressivestages/progressivestages.toml"
+        progressive_stages_bytes = progressive_stages_path.read_bytes()
+        self.assertTrue(progressive_stages_bytes.startswith(b"[general]\r\n"))
+        self.assertEqual(
+            progressive_stages_bytes.count(b"\n"),
+            progressive_stages_bytes.count(b"\r\n"),
+            "ProgressiveStages 3.0.3 rewrites this config with CRLF on Windows",
+        )
+        self.assertIn(
+            "pack/config/progressivestages/progressivestages.toml text eol=crlf",
+            (REPO / ".gitattributes").read_text(encoding="utf-8"),
+        )
+
         patchouli_path = self.pack / "config/patchouli-client.toml"
         patchouli_source = patchouli_path.read_text(encoding="utf-8")
         with patchouli_path.open("rb") as stream:

@@ -22,6 +22,7 @@ gradlew text eol=lf
 *.json text eol=lf
 *.snbt text eol=lf
 *.toml text eol=lf
+pack/config/progressivestages/progressivestages.toml text eol=crlf
 *.yml text eol=lf
 *.yaml text eol=lf
 *.md text eol=lf

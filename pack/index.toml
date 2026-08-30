@@ -54,7 +54,7 @@ hash = "d2b560ce31b766417a14ade0194a7ac77296522bb1e01a28c03c7cb00f2dc26b"
 
 [[files]]
 file = "config/progressivestages/progressivestages.toml"
-hash = "d0d5104798eeacc11d6497b44f3ab100f0b871726c6a4c02f1779ca6c02a9f47"
+hash = "ca5d0e3125803a4da1ce262348495a54107b0716a840f42b25b81076861b9381"
 
 [[files]]
 file = "config/progressivestages/stages/age_1_dawn.toml"
