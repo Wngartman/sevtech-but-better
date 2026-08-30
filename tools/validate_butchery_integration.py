@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Validate the fail-closed Butchercraft/Tannery Stone Age adapter.
+"""Validate the v0.0.4 provider-owned Butchercraft opening seam.
 
-This is a static admission check. It validates immutable provider metadata,
-pack-owned configuration, exact recipe/loot codec shapes, and access locks; it
-does not claim that either third-party mod has loaded successfully in Minecraft.
+This validation proves exact dependency pins and pack-authored data shapes,
+and preserves the separately established dedicated-startup boundary. It does
+not claim that the full client route or multiplayer behavior has passed.
+Tannery remains pinned as a dependency whose recipes are disabled. Any future
+hide-processing route requires a separate admission decision and live test.
 """
 
 from __future__ import annotations
@@ -16,10 +18,16 @@ from pathlib import Path
 from typing import Any
 
 
-STATIC_STATUS = (
-    "static_metadata_and_codec_shape_validation_only_"
-    "owner_client_server_and_multiplayer_acceptance_required"
-)
+EXPECTED_RUNTIME_STATUS = {
+    "butchercraft": (
+        "dedicated_startup_and_static_contracts_passed_"
+        "full_client_route_and_multiplayer_acceptance_pending"
+    ),
+    "butchercraft-tannery": (
+        "dedicated_startup_and_static_contracts_passed_"
+        "recipes_disabled_separate_admission_required"
+    ),
+}
 
 EXPECTED_PINS: dict[str, dict[str, Any]] = {
     "butchercraft": {
@@ -44,69 +52,198 @@ EXPECTED_PINS: dict[str, dict[str, Any]] = {
     },
 }
 
-EXPECTED_RECIPES: dict[str, dict[str, Any]] = {
-    "primitive_meat_hook.json": {
-        "type": "minecraft:crafting_shaped",
-        "category": "equipment",
-        "pattern": ["C C", " B ", " F "],
-        "key": {
-            "B": {"item": "sbb_core:wood_billet"},
-            "C": {"item": "sbb_core:cordage"},
-            "F": {"item": "sbb_core:sharp_flake"},
-        },
-        "result": {"id": "butchercraft:meat_hook_item", "count": 1},
+EXPECTED_KNIFE_TAG = {
+    "replace": False,
+    "values": ["primitivestart:flint_knife"],
+}
+
+EXPECTED_MEAT_HOOK_RECIPE = {
+    "type": "minecraft:crafting_shapeless",
+    "category": "equipment",
+    "ingredients": [
+        {"item": "minecraft:stick"},
+        {"item": "minecraft:stick"},
+        {"item": "primitivestart:twine"},
+    ],
+    "result": {"id": "butchercraft:meat_hook_item", "count": 1},
+}
+
+MODEL_ANIMATION = {
+    "location": {"x": {"speed": 1.0}},
+    "rotation": {},
+    "scale": {
+        "x": {"min": 1.0, "max": 1.0, "speed": 1.0},
+        "y": {"min": 1.0, "max": 1.0, "speed": 1.0},
+        "z": {"min": 1.0, "max": 1.0, "speed": 1.0},
     },
-    "primitive_carcass_on_hook.json": {
+}
+
+CARCASS_ROUTE: dict[str, dict[str, Any]] = {
+    "cow": {
+        "carcass": {"item": "butchercraft:cow_carcass"},
+        "jei": ["butchercraft:beef_ribs", "minecraft:bone"],
+        "uses": 6,
+        "loot_table": "sbb:butchery/cow",
+        "model": "butchercraft:meathook/cow",
+        "yield": ("butchercraft:beef_ribs", 2.0, "minecraft:bone", 2.0),
+    },
+    "pig": {
+        "carcass": {"item": "butchercraft:pig_carcass"},
+        "jei": ["butchercraft:pork_roast", "minecraft:bone"],
+        "uses": 6,
+        "loot_table": "sbb:butchery/pig",
+        "model": "butchercraft:meathook/pig",
+        "yield": ("butchercraft:pork_roast", 2.0, "minecraft:bone", 1.0),
+    },
+    "sheep": {
+        "carcass": {"item": "butchercraft:sheep_carcass"},
+        "jei": ["butchercraft:lamb_roast", "minecraft:bone"],
+        "uses": 6,
+        "loot_table": "sbb:butchery/sheep",
+        "model": "butchercraft:meathook/sheep",
+        "yield": ("butchercraft:lamb_roast", 1.0, "minecraft:bone", 1.0),
+    },
+    "goat": {
+        "carcass": {"item": "butchercraft:goat_carcass"},
+        "jei": ["butchercraft:goat_chop", "minecraft:bone"],
+        "uses": 6,
+        "loot_table": "sbb:butchery/goat",
+        "model": "butchercraft:meathook/goat",
+        "yield": ("butchercraft:goat_chop", 1.0, "minecraft:bone", 1.0),
+    },
+    "chicken": {
+        "carcass": {"tag": "butchercraft:chicken_carcass"},
+        "jei": ["butchercraft:chicken_breast", "minecraft:bone_meal"],
+        "uses": 4,
+        "loot_table": "sbb:butchery/chicken",
+        "model": "butchercraft:meathook/chicken",
+        "yield": ("butchercraft:chicken_breast", 2.0, "minecraft:bone_meal", 1.0),
+    },
+    "rabbit": {
+        "carcass": {"tag": "butchercraft:rabbit_carcass"},
+        "jei": ["butchercraft:rabbit_leg", "minecraft:bone_meal"],
+        "uses": 4,
+        "loot_table": "sbb:butchery/rabbit",
+        "model": "butchercraft:meathook/rabbit_gutted",
+        "yield": ("butchercraft:rabbit_leg", 2.0, "minecraft:bone_meal", 1.0),
+    },
+}
+
+CAMPFIRE_ROUTE: dict[str, tuple[str, str]] = {
+    "cooked_beef_ribs_from_campfire.json": (
+        "butchercraft:beef_ribs",
+        "butchercraft:cooked_beef_ribs",
+    ),
+    "cooked_pork_roast_from_campfire.json": (
+        "butchercraft:pork_roast",
+        "butchercraft:cooked_pork_roast",
+    ),
+    "cooked_lamb_roast_from_campfire.json": (
+        "butchercraft:lamb_roast",
+        "butchercraft:cooked_lamb_roast",
+    ),
+    "cooked_goat_chop_from_campfire.json": (
+        "butchercraft:goat_chop",
+        "butchercraft:cooked_goat_chop",
+    ),
+    "cooked_chicken_breast_from_campfire.json": (
+        "butchercraft:chicken_breast",
+        "butchercraft:cooked_chicken_breast",
+    ),
+    "cooked_rabbit_leg_from_campfire.json": (
+        "butchercraft:rabbit_leg",
+        "butchercraft:cooked_rabbit_leg",
+    ),
+}
+
+
+def _carcass_recipe(species: str) -> dict[str, Any]:
+    route = CARCASS_ROUTE[species]
+    return {
         "type": "butchercraft:meat_hook",
-        "carcass": {"item": "sbb_core:carcass"},
-        "jei": [
-            {"item": "sbb_core:raw_cut_meat"},
-            {"item": "butchercrafttannery:raw_hide"},
-        ],
+        "carcass": route["carcass"],
+        "jei": [{"item": item_id} for item_id in route["jei"]],
         "tools": [
             {
-                "uses": 4,
+                "uses": route["uses"],
                 "tool": {"tag": "c:tools/knife"},
                 "count": 1,
                 "damage": True,
-                "loot_table": "sbb:butchery/primitive_carcass",
+                "loot_table": route["loot_table"],
                 "effects": [],
-                "models": [],
+                "models": [
+                    {
+                        "IsBlock": True,
+                        "location": route["model"],
+                        "animation": MODEL_ANIMATION,
+                    }
+                ],
             }
         ],
-    },
-    "primitive_tanning_rack.json": {
-        "type": "minecraft:crafting_shaped",
-        "category": "misc",
-        "pattern": ["B B", "CCC", "B B"],
-        "key": {
-            "B": {"item": "sbb_core:wood_billet"},
-            "C": {"item": "sbb_core:cordage"},
-        },
-        "result": {"id": "butchercrafttannery:tanning_rack", "count": 1},
-    },
-    "scrape_raw_hide.json": {
-        "type": "butchercrafttannery:scraping",
-        "input": {"item": "butchercrafttannery:raw_hide"},
-        "tool": {"tag": "c:tools/knife"},
-        "result": {"id": "butchercrafttannery:scraped_hide", "count": 1},
-        "tool_damage": 1,
-    },
-    "tan_scraped_hide.json": {
-        "type": "butchercrafttannery:tanning",
-        "input": {"item": "butchercrafttannery:scraped_hide"},
-        "result": {"id": "minecraft:leather", "count": 1},
-        "time": 1200,
-    },
-    "finish_treated_hide.json": {
-        "type": "minecraft:crafting_shapeless",
-        "category": "misc",
-        "ingredients": [
-            {"item": "minecraft:leather"},
-            {"item": "sbb_core:cordage"},
+    }
+
+
+EXPECTED_CARCASS_RECIPES = {
+    f"primitive_{species}_on_hook.json": _carcass_recipe(species)
+    for species in CARCASS_ROUTE
+}
+
+
+def _loot_pool(item_id: str, count: float) -> dict[str, Any]:
+    return {
+        "rolls": 1.0,
+        "bonus_rolls": 0.0,
+        "entries": [{"type": "minecraft:item", "name": item_id}],
+        "functions": [
+            {
+                "function": "minecraft:set_count",
+                "count": count,
+                "add": False,
+            }
         ],
-        "result": {"id": "sbb_core:treated_hide", "count": 1},
-    },
+    }
+
+
+def _yield_table(species: str) -> dict[str, Any]:
+    cut_id, cut_count, byproduct_id, byproduct_count = CARCASS_ROUTE[species]["yield"]
+    return {
+        "pools": [
+            _loot_pool(cut_id, cut_count),
+            _loot_pool(byproduct_id, byproduct_count),
+        ],
+        "random_sequence": f"sbb:butchery/{species}",
+    }
+
+
+EXPECTED_YIELD_TABLES = {
+    f"{species}.json": _yield_table(species)
+    for species in CARCASS_ROUTE
+}
+
+EXPECTED_CAMPFIRE_RECIPES = {
+    filename: {
+        "type": "minecraft:campfire_cooking",
+        "category": "food",
+        "cookingtime": 600,
+        "experience": 0.35,
+        "ingredient": {"item": input_id},
+        "result": {"count": 1, "id": output_id},
+    }
+    for filename, (input_id, output_id) in CAMPFIRE_ROUTE.items()
+}
+
+EXPECTED_RECIPE_FILES = {
+    "primitive_meat_hook.json",
+    *EXPECTED_CARCASS_RECIPES,
+    *EXPECTED_CAMPFIRE_RECIPES,
+}
+
+FORBIDDEN_GENERIC_RECIPES = {
+    "primitive_carcass_on_hook.json",
+    "primitive_tanning_rack.json",
+    "scrape_raw_hide.json",
+    "tan_scraped_hide.json",
+    "finish_treated_hide.json",
 }
 
 
@@ -132,12 +269,8 @@ def _require(errors: list[str], condition: bool, message: str) -> None:
         errors.append(message)
 
 
-def validate_butchery_integration(repo: Path) -> tuple[list[str], dict[str, Any]]:
-    errors: list[str] = []
-    pack = repo / "pack"
-    lock = _load(errors, pack / "runtime-mods.lock.json", _json)
+def _validate_pins(errors: list[str], pack: Path, lock: dict[str, Any]) -> dict[str, Any]:
     mods = {entry.get("slug"): entry for entry in lock.get("mods", [])}
-
     for slug, expected in EXPECTED_PINS.items():
         mod = mods.get(slug, {})
         for field, value in expected.items():
@@ -152,9 +285,12 @@ def validate_butchery_integration(repo: Path) -> tuple[list[str], dict[str, Any]
         )
         evidence = mod.get("jar_metadata_evidence", {})
         _require(errors, evidence.get("sha512_verified") == expected["sha512"], f"{slug}: inspected JAR hash mismatch")
-        _require(errors, evidence.get("runtime_status") == STATIC_STATUS, f"{slug}: static-only runtime boundary missing")
+        _require(
+            errors,
+            evidence.get("runtime_status") == EXPECTED_RUNTIME_STATUS[slug],
+            f"{slug}: dedicated-startup/live-acceptance boundary mismatch",
+        )
         _require(errors, evidence.get("nested_jars") == [], f"{slug}: unexpected nested JAR evidence")
-        _require(errors, "all upstream recipes" in mod.get("integration_scope", ""), f"{slug}: narrow admission scope missing")
 
         metadata = _load(errors, pack / f"mods/{slug}.pw.toml", _toml)
         _require(errors, metadata.get("filename") == expected["filename"], f"{slug}: Packwiz filename mismatch")
@@ -175,129 +311,196 @@ def validate_butchery_integration(repo: Path) -> tuple[list[str], dict[str, Any]
             f"{slug}: Packwiz update identity mismatch",
         )
 
-    tannery_evidence = mods.get("butchercraft-tannery", {}).get("jar_metadata_evidence", {})
-    _require(errors, tannery_evidence.get("provider_version") == "1.0.3", "Tannery provider version mismatch is not recorded")
-    _require(errors, tannery_evidence.get("embedded_mod_version") == "1.0.2", "Tannery embedded version mismatch is not recorded")
+    tannery = mods.get("butchercraft-tannery", {})
+    evidence = tannery.get("jar_metadata_evidence", {})
+    _require(errors, evidence.get("provider_version") == "1.0.3", "Tannery provider version mismatch is not recorded")
+    _require(errors, evidence.get("embedded_mod_version") == "1.0.2", "Tannery embedded version mismatch is not recorded")
     _require(
         errors,
-        "runtime_acceptance" in tannery_evidence.get("version_mismatch_policy", ""),
-        "Tannery version mismatch lacks a machine-readable acceptance gate",
+        evidence.get("declared_dependencies", {}).get("butchercraft")
+        == {"type": "required", "version_range": "[2.6.4,)", "side": "BOTH"},
+        "Tannery must retain its exact required Butchercraft dependency",
     )
     _require(
         errors,
-        mods.get("butchercraft-tannery", {}).get("treated_hide_proof_policy")
-        == (
-            "raw_hide_to_scraped_hide_to_tanning_rack_to_minecraft_leather_then_cordage_finishing_recipe; "
-            "minecraft_leather_has_no_origin_component_so_runtime_bypass_acceptance_is_required"
-        ),
-        "treated-hide leather provenance limitation is not machine-readable",
+        "runtime_acceptance" in str(evidence.get("version_mismatch_policy", "")),
+        "Tannery embedded-version mismatch lacks a machine-readable acceptance gate",
     )
     excluded = {entry.get("slug") for entry in lock.get("excluded_runtime", [])}
     _require(errors, not (excluded & set(EXPECTED_PINS)), "admitted butchery mods remain in excluded_runtime")
+    return mods
 
-    config = _load(errors, pack / "config/butchercraft-common.toml", _toml)
+
+def _validate_recipe_surface(errors: list[str], pack: Path) -> None:
+    recipe_root = pack / "kubejs/data/sbb/recipe"
+    actual_files: set[str] = set()
+    for path in recipe_root.glob("*.json"):
+        try:
+            source = path.read_text(encoding="utf-8")
+        except OSError as exc:
+            errors.append(f"{path.as_posix()}: read failed: {exc}")
+            continue
+        if (
+            path.name in EXPECTED_RECIPE_FILES
+            or path.name in FORBIDDEN_GENERIC_RECIPES
+            or "butchercraft:" in source
+            or "butchercrafttannery:" in source
+            or "sbb_core:" in source
+        ):
+            actual_files.add(path.name)
     _require(
         errors,
-        config == {
-            "mobs": {"hoodChanceMultiplier": 0.0, "armyHoodChanceMultiplier": 0.0},
-            "animals": {
-                "breeding_mulitplier": 0.1,
-                "age_multiplier": 4.0,
-                "nutrition_multiplier": 0.3,
-            },
-            "gear": {"armyHoodChanceMultiplier": 1000},
-        },
-        "Butchercraft config must pin the exact 2.6.5 schema while changing only the two hostile hood/army chances to zero",
+        actual_files == EXPECTED_RECIPE_FILES,
+        "provider-owned SBB recipe surface differs: "
+        f"missing={sorted(EXPECTED_RECIPE_FILES - actual_files)}, "
+        f"extra={sorted(actual_files - EXPECTED_RECIPE_FILES)}",
     )
+    _require(
+        errors,
+        not (actual_files & FORBIDDEN_GENERIC_RECIPES),
+        f"generic SBB carcass/tanning recipes remain: {sorted(actual_files & FORBIDDEN_GENERIC_RECIPES)}",
+    )
+
+    meat_hook = _load(errors, recipe_root / "primitive_meat_hook.json", _json)
+    _require(
+        errors,
+        meat_hook == EXPECTED_MEAT_HOOK_RECIPE,
+        "primitive_meat_hook.json must be the exact inventory-craftable two-stick-plus-twine recipe",
+    )
+
+    for filename, expected in EXPECTED_CARCASS_RECIPES.items():
+        actual = _load(errors, recipe_root / filename, _json)
+        _require(
+            errors,
+            actual == expected,
+            f"{filename}: carcass route differs from the source-verified provider loot/model seam",
+        )
+        tools = actual.get("tools", []) if isinstance(actual, dict) else []
+        loot_reference = tools[0].get("loot_table", "") if len(tools) == 1 else ""
+        _require(
+            errors,
+            not str(loot_reference).startswith("butchercraft:"),
+            f"{filename}: native high-yield Butchercraft loot table must not be referenced",
+        )
+
+    for filename, expected in EXPECTED_CAMPFIRE_RECIPES.items():
+        actual = _load(errors, recipe_root / filename, _json)
+        _require(
+            errors,
+            actual == expected,
+            f"{filename}: selected campfire recipe differs from the exact provider item pair",
+        )
+
+    tannery_recipe_refs: list[str] = []
+    for path in recipe_root.glob("*.json"):
+        try:
+            source = path.read_text(encoding="utf-8")
+        except OSError as exc:
+            errors.append(f"{path.as_posix()}: read failed: {exc}")
+            continue
+        if "butchercrafttannery:" in source:
+            tannery_recipe_refs.append(path.name)
+    _require(
+        errors,
+        not tannery_recipe_refs,
+        f"Tannery is deferred but pack-authored Tannery recipes remain: {sorted(tannery_recipe_refs)}",
+    )
+
+
+def _validate_yield_tables(errors: list[str], pack: Path) -> None:
+    loot_root = pack / "kubejs/data/sbb/loot_table/butchery"
+    actual_files = {path.name for path in loot_root.glob("*.json")}
+    _require(
+        errors,
+        actual_files == set(EXPECTED_YIELD_TABLES),
+        "first-hour butchery yield-table surface differs: "
+        f"missing={sorted(set(EXPECTED_YIELD_TABLES) - actual_files)}, "
+        f"extra={sorted(actual_files - set(EXPECTED_YIELD_TABLES))}",
+    )
+    for filename, expected in EXPECTED_YIELD_TABLES.items():
+        actual = _load(errors, loot_root / filename, _json)
+        _require(
+            errors,
+            actual == expected,
+            f"{filename}: first-hour cut/byproduct yield differs from the exact bounded count",
+        )
+
+
+def _validate_no_deleted_sbb_ids(errors: list[str], kubejs_root: Path) -> None:
+    offenders: list[str] = []
+    for path in kubejs_root.rglob("*"):
+        if not path.is_file() or path.suffix.lower() not in {".json", ".js", ".snbt", ".toml"}:
+            continue
+        try:
+            if "sbb_core:" in path.read_text(encoding="utf-8"):
+                offenders.append(path.relative_to(kubejs_root).as_posix())
+        except (OSError, UnicodeDecodeError) as exc:
+            errors.append(f"{path.as_posix()}: scan failed: {exc}")
+    _require(
+        errors,
+        not offenders,
+        f"deleted SBB item/block IDs remain in KubeJS data: {sorted(offenders)}",
+    )
+
+
+def validate_butchery_integration(repo: Path) -> tuple[list[str], dict[str, Any]]:
+    errors: list[str] = []
+    pack = repo / "pack"
+    lock = _load(errors, pack / "runtime-mods.lock.json", _json)
+    mods = _validate_pins(errors, pack, lock)
 
     knife_tag = _load(errors, pack / "kubejs/data/c/tags/item/tools/knife.json", _json)
-    _require(errors, knife_tag == {"replace": False, "values": ["sbb_core:hafted_knife"]}, "c:tools/knife admission is not exact")
-    scrape_tag = _load(errors, pack / "kubejs/data/butchercrafttannery/tags/item/scraping_tools.json", _json)
-    _require(errors, scrape_tag == {"replace": True, "values": ["#c:tools/knife"]}, "Tannery scraping tools are not narrowed to c:tools/knife")
-
-    recipe_root = pack / "kubejs/data/sbb/recipe"
-    for name, expected in EXPECTED_RECIPES.items():
-        actual = _load(errors, recipe_root / name, _json)
-        _require(errors, actual == expected, f"{name}: recipe differs from the source-verified codec shape")
-
-    referenced_recipe_files = {
-        path.name
-        for path in (pack / "kubejs/data").rglob("*.json")
-        if "recipe" in path.parts
-        and any(
-            marker in path.read_text(encoding="utf-8")
-            for marker in ("butchercraft:", "butchercrafttannery:", '"sbb_core:treated_hide"')
-        )
-    }
     _require(
         errors,
-        referenced_recipe_files == set(EXPECTED_RECIPES),
-        f"pack-owned butchery recipe surface is not exact: {sorted(referenced_recipe_files)}",
+        knife_tag == EXPECTED_KNIFE_TAG,
+        "c:tools/knife must admit only the canonical Primitive Start flint knife",
     )
-    treated_recipe = _load(errors, recipe_root / "finish_treated_hide.json", _json)
-    treated_text = json.dumps(treated_recipe, sort_keys=True)
+    scrape_tag = _load(
+        errors,
+        pack / "kubejs/data/butchercrafttannery/tags/item/scraping_tools.json",
+        _json,
+    )
     _require(
         errors,
-        "butchercrafttannery:raw_hide" not in treated_text
-        and "butchercrafttannery:scraped_hide" not in treated_text,
-        "treated hide must not have a raw-hide or scraped-hide shortcut",
+        scrape_tag == {"replace": True, "values": ["#c:tools/knife"]},
+        "deferred Tannery scraping tag must remain narrowly bound to c:tools/knife",
     )
 
-    loot = _load(errors, pack / "kubejs/data/sbb/loot_table/butchery/primitive_carcass.json", _json)
-    expected_loot_outputs = [("sbb_core:raw_cut_meat", 3.0), ("butchercrafttannery:raw_hide", 1.0)]
-    actual_loot_outputs: list[tuple[str, float]] = []
-    for pool in loot.get("pools", []):
-        entries = pool.get("entries", [])
-        functions = pool.get("functions", [])
-        if len(entries) == 1 and len(functions) == 1:
-            actual_loot_outputs.append((entries[0].get("name"), functions[0].get("count")))
-        _require(errors, pool.get("rolls") == 1.0 and pool.get("bonus_rolls") == 0.0, "primitive carcass loot must be deterministic")
-    _require(errors, actual_loot_outputs == expected_loot_outputs, "primitive carcass loot output/count contract differs")
-    _require(errors, loot.get("random_sequence") == "sbb:butchery/primitive_carcass", "primitive carcass loot random_sequence mismatch")
+    _validate_recipe_surface(errors, pack)
+    _validate_yield_tables(errors, pack)
+    _validate_no_deleted_sbb_ids(errors, pack / "kubejs")
 
     gate_path = pack / "kubejs/server_scripts/sbb_butchery_tannery_gates.js"
-    gate = gate_path.read_text(encoding="utf-8") if gate_path.is_file() else ""
+    try:
+        gate = gate_path.read_text(encoding="utf-8")
+    except OSError as exc:
+        errors.append(f"{gate_path.as_posix()}: read failed: {exc}")
+        gate = ""
     for namespace in ("butchercraft", "butchercrafttannery"):
         marker = f"event.remove({{ mod: '{namespace}' }});"
         _require(errors, gate.count(marker) == 1, f"upstream {namespace} recipes are not removed exactly once")
-    _require(errors, "sbb_core:carcass" not in gate, "recipe removal script attempts to own or remove the SBB carcass")
-    _require(errors, "event.shaped" not in gate and "event.custom" not in gate, "butchery removal script also authors recipes")
-
-    opening_recipe_gate = (pack / "kubejs/server_scripts/sbb_opening_recipe_gates.js").read_text(encoding="utf-8")
-    exact_proper_bed = """event.shaped('minecraft:white_bed', [
-    'HHH',
-    'CVC',
-    'PPP'
-  ], {
-    H: 'sbb_core:treated_hide',
-    C: 'sbb_core:cordage',
-    V: 'sbb_core:fired_vessel',
-    P: 'minecraft:oak_planks'
-  }).id('sbb:settlement_proper_bed');"""
     _require(
         errors,
-        opening_recipe_gate.count(exact_proper_bed) == 1,
-        "settlement proper-bed recipe is not the exact authored 9-slot matrix",
+        "event.shaped" not in gate and "event.shapeless" not in gate and "event.custom" not in gate,
+        "butchery removal script must not also author recipes",
     )
-    _require(errors, "sbb_core:bedroll" not in opening_recipe_gate, "legacy bedroll proper-bed shortcut remains")
+    _require(errors, "sbb_core:" not in gate, "butchery removal script references a deleted SBB ID")
 
-    controlled = _load(errors, pack / "config/progressivestages/stages/controlled_heat_future.toml", _toml)
-    knife = _load(errors, pack / "config/progressivestages/stages/knife_knowledge.toml", _toml)
-    pottery = _load(errors, pack / "config/progressivestages/stages/pottery_knowledge.toml", _toml)
-    _require(errors, {"mod:butchercraft", "mod:butchercrafttannery"} <= set(controlled.get("items", {}).get("locked", [])), "broad butchery items lack future namespace locks")
-    _require(errors, {"mod:butchercraft", "mod:butchercrafttannery"} <= set(controlled.get("blocks", {}).get("locked", [])), "broad butchery blocks lack future namespace locks")
-    _require(errors, "id:butchercraft:meat_hook_item" in knife.get("items", {}).get("locked", []), "primitive meat hook is not knife-stage gated")
-    _require(errors, "id:butchercraft:meat_hook" in knife.get("blocks", {}).get("locked", []), "primitive meat-hook block is not knife-stage gated")
-    _require(errors, "id:butchercrafttannery:tanning_rack" in pottery.get("blocks", {}).get("locked", []), "tanning rack is not pottery-stage gated")
-    _require(errors, "id:minecraft:leather" in pottery.get("items", {}).get("locked", []), "fully tanned leather is not pottery-stage gated")
-    _require(errors, "id:sbb_core:treated_hide" in pottery.get("items", {}).get("locked", []), "treated-hide proof is not pottery-stage gated")
-    _require(errors, "id:sbb_core:treated_hide" in pottery.get("recipes", {}).get("locked_items", []), "treated-hide finishing recipe is not pottery-stage gated")
+    tannery = mods.get("butchercraft-tannery", {})
+    _require(
+        errors,
+        tannery.get("dependencies") == ["MT2Xm0ih"],
+        "Tannery dependency on the pinned Butchercraft project is not retained",
+    )
 
     summary = {
         "admitted_mods": len(EXPECTED_PINS),
-        "authored_recipes": len(EXPECTED_RECIPES),
-        "primitive_loot_outputs": len(actual_loot_outputs),
-        "runtime_status": "static_only",
+        "authored_recipes": len(EXPECTED_RECIPE_FILES),
+        "carcass_recipes": len(EXPECTED_CARCASS_RECIPES),
+        "campfire_recipes": len(EXPECTED_CAMPFIRE_RECIPES),
+        "yield_tables": len(EXPECTED_YIELD_TABLES),
+        "tannery_status": "dependency_retained_recipes_disabled_separate_admission_required",
+        "runtime_status": "dedicated_startup_passed_live_acceptance_pending",
         "status": "PASS" if not errors else "FAIL",
     }
     return errors, summary
@@ -311,14 +514,21 @@ def main(argv: list[str] | None = None) -> int:
     errors, summary = validate_butchery_integration(args.repo.resolve())
     if args.report:
         args.report.parent.mkdir(parents=True, exist_ok=True)
-        args.report.write_text(json.dumps({**summary, "errors": errors}, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        args.report.write_text(
+            json.dumps({**summary, "errors": errors}, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
     if errors:
         for error in errors:
             print(f"ERROR: {error}", file=sys.stderr)
         return 1
     print(
-        f"Validated narrow Butchercraft/Tannery adapter: {summary['admitted_mods']} exact pins, "
-        f"{summary['authored_recipes']} source-verified recipes, runtime=STATIC-ONLY PASS"
+        "Validated v0.0.4 provider-owned Butchercraft seam: "
+        f"{summary['carcass_recipes']} carcass routes, "
+        f"{summary['campfire_recipes']} campfire recipes, "
+        f"{summary['yield_tables']} bounded yield tables, "
+        "Tannery=DEPENDENCY-RETAINED/RECIPES-DISABLED/SEPARATE-ADMISSION, "
+        "dedicated-startup=PASS"
     )
     return 0
 

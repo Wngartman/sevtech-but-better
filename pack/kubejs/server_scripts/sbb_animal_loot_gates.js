@@ -1,5 +1,5 @@
-// LootJS 1.21+ API. Remove only vanilla direct carcass products; do not clear
-// whole loot pools, so sbb_core can add its owned carcass/provenance object.
+// Animals killed without Butchercraft's carcass interaction do not become
+// ready-to-cook meat and leather. Keep unrelated pools intact.
 LootJS.modifiers(function (event) {
   var animalDrops = {
     'minecraft:cow': ['minecraft:beef', 'minecraft:leather'],

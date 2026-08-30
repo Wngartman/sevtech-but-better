@@ -1,9 +1,0 @@
-{
-  "type": "minecraft:crafting_shapeless",
-  "category": "misc",
-  "ingredients": [
-    { "item": "minecraft:leather" },
-    { "item": "sbb_core:cordage" }
-  ],
-  "result": { "id": "sbb_core:treated_hide", "count": 1 }
-}

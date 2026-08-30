@@ -1,16 +1,11 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "minecraft:crafting_shapeless",
   "category": "equipment",
-  "pattern": [
-    "C C",
-    " B ",
-    " F "
+  "ingredients": [
+    { "item": "minecraft:stick" },
+    { "item": "minecraft:stick" },
+    { "item": "primitivestart:twine" }
   ],
-  "key": {
-    "B": { "item": "sbb_core:wood_billet" },
-    "C": { "item": "sbb_core:cordage" },
-    "F": { "item": "sbb_core:sharp_flake" }
-  },
   "result": {
     "id": "butchercraft:meat_hook_item",
     "count": 1

@@ -6,13 +6,13 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "sbb_core:raw_cut_meat"
+          "name": "butchercraft:rabbit_leg"
         }
       ],
       "functions": [
         {
           "function": "minecraft:set_count",
-          "count": 3.0,
+          "count": 2.0,
           "add": false
         }
       ]
@@ -23,7 +23,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "butchercrafttannery:raw_hide"
+          "name": "minecraft:bone_meal"
         }
       ],
       "functions": [
@@ -35,5 +35,5 @@
       ]
     }
   ],
-  "random_sequence": "sbb:butchery/primitive_carcass"
+  "random_sequence": "sbb:butchery/rabbit"
 }

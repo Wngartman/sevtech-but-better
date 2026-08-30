@@ -1,0 +1,10 @@
+{
+  "alert_radius": 10.0,
+  "aggression_duration_seconds": 5,
+  "attack_cooldown_ticks": 20,
+  "contact_damage": 1.0,
+  "move_speed": 1.15,
+  "enable_for_passive_mobs": true,
+  "enable_for_neutral_mobs": false,
+  "mob_blacklist": []
+}

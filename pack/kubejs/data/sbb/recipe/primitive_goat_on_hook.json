@@ -1,0 +1,33 @@
+{
+  "type": "butchercraft:meat_hook",
+  "carcass": { "item": "butchercraft:goat_carcass" },
+  "jei": [
+    { "item": "butchercraft:goat_chop" },
+    { "item": "minecraft:bone" }
+  ],
+  "tools": [
+    {
+      "uses": 6,
+      "tool": { "tag": "c:tools/knife" },
+      "count": 1,
+      "damage": true,
+      "loot_table": "sbb:butchery/goat",
+      "effects": [],
+      "models": [
+        {
+          "IsBlock": true,
+          "location": "butchercraft:meathook/goat",
+          "animation": {
+            "location": { "x": { "speed": 1.0 } },
+            "rotation": {},
+            "scale": {
+              "x": { "min": 1.0, "max": 1.0, "speed": 1.0 },
+              "y": { "min": 1.0, "max": 1.0, "speed": 1.0 },
+              "z": { "min": 1.0, "max": 1.0, "speed": 1.0 }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
