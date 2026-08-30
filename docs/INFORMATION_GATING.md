@@ -18,16 +18,16 @@ Reversing this flow is a bug. A quest, UI button, client cache, recipe viewer, a
 
 ## Surfaces and current status
 
-| Surface | Intended gate | `0.0.2` evidence boundary |
+| Surface | Intended gate | `0.0.3` evidence boundary |
 |---|---|---|
-| FTB Quests | Hidden/locked dependency graph driven by first-party advancement evidence. | 61-node SNBT generated and statically checked; live UI/task refresh unverified. |
-| ProgressiveStages | Token-specific item, block, recipe, loot, trade, structure, and viewer rules. | 17 TOMLs generated; config selects FTB Teams/Quests/EMI; live enforcement and sync unverified. |
-| EMI | Locked entries fully absent, not greyed or tooltip-leaked. | `show_locked_recipes=false` is configured; live cache refresh and plugin coverage unverified. |
+| FTB Quests | Hidden/locked dependency graph driven by first-party advancement evidence. | The 61-node graph is generated and statically checked. Limited r5 client evidence shows the opening graph, natural loose-stone completion, and persisted completed state after same-JVM rejoin; every chapter and GUI scale remain unverified. |
+| ProgressiveStages | Token-specific item, block, recipe, loot, trade, structure, and viewer rules. | Eighteen TOMLs are generated: 17 earned access tokens plus one never-granted future lock. Limited r5 evidence shows natural pickup projecting `awakened` and `stone_knowledge` and surviving rejoin; broad enforcement, dedicated restart, and multiplayer sync remain unverified. |
+| EMI | Locked entries fully absent, not greyed or tooltip-leaked. | Limited r5 evidence shows exactly four opening entries with no water/lava/milk, a 120 ms live reload to exactly six after stone knowledge, and the same six after rejoin with a 48 ms reload. Later stages and complete plugin/search/uses coverage remain unverified. |
 | Patchouli | Secret advancement-locked field notes. | Static book contract checked; client config can weaken presentation and must never be trusted as enforcement. |
 | Jade/tooltips | Current process state only; no hidden IDs or future outputs. | Selected presentation surface; live provider/plugin behavior unverified. |
 | Vanilla recipe book | Exact early recipes absent until authored replacement. | KubeJS source and validator cover named IDs; live recipe reload/alternate provenance unverified. |
 | Loot/fishing/archaeology | Replace named early bypass outputs without clearing whole pools. | LootJS rules are static candidates; owner must inspect actual rolls. |
-| Butchery/tanning | Butchercraft carcass/meat-hook/tanning surfaces only after knife knowledge; hide broad/late outputs. | Two exact files are statically admitted; EMI, recipes, drops, hooks, hostility, duplication, and multiplayer are unverified. |
+| Butchery/tanning | Butchercraft carcass/meat-hook/tanning surfaces only after knife knowledge; hide broad/late outputs. | Exact provider files and an isolated native server route are proven; integrated EMI, recipes, drops, hooks, hostility, duplication, restart, and multiplayer remain unverified. |
 | Trades/villages | Offers and consequences match lawful access and reputation. | No complete trade-price/provenance/contracts system; do not claim concealment coverage. |
 | Transfers/automation | Obtain/possess/use decisions preserve items and deny unknown principals. | Player-inventory quarantine is source-wired but not owner-executed; external hoppers, pipes, fake players, and modded storage are not comprehensively intercepted. |
 | Worldgen/structures | Only intended foreshadowing appears. | One sparse `sbb_core:sealed_hearth_marker` block-pile feature exists in source at one attempt per 192 chunks, alongside selected vanilla clue hooks and static loot adapters. It is not a full ruin; generation, rendering, discovery, and persistence are unverified. |
@@ -62,4 +62,4 @@ Absent systems such as Create, external pipes, and AE2 are `N/A (not admitted)`,
 
 ## Acceptance evidence
 
-Return screenshots of the same search before and after a legitimate token transition, relevant `latest.log` excerpts via the bounded scanner, command/audit output, and a save that can reproduce the transition. Until that packet exists, live EMI refresh and complete information hiding remain unverified.
+Return screenshots of the same search before and after a legitimate token transition, relevant `latest.log` excerpts via the bounded scanner, command/audit output, and a save that can reproduce the transition. The limited r5 packet proves only the opening stone transition and same-JVM persistence; complete information hiding, later-stage refresh, dedicated restart, multiplayer behavior, and owner acceptance remain unverified.

@@ -3,7 +3,7 @@
 **Target:** Minecraft `1.21.1`, NeoForge `21.1.249`
 
 **Runtime lock:** [`pack/runtime-mods.lock.json`](../pack/runtime-mods.lock.json)
-**State:** exact provider metadata admitted; runtime compatibility unverified
+**State:** exact provider metadata admitted; bounded integrated startup and opening projection proven, complete runtime compatibility unverified
 
 Availability for the target loader is not compatibility proof. The table records the exact files currently referenced by Packwiz; third-party JARs are not committed or bundled.
 
@@ -11,7 +11,7 @@ Availability for the target loader is not compatibility proof. The table records
 
 | Component | Exact pin · provider identity | Purpose and authority boundary |
 |---|---|---|
-| EMI | `1.1.24+1.21.1+neoforge` · Modrinth `fRiHVvU7/5sIPA1To` | Client recipe/item viewer. ProgressiveStages is configured to hide locked entries; live refresh is unverified. |
+| EMI | `1.1.24+1.21.1+neoforge` · Modrinth `fRiHVvU7/5sIPA1To` | Client recipe/item viewer. Limited r5 evidence proves the exact four-entry opening index, live six-entry stone reveal, and same-JVM persistence; complete later-stage/plugin coverage remains unverified. |
 | ProgressiveStages | `3.0.3` · Modrinth `rY4mdP4Q/KxB8xxEe` | Rebuildable access-token and enforcement/viewer projection. It cannot originate civilization progress. |
 | Architectury API | `13.0.11+neoforge` · Modrinth `lhGA9TYQ/1IiqEQGl` | Required runtime API for the FTB stack. |
 | FTB Library | `2101.1.35` · CurseForge project/file `404465/8569579` | Required FTB shared library. Official FTB Maven JAR is independently hashed in the lock. |
@@ -20,7 +20,7 @@ Availability for the target loader is not compatibility proof. The table records
 | FerriteCore | `7.0.3-neoforge` · Modrinth `uXXizFIs/x7kQWVju` | Memory foundation; no gameplay authority. |
 | Rhino | `2101.2.7-build.85+Rhino-1.21` · Modrinth `sk9knFPE/cQ4POTah` | Required runtime for the selected KubeJS build. |
 | KubeJS | `2101.7.2-build.368` · Modrinth `umyGl7zF/F2nzeC19` | Narrow exact-recipe/viewer adapter. Build 368 avoids the extra required tooltip dependency introduced by the later researched build. |
-| LootJS | `1.21.1-3.7.0+neoforge` · Modrinth `fJFETWDN/5AZDyUSn` | Exact loot adapters. Installed both sides so integrated single-player can run server rules; client acceptance remains open. |
+| LootJS | `1.21.1-3.7.0+neoforge` · Modrinth `fJFETWDN/5AZDyUSn` | Exact loot adapters. Installed both sides so integrated single-player can run server rules; r5 proves stack loading, while actual loot behavior remains open. |
 | Jade | `15.10.6+neoforge` · Modrinth `nvQzSEkH/eYz2YBGT` | In-world process feedback and information-leak test surface. |
 | Patchouli | `1.21.1-93-neoforge` · Modrinth `nU0bVIaL/BIogJv2D` | Sparse advancement-locked field journal; presentation only. |
 | ModernFix | `5.27.20+mc1.21.1` · Modrinth `nmDcB62a/VsJnrw8k` | Load-time/memory foundation; no progression content. |
@@ -31,7 +31,7 @@ FTB Quests’ exact JAR declares FTB XMod Compat optional. It is deliberately om
 
 ## Explicit acceptance gap: butchery
 
-Butchercraft and Butchercraft: Tannery are **statically admitted for owner testing**, not runtime-accepted:
+Butchercraft and Butchercraft: Tannery are **provider-referenced with an isolated native server route proven**, not integrated-runtime accepted:
 
 - Butchercraft’s exact file is 1,981,194 bytes, SHA-1 `6e58dfdf94c997ba288dd12460d2746852147eba`, SHA-512 `85d761f865e39d80a1746f1e75d26da75bc7ff5f3b647555877adadd65acbd75f4577d731208a72bd7846796e0bde515e1612f824d034a96d3c26d43bba572ee`.
 - Tannery’s exact file is 65,934 bytes, SHA-1 `e4d0f093d12db6e51f0d6e1276013ae6a30b1dda`, SHA-512 `c1714811900a724a171f17fa5040fc1fb6dcbefc8536f050de8ecdca2a7de590871bb269e4ddaaa1f6a1afb7b74d6f540ca35514c6dd2e725484e301ac1c200c`.
@@ -39,11 +39,11 @@ Butchercraft and Butchercraft: Tannery are **statically admitted for owner testi
 - Tannery’s Modrinth version is `1.0.3`, but `META-INF/neoforge.mods.toml` says `1.0.2`. This mismatch is preserved, not normalized away.
 - The pack narrows their purpose to carcass, meat-hook, and tanning seams; hood/army chances are configured to zero, broad or late recipes are gated/disabled, and the SBB primitive knife is admitted through `c:tools/knife`.
 
-Static metadata and source inspection do not prove the two files launch together or integrate with SBB authority. Client boot, fresh-world spawning, EMI exposure, carcass-to-hook flow, tanning, duplicate-drop resistance, multiplayer/team synchronization, and absence of undesired hostility are blocking owner gates.
+The limited r5 client proves that both files load together in the integrated stack, but it does not exercise their gameplay seam. Carcass-to-hook flow, tanning, progression/EMI exposure, duplicate-drop resistance, restart, multiplayer/team synchronization, and absence of undesired hostility remain blocking owner gates.
 
 ## Required Stone Age candidate spike ledger
 
-Official Modrinth project/version metadata was refreshed on 2026-08-29. Every exact file below is **availability evidence only**; none was installed, launched, or runtime-spiked for SBB. `sbb_core` was selected for knapping, felling, ground resources, and reactive livestock because these alternatives overlap the first-party authority/physical chain, add unresolved surfaces, or require runtime evidence that is not available.
+Official Modrinth project/version metadata was refreshed on 2026-08-29. The table below began as an availability ledger; six exact candidates later received isolated server-runtime probes recorded in [`MOD_FIRST_AUDIT_v0.0.3.md`](MOD_FIRST_AUDIT_v0.0.3.md). No held candidate was silently admitted to the shipping lock. `sbb_core` remains selected where alternatives overlap the first-party authority/physical chain or still lack the required integrated client, restart, staging, attribution, or multiplayer proof.
 
 | Candidate | Exact official 1.21.1 NeoForge evidence | License / dependency / source boundary | Stone Age disposition |
 |---|---|---|---|

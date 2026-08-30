@@ -1,6 +1,6 @@
 # Stone Age Balance Targets
 
-These numbers are hypotheses for `0.0.2-prealpha` owner testing. None is a measured result. Record actual distributions before tuning recipes, drops, durability, or process duration.
+These numbers are hypotheses for `0.0.3-prealpha` owner testing. None is a measured full-route result. Record actual distributions before tuning recipes, drops, durability, or process duration.
 
 ## Timing targets
 
@@ -39,7 +39,7 @@ These are design targets for compiled/static physical candidates, not confirmed 
 - Ordinary accepted spawn classes should expose loose stone/flint, wood, fiber, and at least two plausible food routes within a five-minute search radius.
 - Failure may waste time or some fuel; it must not silently destroy unique progression inputs or corrupt the world.
 - Tool durability must permit learning plus recovery. A first tool breaking before it can complete its taught task is a blocker.
-- Hunting should be optional, risky, and materially useful. The statically admitted Butchercraft path must not become the only practical food route.
+- Hunting should be optional, risky, and materially useful. The provider-referenced Butchercraft path must not become the only practical food route; its isolated server proof and integrated stack load are not full-route acceptance.
 - One animal must never produce vanilla ready food/leather in addition to Butchercraft/SBB-authorized carcass outputs.
 - One pit-kiln or charcoal batch should prove the mechanic; scale demand comes only after batch handling exists.
 - Copper yield must prove control without encouraging strip-mining before prospecting knowledge.

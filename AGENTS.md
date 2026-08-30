@@ -42,7 +42,7 @@ Resolve contradictions in this order:
 - Saved data is versioned, explicit on failure, restart-safe, and repairable. Developer commands require operator permission.
 - Use original code/assets or properly licensed dependencies. Do not commit third-party JARs, secrets, local absolute paths, Minecraft run state, or caches.
 - Keep reports in `docs/`, scripts in `tools/`, build outputs under `build/` or `dist/`, and temporary files under `.tmp/`.
-- A compile is evidence of compilation only. Do not describe the candidate as gameplay-verified until the owner returns the manual client/multiplayer results.
+- A compile is evidence of compilation only. Bounded client smoke evidence must be labeled by the behavior it actually proves and cannot be promoted into full-route, restart, multiplayer, owner-acceptance, playable, or milestone-complete status.
 
 ## Standard commands
 
@@ -71,7 +71,7 @@ Do not use Gradle `runClient` as the distributed-pack acceptance path. Run the e
 - Record evidence as static, compiled, server-run, client-run, multiplayer-run, or owner-unverified. A client launch is not a full-route pass; a command-driven diagnostic world is not survival acceptance.
 - Stop at owner gameplay acceptance. Do not merge, tag, publish a release, deploy Pages, or publish to CurseForge.
 
-## Definition of done for 0.0.1-prealpha
+## Definition of done for the 0.0.3-prealpha candidate
 
 - `sbb_core` compiles on Java 21; unit/static tests pass; GameTest code and resources compile.
 - Packwiz metadata resolves without unauthorized bundled JARs; deterministic client/server candidate exports and checksums are produced and inspected.

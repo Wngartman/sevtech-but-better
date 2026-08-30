@@ -2,7 +2,7 @@
 
 The project advances by exit gates, not calendar promises. Later ages do not begin because enough time has passed; they begin when the previous layer is coherent and tested.
 
-**Current gate:** Phase 5, `0.0.3-prealpha` Stone Age live polish. The deterministic build and automated suite pass, and bounded GameTest/client evidence exists, but the final clean-client smoke and the major solo, multiplayer, seed, restart, and adversarial matrices below are not complete. Phase 5 has **not** exited.
+**Current gate:** Phase 5, `0.0.3-prealpha` Stone Age live polish. The deterministic build and automated suite pass, and a fresh r5 client passed the bounded opening reveal/rejoin smoke. The complete solo route, multiplayer, seed, dedicated-server restart, targeted-world, and adversarial matrices below are not complete. Phase 5 has **not** exited.
 
 ## Phase 0 — Repository and legal foundation
 
@@ -106,10 +106,10 @@ An intentionally unclassified item or leaking recipe fails validation, and state
 
 ### Current evidence
 
-- The authored layer contains 8 chapters, 61 quests, 17 canonical access stages, 61 presentation-hidden milestone advancements, and 88 deterministic generated files.
-- The full repository/progression/pack/provider/Java build suite passes against 566 source files, 17 provider locks, and 78 indexed pack files.
-- Fifteen GameTests passed on the preceding source snapshot. The final post-config/stage/firestarter rerun remains pending.
-- A clean imported candidate reached a disposable world and loaded the expected 17 stages and 61 quests. That run found an invalid firestarter recipe category; the source and artifacts were corrected, but the final `r3` client smoke remains pending.
+- The authored layer contains 8 chapters, 61 quests, 18 ProgressiveStages definitions (17 earned access tokens plus one never-granted future lock), 61 presentation-hidden milestone advancements, and 89 deterministic generated files.
+- The full repository/progression/pack/provider/Java build suite passes with 17 provider locks, 80 indexed pack files, 72 bypass assertions, 22 progression tests, and 51 pack/Stone Age/butchery tests.
+- Fifteen of fifteen GameTests passed on the current core source while loading all 18 stage definitions.
+- Clean-client r3 exposed key-default, initial-EMI, and disconnect defects. Fresh import r4 proved the corrected controls and quest access but exposed water, lava, and milk beside the intended four EMI entries. Fresh import r5 passed the bounded opening transition: exact initial four, natural loose-stone pickup, immediate six-entry reveal, same-save stage/quest/inventory persistence, and two clean disconnects. The run remains limited developer smoke evidence because automation calibration caused one pre-progression zombie death and temporarily used Peaceful before restoring and saving Normal; it is not the full command-free survival route or owner acceptance.
 - Deterministic client/server/core exports exist with checksums. This is build evidence, not gameplay acceptance.
 
 ### Content boundary

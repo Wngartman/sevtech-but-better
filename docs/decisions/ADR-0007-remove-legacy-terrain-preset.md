@@ -6,7 +6,7 @@
 
 ## Decision
 
-The supported campaign world for `0.0.2-prealpha` and the foreseeable first release line is Minecraft 1.21.1’s default Modern Vanilla terrain. The previously proposed single legacy terrain preset is removed from scope and is not a pending v1 decision.
+The supported campaign world for `0.0.3-prealpha` and the foreseeable first release line is Minecraft 1.21.1’s default Modern Vanilla terrain. The previously proposed single legacy terrain preset is removed from scope and is not a pending v1 decision.
 
 This does not delete existing worlds or change a generated-world setting. No legacy preset was admitted, installed, or used to produce accepted saves.
 

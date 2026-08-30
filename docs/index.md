@@ -5,7 +5,7 @@ title: SevTech But Better
 
 # SevTech But Better
 
-This is the documentation landing page for the `0.0.3-prealpha` Stone Age live-polish candidate. The automated repository, progression, pack, provider, and Java build suite passes, deterministic checksummed artifacts exist, and bounded GameTest/client evidence has been collected. The final clean-client `r3` smoke and the full seed, survival-route, dedicated-server, two-player, and adversarial acceptance matrices remain pending; this is not a completed gameplay milestone or public release.
+This is the documentation landing page for the `0.0.3-prealpha` Stone Age live-polish candidate. The automated repository, progression, pack, provider, and Java build suite passes, 15/15 GameTests pass, deterministic checksummed artifacts exist, and a fresh r5 client passed the bounded opening reveal/rejoin smoke. That run is not a pristine full route: automation calibration caused one pre-progression zombie death and temporarily used Peaceful before restoring and saving Normal. The full seed, command-free survival, dedicated-server, two-player, targeted-world, and adversarial acceptance matrices remain pending, so this is not a completed gameplay milestone or public release.
 
 - [Canonical README](../README.md)
 - [Stone Age Design](STONE_AGE_DESIGN.md)

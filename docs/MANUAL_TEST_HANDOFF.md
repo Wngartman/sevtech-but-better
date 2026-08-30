@@ -1,7 +1,7 @@
 # Owner Manual Test Handoff
 
 > [!CAUTION]
-> **Historical and superseded:** this handoff targets `0.0.1-prealpha`. Do not run it against the current candidate. Use [0.0.2-prealpha Manual Test Handoff](MANUAL_TEST_HANDOFF_v0.0.2.md).
+> **Historical and superseded:** this handoff targets `0.0.1-prealpha`. Do not run it against the current candidate. Use the [v0.0.3 Manual Test Handoff](MANUAL_TEST_HANDOFF_v0.0.3.md).
 
 ## Acceptance state
 

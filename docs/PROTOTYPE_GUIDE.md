@@ -1,7 +1,7 @@
 # The Hungry Night Prototype Guide
 
 > [!CAUTION]
-> **Historical and superseded:** this is the `0.0.1-prealpha` prototype record, not current build or gameplay guidance. Start with the [0.0.2 Stone Age design](STONE_AGE_DESIGN.md) and [manual test handoff](MANUAL_TEST_HANDOFF_v0.0.2.md).
+> **Historical and superseded:** this is the `0.0.1-prealpha` prototype record, not current build or gameplay guidance. Start with the current [Stone Age design](STONE_AGE_DESIGN.md) and [v0.0.3 manual test handoff](MANUAL_TEST_HANDOFF_v0.0.3.md).
 
 `0.0.1-prealpha` is one opening vertical slice for Minecraft 1.21.1 on NeoForge 21.1.249. It is a compiled candidate awaiting owner gameplay acceptance, not a finished release or an implementation of Ages 1–5.
 
@@ -59,7 +59,7 @@ Process timers are deliberately short in this prototype so the manual test can v
 
 Village law is an intentionally small proof. Contact at a village bell, an offered hospitality gift, witnessed protected-property actions, restitution, and player reputation are persisted. Reputation-based villager interaction warning/refusal and nearby golem anger/calm hooks are present in source but have not run in Minecraft. There is no price-adjustment adapter, stolen-item provenance, group-laundering path, stable regional ownership graph, gossip route, or contract system in this slice.
 
-The first lore hook in this historical slice is source-wired to selected vanilla archaeology and ruin blocks and to publish a shared discovery/journal reveal. It did not include a full multi-age ruin. Current `0.0.2` source adds only a sparse `sbb_core:sealed_hearth_marker` block pile, whose world generation and discovery remain unverified.
+The first lore hook in this historical slice is source-wired to selected vanilla archaeology and ruin blocks and to publish a shared discovery/journal reveal. It did not include a full multi-age ruin. Current `0.0.3` source adds only a sparse `sbb_core:sealed_hearth_marker` block pile, whose world generation and discovery remain unverified.
 
 ## Commands
 

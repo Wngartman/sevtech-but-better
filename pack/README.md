@@ -13,12 +13,16 @@ metadata and exported manifests reference provider URLs, sizes, and hashes.
   `13.0.11` as exact required libraries.
 - Jade `15.10.6+neoforge`: primitive-process presentation.
 - Patchouli `1.21.1-93-neoforge`: sparse advancement-locked field journal.
+- Default Options `21.1.8+neoforge-1.21.1` and Balm
+  `21.0.65+neoforge-1.21.1`: clean-instance control defaults.
 - FerriteCore `7.0.3-neoforge` and ModernFix `5.27.20+mc1.21.1`: foundation.
 - KubeJS `2101.7.2-build.368` and Rhino
   `2101.2.7-build.85+Rhino-1.21`: exact recipe/viewer adapters.
 - LootJS `1.21.1-3.7.0+neoforge`: animal and named structure-loot adapters.
+- Butchercraft `2.6.5` and Butchercraft: Tannery provider `1.0.3`:
+  conditional native carcass, hook, and tanning seams beneath SBB authority.
 
-The thirteen exact metadata files, provider project/file IDs, hashes, licenses,
+The seventeen exact metadata files, provider project/file IDs, hashes, licenses,
 provider/pack environments, dependency edges, purposes, and redistribution notes
 are frozen in `runtime-mods.lock.json`. KubeJS build 368 was selected because
 its required dependency is Rhino; newer build 374 adds an unnecessary required
@@ -28,9 +32,9 @@ Modrinth declares LootJS client-unsupported/server-required, but an `.mrpack`
 client-unsupported file is omitted from integrated singleplayer. The pack
 therefore deliberately installs the exact locked LootJS JAR on both sides.
 Static inspection of its matching-SHA512 `META-INF/neoforge.mods.toml` found
-NeoForge, Minecraft, and KubeJS dependency sides `BOTH`. That is metadata
-evidence, not client-runtime proof; integrated-server startup and loot behavior
-remain an owner acceptance gate.
+NeoForge, Minecraft, and KubeJS dependency sides `BOTH`. The limited r5 client
+smoke proved that this exact stack loads in an integrated server; actual animal
+and structure-loot behavior remains an owner acceptance gate.
 
 Create is not installed. Concealment has not been proven across EMI, Ponder,
 tooltips, recipes, loot, interactions, deployers, contraptions, and fake-player
@@ -42,9 +46,11 @@ ProgressiveStages stores only rebuildable access tokens projected from that
 authority; FTB Quests presents the authored map, and FTB Teams supplies shared
 token identity. Better Advancements was removed so there is one canonical
 progression UI. XMod Compat is omitted because FTB Quests declares it optional
-and this exact stack does not require it. Source/config/metadata checks establish
-the wiring only: client launch, live EMI refresh, quest-to-token behavior,
-restart, reconnect, and two-player team behavior still require owner acceptance.
+and this exact stack does not require it. Source/config/metadata checks plus the
+limited r5 developer smoke prove client launch, one natural milestone-to-token
+transition, live EMI refresh, and same-JVM persistence/rejoin. They do not prove
+the complete route, broad enforcement, dedicated restart, or two-player teams;
+all remain owner acceptance gates.
 
 ## Pack-owned adapters
 
@@ -58,10 +64,13 @@ restart, reconnect, and two-player team behavior still require owner acceptance.
   treasure, trial chamber, dungeon, mineshaft, all known village chest tables,
   archaeology, and fishing rolls. It never clears a whole pool. Village crop,
   hay, chest crime, deliberate trades, and post-stage restoration remain owner
-  tests; the current defense is static for this pre-alpha.
-- EMI startup hiding is static. Authored settlement recipes remain hidden even
-  after unlock until a tested stage-aware client bridge exists. The journal is
-  the discovery surface meanwhile; core remains the authority.
+  tests; those paths retain only bounded source/static evidence in this pre-alpha.
+- ProgressiveStages owns the stage-aware EMI projection beneath core authority.
+  In r5, spawn showed exactly stick, guidebook, loose stone, and plant fiber;
+  natural loose-stone pickup projected `awakened` plus `stone_knowledge`, reloaded
+  EMI to exactly six entries in 120 ms, and persisted the six-entry view across
+  a same-JVM rejoin. That bounded transition does not prove later stages or every
+  recipe/plugin subtype.
 - Patchouli entries are secret and locked to exact core advancements. A client
   can disable Patchouli advancement locking, so presentation is never trusted
   as enforcement. The book definition uses Patchouli's official custom-book
@@ -132,22 +141,22 @@ All Packwiz and Gradle caches are repository-local. Export is built twice,
 hash-compared, and inspected before a whole-directory rename promotes one
 verified build. An existing `dist` is renamed as a rollback unit; individual
 new files are never mixed into it. The repository-wide artifact toolchain and
-first-party core are still versioned `0.0.1-prealpha`; this integration changes
-the Packwiz source version only. Until that coordinated release bump happens,
-the existing export tools continue to name outputs:
+first-party core and Packwiz source are coordinated at `0.0.3-prealpha`. The
+export tools name outputs:
 
-- `dist/SevTech-But-Better-0.0.1-prealpha.mrpack`
-- `dist/SevTech-But-Better-0.0.1-prealpha-server.zip`
-- `dist/sbb_core-0.0.1-prealpha.jar`
+- `dist/SevTech-But-Better-0.0.3-prealpha.mrpack`
+- `dist/SevTech-But-Better-0.0.3-prealpha-server.zip`
+- `dist/sbb_core-0.0.3-prealpha.jar`
 - `dist/SHA256SUMS.txt`
 
 The `.mrpack` is Modrinth format v1 with provider references and pack-owned
 overrides. The server ZIP contains provider references, verified installer
 metadata, pack-owned files, and only the first-party core JAR. Required build,
-test, export, and manual-preparation scripts never launch Minecraft, run a
-server, or accept the EULA. `OWNER_*` scripts are deliberately separate: only
-the owner may download/install a server, run GameTests, or run a bounded server
-smoke after independently accepting the EULA. Server preparation writes an SBB
+test, export, and manual-preparation scripts never launch Minecraft or accept
+the EULA. `OWNER_*` scripts are deliberately separate explicit-action boundaries.
+The authorized v0.0.3 source-candidate run passed 15/15 GameTests; server
+installation, EULA acceptance, and the dedicated smoke remain owner actions.
+Server preparation writes an SBB
 managed-instance marker bound to the exact core hash. Smoke refuses arbitrary
 targets and requires an explicit mutation switch, then observes the SBB core
 identity and ready marker. On a fresh disposable world, cycle one grants the

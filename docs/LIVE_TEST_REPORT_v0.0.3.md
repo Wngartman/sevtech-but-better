@@ -1,6 +1,6 @@
 # v0.0.3 live test report
 
-**Candidate status:** source fixes are under validation. The complete command-free survival route to Copper Dawn, the 50-seed matrix, and two-player acceptance have not passed. Do not describe this build as playable or milestone-complete.
+**Candidate status:** the bounded r5 fresh-client opening, live reveal, disconnect, and same-JVM rejoin smoke passed. The run was not a pristine acceptance playthrough, and the complete command-free survival route to Copper Dawn, the 50-seed matrix, dedicated server, and two-player acceptance have not passed. Do not describe this build as playable or milestone-complete.
 
 ## Evidence boundary
 
@@ -11,14 +11,13 @@ This report separates live observations from source or automated evidence:
 - **BLOCKED** means a live defect was reproduced and must be retested in a fresh build.
 - **UNRUN** means no acceptance claim is made.
 
-The current disposable client evidence came from:
+The disposable client evidence came from three independent imports:
 
-- Prism instance: `SBB-v0.0.3-Live-Verification-20260829-r3`
-- world: `SBB-v0.0.3-Final-Smoke-20260829`
-- mode: Survival, Normal, commands disabled, random seed
-- log: `minecraft/logs/latest.log` inside that isolated instance
+- r3: `SBB-v0.0.3-Live-Verification-20260829-r3`, world `SBB-v0.0.3-Final-Smoke-20260829`, Survival/Normal/commands disabled/random seed;
+- r4: `SBB-v0.0.3-Live-Verification-20260829-r4`, seed `202608290004`, Survival/Normal/commands and bonus chest disabled;
+- r5: `SBB-v0.0.3-Live-Verification-20260830-r5`, world `SBB-v0.0.3-r5-Smoke-20260830`, seed `202608300005`, Survival/Normal/commands and bonus chest disabled, imported from MRPACK SHA-256 `b289b0353d5793b82c0f2757523058f61e9f074ea637afd0f77cde0cfb645dac`.
 
-The r3 world was saved and closed cleanly. It is retained as defect evidence and must not be mutated into the r4 acceptance instance.
+The failed r3/r4 instances are preserved as evidence. The later r4 diagnostic reopen was used only to identify leaked EMI stacks; it did not resume acceptance or convert r4 into a passing instance. The r5 world is preserved as limited developer smoke evidence. During pre-progression movement calibration a zombie killed the player; automation then temporarily used Peaceful difficulty and temporary movement/mouse bindings. The original Normal difficulty and all packaged controls/mouse settings were restored before the first save/quit, and their saved values were independently checked. This prevents calling r5 a pristine survival or owner-acceptance run, but it does not invalidate the command-free natural-resource pickup, stage transition, live EMI refresh, or persistence observations made afterward.
 
 ## r3 five-minute smoke
 
@@ -44,32 +43,86 @@ The r3 world was saved and closed cleanly. It is retained as defect evidence and
 | `live-feedback/v0.0.3/initial-emi-r3-blocker.png` | `d16323df7d9ae94d40a1d0d424c61e3a051c740847f34afe46d32030570c0235` | Initial EMI was not nearly empty. |
 | `live-feedback/v0.0.3/keybind-conflicts-r3-blocker.png` | `02b80bc00b639f87b7ac090db000e3ca5f40cc2d9e9f2ee8fa51d20edf5c72a2` | Distributed default-key conflicts remained. |
 
-## Source fixes awaiting r4
+## r4 fresh-import smoke
+
+| Check | Result | Exact observation |
+|---|---|---|
+| Exact fresh import | LIVE PASS | r4 was imported from the rebuilt MRPACK, not cloned from r3. Prelaunch inspection found no `options.txt` or saves, 18 authored stage TOMLs, no obsolete datapack stage path, 18 top-level JARs, and the pinned Minecraft 1.21.1 / NeoForge 21.1.249 stack. |
+| Provider launch and authored content | LIVE PASS | The same client process reached the main menu and a fresh integrated-server world. ProgressiveStages loaded 18 definitions; FTB Quests loaded 8 chapters and 61 quests. |
+| Clean key defaults | LIVE PASS | Controls showed Space for Jump, Right Bracket for Open Quests, Recenter unbound, Jade details on Keypad 3, 15 colliding FTB internal/editor actions unbound, and no red core-action conflict. Space jumped in-world and Right Bracket opened the quest UI. |
+| Initial EMI | BLOCKED | Before any pickup, EMI showed exactly seven stacks: the intended quest book, stick, loose stone, and plant fiber plus source fluids water, lava, and milk. This failed the four-stack gate, so the route stopped. |
+| First resource reveal | UNRUN | No resource pickup was accepted after the initial EMI failure. |
+| Same-JVM save/rejoin | UNRUN | The smoke stopped at the EMI gate. r4 therefore supplies no rejoin or second-disconnect claim. |
+| First disconnect | LIVE PASS, limited | The failed world was saved and returned to title cleanly. No post-disconnect ProgressiveStages/EMI reload failure appeared in that first-run log. |
+| Runtime scanner re-evaluation | AUTOMATED PASS | After narrowing three benign TRACE/DEBUG signatures, the preserved first-run `latest.log` and `debug.log` scanned 4,696 lines with zero findings. The exclusions do not suppress config correction, Mixin application failure, recipe failure, missing model, or EMI bake errors. |
+| Diagnostic identification | DIAGNOSTIC ONLY | A later controlled reopen hovered the three unexpected stacks and identified `minecraft:water`, `minecraft:lava`, and NeoForge/KubeJS source fluid `minecraft:milk`. The diagnostic was closed normally and is not acceptance evidence. |
+
+## r4 screenshots
+
+| File | SHA-256 | Meaning |
+|---|---|---|
+| `live-feedback/v0.0.3/keybind-jump-r4.png` | `8ec3c4a21b146e6c927a8eadd3d28214326bfff2c53cb9a06ae04361b0d4d6ae` | Space is the clean Jump binding. |
+| `live-feedback/v0.0.3/keybind-quests-r4.png` | `a5f69ec4d04584604b935d5fbc362ac2bd4b685cf1aa0049cf5e191408ff444e` | Right Bracket is the clean Open Quests binding. |
+| `live-feedback/v0.0.3/initial-emi-r4-blocker.png` | `aa796ac9662ad24223bf21626ffca0e42ef03bd6c210a33791331cad56ab2982` | The intended four entries plus water, lava, and milk; this is the r4 stop condition. |
+
+## r5 fresh-import opening, reveal, and rejoin smoke
+
+| Check | Result | Exact observation |
+|---|---|---|
+| Exact fresh import | LIVE PASS | Prism imported the final MRPACK into a uniquely named instance. Before launch there was no `options.txt` or save, the pack had 18 authored stage definitions, 18 top-level JARs, all 17 provider references matched their SHA-512 locks, and the core/config bytes matched the export. |
+| Provider launch and authored content | LIVE PASS | One client JVM reached the main menu and a new integrated-server world. ProgressiveStages cached 18 definitions and FTB Quests loaded 8 chapters / 61 quests. |
+| Packaged controls | LIVE PASS | Space jumped, Right Bracket opened FTB Quests, Recenter remained unbound, and the opening quest graph rendered. After the temporary automation changes, saved settings were restored to Normal, auto-jump off, sensitivity 100%, raw input on, Attack/Destroy Left Button, Back S, Jump Space, Quests Right Bracket, and Jade details Keypad 3. |
+| Initial EMI | LIVE PASS | Before progression EMI showed exactly four entries: `minecraft:stick`, `ftbquests:book`, `sbb_core:loose_stone`, and `sbb_core:plant_fiber`. Water, lava, milk, and future content were absent. |
+| Natural resource proof | LIVE PASS, limited | A read-only region scan found 337 loose stones in 2,281 decoded chunks. The picked block at `(96,71,-493)` faced east; the fallback seeder only creates north-facing stones, so this was naturally generated. It was collected through the normal right-click interaction with no command, creative mode, or file edit. |
+| First-resource progression | LIVE PASS | The pickup completed `Read the Ground`, recorded `read_the_land`, and produced client stages exactly `[sbb:awakened, sbb:stone_knowledge]`. The quest toast appeared immediately and the next visible quest node was revealed. |
+| Live EMI reveal | LIVE PASS | The in-world stage change triggered one successful 120 ms EMI reload. Locked types changed from 1,608 to 1,606 and 3,412 recipes baked. EMI then showed exactly six entries: the opening four plus loose flint and sharp flake; no relog was needed. |
+| First disconnect | LIVE PASS | The world saved at Normal with restored settings. The integrated server stopped cleanly. No stage/reload/error/null/plugin/bake marker appeared after disconnect. |
+| Same-JVM rejoin | LIVE PASS | The same client process reopened the same save. Stages persisted exactly as awakened + stone knowledge, the completed quest and loose-stone inventory persisted, and EMI rebuilt in 48 ms with 3,412 recipes and the same six entries. |
+| Second disconnect and exit | LIVE PASS | The world saved and stopped a second time, then the client exited normally. No acceptance claim extends beyond this opening transition. |
+| Final log/runtime audit | AUTOMATED PASS over live evidence | One client bootstrap contained exactly two integrated-server starts, joins, disconnect clears, lost connections, and server stops. The final scanner passed `latest.log` + `debug.log` across 5,578 lines with zero ERROR/FATAL lines. Each post-disconnect segment contained zero stage/EMI reload and zero fatal/null/plugin/bake markers. KubeJS finished with 5/5 server scripts, 3 recipes added, 397 removed, and 0 failed. Final log SHA-256 values are `b831bec9c5dd836a6c39efc7077a32e6e6b422db23287c4043cf2fc11d7e58a7` (`latest.log`) and `0f85b4ea6e3942b711c973554b4be7d4d0607c7d74eba71764039539af8ac9a2` (`debug.log`). |
+| Pristine survival acceptance | UNRUN | The pre-progression death and temporary automation settings make r5 developer smoke, not a clean no-death owner route. No later Stone Age milestone was attempted. |
+
+## r5 screenshots
+
+| File | SHA-256 | Meaning |
+|---|---|---|
+| `live-feedback/v0.0.3/initial-quest-graph-r5.png` | `2243b1607a0fc165c3a00c8bf957b3f2e47512016d8034bc755be0a4215ace5b` | Fresh opening quest graph. |
+| `live-feedback/v0.0.3/initial-emi-r5.png` | `9aa419d190c0bd820920b8cd08d0ff6f2be92712f4d04cecae565c88dc558b65` | Exact four-entry spawn index; r4's fluids are gone. |
+| `live-feedback/v0.0.3/stone-knowledge-toast-r5.png` | `3b522c5ed296ca1bd308c270ba2689a4395ddfe9cfbc93b00ceeb97fac44406d` | Natural pickup and immediate Stone Knowledge toast. |
+| `live-feedback/v0.0.3/revealed-emi-r5.png` | `59fd261b29bafb45f124c9a6af4316576fab587e887974fc6a3f1ea1e041b97c` | Exact six-entry in-session reveal. |
+| `live-feedback/v0.0.3/completed-stone-quest-r5.png` | `7b3805df7e9cfae33f680dbfa3cc0ac0aa2c3f09d1bdec7075120beb4379023a` | Completed loose-stone quest and newly revealed direct successor. |
+| `live-feedback/v0.0.3/rejoined-emi-r5.png` | `6d91858411ab910039f8d92056ca782009e89f6b7e82bfbb9e7b84a6009bf27e` | Same six-entry EMI index after same-JVM rejoin. |
+| `live-feedback/v0.0.3/rejoined-quest-r5.png` | `56140f49e378fe8da02d1390aaf9f8938800a7948e14a4e2cf3c44af1a82ae75` | Completed quest state persisted after rejoin. |
+
+## Source changes exercised by r5
 
 - ProgressiveStages stages moved to its native `config/progressivestages/stages` loader path; 18 authored TOMLs now include a post-night `sbb:night_knowledge` token.
 - The never-granted future stage owns `all:*`; exact current-slice carveouts leave only `ftbquests:book`, `minecraft:stick`, `sbb_core:loose_stone`, and `sbb_core:plant_fiber` visible at spawn.
-- Deterministic configured-item snapshots cover spawn and every access stage. They are bounded static contracts; only the r4 client can prove the actual runtime registry index.
+- Deterministic configured-item snapshots cover spawn and every access stage. They remain bounded static contracts; r5 additionally proved the actual runtime registry index at spawn and after the first discovery/rejoin only.
 - The bedroll is hidden until the full-night proof and checks that proof before changing respawn position.
 - The first hearth and friction firestarter use gathered branches, fiber/cordage, and loose stone. They no longer require billet or firewood from the later felling route.
 - Exact Patchouli and Butchercraft config schemas and narrow upstream missing-model adapters remove known correction/model warnings.
-- The runtime scanner now blocks config correction, generated showcase stages, missing models, mixin application failures, nonzero failed recipes, and EMI reload/search failures.
+- The runtime scanner now blocks config correction, generated showcase stages, missing models, mixin application failures, nonzero failed recipes, and EMI reload/search failures while narrowly ignoring three known benign loader/debug diagnostics.
+- The standard presentation-only `c:hidden_from_recipe_viewers` fluid tag now hides exactly water, lava, and milk. No ProgressiveStages fluid lock was added, because that would also alter buckets, flow, and submersion gameplay.
+- The Packwiz-owned ProgressiveStages 3.0.3 config now ships in the exact CRLF form produced by that mod, with no custom leading comment. A regression test protects the clean-checkout/runtime byte contract.
 
 ## Acceptance matrix
 
 | Required gate | State |
 |---|---|
-| Fresh r4 provider import and main-menu scan | UNRUN |
-| Fresh r4 key defaults with zero core-action conflicts | UNRUN |
-| Fresh r4 four-item initial EMI index | UNRUN |
-| In-world physical discovery causes immediate quest, stage, EMI, and tooltip refresh | UNRUN |
-| Save/quit, wait, same-session rejoin, second disconnect without EMI reload failure | UNRUN |
-| Final GameTests at the candidate source | PENDING RERUN |
+| Fresh r4 provider import and main-menu scan | LIVE PASS |
+| Fresh r4 key defaults with zero core-action conflicts | LIVE PASS |
+| Fresh r4 four-item initial EMI index | BLOCKED historical evidence: seven entries |
+| Fresh r5 exact four-entry initial EMI index with no fluids | LIVE PASS |
+| Natural loose-stone discovery causes immediate quest, stage, and EMI refresh | LIVE PASS, bounded to the first transition |
+| Save/quit, same-JVM rejoin, persisted six-entry EMI and quest, second disconnect | LIVE PASS |
+| Final GameTests at the candidate source | AUTOMATED PASS: 15/15 at `84b5b81`; final documentation commit still requires exact-commit rebuild/CI |
 | Complete survival route through first cast copper object and Age 1 reveal | UNRUN |
 | Jungle, snowy, sparse/desert-edge, village, butchery/tanning, every-tree-shape, kiln/charcoal restart, copper, and transfer worlds | UNRUN |
 | Fifty-seed start matrix | UNRUN |
 | Exported dedicated-server restart and two-player reconciliation | UNRUN |
 | Owner visual/gameplay acceptance | REQUIRED |
 
-## Stop rule
+## Disposition and next stop rule
 
-Any r4 crash, startup correction, missing model/texture, core key conflict, initial EMI leak, relog-required reveal, disconnect error, route deadlock, data loss, duplication, or future-content bypass stops the route. Preserve its log/world as a reproducer, fix the root cause, and import a new uniquely named instance; do not repair the acceptance instance in place.
+r5 is retained as a passing bounded developer smoke with a non-pristine automation caveat. The next owner run must use a new r6-or-later uniquely named import and complete the command-free route rather than reuse r5. Any crash, startup correction, missing model/texture, core key conflict, initial EMI leak, relog-required reveal, disconnect error, route deadlock, data loss, duplication, or future-content bypass still stops that route. Preserve the failed log/world as a reproducer, fix the root cause, and import a new uniquely named instance; do not repair an acceptance instance in place.

@@ -20,6 +20,14 @@ Status: active live-rebuild milestone. Owner gameplay acceptance is not granted.
 6. **Runtime proof** — run GameTests, clean-client smoke, targeted worlds, 50-seed audit, full survival-to-copper route, and the strongest safe two-player/dedicated-server test available.
 7. **Publication handoff** — deterministic artifacts, clean logs, reconciled reports, green CI, updated draft PR. No merge, tag, release, Pages deployment, or CurseForge publication.
 
+## Current evidence snapshot
+
+- Source candidate `84b5b81` generates 89 deterministic quest files, loads 18 ProgressiveStages definitions, and passes the repository suite plus 15/15 exact-source GameTests.
+- Final-client candidate MRPACK `b289b0353d5793b82c0f2757523058f61e9f074ea637afd0f77cde0cfb645dac` imported cleanly in r5. Before pickup, EMI showed exactly stick, guidebook, loose stone, and plant fiber, with no water, lava, or milk.
+- Natural east-facing loose-stone pickup projected `awakened` plus `stone_knowledge`, completed the quest, and reloaded EMI in 120 ms to exactly six entries by adding loose flint and sharp flake. Same-JVM rejoin preserved the completed quest and six entries with a 48 ms reload; two disconnects and final exit were clean.
+- r5 is limited developer smoke, not a pristine route or owner acceptance. The player died to a zombie during automation calibration; temporary controls and Peaceful difficulty were used, then fully restored with Normal difficulty before rejoin and exit.
+- The full command-free Copper Dawn route, targeted biome/process/adversarial worlds, 50-seed matrix, exported dedicated restart, two-player reconciliation, complete visual matrix, and owner acceptance remain unverified.
+
 ## Independent workstreams
 
 - Mod ownership, licenses, provider identities, and isolated probe design.

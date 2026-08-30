@@ -19,22 +19,23 @@ Exact source URLs, filenames, published license labels, direct dependency edges,
 - `U`: unknown in this research pass; must be tested rather than inferred.
 - Risk signature order is `L/W/T/M/F/X`: loot, worldgen, trades, machines/processes, fake-player/automation, multiplayer transfer/state. `H`, `M`, `L`, `–`, and `?` mean high, medium, low, not applicable, and unknown. These are integration-risk estimates, not defect claims.
 
-## Actual 0.0.2 source-pack candidate
+## Actual 0.0.3 source-pack candidate
 
-The final `0.0.2` Packwiz runtime statically admits 15 third-party provider references, not committed/bundled JARs. `sbb_core` remains the only civilization authority; the admitted progression stack is a UI/team/access-token projection:
+The `0.0.3` Packwiz runtime admits 17 third-party provider references, not committed/bundled JARs. `sbb_core` remains the only civilization authority; the admitted progression stack is a UI/team/access-token projection:
 
 | Component | Disposition | Boundary |
 |---|---|---|
 | `sbb_core` | **Installed; sole authority** | Owns civilization state, personal expertise, access policy, primitive/heat/sleep/village proofs, audits/repair, and future-mod denial. |
-| EMI `1.1.24` | **Installed; client information surface** | Must hide future content. Installation is not proof that every recipe/plugin subtype is hidden. |
-| ProgressiveStages `3.0.3` | **Installed; access-token projection** | Stores/enforces rebuildable tokens derived from `sbb_core`; it may not originate civilization transitions. Live refresh and enforcement coverage remain untested. |
+| EMI `1.1.24` | **Installed; client information surface** | Limited r5 evidence proves the exact four-entry opening index, live six-entry stone reveal, and same-JVM persistence. Later stages and every recipe/plugin subtype remain unverified. |
+| ProgressiveStages `3.0.3` | **Installed; access-token projection** | Stores/enforces rebuildable tokens derived from `sbb_core`; it may not originate civilization transitions. Limited r5 evidence proves one natural milestone projection, live reload, and rejoin; broad enforcement, dedicated restart, and multiplayer remain untested. |
 | FTB Quests `2101.1.34` + FTB Teams `2101.1.11` | **Installed; canonical progression UI and team identity** | Quests present evidence; teams share projected tokens. Neither is canonical civilization state. FTB Library `2101.1.35` and Architectury `13.0.11` are required libraries. |
 | KubeJS `2101.7.2-build.368` + Rhino | **Installed; narrow adapter** | Removes exact vanilla recipes. It does not own stages, saved state, interaction gates, loot authority, or transfer policy. |
 | LootJS `3.7.0` | **Installed; narrow server adapter** | Rewrites exact animal drops; `sbb_core` remains authoritative for classification and transfer policy. |
 | Patchouli `93` | **Installed; presentation prototype** | Sparse field-journal surface only; it cannot become a second saved-state authority. |
 | Jade `15.10.6` | **Installed; tooltip test surface** | Client overlay must disclose only current knowledge; no policy authority. |
+| Default Options `21.1.8` + Balm `21.0.65` | **Installed; clean-instance defaults** | Limited r5 evidence proves the distributed Space/Right-Bracket defaults and restoration after temporary automation changes; existing-profile preservation remains an owner gate. |
 | FerriteCore `7.0.3` and ModernFix `5.27.20` | **Installed foundations** | Performance/bug-fix layers only; no gameplay or progression authority. |
-| Butchercraft `2.6.5` + Tannery provider `1.0.3` | **Statically admitted; narrow server route proven; acceptance remains conditional** | 17/17 isolated tests parsed native species recipes/loot and Tannery scrape/tan/rack data; a real cow plus native butcher knife produced `butchercraft:cow_carcass`. Broad/late content is gated and hood/army chances are zero. Tannery embeds `1.0.2`; parallel SBB carcass ownership, client/multiplayer/duplication, full interaction, staging, and restart remain unresolved. |
+| Butchercraft `2.6.5` + Tannery provider `1.0.3` | **Provider-referenced; narrow server route proven; acceptance remains conditional** | 17/17 isolated tests parsed native species recipes/loot and Tannery scrape/tan/rack data; a real cow plus native butcher knife produced `butchercraft:cow_carcass`. Broad/late content is gated and hood/army chances are zero. Tannery embeds `1.0.2`; parallel SBB carcass ownership, client/multiplayer/duplication, full interaction, staging, and restart remain unresolved. |
 
 Create and every future-age gameplay candidate are omitted. Farmer's Delight and Cold Sweat are deferred until their complete recipe/loot/trade or temperature-only configuration surfaces can be generated and proved. This keeps the first manual test focused and prevents an unproved automation boundary from becoming part of the save.
 

@@ -2,9 +2,9 @@
 
 Status: static current-tree inventory; live visual acceptance is open
 
-Snapshot: commit `c196212` plus the intended current-milestone six-item original texture set
+Snapshot: source candidate `84b5b81` plus the intended current-milestone six-item original texture set
 
-Inspected: 2026-08-29
+Inspected: 2026-08-30
 
 ## Classification
 
@@ -40,13 +40,15 @@ The ground resources are blocks, not item entities. This is a deliberate current
 
 | Object | Authored model / outline | Texture source | Pickup route | Audit status |
 |---|---|---|---|---|
-| Loose stone | Three small boxes: `[2,0,3→7,2,8]`, `[8,0,7→14,3,13]`, `[5,0,11→9,2,15]`; matching three-element JSON; item inherits the block model | Minecraft cobblestone | One `sbb_core:loose_stone` | **Original needs revision**; strongest current static alignment, but live outline/render/pickup and save-reload remain required. |
+| Loose stone | Three small boxes: `[2,0,3→7,2,8]`, `[8,0,7→14,3,13]`, `[5,0,11→9,2,15]`; matching three-element JSON; item inherits the block model | Minecraft cobblestone | One `sbb_core:loose_stone` | **Original needs revision**; r5 proved natural east-facing generation, pickup, and low item presentation in hotbar/EMI, but representative outline/render/lighting/rotation and world-object reload acceptance remain required. |
 | Loose flint | Two shallow boxes, 1–2 pixels tall; two-element JSON | Minecraft deepslate | One `sbb_core:loose_flint` | **Original needs revision / placeholder texture**; distinguishability from loose stone is a live gate. |
 | Fallen branch | One narrow `14×2×2` horizontal box; one-element JSON rotates with facing | Minecraft stripped-oak log | Two vanilla sticks | **Original needs revision**; shape is bounded rather than full-width, but scale, end-grain, rotation, and “branch not beam” readability need gameplay review. |
 | Fiber tuft | `10×9×10` selection profile; crossed two-plane cutout model rotates with facing | Minecraft short grass | Two `sbb_core:plant_fiber` plus two `sbb_core:wild_roots` | **Original needs revision / placeholder texture**; must remain recognizable across biome grass tints and must not masquerade as ordinary grass. |
 | Clay lump | Two small boxes, 2–3 pixels tall; two-element JSON | Minecraft clay | Two vanilla clay balls | **Original needs revision / placeholder texture**; confirm wet-bank visibility without looking like a full clay block. |
 
-Committed worldgen configured features use four equally weighted facing states for all five objects, and the blockstates rotate the corresponding model. Commit `949411e` adds GameTest coverage for facing placement/reload. This audit ran no tests. The owner rerun recorded SBB Core 0.0.3-prealpha, 17 stages, and all 15 required GameTests passing at 21:43:57 with no config-correction warning. The invalid sixteenth stage-sync mock was removed because a GameTest mock player cannot negotiate ProgressiveStages client payloads. That clean headless result proves the exercised server contracts, not client rendering.
+Committed worldgen configured features use four equally weighted facing states for all five objects, and the blockstates rotate the corresponding model. Commit `949411e` adds GameTest coverage for facing placement/reload. This audit ran no tests. The current headless rerun recorded SBB Core 0.0.3-prealpha, loaded 18 stage definitions, and passed all 15 required GameTests with no config-correction warning. The invalid sixteenth stage-sync mock was removed because a GameTest mock player cannot negotiate ProgressiveStages client payloads. That clean headless result proves the exercised server contracts, not client rendering.
+
+The limited r5 client smoke naturally encountered an east-facing worldgen loose stone, picked it up, and displayed the low pebble item in the hotbar, quest UI, and exact six-entry EMI view after the live stage reload. This is useful behavior evidence, but not asset acceptance: the run included an automation-calibration death and temporary settings that were later restored, and it did not exercise the representative lighting, rotation, outline, GUI-scale, held/drop, or multiplayer matrix.
 
 ### Fiber and biome route
 
@@ -95,7 +97,7 @@ The block-item models for loose stone, fish trap, pit kiln, high-heat kiln, and 
 
 ## Evidence limits
 
-- This audit is a read-only static inventory. It does not accept rendering, animation, sound, collision feel, spawn density, biome fit, or multiplayer synchronization.
-- Snapshot HEAD includes facing-aware ground models and a newly registered GameTest. The latest 15/15 headless run passed, but no client visual result exists.
+- Asset classification remains a static inventory. The limited r5 observations do not accept rendering, animation, sound, collision feel, spawn density, biome fit, or multiplayer synchronization.
+- Snapshot source includes facing-aware ground models and a registered GameTest. The latest 15/15 headless run passed, and r5 supplies limited loose-stone/hotbar/quest/EMI images; the representative client visual matrix remains open.
 - The six bundled PNG/model candidates have exact hashes and pass their targeted static regression test; live visual acceptance remains open.
 - Third-party visual assets remain inside their provider JARs under their own licenses. This repository should reference those dependencies rather than copy their art.

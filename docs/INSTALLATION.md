@@ -1,7 +1,7 @@
 # Candidate Installation
 
 > [!CAUTION]
-> **Historical and superseded:** this file installs the `0.0.1-prealpha` candidate. Do not use its artifact names or commands for the current milestone. Use the [0.0.2 manual test handoff](MANUAL_TEST_HANDOFF_v0.0.2.md).
+> **Historical and superseded:** this file installs the `0.0.1-prealpha` candidate. Do not use its artifact names or commands for the current milestone. Use the [v0.0.3 manual test handoff](MANUAL_TEST_HANDOFF_v0.0.3.md).
 
 This installs a **test candidate**, not a gameplay-accepted release. Use a new launcher profile and a disposable world.
 
