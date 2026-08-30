@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/better_campfires-common.toml"
+hash = "4edac01caf60156a582fb598c61d61dce4410f8ff48c9858240c3502ac2787d5"
+
+[[files]]
 file = "config/butchercraft-common.toml"
 hash = "43063871507eb55a1d9493fce804129f5d17fcf6a7d83befd841742c5ca9b9fb"
 
@@ -9,124 +13,120 @@ file = "config/defaultoptions/keybindings.txt"
 hash = "545c209c8e436f6471486dd2953fedb8af87d9d19cc1253fc97e6dc471149250"
 
 [[files]]
-file = "config/ftbquests/quests/chapters/a_place_to_live.snbt"
-hash = "5f5cd6b743a0a8d5188ff793ef0c7315bd0cd99aea5aa3b2f9d7cff2f470249f"
+file = "config/friendlyornot.json"
+hash = "dfbf91428af24c77d88b45181cdb2bcfc7ba99ba3b14dc0895f982e129b43539"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/before_the_first_fire.snbt"
-hash = "fbb023f5549bbb69e2000fb664ca18d42975ec78bf372f8421df64458c2c697a"
+hash = "3d25f79e63a7a849805c8579cbe71ac621952d96743dcf9880eb655b8296d7e9"
 
 [[files]]
-file = "config/ftbquests/quests/chapters/charcoal_and_copper.snbt"
-hash = "e430ab0386c17e25fb3e8b357a60e479f936f877fb1a6d32d69e8bcf1a24c800"
+file = "config/ftbquests/quests/chapters/fiber_and_food.snbt"
+hash = "f427fc70010b98c5523cde7da390bec15fa1371b68ac3909fbcfc3d9603c32e0"
 
 [[files]]
-file = "config/ftbquests/quests/chapters/clay_and_hearthcraft.snbt"
-hash = "24c8d50c658d6fe9719296043c60b75088fd111889fef4e9760144dc4831c5f1"
-
-[[files]]
-file = "config/ftbquests/quests/chapters/echoes.snbt"
-hash = "8e3aa9e238cc4718417feb441ce7a66cdd49cbffc70c980da86673e094d6fdfd"
+file = "config/ftbquests/quests/chapters/stone_and_edge.snbt"
+hash = "bcc806bfd02fc5ff5b192ff370caa904075773d54d8452d920861a86917426de"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/the_first_night.snbt"
-hash = "11e97b5666b3fe8fbe2d4c5969afa441cb657aa74309cfd5fc523524d1aa811c"
-
-[[files]]
-file = "config/ftbquests/quests/chapters/ways_of_knowing.snbt"
-hash = "f22d0685678c38c5ae90f7115b50f13fa48f697aed6151fc1292107ab5a8c097"
+hash = "1b1d7d04e9ab74b8e9da6f3cdfaeb9c4d96c677ede88c1ecbc1c687e661b4349"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/wood_and_shelter.snbt"
-hash = "361b198c211f8ca0746763ca9def0ff0f6d695236c25d3bd4695d4c33655c0eb"
+hash = "106e73c1fba3de24d0a8b51087d51969111f051ea113ad2fe80feb085ef2f112"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
-hash = "5efa40a73d44c8289af6fa846b82e951ca7360f9aaccb503e77fd0756e9cf959"
+hash = "d275c5b55a5d97691030cce7e5a8c879203b8ba82504e140c338832cccb51a48"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "6444dd4f1c6c15333c5c5514db589225b59214523a6a1423b74677c3dbedbe60"
+hash = "b027418718fe3305b59d45181205c628f48e783f6dce0a70bc19841777fe5ffb"
+
+[[files]]
+file = "config/jade/plugins.json"
+hash = "0ba774b877955ffff4d4f9b760de2829ce0244ad56b2b000f7c7195d917544c8"
 
 [[files]]
 file = "config/patchouli-client.toml"
 hash = "d2b560ce31b766417a14ade0194a7ac77296522bb1e01a28c03c7cb00f2dc26b"
 
 [[files]]
+file = "config/primitivestart-common.toml"
+hash = "4cdc85c830e1c22ddf9e706e89870277876b7a0f661e1043fa62326511515fd2"
+
+[[files]]
 file = "config/progressivestages/progressivestages.toml"
 hash = "ca5d0e3125803a4da1ce262348495a54107b0716a840f42b25b81076861b9381"
 
 [[files]]
-file = "config/progressivestages/stages/age_1_dawn.toml"
-hash = "439743ae7d9fb3dfc5f32b42806f80c22ebe1ac47a6da61c208167dcab10dda2"
-
-[[files]]
 file = "config/progressivestages/stages/awakened.toml"
-hash = "8cd94883e2560473edc5d6fc7d171c8156e593f3aee3fd1b93e201b22c25258b"
-
-[[files]]
-file = "config/progressivestages/stages/charcoal_knowledge.toml"
-hash = "54daf2dbcd4d481b8c49b8d4e66739518251836c932c592fc2d2d83514f296a7"
-
-[[files]]
-file = "config/progressivestages/stages/clay_knowledge.toml"
-hash = "749ec221b8fada60d255cd47adec47d636216516296b51923d0a7c2e02a81d5f"
+hash = "0d32ba33adb63f93776665269536ead9e01bac1fa4566ea15c2152f7ff136617"
 
 [[files]]
 file = "config/progressivestages/stages/controlled_heat_future.toml"
-hash = "97dcda077736568cf4aa23233332b04fb3c7a553aec3c8eab7553877d4f253b8"
+hash = "1061a65f3a9cc18404e028c33edc0542d3494185db4a0cd41e33a0f81b401cf0"
 
 [[files]]
-file = "config/progressivestages/stages/copperwork_knowledge.toml"
-hash = "5a9ec8c9d05362b028c86f91b3dc47b66e2f6e91ae3a2ee6406d268ac6a66072"
+file = "config/progressivestages/stages/cooking_knowledge.toml"
+hash = "7236b29f85dc8e0c3e5d7374ee7628a758a609179517c9c36879495672fac06c"
 
 [[files]]
 file = "config/progressivestages/stages/edge_knowledge.toml"
-hash = "d1ddb93a7d827d78feaadb430d05149cd6fc27374c1e0aca8e515e19d79913ab"
+hash = "5305174e110b53ce787233e658f86bdfd1a31973a2543addbf771af64a87e42b"
 
 [[files]]
 file = "config/progressivestages/stages/fiber_knowledge.toml"
-hash = "a2e9eda3aca9a4c899c02275fd6932a85bd4aeb0baf4d444b503f533a217c242"
+hash = "70cac550e5149048eab2937e30d204a9d02fb7cf4b5a6147b0245f3ffaa27328"
+
+[[files]]
+file = "config/progressivestages/stages/firecraft_knowledge.toml"
+hash = "21bf905f9f6da09c578aea805013d50ac52adec4b2a096edef4c0b4f71e6971e"
 
 [[files]]
 file = "config/progressivestages/stages/food_knowledge.toml"
-hash = "c1f3514b0849002da49f5791a16cbf5fbb5bb096cdb6c4ab3536fcb6ea7b1440"
+hash = "57c452d40a7f52b2c5d3d9880e5613382c4991c54c12d83172a09fc841bc9250"
 
 [[files]]
-file = "config/progressivestages/stages/hearth_knowledge.toml"
-hash = "60ecbeddea672523ef6383014935525ffb402795df493cdb4dd97b6abf87b882"
+file = "config/progressivestages/stages/hatchet_knowledge.toml"
+hash = "10034ccca56a1b6d38f6db07a97ed046353f8c6d2a2e410b11ea7e8a99531dac"
 
 [[files]]
 file = "config/progressivestages/stages/knife_knowledge.toml"
-hash = "333794669bb10d0cbca87d5219419950990566a35e35279b578e863e4e762ae0"
+hash = "4cd7b8fec7c223cd1ea1ef4f50c2960eac0ba62b2002d9241db872cfcde1802a"
 
 [[files]]
 file = "config/progressivestages/stages/night_knowledge.toml"
-hash = "0d0dad1f389e1a766e0e2b3e446211e9d69ddda7a86271f61740b791c7d7dae6"
-
-[[files]]
-file = "config/progressivestages/stages/pottery_knowledge.toml"
-hash = "9df9b5d0d9bcf4ff6d108a5f0ad112f5d37c079641719707bd5a7c7d1130a12d"
-
-[[files]]
-file = "config/progressivestages/stages/prospecting_knowledge.toml"
-hash = "0d2ba8a3ff0377782344325dff6be24d9939d4c861851255d190a2d2211f7319"
-
-[[files]]
-file = "config/progressivestages/stages/settlement_knowledge.toml"
-hash = "83a0834072541eb5bf3e6e1f2aac970f9839051167fd06b5dc63e55cb757e29f"
+hash = "8eabc0f87db81e2b9e9bc140ad733a3d9218b237497b9fcd31f496c4b4ac560e"
 
 [[files]]
 file = "config/progressivestages/stages/stone_knowledge.toml"
-hash = "e324aaafee245f3556aacfa3e82349307252b069507e4269a646f4cf901fa5de"
+hash = "c5a8443dde9d1f74159224430b4843ae7d9b4a6c45a87898589f59a43b7da0bf"
 
 [[files]]
-file = "config/progressivestages/stages/stone_tool_knowledge.toml"
-hash = "2a1fe92382e0011cd070b21eacad33ee94e40e4ff81d632023695b618dbbc9af"
+file = "config/progressivestages/stages/twine_knowledge.toml"
+hash = "43bc3cbe20c062525f8d2ff295f26cd49090157f301bc0943667aaeaf9d70711"
 
 [[files]]
 file = "config/progressivestages/stages/woodcraft_knowledge.toml"
-hash = "b9881551131a08e68d691dcf6c67e52c2d9805237b81d7325925c8bb558bff8f"
+hash = "17afddbd8704639910997dbb6929f38e6d6686e0e0c8761fda8d793ef833edc3"
+
+[[files]]
+file = "config/rocks-common.toml"
+hash = "ccebca8cbbac5a5c199de3c352967fad7df1489958b9b513b4b8f6b7769df4ef"
+
+[[files]]
+file = "config/simpleknapping-common.toml"
+hash = "a866158e990c5d60361b7523d102dc6f8f3010b2376ea00f59d5b9e1124fe83f"
+
+[[files]]
+file = "config/treechop-client.toml"
+hash = "49de115b1997e11d1a812dd60bd18cdd8369dc3d59fbe7ed0a85f77b19494245"
+
+[[files]]
+file = "config/treechop-common.toml"
+hash = "c2701d78619281a68fd9ddf4b8cdc532ba43de4fef1680a5bbd8d89e2030817b"
 
 [[files]]
 file = "kubejs/assets/butchercraft/blockstates/blood_fluid_block.json"
@@ -141,108 +141,224 @@ file = "kubejs/assets/sbb/models/block/empty_compat.json"
 hash = "4c77b2316e597b489302151b1c7e1b4434550ffe0334b3349a439b15f942281f"
 
 [[files]]
-file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/categories/opening.json"
-hash = "c9a32d36399c09520717b0ebabb510f2546100786aee79c8bcfea750941856ff"
-
-[[files]]
-file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/charcoal.json"
-hash = "0e67fb4e05de65c9afb8afe71d53943d88b4301c4413d91b40f63741337231ca"
-
-[[files]]
-file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/cutting_edge.json"
-hash = "b2d6cada2435ad2badac6923d2f6ca2c26a8916b6efaee163a2b2a569ec0bb1f"
-
-[[files]]
-file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/echoes_beneath.json"
-hash = "ef4e4377b430b1a81fcd2276c786a5c14d7212d4117419bf47d309bf109f86ed"
-
-[[files]]
-file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/fire_in_earth.json"
-hash = "c8414025ad4094fcd9eb982f933425185e1a9381f890a0fbbec436e06b476b56"
-
-[[files]]
-file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/first_meal.json"
-hash = "137f6d6cb26ab336e08792d53cbcae64d24364eb03e69a287d5e10002037dd90"
-
-[[files]]
-file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/food_from_water.json"
-hash = "368ed6a2ef070dc024228c36c612c5d83a4f77a521c70acfd1b0be67e792489f"
-
-[[files]]
-file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/home_not_hole.json"
-hash = "9e6a931a50bbc34cf7aaeaf57dbdbf7512b4dea0d4257ad52119bef0bcb8efa0"
-
-[[files]]
-file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/hungry_night.json"
-hash = "860738f1e40f09739ee894ae7a8d9936f73a6a6b0a7cd53a53ff10e9c20a95c5"
-
-[[files]]
-file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/place_to_return.json"
-hash = "952f832cf88bc7f46c4d1fd16cb482baf8658fa68db1dfa96f061b3e046c8785"
-
-[[files]]
-file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/read_the_land.json"
-hash = "631bc465e1739dc51b33f257be012e9c655fe98c94100e6fe208f2ae9a40d9f4"
-
-[[files]]
-file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/stranger_at_gate.json"
-hash = "90d4c1950c441751d8dc945825df01635775d6f6e7f84de29b1cc55886af64cc"
-
-[[files]]
 file = "kubejs/data/butchercrafttannery/tags/item/scraping_tools.json"
 hash = "b8bf0315e7bf15ef116e7c01cc7f74aeee57906c547b52f3cd9230bf6d241f47"
 
 [[files]]
 file = "kubejs/data/c/tags/fluid/hidden_from_recipe_viewers.json"
-hash = "0a3080a236a79fc722f67a0014021fd9c6824e0daabf1f3c8d070bf91f3f2930"
+hash = "3a973a2c2672c0dfa3da0b950cabf0d35026fa7144c894c4ca75164c7411b209"
+
+[[files]]
+file = "kubejs/data/c/tags/item/hidden_from_recipe_viewers.json"
+hash = "8bab96167802e77af1d5b9c81d75e789dc7a40d6aecdc08841a49a868c1891a4"
 
 [[files]]
 file = "kubejs/data/c/tags/item/tools/knife.json"
-hash = "248e4471114933acb11c3b97c722dbd1c8da521a3cc4ed41d49f600b2340d797"
+hash = "0215354425e19081a3b082d5a1970ca94e5ffc0b8a72eac16170a5e09296e6d5"
 
 [[files]]
-file = "kubejs/data/sbb/loot_table/butchery/primitive_carcass.json"
-hash = "9b89a89edcfdeaa4f1cf599034e56e14d048af65e772f725acc3cb1493bc4082"
+file = "kubejs/data/rocks/neoforge/biome_modifier/gravel_rock.json"
+hash = "f88049a8435a784746a437d5e5c857c58b15d583460958d23a5fba5b758d7226"
 
 [[files]]
-file = "kubejs/data/sbb/patchouli_books/field_journal/book.json"
-hash = "41d7b36821b677400511db7a79358dcbce13d94a9c9c2d26170ad2a0e7775949"
+file = "kubejs/data/rocks/neoforge/biome_modifier/rock.json"
+hash = "d4a36e4d676fefba4cf982295276d8dcaffc3326b9118878d31fc5b71582063c"
 
 [[files]]
-file = "kubejs/data/sbb/recipe/finish_treated_hide.json"
-hash = "8d02dc2a1c0beefa4963c53cefa3a24e787c2a29ce4cfc17984f05617b15d3a8"
+file = "kubejs/data/rocks/worldgen/configured_feature/acacia_stick.json"
+hash = "99ccaf91083471b68bbceed37262174546ef03c0e6091e95e25e1a4313457f1a"
 
 [[files]]
-file = "kubejs/data/sbb/recipe/primitive_carcass_on_hook.json"
-hash = "63744106224cfae4c22d001370b02ed713cb591771e8c79dbc82299490d49d33"
+file = "kubejs/data/rocks/worldgen/configured_feature/bamboo_stick.json"
+hash = "b2643376b138404533c870e73ebc8462a1040c31579b7ceba45457ee78cb80eb"
+
+[[files]]
+file = "kubejs/data/rocks/worldgen/configured_feature/birch_stick.json"
+hash = "f85ad2da74fe0e9030f4932d7752136b245cbc7755cd87192ee0ccf2397bcde0"
+
+[[files]]
+file = "kubejs/data/rocks/worldgen/configured_feature/cherry_stick.json"
+hash = "279d8ea4dac501b152d766a1f51425f72daf8ce67108226a9923f94764d5d8d0"
+
+[[files]]
+file = "kubejs/data/rocks/worldgen/configured_feature/dark_oak_stick.json"
+hash = "9107ada96629f9225770cecb4fecbde71caac66e82f16570cb8cd5126205d362"
+
+[[files]]
+file = "kubejs/data/rocks/worldgen/configured_feature/gravel_rock.json"
+hash = "d52d266da0eb3a38dd6258bad3b300afc3fb462629abdbc46f74ce36535b9267"
+
+[[files]]
+file = "kubejs/data/rocks/worldgen/configured_feature/jungle_stick.json"
+hash = "e0f0b5f388af706d387e243a0da5845f992091d3b4887bcb84a3b153e0999193"
+
+[[files]]
+file = "kubejs/data/rocks/worldgen/configured_feature/mangrove_stick.json"
+hash = "9989374db6f9e329a7cdb723b56eb34a3493948787ad2eac1aaf9666f81f44e0"
+
+[[files]]
+file = "kubejs/data/rocks/worldgen/configured_feature/oak_stick.json"
+hash = "40c1a7ac972213ecca039214fe5a5df8580e741c64a4931d8440347fe62d87e7"
+
+[[files]]
+file = "kubejs/data/rocks/worldgen/configured_feature/rock.json"
+hash = "6581687c3383be83ec4460f68de435e50e73befa7c88ffc3274e1406800fecf0"
+
+[[files]]
+file = "kubejs/data/rocks/worldgen/configured_feature/spruce_stick.json"
+hash = "32114e4c9df9f763b5ea34debac4adcde9a12e82bc94ed887ccd84c479599bfe"
+
+[[files]]
+file = "kubejs/data/rocks/worldgen/placed_feature/acacia_stick.json"
+hash = "2503240735471a16fd0d94734610ab05098c14efb9ac2bec2108b967b62bb211"
+
+[[files]]
+file = "kubejs/data/rocks/worldgen/placed_feature/bamboo_stick.json"
+hash = "0c9ab4e44943da67debf66062b2c8f0f21c495d661e6c6b6ea37ae80e75b6c8d"
+
+[[files]]
+file = "kubejs/data/rocks/worldgen/placed_feature/birch_stick.json"
+hash = "2e1907b350df70c9ce69b9cf3db2a49bd01f5a64f8b94e48d75323f3c2b53876"
+
+[[files]]
+file = "kubejs/data/rocks/worldgen/placed_feature/cherry_stick.json"
+hash = "b43cb2907ce0b61421f8cc2f39b648e3834fd8025bd089972c711fd673f47da7"
+
+[[files]]
+file = "kubejs/data/rocks/worldgen/placed_feature/dark_oak_stick.json"
+hash = "c44edc3425cf0a7dda7d0a346c30fe494253916bb06c8d13f74197f52836e035"
+
+[[files]]
+file = "kubejs/data/rocks/worldgen/placed_feature/gravel_rock.json"
+hash = "377e7f30c713a9d5df2ee599ee47ff60261889d1a42dcb08ad865190c25be4f5"
+
+[[files]]
+file = "kubejs/data/rocks/worldgen/placed_feature/jungle_stick.json"
+hash = "6546c01b5c4d3552bb65efe657b91ff241704a7b3615dee4813ba296f2c0b104"
+
+[[files]]
+file = "kubejs/data/rocks/worldgen/placed_feature/mangrove_stick.json"
+hash = "ab94e604be3551f0f28a5367e9ffca0ccc12d38989217798beee378d736f6039"
+
+[[files]]
+file = "kubejs/data/rocks/worldgen/placed_feature/oak_stick.json"
+hash = "3a1e6604c7f03977ec376d1c6e13e413a3637a14fa5660307d1031eff4f94fcf"
+
+[[files]]
+file = "kubejs/data/rocks/worldgen/placed_feature/rock.json"
+hash = "4ac1febd7ed5af096881c096bc6125c2dddfca2a7f659ef4f4b3817ea3508676"
+
+[[files]]
+file = "kubejs/data/rocks/worldgen/placed_feature/spruce_stick.json"
+hash = "ad7fa67a6ebcf4d7b65f3dd078ad8d12bcaefd7a7f47223781784291c58607f2"
+
+[[files]]
+file = "kubejs/data/sbb/loot_table/butchery/chicken.json"
+hash = "933aa47355b7ec8419721668d778e205a7db4490b0b03e3386cad657001a55ff"
+
+[[files]]
+file = "kubejs/data/sbb/loot_table/butchery/cow.json"
+hash = "36e7fb35443472de1cdd696fb472ad34b6e9343a519113bbd3f127a4d339be4a"
+
+[[files]]
+file = "kubejs/data/sbb/loot_table/butchery/goat.json"
+hash = "974e1314d529893942d69ee55c745f92241b13898a2b44e158f2adb2b377e2ac"
+
+[[files]]
+file = "kubejs/data/sbb/loot_table/butchery/pig.json"
+hash = "7ddf8230648e8c8f729ea3b5538533f9bc48d893c2e714540ae016d188c02c30"
+
+[[files]]
+file = "kubejs/data/sbb/loot_table/butchery/rabbit.json"
+hash = "c23a518609eaf58c34cad69c574bae4985888ad44ea2e8dad86be09d53833786"
+
+[[files]]
+file = "kubejs/data/sbb/loot_table/butchery/sheep.json"
+hash = "ae0239252ee26fe965126c148ec523c52adedfc699642d31d663ef00102c62a3"
+
+[[files]]
+file = "kubejs/data/sbb/neoforge/biome_modifier/overworld_oak_stick_fallback.json"
+hash = "3656304331cfc17277b07d17dfbdc0df13eb8691f40e56d7ed90ba8e43b6110e"
+
+[[files]]
+file = "kubejs/data/sbb/recipe/cooked_beef_ribs_from_campfire.json"
+hash = "d928467d198e9d550e9224e9c588d450235e6d59ad9e092bf9b9b45ca656bcd7"
+
+[[files]]
+file = "kubejs/data/sbb/recipe/cooked_chicken_breast_from_campfire.json"
+hash = "76978bf4986ee45aac26a943451a866f5d698e4ade48d86813484ce904e6e707"
+
+[[files]]
+file = "kubejs/data/sbb/recipe/cooked_goat_chop_from_campfire.json"
+hash = "3bb488a5c2cfa19ae3fed2651390eddce2503d3599f87b51f7aef7adcb6afd9b"
+
+[[files]]
+file = "kubejs/data/sbb/recipe/cooked_lamb_roast_from_campfire.json"
+hash = "aab279f986c082e3fcdaa76a80dc977aa4be723af11f27b1fc8d051510212518"
+
+[[files]]
+file = "kubejs/data/sbb/recipe/cooked_pork_roast_from_campfire.json"
+hash = "fff4f3c0972e79ddf47faf1585d974a0216f639c3046e1c731796e8ca12c46a0"
+
+[[files]]
+file = "kubejs/data/sbb/recipe/cooked_rabbit_leg_from_campfire.json"
+hash = "7f9bcab1872521d73e5df650afa8517e7423776d7e0ff6e8d2877a646a6277bc"
+
+[[files]]
+file = "kubejs/data/sbb/recipe/primitive_chicken_on_hook.json"
+hash = "403d7950c177d4ebeef86620e2c0c6366e84650035479bcb4720859349779d17"
+
+[[files]]
+file = "kubejs/data/sbb/recipe/primitive_cow_on_hook.json"
+hash = "5715938c2e4ddf7659f7120390786f0ae7efea8588c4cd7ddaccc85e8d968246"
+
+[[files]]
+file = "kubejs/data/sbb/recipe/primitive_fishing_rod.json"
+hash = "400485d090b07607a80f213723cd59a96f788ce72c86fb13a1298299b300bae2"
+
+[[files]]
+file = "kubejs/data/sbb/recipe/primitive_goat_on_hook.json"
+hash = "58aebb4ca0362f6dbc6be5a06c733511b5c093e2553f9d5cba602250ecbcba1b"
 
 [[files]]
 file = "kubejs/data/sbb/recipe/primitive_meat_hook.json"
-hash = "da24efcc57f2f960330af6666701a9b00d800dbf517ba22805c3f6bc57eaa42c"
+hash = "185c41d439298b06d0c8d083371f3aca7ab897254074ed52f824b4de1b99ee0a"
 
 [[files]]
-file = "kubejs/data/sbb/recipe/primitive_tanning_rack.json"
-hash = "facbddcbc7831a8ce2d1ac267f12b821859c54b5d37699b0d310284b1a7c3105"
+file = "kubejs/data/sbb/recipe/primitive_pig_on_hook.json"
+hash = "992be6132be5ad886393df15bce0760777abd4cdbec14a0be89cd7be63d26fac"
 
 [[files]]
-file = "kubejs/data/sbb/recipe/scrape_raw_hide.json"
-hash = "357f448cc6300e5f3098d705589261d5a3b98cc5c7d50dfceefd145b6ec54e44"
+file = "kubejs/data/sbb/recipe/primitive_rabbit_on_hook.json"
+hash = "377a6430219976caa57fc91934cbc235836dddc6e7f0ca09d278bc17dd29c00d"
 
 [[files]]
-file = "kubejs/data/sbb/recipe/tan_scraped_hide.json"
-hash = "2a10f2197d9bbddea7cdde6a482a74eb1875d2985806049052d28cba573c78fd"
+file = "kubejs/data/sbb/recipe/primitive_sheep_on_hook.json"
+hash = "875f358f884f5690203e7846081fc233b053ba4d8a3cf4b077e3c3d4b7d1d7f6"
+
+[[files]]
+file = "kubejs/data/simpleknapping/knapping_recipes/flint_knife_blade.json"
+hash = "cde6dcb68dd760f2cce7eade06d15f0d9546a3bac14d8f3838c58b269e00983e"
+
+[[files]]
+file = "kubejs/data/simpleknapping/knapping_types/flint.json"
+hash = "e88f3b31a51d92b64b3c8d5458fa85a6295b10a8e008e6cb34104964b00b68af"
+
+[[files]]
+file = "kubejs/data/simpleknapping/tags/item/knapping_tools.json"
+hash = "360e2bd2fc812f0412618c1f60e35d1b03eeac24c958dd17e5072530e0bdaa01"
 
 [[files]]
 file = "kubejs/server_scripts/sbb_animal_loot_gates.js"
-hash = "885670266929f30d329db46e24f050fa4d0739903d13fdcf166139c2c4d308b0"
+hash = "08e1c720a5761e5ec18506228fb8392a072b4a6939bffadebd0358f472ad3f1b"
 
 [[files]]
 file = "kubejs/server_scripts/sbb_butchery_tannery_gates.js"
-hash = "d851051da793260f1de6f62682853af9a8fd558e0f98f95c59acfa40f502cf61"
+hash = "d40f85b141d418ce2ae6438ec14ce3805ab0cfa72c3798ab745a92090dcbd982"
 
 [[files]]
 file = "kubejs/server_scripts/sbb_opening_recipe_gates.js"
-hash = "b37cabd9bf9a8b8608b5c497ad4f65c9d6fc4e3c174f2a245af1fa8608e352e7"
+hash = "43ddcdcd2f6128c91de862ebd8c3afd7ff3a8a34b3352dc9e0df79fe29e9cd5e"
 
 [[files]]
 file = "kubejs/server_scripts/sbb_recipe_viewer_gates.js"
@@ -250,7 +366,7 @@ hash = "8393efab5f4e26f0d11ab51a9fece5653bcdc32aae896a6d520eb510db4d57dc"
 
 [[files]]
 file = "kubejs/server_scripts/sbb_structure_loot_gates.js"
-hash = "0061f453d7e31b08b78250ea35f76178dd65c1206d9748ff6eb52865688d5c2c"
+hash = "c22f217b58adde5d371c450ef85980732918a34832b08840c07c062f4fa5d71d"
 
 [[files]]
 file = "mods/architectury-api.pw.toml"
@@ -260,6 +376,11 @@ metafile = true
 [[files]]
 file = "mods/balm.pw.toml"
 hash = "2aa745e51506af80a6a2bb7dcfc4e27fc2c2323b35dbfa9e52eb290acd1ff7b4"
+metafile = true
+
+[[files]]
+file = "mods/build-your-campfire.pw.toml"
+hash = "9ea056a3cefdc235ffb17a9ae7a6d7ae274dc039083d348a6f518adb558604bd"
 metafile = true
 
 [[files]]
@@ -285,6 +406,11 @@ metafile = true
 [[files]]
 file = "mods/ferrite-core.pw.toml"
 hash = "73360e397134d238ee8fd21d33fd7f9275e9441f74f8f1b6ed92278877c0b9f1"
+metafile = true
+
+[[files]]
+file = "mods/friendly-or-not.pw.toml"
+hash = "44ecdb6576bfe2e0f63f5a22fd3976c16232ddbb3ede0ded31d10eb6d1e6e485"
 metafile = true
 
 [[files]]
@@ -328,6 +454,11 @@ hash = "d7f360ebb9f009d6dc0b368cd8fa399bdff70c0f6ef931687b2a35137f72715d"
 metafile = true
 
 [[files]]
+file = "mods/primitivestart.pw.toml"
+hash = "cc311b65c1d3e26adea7f8fffadf44c70aba9cfb44e882382477683cea462602"
+metafile = true
+
+[[files]]
 file = "mods/progressivestages.pw.toml"
 hash = "0704c0c03d8c187f788e17714316c774e626ee0dd625777e123a17d18ae653fa"
 metafile = true
@@ -335,4 +466,24 @@ metafile = true
 [[files]]
 file = "mods/rhino.pw.toml"
 hash = "e55ca32b338a0e0540f4fec5170675d860566255ae0f45692a00cb4ebf2eb535"
+metafile = true
+
+[[files]]
+file = "mods/simple-knapping.pw.toml"
+hash = "d2f5db3f8107ee154ca119426d532767d46d1900cde574ed53431291cee01e98"
+metafile = true
+
+[[files]]
+file = "mods/thief.pw.toml"
+hash = "5e0c24d304c5109bce5f077812bb69cef7cb3d042506284644b7230760ab557d"
+metafile = true
+
+[[files]]
+file = "mods/this-rocks-forge.pw.toml"
+hash = "5535600dcfd4876fc730e9b6b3bb7ab0db8f99dd13d8e7320cd15b8267387333"
+metafile = true
+
+[[files]]
+file = "mods/treechop.pw.toml"
+hash = "da1c1cf28e8d5ffe377998d29d59eae29a2020f2de7a0aea7f7253acdc695cfd"
 metafile = true

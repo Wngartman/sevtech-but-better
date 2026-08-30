@@ -1,7 +1,7 @@
 // Defense-in-depth for container and generated loot. Chest transfer bypasses
 // an ItemEntity pickup hook, so named opening structures are filtered at loot
-// generation time. Do not clear pools: every forbidden roll becomes a useful
-// primitive material and ordinary maps, books, seeds, pottery, and curios stay.
+// generation time. Do not clear whole pools: forbidden entries are removed
+// while ordinary maps, books, seeds, pottery, and curios stay.
 //
 // This prototype filter is deliberately static for the whole pre-alpha slice.
 // sbb_core remains authoritative for dynamic stage/use/transfer decisions; a
@@ -101,16 +101,16 @@ LootJS.modifiers(function (event) {
 
   function constrainOpeningLoot(modifier) {
     earlyMetalAndUtilities.forEach(function (item) {
-      modifier.replaceLoot(item, 'sbb_core:loose_stone');
+      modifier.removeLoot(item);
     });
     vanillaEquipment.forEach(function (item) {
-      modifier.replaceLoot(item, 'sbb_core:wood_billet');
+      modifier.removeLoot(item);
     });
     highTierResources.forEach(function (item) {
-      modifier.replaceLoot(item, 'sbb_core:plant_fiber');
+      modifier.removeLoot(item);
     });
     highTierFood.forEach(function (item) {
-      modifier.replaceLoot(item, 'sbb_core:wild_roots');
+      modifier.removeLoot(item);
     });
   }
 

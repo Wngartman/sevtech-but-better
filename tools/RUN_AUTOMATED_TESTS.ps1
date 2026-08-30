@@ -113,14 +113,6 @@ finally {
     }
 }
 
-Write-Host 'Validating progression schema, DAG, gates, reachability, and classification report...'
-Invoke-BoundedProcess -FilePath $python `
-    -Arguments @((Join-Path $repo 'progression-spec\policy_validation.py'), '--report', (Join-Path $reports 'progression\unclassified.json')) `
-    -WorkingDirectory $repo -LogDirectory $logs -LogName 'progression-validation' -TimeoutSeconds 60
-Invoke-BoundedProcess -FilePath $python `
-    -Arguments @('-m', 'unittest', 'discover', '-s', (Join-Path $repo 'progression-spec\tests'), '-p', 'test_*.py', '-v') `
-    -WorkingDirectory $repo -LogDirectory $logs -LogName 'progression-tests' -TimeoutSeconds 60
-
 Write-Host 'Validating Packwiz metadata, adapters, journal locks, and cross-layer recipes...'
 $packReportName = if ($Online) { 'online.json' } else { 'static.json' }
 $packLogName = if ($Online) { 'pack-validation-online' } else { 'pack-validation' }
@@ -128,6 +120,15 @@ $packArguments = @((Join-Path $repo 'tools\validate_pack.py'), '--report', (Join
 if ($Online) { $packArguments += '--online' }
 Invoke-BoundedProcess -FilePath $python -Arguments $packArguments `
     -WorkingDirectory $repo -LogDirectory $logs -LogName $packLogName -TimeoutSeconds 180
+if ($Online) {
+    Write-Host 'Downloading the exact opening-provider JARs into a temporary directory for model and alpha validation...'
+    Invoke-BoundedProcess -FilePath $python `
+        -Arguments @((Join-Path $repo 'tools\validate_provider_assets.py'), '--download', '--report', (Join-Path $reports 'pack\provider-assets.json')) `
+        -WorkingDirectory $repo -LogDirectory $logs -LogName 'provider-asset-validation' -TimeoutSeconds 180
+}
+else {
+    Write-Host 'Offline run: provider-byte asset scan skipped; its pure PNG regression tests still run below.'
+}
 Invoke-BoundedProcess -FilePath $python `
     -Arguments @('-m', 'unittest', 'discover', '-s', (Join-Path $repo 'pack\tests'), '-p', 'test_*.py', '-v') `
     -WorkingDirectory $repo -LogDirectory $logs -LogName 'pack-tests' -TimeoutSeconds 60

@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "butchercraft:blood_fluid",
     "minecraft:lava",
     "minecraft:milk",
     "minecraft:water"

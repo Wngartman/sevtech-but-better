@@ -35,9 +35,30 @@ WINDOWS_ABSOLUTE = re.compile(
     re.IGNORECASE,
 )
 MARKDOWN_LINK = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
+LOCAL_OWNER_ONLY_PATHS = {
+    "Codex-SevTech-But-Better-v0.0.3-Live-Polish-Prompt.md",
+    "START_HERE.md",
+}
 
 
 def source_paths(repo: Path) -> tuple[list[Path], list[str]]:
+    protected = subprocess.run(
+        ["git", "ls-files", "--cached", "-z", "--", *sorted(LOCAL_OWNER_ONLY_PATHS)],
+        cwd=repo,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=False,
+    )
+    if protected.returncode != 0:
+        return [], ["git protected-owner-file check failed"]
+    if protected.stdout:
+        tracked = sorted(
+            raw.decode("utf-8", errors="strict")
+            for raw in protected.stdout.split(b"\0")
+            if raw
+        )
+        return [], [f"protected local owner file is tracked: {', '.join(tracked)}"]
+
     result = subprocess.run(
         ["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"],
         cwd=repo,
@@ -52,6 +73,8 @@ def source_paths(repo: Path) -> tuple[list[Path], list[str]]:
         if not raw:
             continue
         relative = raw.decode("utf-8", errors="strict")
+        if relative in LOCAL_OWNER_ONLY_PATHS:
+            continue
         path = (repo / relative).resolve()
         try:
             path.relative_to(repo)

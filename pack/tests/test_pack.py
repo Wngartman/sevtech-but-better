@@ -1,10 +1,12 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import shutil
 import subprocess
 import sys
 import tempfile
+import tomllib
 import unittest
 import zipfile
 from pathlib import Path
@@ -13,7 +15,15 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "tools"))
 
-from validate_pack import expected_side, flatten_toml_scalars, validate_pack  # noqa: E402
+from validate_pack import (  # noqa: E402
+    EXPECTED_CURSEFORGE_ARTIFACT_URLS,
+    EXPECTED_CURSEFORGE_METADATA_FILES,
+    EXPECTED_RUNTIME_PINS,
+    expected_download_metadata,
+    expected_side,
+    flatten_toml_scalars,
+    validate_pack,
+)
 from build_artifacts import CLIENT_NAME, SERVER_NAME, build as build_artifacts  # noqa: E402
 from inspect_artifacts import inspect as inspect_artifacts  # noqa: E402
 from scan_runtime_log import scan_paths as scan_runtime_logs  # noqa: E402
@@ -29,7 +39,7 @@ class PackPolicyTests(unittest.TestCase):
         errors, summary = validate_pack(REPO)
         self.assertEqual([], errors)
         self.assertEqual("PASS", summary["status"])
-        self.assertEqual(17, summary["pinned_mod_files"])
+        self.assertEqual(24, summary["pinned_mod_files"])
 
     def test_progression_stack_has_one_authority_and_exact_provider_refs(self) -> None:
         lock = json.loads((self.pack / "runtime-mods.lock.json").read_text(encoding="utf-8"))
@@ -63,11 +73,102 @@ class PackPolicyTests(unittest.TestCase):
             self.assertIn(f"project-id = {project_id}", metadata)
             self.assertIn(f"file-id = {file_id}", metadata)
 
+    def test_runtime_lock_packwiz_metafiles_and_index_are_exact(self) -> None:
+        lock = json.loads((self.pack / "runtime-mods.lock.json").read_text(encoding="utf-8"))
+        mods = {mod["slug"]: mod for mod in lock["mods"]}
+        self.assertEqual(24, len(lock["mods"]))
+        self.assertEqual(24, len(mods), "runtime lock slugs must be unique")
+        self.assertEqual(set(EXPECTED_RUNTIME_PINS), set(mods))
+        expected_metafiles = {f"mods/{slug}.pw.toml" for slug in mods}
+        self.assertEqual(
+            expected_metafiles,
+            {path.relative_to(self.pack).as_posix() for path in (self.pack / "mods").glob("*.pw.toml")},
+        )
+
+        for slug, expected_pin in EXPECTED_RUNTIME_PINS.items():
+            with self.subTest(slug=slug):
+                mod = mods[slug]
+                actual_pin = (
+                    mod.get("provider", "modrinth"),
+                    str(mod["project_id"]),
+                    str(mod["version_id"]),
+                )
+                self.assertEqual(expected_pin, actual_pin)
+                path = self.pack / f"mods/{slug}.pw.toml"
+                with path.open("rb") as stream:
+                    metadata = tomllib.load(stream)
+                provider = actual_pin[0]
+                update = metadata["update"][provider]
+                if provider == "modrinth":
+                    self.assertEqual((actual_pin[1], actual_pin[2]), (update["mod-id"], update["version"]))
+                else:
+                    self.assertEqual((actual_pin[1], actual_pin[2]), (str(update["project-id"]), str(update["file-id"])))
+                self.assertEqual(mod["filename"], metadata["filename"])
+                self.assertEqual(expected_side(mod["pack_environment"]), metadata["side"])
+                self.assertEqual(expected_download_metadata(mod), metadata["download"])
+
+        for slug in ("build-your-campfire", "friendly-or-not"):
+            mod = mods[slug]
+            self.assertEqual(
+                EXPECTED_CURSEFORGE_METADATA_FILES[slug],
+                (mod["version"], mod["filename"], mod["size"], mod["sha1"], mod["sha512"]),
+            )
+            self.assertEqual("metadata:curseforge", mod["download_mode"])
+            self.assertEqual("sha1", mod["download_hash_format"])
+            self.assertEqual(EXPECTED_CURSEFORGE_ARTIFACT_URLS[slug], mod["url"])
+            with (self.pack / f"mods/{slug}.pw.toml").open("rb") as stream:
+                self.assertNotIn("url", tomllib.load(stream)["download"])
+        invalid_curseforge = {**mods["build-your-campfire"], "download_hash_format": "sha512"}
+        with self.assertRaisesRegex(ValueError, "exact SHA-1"):
+            expected_download_metadata(invalid_curseforge)
+        invalid_curseforge = {**mods["build-your-campfire"], "url": "https://example.invalid/mod.jar"}
+        with self.assertRaisesRegex(ValueError, "exact canonical artifact URL"):
+            expected_download_metadata(invalid_curseforge)
+
+        with (self.pack / "index.toml").open("rb") as stream:
+            index = tomllib.load(stream)
+        index_entries = {entry["file"]: entry for entry in index["files"]}
+        self.assertEqual(len(index["files"]), len(index_entries), "Packwiz index paths must be unique")
+        self.assertEqual(
+            expected_metafiles,
+            {entry["file"] for entry in index["files"] if entry.get("metafile") is True},
+        )
+        for slug in mods:
+            relative = f"mods/{slug}.pw.toml"
+            entry = index_entries[relative]
+            self.assertIs(entry["metafile"], True)
+            self.assertEqual(
+                hashlib.sha256((self.pack / relative).read_bytes()).hexdigest(),
+                entry["hash"],
+            )
+        with (self.pack / "pack.toml").open("rb") as stream:
+            pack_metadata = tomllib.load(stream)
+        self.assertEqual(
+            {
+                "file": "index.toml",
+                "hash-format": "sha256",
+                "hash": hashlib.sha256((self.pack / "index.toml").read_bytes()).hexdigest(),
+            },
+            pack_metadata["index"],
+        )
+
+        excluded = {entry["slug"]: entry["status"] for entry in lock["excluded_runtime"]}
+        self.assertEqual("rejected", excluded["treeliable"])
+        self.assertEqual("rejected", excluded["no-tree-punching-remastered"])
+        self.assertNotIn("treechop", excluded)
+
     def test_progressivestages_config_projects_tokens_into_ftb_ui_and_emi(self) -> None:
         import tomllib
 
         with (self.pack / "config/progressivestages/progressivestages.toml").open("rb") as stream:
             config = tomllib.load(stream)
+        jade_plugins = json.loads(
+            (self.pack / "config/jade/plugins.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(
+            {"stage_lock": False, "stage_lock_entity": False},
+            jade_plugins["progressivestages"],
+        )
         self.assertEqual("ftb_teams", config["general"]["team_mode"])
         self.assertTrue(config["integration"]["ftbteams"]["enabled"])
         self.assertTrue(config["integration"]["ftbquests"]["enabled"])
@@ -90,7 +191,12 @@ class PackPolicyTests(unittest.TestCase):
         self.assertEqual(
             {
                 "replace": False,
-                "values": ["minecraft:lava", "minecraft:milk", "minecraft:water"],
+                "values": [
+                    "butchercraft:blood_fluid",
+                    "minecraft:lava",
+                    "minecraft:milk",
+                    "minecraft:water",
+                ],
             },
             hidden,
         )
@@ -103,7 +209,7 @@ class PackPolicyTests(unittest.TestCase):
 
         stage_root = self.pack / "config/progressivestages/stages"
         stage_files = sorted(stage_root.glob("*.toml"))
-        self.assertEqual(18, len(stage_files))
+        self.assertEqual(13, len(stage_files))
         self.assertFalse(
             (self.pack / "kubejs/data/sbb/progressivestages/stages").exists(),
             "datapack-only stages make ProgressiveStages generate 50 showcase defaults first",
@@ -115,7 +221,7 @@ class PackPolicyTests(unittest.TestCase):
             stage_id = stage["stage"]["id"]
             self.assertEqual(f"sbb:{path.stem}", stage_id)
             stage_ids.add(stage_id)
-        self.assertEqual(18, len(stage_ids))
+        self.assertEqual(13, len(stage_ids))
 
         index = (self.pack / "index.toml").read_text(encoding="utf-8")
         for path in stage_files:
@@ -125,20 +231,25 @@ class PackPolicyTests(unittest.TestCase):
         with (stage_root / "controlled_heat_future.toml").open("rb") as stream:
             future = tomllib.load(stream)
         self.assertIn("all:*", future["items"]["locked"])
-        self.assertEqual(["mod:sbb_core"], future["unlocks"]["mods"])
-        self.assertEqual(74, len(future["unlocks"]["items"]))
+        self.assertIn("all:*", future["recipes"]["locked_items"])
+        self.assertEqual({"items"}, set(future["unlocks"]))
+        self.assertEqual(61, len(future["unlocks"]["items"]))
         for current_item in (
             "id:ftbquests:book",
             "id:minecraft:stick",
             "id:minecraft:oak_log",
-            "id:minecraft:cod",
-            "id:minecraft:dirt",
-            "id:minecraft:clay",
-            "id:minecraft:gravel",
-            "id:minecraft:oak_planks",
-            "id:minecraft:crafting_table",
+            "id:rocks:cobblestone_splitter",
+            "id:simpleknapping:flint_knife_blade",
+            "id:primitivestart:flint_knife",
+            "id:primitivestart:plant_fiber",
+            "id:primitivestart:twine",
+            "id:better_campfires:firewood",
+            "id:minecraft:baked_potato",
+            "id:minecraft:potato",
+            "id:primitivestart:flint_hatchet",
         ):
             self.assertIn(current_item, future["unlocks"]["items"])
+        self.assertFalse(any(item.startswith("id:sbb_core:") for item in future["unlocks"]["items"]))
 
     def test_environment_to_packwiz_side_mapping(self) -> None:
         self.assertEqual("client", expected_side({"client": "required", "server": "unsupported"}))
@@ -206,15 +317,16 @@ class PackPolicyTests(unittest.TestCase):
         self.assertEqual("client", expected_side(mods["default-options"]["pack_environment"]))
         self.assertEqual("client", expected_side(mods["balm"]["pack_environment"]))
 
-    def test_firestarter_uses_a_valid_crafting_book_category(self) -> None:
-        recipe = json.loads(
-            (
-                REPO
-                / "core/sbb_core/src/main/resources/data/sbb_core/recipe/firestarter.json"
-            ).read_text(encoding="utf-8")
+    def test_build_your_campfire_replaces_the_deleted_sbb_firestarter(self) -> None:
+        self.assertFalse(
+            (REPO / "core/sbb_core/src/main/resources/data/sbb_core/recipe/firestarter.json").exists()
         )
-        self.assertEqual("minecraft:crafting_shapeless", recipe["type"])
-        self.assertEqual("equipment", recipe["category"])
+        script = (self.pack / "kubejs/server_scripts/sbb_opening_recipe_gates.js").read_text(encoding="utf-8")
+        self.assertIn("'minecraft:campfire'", script)
+        self.assertNotIn("sbb_core:firestarter", script)
+        with (self.pack / "mods/build-your-campfire.pw.toml").open("rb") as stream:
+            metadata = tomllib.load(stream)
+        self.assertEqual("metadata:curseforge", metadata["download"]["mode"])
 
     def test_exact_version_client_configs_do_not_require_startup_correction(self) -> None:
         import tomllib
@@ -252,6 +364,23 @@ class PackPolicyTests(unittest.TestCase):
             patchouli_source.startswith("#Set this to true to disable advancement locking for ALL books"),
             "Patchouli 93 rewrites non-schema comments and reports a startup correction",
         )
+
+        provider_schema_markers = {
+            "better_campfires-common.toml": "#Whether sticks can be cooked on a campfire to make torches.",
+            "primitivestart-common.toml": "#Whether to log the dirt block on common setup",
+            "rocks-common.toml": "#General settings",
+            "simpleknapping-common.toml": "#Enable plant fiber drops from short grass and tall grass.",
+            "treechop-client.toml": "#Default setting for whether or not the user wishes to chop",
+            "treechop-common.toml": "#Set to false to disable TreeChop without having to uninstall the mod",
+        }
+        for filename, marker in provider_schema_markers.items():
+            with self.subTest(provider_config=filename):
+                source = (self.pack / "config" / filename).read_text(encoding="utf-8")
+                self.assertIn(
+                    marker,
+                    source,
+                    f"{filename} must retain the exact provider-written schema comments or NeoForge rewrites it",
+                )
 
         butchercraft_path = self.pack / "config/butchercraft-common.toml"
         with butchercraft_path.open("rb") as stream:
@@ -410,35 +539,93 @@ class PackPolicyTests(unittest.TestCase):
         self.assertEqual(GRAMMAR_NAME, summary["kubejs_grammar"])
         self.assertEqual(5, summary["kubejs_script_files"])
 
-    def test_settlement_outputs_have_authored_replacements(self) -> None:
+    def test_provider_tool_outputs_have_only_the_two_authored_assembly_seams(self) -> None:
         script = (self.pack / "kubejs/server_scripts/sbb_opening_recipe_gates.js").read_text(encoding="utf-8")
-        for recipe in (
-            "sbb:settlement_oak_planks",
-            "sbb:settlement_crafting_table",
-            "sbb:settlement_proper_bed",
-        ):
+        for recipe in ("sbb:primitive_flint_knife", "sbb:primitive_flint_hatchet"):
             self.assertIn(recipe, script)
         for ingredient in (
-            "sbb_core:treated_hide",
-            "sbb_core:cordage",
-            "sbb_core:fired_vessel",
-            "minecraft:oak_planks",
+            "simpleknapping:flint_knife_blade",
+            "simpleknapping:flint_axe_head",
+            "primitivestart:twine",
+            "minecraft:stick",
         ):
             self.assertIn(ingredient, script)
-        self.assertIn("'HHH'", script)
-        self.assertIn("'CVC'", script)
-        self.assertIn("'PPP'", script)
-        self.assertNotIn("sbb_core:bedroll", script)
-        self.assertIn("sbb_core:wood_billet", script)
+        self.assertEqual(2, script.count("event.remove({ output:"))
+        self.assertNotIn("event.remove({ mod", script)
+        self.assertNotIn("sbb_core:", script)
 
-    def test_vanilla_ready_food_recipes_do_not_compete_with_owned_outputs(self) -> None:
+    def test_first_fire_keeps_campfire_cooking_and_blocks_ready_food_shortcuts(self) -> None:
         script = (self.pack / "kubejs/server_scripts/sbb_opening_recipe_gates.js").read_text(encoding="utf-8")
         for food in ("cod", "salmon", "beef", "porkchop"):
             self.assertIn(f"minecraft:cooked_{food}", script)
             self.assertIn(f"minecraft:cooked_{food}_from_smoking", script)
-            self.assertIn(f"minecraft:cooked_{food}_from_campfire_cooking", script)
-        first_meal = json.loads((self.pack / "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/first_meal.json").read_text(encoding="utf-8"))
-        self.assertEqual("sbb_core:prepared_fish", first_meal["icon"])
+            self.assertNotIn(f"minecraft:cooked_{food}_from_campfire_cooking", script)
+        self.assertNotIn("sbb_core:prepared_fish", script)
+        recipe_root = REPO / "core/sbb_core/src/main/resources/data/minecraft/recipe"
+        for fish in ("cod", "salmon"):
+            self.assertFalse(
+                (recipe_root / f"cooked_{fish}_from_campfire_cooking.json").exists(),
+                f"the vanilla campfire recipe for {fish} must remain effective",
+            )
+        evidence_bridge = (
+            REPO
+            / "core/sbb_core/src/main/java/dev/sbb/core/integration/PrimitiveFoundationEvidenceBridge.java"
+        ).read_text(encoding="utf-8")
+        food_policy = (
+            REPO
+            / "core/sbb_core/src/main/java/dev/sbb/core/integration/PrimitiveFoodPolicy.java"
+        ).read_text(encoding="utf-8")
+        self.assertIn('"minecraft:kelp"', food_policy)
+        self.assertGreaterEqual(food_policy.count('"minecraft:dried_kelp"'), 2)
+        self.assertGreaterEqual(food_policy.count('"minecraft:potato"'), 2)
+        self.assertIn('"minecraft:baked_potato"', food_policy)
+        self.assertNotIn("baked_potato_from_campfire_cooking", script)
+        self.assertFalse(
+            (recipe_root / "baked_potato_from_campfire_cooking.json").exists(),
+            "the vanilla baked-potato campfire recipe must remain effective",
+        )
+        forage_policy = (
+            REPO
+            / "core/sbb_core/src/main/java/dev/sbb/core/integration/PrimitiveForagePolicy.java"
+        ).read_text(encoding="utf-8")
+        for plant in ("dead_bush", "fern", "large_fern", "short_grass", "tall_grass"):
+            self.assertIn(f'"minecraft:{plant}"', forage_policy)
+        self.assertIn("PrimitiveForagePolicy.potatoDrops", evidence_bridge)
+        self.assertIn("Milestone.TWIST_AND_BIND", evidence_bridge)
+        self.assertIn("if (looseRock && flint)", evidence_bridge)
+        self.assertNotIn(
+            "PrimitiveFoundationIds.isThisRocksStone(state)) {\n"
+            "            SbbMilestones.complete(player.server, Milestone.READ_THE_LAND",
+            evidence_bridge,
+        )
+
+    def test_this_rocks_deadfall_has_an_overworld_gap_fallback(self) -> None:
+        fallback = json.loads(
+            (
+                self.pack
+                / "kubejs/data/sbb/neoforge/biome_modifier/overworld_oak_stick_fallback.json"
+            ).read_text(encoding="utf-8")
+        )
+        self.assertEqual("rocks:add_features_with_blacklist", fallback["type"])
+        self.assertEqual(["#minecraft:is_overworld"], fallback["whitelist"])
+        self.assertEqual("rocks:oak_stick", fallback["features"])
+        self.assertEqual("top_layer_modification", fallback["step"])
+        self.assertEqual(
+            {
+                "#c:is_cherry_grove",
+                "#c:is_dark_forest",
+                "#c:is_mangrove_swamp",
+                "#c:is_plains",
+                "#c:is_swamp",
+                "#minecraft:is_forest",
+                "#minecraft:is_jungle",
+                "#minecraft:is_ocean",
+                "#minecraft:is_savanna",
+                "#minecraft:is_taiga",
+            },
+            set(fallback["blacklist"]),
+        )
+        self.assertEqual(len(fallback["blacklist"]), len(set(fallback["blacklist"])))
 
     def test_butchercraft_upstream_asset_gaps_have_narrow_reference_only_adapters(self) -> None:
         assets = self.pack / "kubejs/assets"
@@ -451,46 +638,28 @@ class PackPolicyTests(unittest.TestCase):
         self.assertEqual("butchercraft:meathook/brown_rabbit_head", rabbit["parent"])
         self.assertEqual("butchercraft:block/entity/rabbit", rabbit["textures"]["0"])
 
-    def test_retained_opening_items_use_original_bundled_pixel_textures(self) -> None:
+    def test_provider_replaced_opening_assets_are_deleted_from_sbb_core(self) -> None:
         resources = REPO / "core/sbb_core/src/main/resources/assets/sbb_core"
-        expected_parents = {
-            "plant_fiber": "minecraft:item/generated",
-            "sharp_flake": "minecraft:item/generated",
-            "hafted_knife": "minecraft:item/handheld",
-            "cordage": "minecraft:item/generated",
-            "unfired_vessel": "minecraft:item/generated",
-            "fired_vessel": "minecraft:item/generated",
-        }
-        vanilla_proxy_names = ("wheat", "flint", "wooden_sword", "lead", "clay_ball", "brick")
-
-        for item_name, expected_parent in expected_parents.items():
+        for item_name in (
+            "plant_fiber",
+            "sharp_flake",
+            "hafted_knife",
+            "cordage",
+            "unfired_vessel",
+            "fired_vessel",
+            "firestarter",
+            "primitive_axe",
+        ):
             with self.subTest(item=item_name):
-                model = json.loads((resources / f"models/item/{item_name}.json").read_text(encoding="utf-8"))
-                self.assertEqual(expected_parent, model["parent"])
-                self.assertEqual(f"sbb_core:item/{item_name}", model["textures"]["layer0"])
-                self.assertFalse(any(proxy in json.dumps(model) for proxy in vanilla_proxy_names))
+                self.assertFalse((resources / f"models/item/{item_name}.json").exists())
+                self.assertFalse((resources / f"textures/item/{item_name}.png").exists())
 
-                texture = (resources / f"textures/item/{item_name}.png").read_bytes()
-                self.assertEqual(b"\x89PNG\r\n\x1a\n", texture[:8])
-                self.assertEqual(
-                    (16, 16),
-                    (int.from_bytes(texture[16:20], "big"), int.from_bytes(texture[20:24], "big")),
-                )
-                self.assertEqual(6, texture[25], f"{item_name} texture must retain a real alpha channel")
-
-    def test_protected_campfire_is_core_owned_and_survives_pack_removal(self) -> None:
+    def test_physical_campfire_is_provider_owned_without_a_parallel_sbb_recipe(self) -> None:
         script = (self.pack / "kubejs/server_scripts/sbb_opening_recipe_gates.js").read_text(encoding="utf-8")
         self.assertIn("'minecraft:campfire'", script)
         self.assertNotIn("sbb_core:protected_campfire", script)
-        recipe = json.loads((REPO / "core/sbb_core/src/main/resources/data/sbb_core/recipe/protected_campfire.json").read_text(encoding="utf-8"))
-        ingredients = [
-            ingredient["item"] if "item" in ingredient else f"#{ingredient['tag']}"
-            for ingredient in recipe["ingredients"]
-        ]
-        self.assertEqual(2, ingredients.count("#sbb_core:fallen_branches"))
-        self.assertEqual(
-            {"#sbb_core:fallen_branches", "#sbb_core:plant_fibers", "sbb_core:loose_stone"},
-            set(ingredients),
+        self.assertFalse(
+            (REPO / "core/sbb_core/src/main/resources/data/sbb_core/recipe/protected_campfire.json").exists()
         )
 
     def test_structure_loot_adapter_is_narrow_and_preserves_pools(self) -> None:
@@ -505,24 +674,21 @@ class PackPolicyTests(unittest.TestCase):
             "LootType.ARCHAEOLOGY", "LootType.FISHING",
         ):
             self.assertIn(marker, script)
-        self.assertIn("replaceLoot", script)
+        self.assertIn("removeLoot", script)
+        for removed_output in (
+            "sbb_core:loose_stone",
+            "sbb_core:wood_billet",
+            "sbb_core:plant_fiber",
+            "sbb_core:wild_roots",
+        ):
+            self.assertNotIn(removed_output, script)
         for ready_food in ("minecraft:bread", "minecraft:baked_potato", "minecraft:cooked_chicken", "minecraft:cooked_cod"):
             self.assertIn(ready_food, script)
 
-    def test_patchouli_entries_are_secret_and_core_advancement_locked(self) -> None:
+    def test_legacy_patchouli_field_journal_is_absent_from_the_first_hour_pack(self) -> None:
         entries = self.pack / "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries"
-        for path in entries.glob("*.json"):
-            entry = json.loads(path.read_text(encoding="utf-8"))
-            self.assertIs(entry["secret"], True, path.name)
-            self.assertTrue(entry["advancement"].startswith("sbb_core:stone_age/"), path.name)
-            advancement = entry["advancement"].split(":", 1)[1]
-            self.assertTrue((REPO / f"core/sbb_core/src/main/resources/data/sbb_core/advancement/{advancement}.json").is_file(), path.name)
-        book = json.loads((self.pack / "kubejs/data/sbb/patchouli_books/field_journal/book.json").read_text(encoding="utf-8"))
-        self.assertIs(book["use_resource_pack"], True)
-        self.assertIs(book["dont_generate_book"], True)
-        self.assertEqual("sbb_core:field_journal", book["custom_book_item"])
-        self.assertIs(book["show_toasts"], False)
-        self.assertNotIn("advancements_tab", book)
+        self.assertEqual([], list(entries.glob("*.json")))
+        self.assertFalse((self.pack / "kubejs/data/sbb/patchouli_books/field_journal/book.json").exists())
 
     def test_legacy_milestone_advancements_never_surface_a_parallel_tree(self) -> None:
         advancements = REPO / "core/sbb_core/src/main/resources/data/sbb_core/advancement"
@@ -588,6 +754,7 @@ class PackPolicyTests(unittest.TestCase):
     def test_owner_server_smoke_is_marker_bound_and_proves_persistence(self) -> None:
         installer = (REPO / "tools/OWNER_INSTALL_SERVER.ps1").read_text(encoding="utf-8")
         smoke = (REPO / "tools/OWNER_RUN_SERVER_SMOKE.ps1").read_text(encoding="utf-8")
+        core = (REPO / "core/sbb_core/src/main/java/dev/sbb/core/SbbCore.java").read_text(encoding="utf-8")
         for marker in ("sevtech-but-better-managed-server", "first_party_core", ".sbb-server-instance.json"):
             self.assertIn(marker, installer)
             self.assertIn(marker, smoke)
@@ -600,6 +767,8 @@ class PackPolicyTests(unittest.TestCase):
             "StandardInput.Close()",
         ):
             self.assertIn(marker, smoke)
+        self.assertIn("as the primitive-provider milestone orchestrator", smoke)
+        self.assertIn("as the primitive-provider milestone orchestrator", core)
 
     @unittest.skipUnless(shutil.which("pwsh"), "PowerShell 7 is unavailable")
     def test_owner_server_smoke_refuses_an_arbitrary_target_before_launch(self) -> None:
