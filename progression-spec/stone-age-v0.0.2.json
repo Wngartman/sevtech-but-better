@@ -10,6 +10,16 @@
     ],
     "root": "awakened_empty_handed"
   },
+  "registry_classification": {
+    "stage_locked": [
+      {"id":"sbb_core:prepared_roots","kind":"item","stage":"sbb:knife_knowledge","surfaces":["items"]},
+      {"id":"sbb_core:roasted_roots","kind":"item","stage":"sbb:hearth_knowledge","surfaces":["items","recipe_items"]},
+      {"id":"sbb_core:unfired_mold","kind":"item","stage":"sbb:copperwork_knowledge","surfaces":["items","recipe_items"]}
+    ],
+    "intentional_world_story_visible": [
+      {"id":"sbb_core:sealed_hearth_marker","kind":"block","reason":"Block-only sparse ruined-hearth story-site marker; intentional world visibility is required for discovery and no BlockItem exists."}
+    ]
+  },
   "access_stages": [
     {"id":"sbb:awakened","milestone":"awakened","name":"Awakened","icon":"ftbquests:book","depends":[],"reveal":"always"},
     {"id":"sbb:stone_knowledge","milestone":"read_the_land","name":"Stone Knowledge","icon":"sbb_core:loose_stone","depends":["sbb:awakened"]},

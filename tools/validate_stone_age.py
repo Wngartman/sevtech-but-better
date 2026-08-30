@@ -26,6 +26,7 @@ from generate_stone_age_content import (
     QUEST_SHAPES,
     STAGE_ROOT_REL,
     STAGE_RULES,
+    build_stage_rules,
     build_outputs,
     compare_outputs,
     stable_id,
@@ -70,19 +71,37 @@ SBB_REGISTRY_CONTRACT = {
     "plant_fiber",
     "prepared_copper",
     "prepared_fish",
+    "prepared_roots",
     "primitive_axe",
     "processing_stump",
     "raw_cut_meat",
+    "roasted_roots",
     "sharp_flake",
     "stone_adze",
     "stone_hammer",
     "treated_hide",
     "unfired_crucible",
+    "unfired_mold",
     "unfired_vessel",
     "wild_roots",
     "wood_billet",
     "woven_basket",
 }
+
+EXPECTED_STAGE_CLASSIFICATIONS = {
+    "sbb_core:prepared_roots": ("item", "sbb:knife_knowledge", frozenset({"items"})),
+    "sbb_core:roasted_roots": (
+        "item",
+        "sbb:hearth_knowledge",
+        frozenset({"items", "recipe_items"}),
+    ),
+    "sbb_core:unfired_mold": (
+        "item",
+        "sbb:copperwork_knowledge",
+        frozenset({"items", "recipe_items"}),
+    ),
+}
+EXPECTED_INTENTIONAL_WORLD_STORY_VISIBLE = {"sbb_core:sealed_hearth_marker": "block"}
 
 
 # A proof resource must be available before the stage whose physical milestone
@@ -128,6 +147,9 @@ BYPASS_MATRIX: dict[str, tuple[tuple[str, str, str, str], ...]] = {
         ("sbb:knife_knowledge", "loot", "locked", "id:sbb_core:carcass"),
         ("sbb:knife_knowledge", "blocks", "locked", "id:sbb_core:fish_trap"),
     ),
+    "forage_preparation": (
+        ("sbb:knife_knowledge", "items", "locked", "id:sbb_core:prepared_roots"),
+    ),
     "butchery_tannery_adapter": (
         ("sbb:knife_knowledge", "items", "locked", "id:butchercraft:meat_hook_item"),
         ("sbb:knife_knowledge", "blocks", "locked", "id:butchercraft:meat_hook"),
@@ -146,6 +168,8 @@ BYPASS_MATRIX: dict[str, tuple[tuple[str, str, str, str], ...]] = {
         ("sbb:food_knowledge", "items", "locked", "id:minecraft:campfire"),
         ("sbb:food_knowledge", "blocks", "locked", "id:minecraft:campfire"),
         ("sbb:food_knowledge", "recipes", "locked_items", "id:minecraft:campfire"),
+        ("sbb:hearth_knowledge", "items", "locked", "id:sbb_core:roasted_roots"),
+        ("sbb:hearth_knowledge", "recipes", "locked_items", "id:sbb_core:roasted_roots"),
     ),
     "wood_processing": (
         ("sbb:woodcraft_knowledge", "blocks", "locked", "id:sbb_core:processing_stump"),
@@ -177,6 +201,8 @@ BYPASS_MATRIX: dict[str, tuple[tuple[str, str, str, str], ...]] = {
     "primitive_casting": (
         ("sbb:copperwork_knowledge", "items", "locked", "id:sbb_core:fired_crucible"),
         ("sbb:copperwork_knowledge", "recipes", "locked_items", "id:sbb_core:casting_mold"),
+        ("sbb:copperwork_knowledge", "items", "locked", "id:sbb_core:unfired_mold"),
+        ("sbb:copperwork_knowledge", "recipes", "locked_items", "id:sbb_core:unfired_mold"),
     ),
     "future_furnace_and_iron": (
         ("sbb:controlled_heat_future", "items", "locked", "id:minecraft:furnace"),
@@ -364,6 +390,75 @@ def validate_manifest(manifest: dict[str, Any]) -> tuple[list[str], dict[str, An
     if manifest.get("milestone_version") != "stone_age_v2":
         errors.append("manifest milestone_version must be stone_age_v2")
 
+    classification = manifest.get("registry_classification", {})
+    if not isinstance(classification, dict) or set(classification) != {
+        "stage_locked",
+        "intentional_world_story_visible",
+    }:
+        errors.append("manifest registry_classification schema differs")
+        classification = {}
+    stage_classifications: dict[str, tuple[str, str, frozenset[str]]] = {}
+    entries = classification.get("stage_locked", [])
+    if not isinstance(entries, list):
+        errors.append("registry_classification.stage_locked must be a list")
+        entries = []
+    for entry in entries:
+        if not isinstance(entry, dict) or set(entry) != {"id", "kind", "stage", "surfaces"}:
+            errors.append("stage-locked registry classification has invalid fields")
+            continue
+        resource_id = entry.get("id")
+        surfaces = entry.get("surfaces")
+        if not isinstance(resource_id, str) or not RESOURCE_ID.fullmatch(resource_id):
+            errors.append(f"invalid staged registry classification id: {resource_id!r}")
+            continue
+        if resource_id in stage_classifications:
+            errors.append(f"duplicate staged registry classification: {resource_id}")
+            continue
+        if (
+            not isinstance(surfaces, list)
+            or not surfaces
+            or len(surfaces) != len(set(surfaces))
+            or any(
+                surface not in {"items", "blocks", "recipe_ids", "recipe_items", "loot"}
+                for surface in surfaces
+            )
+        ):
+            errors.append(f"invalid staged registry surfaces for {resource_id}")
+            continue
+        stage_classifications[resource_id] = (
+            entry.get("kind"),
+            entry.get("stage"),
+            frozenset(surfaces),
+        )
+    if stage_classifications != EXPECTED_STAGE_CLASSIFICATIONS:
+        errors.append("staged registry classifications differ from the Stone Age contract")
+
+    story_visible: dict[str, str] = {}
+    visible_entries = classification.get("intentional_world_story_visible", [])
+    if not isinstance(visible_entries, list):
+        errors.append("registry_classification.intentional_world_story_visible must be a list")
+        visible_entries = []
+    for entry in visible_entries:
+        if not isinstance(entry, dict) or set(entry) != {"id", "kind", "reason"}:
+            errors.append("intentional world-story classification has invalid fields")
+            continue
+        resource_id = entry.get("id")
+        reason = entry.get("reason")
+        if not isinstance(resource_id, str) or not RESOURCE_ID.fullmatch(resource_id):
+            errors.append(f"invalid intentional world-story id: {resource_id!r}")
+            continue
+        if resource_id in story_visible:
+            errors.append(f"duplicate intentional world-story classification: {resource_id}")
+            continue
+        if not isinstance(reason, str) or len(reason) < 32:
+            errors.append(f"intentional world-story reason is too weak: {resource_id}")
+        story_visible[resource_id] = entry.get("kind")
+    if story_visible != EXPECTED_INTENTIONAL_WORLD_STORY_VISIBLE:
+        errors.append("intentional visible world-story allowlist is not exact")
+    overlap = set(stage_classifications) & set(story_visible)
+    if overlap:
+        errors.append(f"world-story resources must not be stage-locked: {sorted(overlap)}")
+
     quests = manifest.get("quests", [])
     stages = manifest.get("access_stages", [])
     counts = Counter(quest.get("kind") for quest in quests)
@@ -454,6 +549,8 @@ def validate_manifest(manifest: dict[str, Any]) -> tuple[list[str], dict[str, An
         "quests": len(quests),
         "access_stages": len(stages),
         "deterministic_ids": len(all_ids),
+        "staged_registry_classifications": len(stage_classifications),
+        "intentional_world_story_visible": len(story_visible),
     }
     return errors, summary
 
@@ -607,6 +704,7 @@ def validate_stages(repo: Path, manifest: dict[str, Any]) -> tuple[list[str], di
     errors: list[str] = []
     parsed: dict[str, dict[str, Any]] = {}
     stage_by_id = {stage["id"]: stage for stage in manifest["access_stages"]}
+    effective_stage_rules = build_stage_rules(manifest)
     for stage_id, stage in stage_by_id.items():
         path = repo / STAGE_ROOT_REL / f"{stage_id.split(':', 1)[1]}.toml"
         try:
@@ -628,7 +726,7 @@ def validate_stages(repo: Path, manifest: dict[str, Any]) -> tuple[list[str], di
         if any(key in doc for key in ("rewards", "cost", "triggers", "revokes")):
             errors.append(f"{stage_id}: generated access token has an alternate grant/reward path")
 
-        expected_rules = STAGE_RULES[stage_id]
+        expected_rules = effective_stage_rules[stage_id]
         comparisons = (
             ("items", "locked", "items"),
             ("items", "always_unlocked", "items_always_unlocked"),
@@ -703,6 +801,7 @@ def validate_resources(
     item_refs = {quest["icon"] for quest in manifest["quests"]}
     item_refs.update(stage["icon"] for stage in manifest["access_stages"])
     block_refs: set[str] = set()
+    stage_selector_refs: set[str] = set()
     refs.update(item_refs)
     for doc in stages.values():
         for section, field in (
@@ -718,6 +817,7 @@ def validate_resources(
                 if selector.startswith("id:"):
                     ref = selector[3:]
                     refs.add(ref)
+                    stage_selector_refs.add(ref)
                     if (section, field) in {
                         ("items", "locked"),
                         ("items", "always_unlocked"),
@@ -738,6 +838,30 @@ def validate_resources(
     if unknown_contract:
         errors.append(f"generated references missing from SBB registry contract: {sorted(unknown_contract)}")
     source_items, source_blocks = _source_registry_names(repo)
+    story_entries = manifest.get("registry_classification", {}).get(
+        "intentional_world_story_visible", []
+    )
+    story_ids = {
+        entry.get("id")
+        for entry in story_entries
+        if isinstance(entry, dict) and isinstance(entry.get("id"), str)
+    }
+    story_stage_locks = story_ids & stage_selector_refs
+    if story_stage_locks:
+        errors.append(
+            f"intentional visible world-story resources appear in stage TOMLs: {sorted(story_stage_locks)}"
+        )
+    for entry in story_entries:
+        if not isinstance(entry, dict) or entry.get("kind") != "block":
+            continue
+        resource_id = entry.get("id", "")
+        if not resource_id.startswith("sbb_core:"):
+            continue
+        name = resource_id.split(":", 1)[1]
+        if name not in source_blocks:
+            errors.append(f"intentional world-story block absent from SbbBlocks: {name}")
+        if name in source_items:
+            errors.append(f"intentional world-story block must remain block-only: {name}")
     sbb_item_refs = {ref.split(":", 1)[1] for ref in item_refs if ref.startswith("sbb_core:")}
     sbb_block_refs = {ref.split(":", 1)[1] for ref in block_refs if ref.startswith("sbb_core:")}
     unresolved_items = sbb_item_refs - source_items
@@ -755,6 +879,7 @@ def validate_resources(
         "unresolved_sbb_item_refs": sorted(unresolved_items),
         "unresolved_sbb_block_refs": sorted(unresolved_blocks),
         "unresolved_sbb_registry_refs": sorted(unresolved),
+        "intentional_world_story_visible_refs": len(story_ids),
     }
 
 

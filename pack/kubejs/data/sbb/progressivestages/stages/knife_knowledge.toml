@@ -22,6 +22,7 @@ locked = [
   "id:sbb_core:carcass",
   "id:sbb_core:dried_meat",
   "id:sbb_core:prepared_fish",
+  "id:sbb_core:prepared_roots",
   "id:sbb_core:raw_cut_meat",
   "id:sbb_core:treated_hide",
   "id:sbb_core:wild_roots",

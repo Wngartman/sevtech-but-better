@@ -17,9 +17,11 @@ show_description_on_tooltip = false
 [items]
 locked = [
   "id:sbb_core:cooked_meat",
+  "id:sbb_core:roasted_roots",
 ]
 
 [recipes]
 locked_items = [
   "id:sbb_core:cooked_meat",
+  "id:sbb_core:roasted_roots",
 ]

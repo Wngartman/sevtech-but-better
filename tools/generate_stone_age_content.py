@@ -305,6 +305,32 @@ STAGE_RULES: dict[str, dict[str, list[str]]] = {
     },
 }
 
+STAGE_LOCK_SURFACES = {"items", "blocks", "recipe_ids", "recipe_items", "loot"}
+
+
+def build_stage_rules(manifest: dict[str, Any]) -> dict[str, dict[str, list[str]]]:
+    """Merge exact manifest registry classifications into the generated plan."""
+    rules = {
+        stage_id: {surface: list(values) for surface, values in stage_rules.items()}
+        for stage_id, stage_rules in STAGE_RULES.items()
+    }
+    classification = manifest.get("registry_classification", {})
+    entries = classification.get("stage_locked", []) if isinstance(classification, dict) else []
+    if not isinstance(entries, list):
+        return rules
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        stage_id = entry.get("stage")
+        resource_id = entry.get("id")
+        surfaces = entry.get("surfaces", [])
+        if stage_id not in rules or not isinstance(resource_id, str) or not isinstance(surfaces, list):
+            continue
+        for surface in surfaces:
+            if surface in STAGE_LOCK_SURFACES:
+                rules[stage_id].setdefault(surface, []).append(resource_id)
+    return rules
+
 
 ENCRYPTED_STAGES = {"sbb:prospecting_knowledge", "sbb:controlled_heat_future"}
 QUEST_SHAPES = {
@@ -496,9 +522,9 @@ def render_advancement(quest: dict[str, Any]) -> str:
     return json.dumps(value, indent=2, ensure_ascii=False) + "\n"
 
 
-def render_stage_toml(stage: dict[str, Any]) -> str:
+def render_stage_toml(stage: dict[str, Any], stage_rules: dict[str, dict[str, list[str]]]) -> str:
     stage_id = stage["id"]
-    rules = STAGE_RULES[stage_id]
+    rules = stage_rules[stage_id]
     lines = [
         "# Generated from progression-spec/stone-age-v0.0.2.json. Do not edit by hand.",
         "[stage]",
@@ -558,6 +584,7 @@ def load_manifest(path: Path) -> dict[str, Any]:
 def build_outputs(repo: Path, manifest_path: Path | None = None) -> dict[Path, bytes]:
     manifest_path = manifest_path or repo / MANIFEST_REL
     manifest = load_manifest(manifest_path)
+    stage_rules = build_stage_rules(manifest)
     outputs: dict[Path, bytes] = {
         repo / QUEST_ROOT_REL / "data.snbt": render_data_snbt().encode("utf-8"),
         repo / QUEST_ROOT_REL / "chapters" / "age_0_stone_and_flame.snbt": render_chapter_snbt(manifest).encode("utf-8"),
@@ -567,7 +594,7 @@ def build_outputs(repo: Path, manifest_path: Path | None = None) -> dict[Path, b
         outputs[repo / ADVANCEMENT_ROOT_REL / f"{quest['slug']}.json"] = render_advancement(quest).encode("utf-8")
     for stage in manifest["access_stages"]:
         slug = stage["id"].split(":", 1)[1]
-        outputs[repo / STAGE_ROOT_REL / f"{slug}.toml"] = render_stage_toml(stage).encode("utf-8")
+        outputs[repo / STAGE_ROOT_REL / f"{slug}.toml"] = render_stage_toml(stage, stage_rules).encode("utf-8")
     return outputs
 
 

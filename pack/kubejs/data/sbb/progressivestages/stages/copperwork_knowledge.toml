@@ -20,6 +20,7 @@ locked = [
   "id:sbb_core:copper_bead",
   "id:sbb_core:fired_crucible",
   "id:sbb_core:unfired_crucible",
+  "id:sbb_core:unfired_mold",
 ]
 
 [recipes]
@@ -28,4 +29,5 @@ locked_items = [
   "id:sbb_core:copper_bead",
   "id:sbb_core:fired_crucible",
   "id:sbb_core:unfired_crucible",
+  "id:sbb_core:unfired_mold",
 ]

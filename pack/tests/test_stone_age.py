@@ -13,7 +13,7 @@ sys.path.insert(0, str(REPO / "tools"))
 from build_artifacts import CLIENT_NAME, CORE_NAME, SERVER_NAME, VERSION  # noqa: E402
 from generate_stone_age_content import (  # noqa: E402
     MANIFEST_REL,
-    STAGE_RULES,
+    build_stage_rules,
     build_outputs,
     stable_id,
 )
@@ -65,7 +65,7 @@ class StoneAgeGeneratedContentTests(unittest.TestCase):
         self.assertTrue(any("food route convergence" in error for error in errors))
 
     def test_no_stage_locks_its_own_physical_proof(self) -> None:
-        for stage_id, rules in STAGE_RULES.items():
+        for stage_id, rules in build_stage_rules(self.manifest).items():
             locks = {
                 resource
                 for values in rules.values()
@@ -74,6 +74,41 @@ class StoneAgeGeneratedContentTests(unittest.TestCase):
             }
             with self.subTest(stage=stage_id):
                 self.assertEqual(set(), locks & MILESTONE_PROOF_RESOURCES[stage_id])
+
+    def test_registry_classification_drives_exact_new_item_locks(self) -> None:
+        rules = build_stage_rules(self.manifest)
+        self.assertIn("sbb_core:prepared_roots", rules["sbb:knife_knowledge"]["items"])
+        self.assertNotIn(
+            "sbb_core:prepared_roots",
+            rules["sbb:knife_knowledge"].get("recipe_items", []),
+        )
+        for surface in ("items", "recipe_items"):
+            self.assertIn("sbb_core:roasted_roots", rules["sbb:hearth_knowledge"][surface])
+            self.assertIn("sbb_core:unfired_mold", rules["sbb:copperwork_knowledge"][surface])
+
+    def test_sparse_story_marker_is_visible_and_never_stage_locked(self) -> None:
+        visible = self.manifest["registry_classification"]["intentional_world_story_visible"]
+        self.assertEqual(["sbb_core:sealed_hearth_marker"], [entry["id"] for entry in visible])
+        outputs = build_outputs(REPO, self.manifest_path)
+        stage_outputs = [
+            content
+            for path, content in outputs.items()
+            if "progressivestages" in path.parts
+        ]
+        self.assertFalse(any(b"sbb_core:sealed_hearth_marker" in content for content in stage_outputs))
+
+    def test_sparse_story_marker_stage_lock_is_rejected(self) -> None:
+        changed = copy.deepcopy(self.manifest)
+        changed["registry_classification"]["stage_locked"].append(
+            {
+                "id": "sbb_core:sealed_hearth_marker",
+                "kind": "block",
+                "stage": "sbb:stone_knowledge",
+                "surfaces": ["blocks"],
+            }
+        )
+        errors, _ = validate_manifest(changed)
+        self.assertTrue(any("world-story resources must not be stage-locked" in error for error in errors))
 
     def test_generated_content_has_no_pseudo_hearth_registry_id(self) -> None:
         outputs = build_outputs(REPO, self.manifest_path)
