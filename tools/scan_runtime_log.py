@@ -38,7 +38,11 @@ def _marker(category: str, code: str, expression: str) -> Marker:
 MARKERS = (
     _marker(
         "kubejs", "KUBEJS_FATAL_CONTEXT",
-        r"(?:kubejs|lootjs).*(?:syntaxerror|referenceerror|typeerror|error (?:in|loading)|failed|failure|exception|could not|couldn't|unable to)",
+        r"(?:kubejs|lootjs).*(?:syntaxerror|referenceerror|typeerror|error (?:in|loading)|failed(?!\s+recipes\b)|failure|exception|could not|couldn't|unable to)",
+    ),
+    _marker(
+        "kubejs", "KUBEJS_FAILED_RECIPE_COUNT",
+        r"(?:kubejs|lootjs).*\b[1-9]\d*\s+failed recipes?\b",
     ),
     _marker(
         "kubejs", "SCRIPT_EXCEPTION",
@@ -81,6 +85,14 @@ MARKERS = (
         r"(?:stage|progression).*(?:load|sync|transition).*(?:fatal|failed|failure|exception)",
     ),
     _marker(
+        "compat", "MIXIN_APPLY_FAILURE",
+        r"(?:mixin apply failed|critical injection failure|invalidmixinexception|mixin.*(?:failed injection check|unexpected critical error))",
+    ),
+    _marker(
+        "compat", "RECIPE_VIEWER_RELOAD_FAILURE",
+        r"(?:emi caught an exception while baking search|failed to load plugin from .*\b(?:emi|jei)\b|progressivestages.*failed to trigger emi reload|itememistack\.client\.level)",
+    ),
+    _marker(
         "registry", "BOUNDARY_UNLISTED",
         r"\bBOUNDARY_UNLISTED:\s*\S",
     ),
@@ -107,6 +119,18 @@ MARKERS = (
     _marker(
         "datapack", "DATA_RESOURCE_PARSE_FAILURE",
         r"(?:couldn't|could not|failed to) (?:load|parse) (?:data file|tag|recipe|advancement|loot table)",
+    ),
+    _marker(
+        "config", "CONFIG_SCHEMA_CORRECTION",
+        r"configuration file .* is not correct\. correcting",
+    ),
+    _marker(
+        "stage", "SHOWCASE_STAGE_FALLBACK",
+        r"(?:no stage files found, generating defaults|generated showcase stage file)",
+    ),
+    _marker(
+        "asset", "MODEL_LOAD_FAILURE",
+        r"(?:exception loading blockstate definition|missing textures? in model)",
     ),
 )
 

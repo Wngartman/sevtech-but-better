@@ -33,6 +33,14 @@ class MilestoneDependencyPolicyTest {
     }
 
     @Test
+    void bedrollCannotSetAProgressionReturnPointBeforeTheHungryNight() {
+        assertFalse(MilestoneDependencyPolicy.canComplete(
+                Milestone.BEDROLL, Set.of(Milestone.TWIST_AND_BIND)).allowed());
+        assertTrue(MilestoneDependencyPolicy.canComplete(
+                Milestone.BEDROLL, Set.of(Milestone.TWIST_AND_BIND, Milestone.HUNGRY_NIGHT)).allowed());
+    }
+
+    @Test
     void capstoneCannotSkipEitherSettlementOrCastingProof() {
         assertFalse(MilestoneDependencyPolicy.canComplete(Milestone.COPPER_DAWN,
                 Set.of(Milestone.COPPER_PROOF)).allowed());

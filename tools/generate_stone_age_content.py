@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the canonical Stone Age FTB Quests and ProgressiveStages data.
+"""Generate the canonical Stone Age FTB Quests and ProgressiveStages config.
 
 The human-authored source of truth is ``progression-spec/stone-age-v0.0.2.json``.
 This script deliberately has no third-party dependencies so CI and pack export can
@@ -21,9 +21,94 @@ QUEST_ROOT_REL = Path("pack/config/ftbquests/quests")
 ADVANCEMENT_ROOT_REL = Path(
     "core/sbb_core/src/main/resources/data/sbb_core/advancement/stone_age"
 )
-STAGE_ROOT_REL = Path("pack/kubejs/data/sbb/progressivestages/stages")
+STAGE_ROOT_REL = Path("pack/config/progressivestages/stages")
 FTB_FILE_VERSION = 13
 ID_SEED_PREFIX = "sbb:v0.0.2"
+FUTURE_STAGE_ID = "sbb:controlled_heat_future"
+
+# ProgressiveStages 3.0.3 hides only registry entries that resolve to a lock.
+# The future stage therefore supplies a provider-native deny-by-default item
+# selector, while its per-stage [unlocks] table carves out the complete current
+# slice.  These are the only item entries intentionally visible before the
+# player owns any access token.
+SPAWN_EMI_ITEM_ALLOWLIST = frozenset(
+    {
+        "ftbquests:book",
+        "minecraft:stick",
+        "sbb_core:loose_stone",
+        "sbb_core:plant_fiber",
+    }
+)
+
+# #minecraft:logs_that_burn in the pinned 1.21.1 registry.  ProgressiveStages
+# accepts a tag selector for the microstage lock, but [unlocks].items is exact-ID
+# only, so the future-stage carve-out must expand the tag deterministically.
+OVERWORLD_LOG_ITEM_IDS = frozenset(
+    {
+        "minecraft:acacia_log",
+        "minecraft:acacia_wood",
+        "minecraft:birch_log",
+        "minecraft:birch_wood",
+        "minecraft:cherry_log",
+        "minecraft:cherry_wood",
+        "minecraft:dark_oak_log",
+        "minecraft:dark_oak_wood",
+        "minecraft:jungle_log",
+        "minecraft:jungle_wood",
+        "minecraft:mangrove_log",
+        "minecraft:mangrove_wood",
+        "minecraft:oak_log",
+        "minecraft:oak_wood",
+        "minecraft:spruce_log",
+        "minecraft:spruce_wood",
+        "minecraft:stripped_acacia_log",
+        "minecraft:stripped_acacia_wood",
+        "minecraft:stripped_birch_log",
+        "minecraft:stripped_birch_wood",
+        "minecraft:stripped_cherry_log",
+        "minecraft:stripped_cherry_wood",
+        "minecraft:stripped_dark_oak_log",
+        "minecraft:stripped_dark_oak_wood",
+        "minecraft:stripped_jungle_log",
+        "minecraft:stripped_jungle_wood",
+        "minecraft:stripped_mangrove_log",
+        "minecraft:stripped_mangrove_wood",
+        "minecraft:stripped_oak_log",
+        "minecraft:stripped_oak_wood",
+        "minecraft:stripped_spruce_log",
+        "minecraft:stripped_spruce_wood",
+    }
+)
+
+# Exact block-item forms accepted by PitKilnBlockEntity.hasEarthWalls() in the
+# pinned 1.21.1 runtime: the complete #minecraft:dirt block tag plus the
+# separately accepted clay block.  They become available with clay knowledge,
+# before pottery knowledge asks the player to complete a firing.
+PIT_KILN_EARTH_ITEM_IDS = frozenset(
+    {
+        "minecraft:clay",
+        "minecraft:coarse_dirt",
+        "minecraft:dirt",
+        "minecraft:grass_block",
+        "minecraft:moss_block",
+        "minecraft:mud",
+        "minecraft:muddy_mangrove_roots",
+        "minecraft:mycelium",
+        "minecraft:podzol",
+        "minecraft:rooted_dirt",
+    }
+)
+
+# The ordinary no-tool drops produced alongside the canonical plant_fiber
+# bonus.  Gating these at fiber knowledge lets the first fiber pickup grant the
+# stage, then permits the colocated vanilla drops on the following pickup tick
+# instead of leaving permanently denied item entities around the opening area.
+FIBER_PLANT_NATURAL_DROP_IDS = frozenset(
+    {
+        "minecraft:sugar_cane",
+        "minecraft:wheat_seeds",
+    }
+)
 
 
 # Locks are attached to the stage that makes the content available.  In
@@ -33,15 +118,30 @@ ID_SEED_PREFIX = "sbb:v0.0.2"
 STAGE_RULES: dict[str, dict[str, list[str]]] = {
     "sbb:awakened": {},
     "sbb:stone_knowledge": {
-        "items": ["sbb_core:loose_flint"],
+        "items": ["sbb_core:loose_flint", "sbb_core:sharp_flake"],
         "blocks": ["sbb_core:knapping_surface"],
     },
     "sbb:fiber_knowledge": {
-        "items": ["sbb_core:cordage", "sbb_core:hafted_knife", "sbb_core:primitive_axe"],
-        "recipe_items": ["sbb_core:cordage", "sbb_core:hafted_knife", "sbb_core:primitive_axe"],
+        "items": [
+            *sorted(FIBER_PLANT_NATURAL_DROP_IDS),
+            "tag:minecraft:logs_that_burn",
+            "sbb_core:cordage",
+            "sbb_core:field_journal",
+            "sbb_core:hafted_knife",
+            "sbb_core:primitive_axe",
+        ],
+        "recipe_items": [
+            "sbb_core:cordage",
+            "sbb_core:hafted_knife",
+            "sbb_core:primitive_axe",
+        ],
     },
     "sbb:edge_knowledge": {
-        "items": ["sbb_core:hafted_knife", "sbb_core:primitive_axe"],
+        "items": [
+            "tag:minecraft:logs_that_burn",
+            "sbb_core:hafted_knife",
+            "sbb_core:primitive_axe",
+        ],
         "recipe_items": ["sbb_core:hafted_knife", "sbb_core:primitive_axe"],
     },
     "sbb:knife_knowledge": {
@@ -49,6 +149,7 @@ STAGE_RULES: dict[str, dict[str, list[str]]] = {
             "butchercraft:meat_hook_item",
             "butchercrafttannery:raw_hide",
             "butchercrafttannery:scraped_hide",
+            "minecraft:cod",
             "sbb_core:carcass",
             "sbb_core:dried_meat",
             "sbb_core:prepared_fish",
@@ -76,25 +177,41 @@ STAGE_RULES: dict[str, dict[str, list[str]]] = {
         "items": ["sbb_core:cooked_meat"],
         "recipe_items": ["sbb_core:cooked_meat"],
     },
+    "sbb:night_knowledge": {
+        "items": ["sbb_core:bedroll"],
+        "recipe_items": ["sbb_core:bedroll"],
+    },
     "sbb:woodcraft_knowledge": {
         "items": [
             "sbb_core:bark",
+            "sbb_core:field_journal",
             "sbb_core:firewood",
             "sbb_core:wood_billet",
             "sbb_core:woven_basket",
         ],
         "blocks": ["sbb_core:processing_stump", "sbb_core:woven_basket"],
+        "recipe_ids": ["sbb_core:field_journal"],
         "recipe_items": [
             "sbb_core:wood_billet",
             "sbb_core:woven_basket",
         ],
     },
     "sbb:stone_tool_knowledge": {
-        "items": ["sbb_core:handstone", "sbb_core:stone_adze", "sbb_core:stone_hammer"],
+        "items": [
+            "minecraft:gravel",
+            "sbb_core:handstone",
+            "sbb_core:stone_adze",
+            "sbb_core:stone_hammer",
+        ],
         "recipe_items": ["sbb_core:handstone", "sbb_core:stone_adze", "sbb_core:stone_hammer"],
     },
     "sbb:clay_knowledge": {
-        "items": ["minecraft:clay_ball", "sbb_core:pit_kiln", "sbb_core:unfired_vessel"],
+        "items": [
+            *sorted(PIT_KILN_EARTH_ITEM_IDS),
+            "minecraft:clay_ball",
+            "sbb_core:pit_kiln",
+            "sbb_core:unfired_vessel",
+        ],
         "blocks": ["sbb_core:clay_lump", "sbb_core:pit_kiln"],
         "recipe_items": ["sbb_core:pit_kiln", "sbb_core:unfired_vessel"],
     },
@@ -133,6 +250,8 @@ STAGE_RULES: dict[str, dict[str, list[str]]] = {
             "minecraft:red_bed",
             "minecraft:white_bed",
             "minecraft:yellow_bed",
+            "minecraft:crafting_table",
+            "minecraft:oak_planks",
         ],
         "recipe_ids": [
             "sbb:settlement_oak_planks",
@@ -156,6 +275,8 @@ STAGE_RULES: dict[str, dict[str, list[str]]] = {
             "minecraft:red_bed",
             "minecraft:white_bed",
             "minecraft:yellow_bed",
+            "minecraft:crafting_table",
+            "minecraft:oak_planks",
         ],
         "recipe_items": [
             "minecraft:black_bed",
@@ -174,6 +295,8 @@ STAGE_RULES: dict[str, dict[str, list[str]]] = {
             "minecraft:red_bed",
             "minecraft:white_bed",
             "minecraft:yellow_bed",
+            "minecraft:crafting_table",
+            "minecraft:oak_planks",
         ],
     },
     "sbb:charcoal_knowledge": {
@@ -184,20 +307,15 @@ STAGE_RULES: dict[str, dict[str, list[str]]] = {
     },
     "sbb:prospecting_knowledge": {
         "items": [
-            "minecraft:deepslate_copper_ore",
-            "minecraft:raw_copper",
-            "minecraft:raw_copper_block",
-            "minecraft:copper_ore",
             "sbb_core:copper_sample",
             "sbb_core:prepared_copper",
         ],
         "blocks": [
             "minecraft:copper_ore",
             "minecraft:deepslate_copper_ore",
-            "minecraft:raw_copper_block",
         ],
         "recipe_items": ["sbb_core:prepared_copper"],
-        "loot": ["minecraft:raw_copper", "sbb_core:copper_sample"],
+        "loot": ["sbb_core:copper_sample"],
     },
     "sbb:copperwork_knowledge": {
         "items": [
@@ -214,8 +332,9 @@ STAGE_RULES: dict[str, dict[str, list[str]]] = {
         ],
     },
     "sbb:age_1_dawn": {},
-    "sbb:controlled_heat_future": {
+    FUTURE_STAGE_ID: {
         "items": [
+            "all:*",
             "mod:butchercraft",
             "mod:butchercrafttannery",
             "minecraft:anvil",
@@ -311,6 +430,39 @@ STAGE_RULES: dict[str, dict[str, list[str]]] = {
 }
 
 STAGE_LOCK_SURFACES = {"items", "blocks", "recipe_ids", "recipe_items", "loot"}
+CURRENT_SLICE_ITEM_REFERENCE_SURFACES = ("items", "recipe_items", "loot")
+EMI_VISIBILITY_LOCK_SURFACES = ("items", "recipe_items")
+
+
+def _exact_selector_id(selector: str) -> str | None:
+    """Return an exact registry ID, excluding every broad selector form."""
+    if selector.startswith("id:"):
+        selector = selector[3:]
+    elif selector.startswith(("all:", "mod:", "tag:", "name:", "#")):
+        return None
+    namespace, separator, path = selector.partition(":")
+    if not separator or not namespace or not path:
+        return None
+    return selector
+
+
+def _current_slice_external_items(
+    rules: dict[str, dict[str, list[str]]],
+) -> list[str]:
+    """Build exact future-stage carve-outs from the generated current slice."""
+    items = {item for item in SPAWN_EMI_ITEM_ALLOWLIST if not item.startswith("sbb_core:")}
+    for stage_id, stage_rules in rules.items():
+        if stage_id == FUTURE_STAGE_ID:
+            continue
+        for surface in CURRENT_SLICE_ITEM_REFERENCE_SURFACES:
+            for selector in stage_rules.get(surface, []):
+                if selector == "tag:minecraft:logs_that_burn":
+                    items.update(OVERWORLD_LOG_ITEM_IDS)
+                    continue
+                item_id = _exact_selector_id(selector)
+                if item_id is not None and not item_id.startswith("sbb_core:"):
+                    items.add(item_id)
+    return sorted(items)
 
 
 def build_stage_rules(manifest: dict[str, Any]) -> dict[str, dict[str, list[str]]]:
@@ -334,7 +486,104 @@ def build_stage_rules(manifest: dict[str, Any]) -> dict[str, dict[str, list[str]
         for surface in surfaces:
             if surface in STAGE_LOCK_SURFACES:
                 rules[stage_id].setdefault(surface, []).append(resource_id)
+    # `all:*` is intentionally strict.  The owning future stage is never
+    # granted in this milestone, and its native per-stage carve-outs remove
+    # only current-slice entries from that one catch-all gate.  All sbb_core
+    # entries are carved out as a namespace so their more precise microstage
+    # locks remain authoritative; validation fails if a source item is neither
+    # microstage-gated nor explicitly spawn-visible.
+    future = rules[FUTURE_STAGE_ID]
+    future["unlocks_items"] = _current_slice_external_items(rules)
+    future["unlocks_mods"] = ["mod:sbb_core"]
     return rules
+
+
+def _selector_targets(selector: str, universe: set[str]) -> set[str]:
+    """Expand the bounded selector vocabulary used by EMI snapshot tests."""
+    item_id = _exact_selector_id(selector)
+    if item_id is not None:
+        return {item_id} if item_id in universe else set()
+    if selector == "all:*":
+        return set(universe)
+    if selector == "tag:minecraft:logs_that_burn":
+        return set(OVERWORLD_LOG_ITEM_IDS) & universe
+    if selector.startswith("mod:"):
+        namespace = selector[4:]
+        return {item for item in universe if item.partition(":")[0] == namespace}
+    return set()
+
+
+def build_emi_item_snapshots(
+    manifest: dict[str, Any],
+    stage_rules: dict[str, dict[str, list[str]]] | None = None,
+) -> dict[str, dict[str, Any]]:
+    """Return exact configured-item visibility for spawn and each access stage.
+
+    The bounded universe is every exact item named by the generated stage plan,
+    the expanded 1.21.1 log family, and the spawn allowlist.  Runtime registry
+    entries outside that contract are all hidden by the future-stage `all:*`;
+    this function deliberately does not pretend to count a client registry
+    without launching Minecraft.
+    """
+    rules = stage_rules or build_stage_rules(manifest)
+    universe = set(SPAWN_EMI_ITEM_ALLOWLIST) | set(OVERWORLD_LOG_ITEM_IDS)
+    for stage_rules_for_id in rules.values():
+        for surface in (
+            *CURRENT_SLICE_ITEM_REFERENCE_SURFACES,
+            "items_always_unlocked",
+            "unlocks_items",
+        ):
+            for selector in stage_rules_for_id.get(surface, []):
+                item_id = _exact_selector_id(selector)
+                if item_id is not None:
+                    universe.add(item_id)
+
+    gating: dict[str, set[str]] = {item: set() for item in universe}
+    for stage_id, stage_rules_for_id in rules.items():
+        for surface in EMI_VISIBILITY_LOCK_SURFACES:
+            for selector in stage_rules_for_id.get(surface, []):
+                for item_id in _selector_targets(selector, universe):
+                    gating[item_id].add(stage_id)
+        # [items].always_unlocked applies only to this stage's item-category
+        # gate.  [unlocks] removes the owning stage from both items and recipe
+        # output gates, exactly as ProgressiveStages 3.0.3 does server-side.
+        for selector in stage_rules_for_id.get("items_always_unlocked", []):
+            item_id = _exact_selector_id(selector)
+            if item_id in gating:
+                gating[item_id].discard(stage_id)
+        unlocked = set()
+        for selector in stage_rules_for_id.get("unlocks_items", []):
+            unlocked.update(_selector_targets(selector, universe))
+        for selector in stage_rules_for_id.get("unlocks_mods", []):
+            unlocked.update(_selector_targets(selector, universe))
+        for item_id in unlocked:
+            gating[item_id].discard(stage_id)
+
+    stage_by_id = {stage["id"]: stage for stage in manifest["access_stages"]}
+
+    def dependency_closure(stage_id: str) -> set[str]:
+        owned: set[str] = set()
+        pending = [stage_id]
+        while pending:
+            current = pending.pop()
+            if current in owned:
+                continue
+            owned.add(current)
+            pending.extend(stage_by_id[current].get("depends", []))
+        return owned
+
+    def snapshot(owned: set[str]) -> dict[str, Any]:
+        visible = sorted(item for item, required in gating.items() if required <= owned)
+        return {
+            "owned_stages": sorted(owned),
+            "visible_item_count": len(visible),
+            "visible_items": visible,
+        }
+
+    snapshots = {"spawn": snapshot(set())}
+    for stage in manifest["access_stages"]:
+        snapshots[stage["id"]] = snapshot(dependency_closure(stage["id"]))
+    return snapshots
 
 
 ENCRYPTED_STAGES = {"sbb:prospecting_knowledge", "sbb:controlled_heat_future"}
@@ -571,6 +820,7 @@ def render_stage_toml(stage: dict[str, Any], stage_rules: dict[str, dict[str, li
         ("blocks", (("locked", "blocks"), ("always_unlocked", "blocks_always_unlocked"))),
         ("recipes", (("locked_ids", "recipe_ids"), ("locked_items", "recipe_items"))),
         ("loot", (("locked", "loot"),)),
+        ("unlocks", (("items", "unlocks_items"), ("mods", "unlocks_mods"))),
     ):
         rendered_fields = []
         for toml_key, rule_key in fields:

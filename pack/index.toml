@@ -2,11 +2,11 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/butchercraft-common.toml"
-hash = "e0a7462a33b33b07e222bebe2be17732435dd99085b34eb67ab81ab1b55424cd"
+hash = "43063871507eb55a1d9493fce804129f5d17fcf6a7d83befd841742c5ca9b9fb"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "575870138d7ca4dde0f1ab2cfaccb2510873e25051cc8a1e93b16812ce953418"
+hash = "545c209c8e436f6471486dd2953fedb8af87d9d19cc1253fc97e6dc471149250"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/a_place_to_live.snbt"
@@ -30,7 +30,7 @@ hash = "8e3aa9e238cc4718417feb441ce7a66cdd49cbffc70c980da86673e094d6fdfd"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/the_first_night.snbt"
-hash = "541cba79faf15320b5b7abd8b20b22f14f40cd6e6546b1f8021027cf0e2a052a"
+hash = "11e97b5666b3fe8fbe2d4c5969afa441cb657aa74309cfd5fc523524d1aa811c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/ways_of_knowing.snbt"
@@ -50,11 +50,95 @@ hash = "6444dd4f1c6c15333c5c5514db589225b59214523a6a1423b74677c3dbedbe60"
 
 [[files]]
 file = "config/patchouli-client.toml"
-hash = "9ab7128046f371b0bee4f33a07a4261ea97a64678264a3b7395647429ba18770"
+hash = "d2b560ce31b766417a14ade0194a7ac77296522bb1e01a28c03c7cb00f2dc26b"
 
 [[files]]
 file = "config/progressivestages/progressivestages.toml"
 hash = "e98bf8a3daaadecbfd6742e73e550fb4c15a79aacb09df3b75473570242e6c74"
+
+[[files]]
+file = "config/progressivestages/stages/age_1_dawn.toml"
+hash = "439743ae7d9fb3dfc5f32b42806f80c22ebe1ac47a6da61c208167dcab10dda2"
+
+[[files]]
+file = "config/progressivestages/stages/awakened.toml"
+hash = "8cd94883e2560473edc5d6fc7d171c8156e593f3aee3fd1b93e201b22c25258b"
+
+[[files]]
+file = "config/progressivestages/stages/charcoal_knowledge.toml"
+hash = "54daf2dbcd4d481b8c49b8d4e66739518251836c932c592fc2d2d83514f296a7"
+
+[[files]]
+file = "config/progressivestages/stages/clay_knowledge.toml"
+hash = "749ec221b8fada60d255cd47adec47d636216516296b51923d0a7c2e02a81d5f"
+
+[[files]]
+file = "config/progressivestages/stages/controlled_heat_future.toml"
+hash = "97dcda077736568cf4aa23233332b04fb3c7a553aec3c8eab7553877d4f253b8"
+
+[[files]]
+file = "config/progressivestages/stages/copperwork_knowledge.toml"
+hash = "5a9ec8c9d05362b028c86f91b3dc47b66e2f6e91ae3a2ee6406d268ac6a66072"
+
+[[files]]
+file = "config/progressivestages/stages/edge_knowledge.toml"
+hash = "d1ddb93a7d827d78feaadb430d05149cd6fc27374c1e0aca8e515e19d79913ab"
+
+[[files]]
+file = "config/progressivestages/stages/fiber_knowledge.toml"
+hash = "a2e9eda3aca9a4c899c02275fd6932a85bd4aeb0baf4d444b503f533a217c242"
+
+[[files]]
+file = "config/progressivestages/stages/food_knowledge.toml"
+hash = "c1f3514b0849002da49f5791a16cbf5fbb5bb096cdb6c4ab3536fcb6ea7b1440"
+
+[[files]]
+file = "config/progressivestages/stages/hearth_knowledge.toml"
+hash = "60ecbeddea672523ef6383014935525ffb402795df493cdb4dd97b6abf87b882"
+
+[[files]]
+file = "config/progressivestages/stages/knife_knowledge.toml"
+hash = "333794669bb10d0cbca87d5219419950990566a35e35279b578e863e4e762ae0"
+
+[[files]]
+file = "config/progressivestages/stages/night_knowledge.toml"
+hash = "0d0dad1f389e1a766e0e2b3e446211e9d69ddda7a86271f61740b791c7d7dae6"
+
+[[files]]
+file = "config/progressivestages/stages/pottery_knowledge.toml"
+hash = "9df9b5d0d9bcf4ff6d108a5f0ad112f5d37c079641719707bd5a7c7d1130a12d"
+
+[[files]]
+file = "config/progressivestages/stages/prospecting_knowledge.toml"
+hash = "0d2ba8a3ff0377782344325dff6be24d9939d4c861851255d190a2d2211f7319"
+
+[[files]]
+file = "config/progressivestages/stages/settlement_knowledge.toml"
+hash = "83a0834072541eb5bf3e6e1f2aac970f9839051167fd06b5dc63e55cb757e29f"
+
+[[files]]
+file = "config/progressivestages/stages/stone_knowledge.toml"
+hash = "e324aaafee245f3556aacfa3e82349307252b069507e4269a646f4cf901fa5de"
+
+[[files]]
+file = "config/progressivestages/stages/stone_tool_knowledge.toml"
+hash = "2a1fe92382e0011cd070b21eacad33ee94e40e4ff81d632023695b618dbbc9af"
+
+[[files]]
+file = "config/progressivestages/stages/woodcraft_knowledge.toml"
+hash = "b9881551131a08e68d691dcf6c67e52c2d9805237b81d7325925c8bb558bff8f"
+
+[[files]]
+file = "kubejs/assets/butchercraft/blockstates/blood_fluid_block.json"
+hash = "d7cbb1b1e15144aaee6a9ff061d7cc060c78cb03fe89cb730840ad9dd81ed034"
+
+[[files]]
+file = "kubejs/assets/butchercraft/models/meathook/rabbit_head.json"
+hash = "79b2c9912b87ec75fb7231bf0dc3267227e5f300b637b3922f6a0fcd974bbfd8"
+
+[[files]]
+file = "kubejs/assets/sbb/models/block/empty_compat.json"
+hash = "4c77b2316e597b489302151b1c7e1b4434550ffe0334b3349a439b15f942281f"
 
 [[files]]
 file = "kubejs/assets/sbb/patchouli_books/field_journal/en_us/categories/opening.json"
@@ -119,74 +203,6 @@ hash = "9b89a89edcfdeaa4f1cf599034e56e14d048af65e772f725acc3cb1493bc4082"
 [[files]]
 file = "kubejs/data/sbb/patchouli_books/field_journal/book.json"
 hash = "41d7b36821b677400511db7a79358dcbce13d94a9c9c2d26170ad2a0e7775949"
-
-[[files]]
-file = "kubejs/data/sbb/progressivestages/stages/age_1_dawn.toml"
-hash = "439743ae7d9fb3dfc5f32b42806f80c22ebe1ac47a6da61c208167dcab10dda2"
-
-[[files]]
-file = "kubejs/data/sbb/progressivestages/stages/awakened.toml"
-hash = "8cd94883e2560473edc5d6fc7d171c8156e593f3aee3fd1b93e201b22c25258b"
-
-[[files]]
-file = "kubejs/data/sbb/progressivestages/stages/charcoal_knowledge.toml"
-hash = "54daf2dbcd4d481b8c49b8d4e66739518251836c932c592fc2d2d83514f296a7"
-
-[[files]]
-file = "kubejs/data/sbb/progressivestages/stages/clay_knowledge.toml"
-hash = "ca5e9729beb8bea207856562021cbdee444d580c084f39662de7bfab67f1d155"
-
-[[files]]
-file = "kubejs/data/sbb/progressivestages/stages/controlled_heat_future.toml"
-hash = "46b078272ca669bfbb2807bb5d4a1cacd3d872e813ac40bcde0a55a16e057f09"
-
-[[files]]
-file = "kubejs/data/sbb/progressivestages/stages/copperwork_knowledge.toml"
-hash = "5a9ec8c9d05362b028c86f91b3dc47b66e2f6e91ae3a2ee6406d268ac6a66072"
-
-[[files]]
-file = "kubejs/data/sbb/progressivestages/stages/edge_knowledge.toml"
-hash = "4aaf95006609eebfd010233813f6865a7ec5c54402460f7b6ede59da6418da68"
-
-[[files]]
-file = "kubejs/data/sbb/progressivestages/stages/fiber_knowledge.toml"
-hash = "53dc08c2cd8d6ee4bdaf36bf914cd5bc55a9f593d5f204e4378e0c307eb1718c"
-
-[[files]]
-file = "kubejs/data/sbb/progressivestages/stages/food_knowledge.toml"
-hash = "c1f3514b0849002da49f5791a16cbf5fbb5bb096cdb6c4ab3536fcb6ea7b1440"
-
-[[files]]
-file = "kubejs/data/sbb/progressivestages/stages/hearth_knowledge.toml"
-hash = "60ecbeddea672523ef6383014935525ffb402795df493cdb4dd97b6abf87b882"
-
-[[files]]
-file = "kubejs/data/sbb/progressivestages/stages/knife_knowledge.toml"
-hash = "5476fe41c62c82b86b7c54081a8bca3a9ed444dc335f7bfba61054636544868d"
-
-[[files]]
-file = "kubejs/data/sbb/progressivestages/stages/pottery_knowledge.toml"
-hash = "9df9b5d0d9bcf4ff6d108a5f0ad112f5d37c079641719707bd5a7c7d1130a12d"
-
-[[files]]
-file = "kubejs/data/sbb/progressivestages/stages/prospecting_knowledge.toml"
-hash = "0d1fcf5614e269be76b4bdd55896fd7eb1b3356fe3e031a5b0836f727dbb6c8e"
-
-[[files]]
-file = "kubejs/data/sbb/progressivestages/stages/settlement_knowledge.toml"
-hash = "633a30d208081c742a9f934cbc8949df1ae73bd0be823ebbfdbddb2f638442dc"
-
-[[files]]
-file = "kubejs/data/sbb/progressivestages/stages/stone_knowledge.toml"
-hash = "3bb285d9025ff0e6fb59239fd293d016d21d545eaa17f5bf86700fe25ccb54b0"
-
-[[files]]
-file = "kubejs/data/sbb/progressivestages/stages/stone_tool_knowledge.toml"
-hash = "ee431bd3afdbdd83e7a94c828cb1ee846a1264ce3f5194b15c7afad824cd7437"
-
-[[files]]
-file = "kubejs/data/sbb/progressivestages/stages/woodcraft_knowledge.toml"
-hash = "8d18b0e22ae32afa96fd4d03cd466d77c2a55d01007736ce3fb2fec3d30c0967"
 
 [[files]]
 file = "kubejs/data/sbb/recipe/finish_treated_hide.json"

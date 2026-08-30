@@ -3,7 +3,7 @@
   "category": "misc",
   "ingredients": [
     {"tag": "sbb_core:fallen_branches"},
-    {"item": "sbb_core:wood_billet"},
+    {"tag": "sbb_core:fallen_branches"},
     {"tag": "sbb_core:plant_fibers"},
     {"item": "sbb_core:loose_stone"}
   ],

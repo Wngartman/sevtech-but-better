@@ -1,12 +1,12 @@
 # Generated from progression-spec/stone-age-v0.0.2.json. Do not edit by hand.
 [stage]
-id = "sbb:woodcraft_knowledge"
-display_name = "Woodcraft Knowledge"
+id = "sbb:night_knowledge"
+display_name = "Night Knowledge"
 description = "Internal progression state"
-icon = "sbb_core:wood_billet"
+icon = "sbb_core:bedroll"
 category = "Age 0 — Stone and Flame"
 tags = ["sbb", "stone_age_v2", "access_token"]
-dependency = ["sbb:edge_knowledge"]
+dependency = ["sbb:hearth_knowledge"]
 hidden = true
 
 [display]
@@ -17,20 +17,10 @@ show_description_on_tooltip = false
 
 [items]
 locked = [
-  "id:sbb_core:bark",
-  "id:sbb_core:firewood",
-  "id:sbb_core:wood_billet",
-  "id:sbb_core:woven_basket",
-]
-
-[blocks]
-locked = [
-  "id:sbb_core:processing_stump",
-  "id:sbb_core:woven_basket",
+  "id:sbb_core:bedroll",
 ]
 
 [recipes]
 locked_items = [
-  "id:sbb_core:wood_billet",
-  "id:sbb_core:woven_basket",
+  "id:sbb_core:bedroll",
 ]

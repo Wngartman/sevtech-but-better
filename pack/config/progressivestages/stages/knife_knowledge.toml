@@ -20,6 +20,7 @@ locked = [
   "id:butchercraft:meat_hook_item",
   "id:butchercrafttannery:raw_hide",
   "id:butchercrafttannery:scraped_hide",
+  "id:minecraft:cod",
   "id:sbb_core:carcass",
   "id:sbb_core:dried_meat",
   "id:sbb_core:prepared_fish",

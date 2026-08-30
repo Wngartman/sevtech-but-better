@@ -24,7 +24,7 @@ def packDirectory = rootProject.layout.projectDirectory.dir('../../pack')
 def prepareSbbGameTestRuntime = tasks.register('prepareSbbGameTestRuntime') {
     def stagedConfig = gameTestRunDirectory.map { it.dir('config/progressivestages') }
     inputs.file packDirectory.file('config/progressivestages/progressivestages.toml')
-    inputs.dir packDirectory.dir('kubejs/data/sbb/progressivestages/stages')
+    inputs.dir packDirectory.dir('config/progressivestages/stages')
     outputs.dir stagedConfig
     outputs.upToDateWhen { false }
     doLast {
@@ -39,7 +39,7 @@ def prepareSbbGameTestRuntime = tasks.register('prepareSbbGameTestRuntime') {
             into new File(runDirectory, 'config/progressivestages')
         }
         copy {
-            from packDirectory.dir('kubejs/data/sbb/progressivestages/stages')
+            from packDirectory.dir('config/progressivestages/stages')
             include '**/*.toml'
             into new File(runDirectory, 'config/progressivestages/stages')
         }

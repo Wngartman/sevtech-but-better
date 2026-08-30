@@ -54,7 +54,7 @@
       y: 0
       shape: "rsquare"
       icon: {id: "minecraft:clock"}
-      tags: ["sbb_required", "sbb_milestone/hungry_night"]
+      tags: ["sbb_required", "sbb_milestone/hungry_night", "sbb_access_stage/sbb/night_knowledge"]
       dependencies: ["31FFC50955955D9B"]
       tasks: [
         {

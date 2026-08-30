@@ -19,6 +19,10 @@ public final class BedrollItem extends Item {
         if (!(context.getPlayer() instanceof ServerPlayer player)) {
             return InteractionResult.sidedSuccess(context.getLevel().isClientSide);
         }
+        if (!PlayerMilestoneGate.canComplete(player, Milestone.BEDROLL).allowed()) {
+            player.displayClientMessage(Component.translatable("message.sbb_core.bedroll.before_night"), true);
+            return InteractionResult.FAIL;
+        }
         BlockPos spawn = context.getClickedPos().relative(context.getClickedFace());
         if (!context.getLevel().getBlockState(spawn).canBeReplaced()) {
             player.displayClientMessage(Component.translatable("message.sbb_core.bedroll.blocked"), true);

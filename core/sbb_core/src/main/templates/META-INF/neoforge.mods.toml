@@ -11,6 +11,9 @@ description='''
 Server-authoritative opening progression, physical survival interactions, and recovery tools for the SBB prototype.
 '''
 
+[[mixins]]
+config="sbb_core.mixins.json"
+
 [[dependencies.${mod_id}]]
 modId="neoforge"
 type="required"

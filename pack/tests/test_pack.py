@@ -80,26 +80,163 @@ class PackPolicyTests(unittest.TestCase):
         self.assertFalse(config["client"]["show_inventory_button"])
         self.assertEqual(150, len(flatten_toml_scalars(config)))
 
+    def test_authored_stages_ship_in_the_native_config_loader_path(self) -> None:
+        import tomllib
+
+        stage_root = self.pack / "config/progressivestages/stages"
+        stage_files = sorted(stage_root.glob("*.toml"))
+        self.assertEqual(18, len(stage_files))
+        self.assertFalse(
+            (self.pack / "kubejs/data/sbb/progressivestages/stages").exists(),
+            "datapack-only stages make ProgressiveStages generate 50 showcase defaults first",
+        )
+        stage_ids = set()
+        for path in stage_files:
+            with path.open("rb") as stream:
+                stage = tomllib.load(stream)
+            stage_id = stage["stage"]["id"]
+            self.assertEqual(f"sbb:{path.stem}", stage_id)
+            stage_ids.add(stage_id)
+        self.assertEqual(18, len(stage_ids))
+
+        index = (self.pack / "index.toml").read_text(encoding="utf-8")
+        for path in stage_files:
+            self.assertIn(f'file = "config/progressivestages/stages/{path.name}"', index)
+        self.assertNotIn("kubejs/data/sbb/progressivestages/stages/", index)
+
+        with (stage_root / "controlled_heat_future.toml").open("rb") as stream:
+            future = tomllib.load(stream)
+        self.assertIn("all:*", future["items"]["locked"])
+        self.assertEqual(["mod:sbb_core"], future["unlocks"]["mods"])
+        self.assertEqual(74, len(future["unlocks"]["items"]))
+        for current_item in (
+            "id:ftbquests:book",
+            "id:minecraft:stick",
+            "id:minecraft:oak_log",
+            "id:minecraft:cod",
+            "id:minecraft:dirt",
+            "id:minecraft:clay",
+            "id:minecraft:gravel",
+            "id:minecraft:oak_planks",
+            "id:minecraft:crafting_table",
+        ):
+            self.assertIn(current_item, future["unlocks"]["items"])
+
     def test_environment_to_packwiz_side_mapping(self) -> None:
         self.assertEqual("client", expected_side({"client": "required", "server": "unsupported"}))
         self.assertEqual("server", expected_side({"client": "unsupported", "server": "required"}))
         self.assertEqual("both", expected_side({"client": "required", "server": "required"}))
 
-    def test_clean_instance_key_defaults_preserve_jump_without_recenter_conflict(self) -> None:
+    def test_clean_instance_key_defaults_preserve_core_actions_without_conflicts(self) -> None:
         keybindings = (self.pack / "config/defaultoptions/keybindings.txt").read_text(encoding="utf-8").splitlines()
         self.assertEqual(
             [
                 "key_key.jump:key.keyboard.space:",
                 "key_key.ftbquests.gui.recenter:key.keyboard.unknown:",
                 "key_key.ftbquests.quests:key.keyboard.right.bracket:",
+                "key_key.jade.show_details:key.keyboard.keypad.3:",
+                "key_key.ftbquests.gui.next_chapter:key.keyboard.unknown:",
+                "key_key.ftbquests.gui.prev_chapter:key.keyboard.unknown:",
+                "key_key.ftbquests.gui.search:key.keyboard.unknown:",
+                "key_key.ftbquests.gui.player_prefs:key.keyboard.unknown:",
+                "key_key.ftbquests.gui_editor.select_all:key.keyboard.unknown:",
+                "key_key.ftbquests.gui_editor.select_none:key.keyboard.unknown:",
+                "key_key.ftbquests.gui_editor.copy:key.keyboard.unknown:",
+                "key_key.ftbquests.gui_editor.reload_theme:key.keyboard.unknown:",
+                "key_key.ftbquests.gui_editor.reward_tables:key.keyboard.unknown:",
+                "key_key.ftbquests.gui_quest_panel.edit_title:key.keyboard.unknown:",
+                "key_key.ftbquests.gui_quest_panel.edit_subtitle:key.keyboard.unknown:",
+                "key_key.ftbquests.gui_quest_panel.edit_desc:key.keyboard.unknown:",
+                "key_key.ftbquests.gui_quest_panel.add_page_break:key.keyboard.unknown:",
+                "key_key.ftbquests.gui_quest_panel.add_line:key.keyboard.unknown:",
+                "key_key.ftbquests.gui_quest_panel.edit_quest_props:key.keyboard.unknown:",
             ],
             keybindings,
+        )
+        defaults = {
+            line.split(":", 1)[0]: line.split(":")[1]
+            for line in keybindings
+        }
+        self.assertEqual("key.keyboard.space", defaults["key_key.jump"])
+        self.assertEqual("key.keyboard.right.bracket", defaults["key_key.ftbquests.quests"])
+        self.assertEqual("key.keyboard.keypad.3", defaults["key_key.jade.show_details"])
+        conflicting_shortcuts = {
+            "key_key.ftbquests.gui.recenter",
+            "key_key.ftbquests.gui.next_chapter",
+            "key_key.ftbquests.gui.prev_chapter",
+            "key_key.ftbquests.gui.search",
+            "key_key.ftbquests.gui.player_prefs",
+            "key_key.ftbquests.gui_editor.select_all",
+            "key_key.ftbquests.gui_editor.select_none",
+            "key_key.ftbquests.gui_editor.copy",
+            "key_key.ftbquests.gui_editor.reload_theme",
+            "key_key.ftbquests.gui_editor.reward_tables",
+            "key_key.ftbquests.gui_quest_panel.edit_title",
+            "key_key.ftbquests.gui_quest_panel.edit_subtitle",
+            "key_key.ftbquests.gui_quest_panel.edit_desc",
+            "key_key.ftbquests.gui_quest_panel.add_page_break",
+            "key_key.ftbquests.gui_quest_panel.add_line",
+            "key_key.ftbquests.gui_quest_panel.edit_quest_props",
+        }
+        self.assertEqual(
+            {"key.keyboard.unknown"},
+            {defaults[name] for name in conflicting_shortcuts},
         )
         lock = json.loads((self.pack / "runtime-mods.lock.json").read_text(encoding="utf-8"))
         mods = {mod["slug"]: mod for mod in lock["mods"]}
         self.assertEqual(["MBAkmtvl"], mods["default-options"]["dependencies"])
         self.assertEqual("client", expected_side(mods["default-options"]["pack_environment"]))
         self.assertEqual("client", expected_side(mods["balm"]["pack_environment"]))
+
+    def test_firestarter_uses_a_valid_crafting_book_category(self) -> None:
+        recipe = json.loads(
+            (
+                REPO
+                / "core/sbb_core/src/main/resources/data/sbb_core/recipe/firestarter.json"
+            ).read_text(encoding="utf-8")
+        )
+        self.assertEqual("minecraft:crafting_shapeless", recipe["type"])
+        self.assertEqual("equipment", recipe["category"])
+
+    def test_exact_version_client_configs_do_not_require_startup_correction(self) -> None:
+        import tomllib
+
+        patchouli_path = self.pack / "config/patchouli-client.toml"
+        patchouli_source = patchouli_path.read_text(encoding="utf-8")
+        with patchouli_path.open("rb") as stream:
+            patchouli = tomllib.load(stream)
+        self.assertEqual(
+            {
+                "disableAdvancementLocking": False,
+                "noAdvancementBooks": [],
+                "testingMode": False,
+                "inventoryButtonBook": "sbb:field_journal",
+                "useShiftForQuickLookup": False,
+                "textOverflowMode": "RESIZE",
+                "quickLookupTime": 10,
+            },
+            patchouli,
+        )
+        self.assertTrue(
+            patchouli_source.startswith("#Set this to true to disable advancement locking for ALL books"),
+            "Patchouli 93 rewrites non-schema comments and reports a startup correction",
+        )
+
+        butchercraft_path = self.pack / "config/butchercraft-common.toml"
+        with butchercraft_path.open("rb") as stream:
+            butchercraft = tomllib.load(stream)
+        self.assertEqual(
+            {
+                "mobs": {"hoodChanceMultiplier": 0.0, "armyHoodChanceMultiplier": 0.0},
+                "animals": {
+                    "breeding_mulitplier": 0.1,
+                    "age_multiplier": 4.0,
+                    "nutrition_multiplier": 0.3,
+                },
+                "gear": {"armyHoodChanceMultiplier": 1000},
+            },
+            butchercraft,
+        )
 
     def test_lootjs_is_deliberately_installed_for_integrated_server(self) -> None:
         lock = json.loads((self.pack / "runtime-mods.lock.json").read_text(encoding="utf-8"))
@@ -149,15 +286,22 @@ class PackPolicyTests(unittest.TestCase):
     def test_runtime_log_scanner_covers_all_blocking_categories(self) -> None:
         fatal_lines = "\n".join((
             "[ERROR] [KubeJS Server Script] SyntaxError: invalid assignment",
+            "[KubeJS Server] Added 2 recipes, with 2 failed recipes in total",
             "[sbb_core/ERROR] Rejected progression manifest sbb_core:vertical_slice",
             "BOUNDARY_UNLISTED: minecraft:test_item",
             "[FTB Quests] Failed to load quest file",
             "Failed to load datapacks, cannot proceed with server load",
+            "Configuration file config/example.toml is not correct. Correcting",
+            "[ProgressiveStages] No stage files found, generating defaults...",
+            "Exception loading blockstate definition: example:blockstates/missing.json",
+            "Critical injection failure: Redirector failed injection check",
+            "EMI caught an exception while baking search for ftbquests:book",
         ))
         clean_lines = "\n".join((
             "[INFO] KubeJS: Loaded 5/5 server scripts in 0.2 s",
             "Civilization authority=custom:sbb_core stage=prologue revision=0",
             "Registry classification totals: boundary-unlisted=0 outside-boundary=4 future-denied=0",
+            "[KubeJS Server] Added 3 recipes, removed 397 recipes, with 0 failed recipes in total",
         ))
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -167,11 +311,18 @@ class PackPolicyTests(unittest.TestCase):
             clean.write_text(clean_lines + "\n", encoding="utf-8")
             findings, input_errors, _ = scan_runtime_logs([fatal])
             self.assertEqual([], input_errors)
-            self.assertEqual({"kubejs", "stage", "registry", "ftb_quests", "datapack"}, {item.category for item in findings})
+            self.assertEqual(
+                {"kubejs", "stage", "registry", "ftb_quests", "datapack", "config", "asset", "compat"},
+                {item.category for item in findings},
+            )
+            self.assertIn("SHOWCASE_STAGE_FALLBACK", {item.code for item in findings})
+            self.assertIn("KUBEJS_FAILED_RECIPE_COUNT", {item.code for item in findings})
+            self.assertIn("MIXIN_APPLY_FAILURE", {item.code for item in findings})
+            self.assertIn("RECIPE_VIEWER_RELOAD_FAILURE", {item.code for item in findings})
             findings, input_errors, scanned_lines = scan_runtime_logs([clean])
             self.assertEqual([], findings)
             self.assertEqual([], input_errors)
-            self.assertEqual(3, scanned_lines)
+            self.assertEqual(4, scanned_lines)
 
     def test_runtime_log_scanner_cli_fails_without_echoing_log_content(self) -> None:
         private_detail = "PRIVATE_DETAIL_SHOULD_NOT_BE_ECHOED"
@@ -243,6 +394,17 @@ class PackPolicyTests(unittest.TestCase):
         first_meal = json.loads((self.pack / "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/first_meal.json").read_text(encoding="utf-8"))
         self.assertEqual("sbb_core:prepared_fish", first_meal["icon"])
 
+    def test_butchercraft_upstream_asset_gaps_have_narrow_reference_only_adapters(self) -> None:
+        assets = self.pack / "kubejs/assets"
+        blood_state = json.loads((assets / "butchercraft/blockstates/blood_fluid_block.json").read_text(encoding="utf-8"))
+        self.assertEqual([{"apply": {"model": "sbb:block/empty_compat"}}], blood_state["multipart"])
+        empty_model = json.loads((assets / "sbb/models/block/empty_compat.json").read_text(encoding="utf-8"))
+        self.assertEqual("minecraft:block/water_still", empty_model["textures"]["particle"])
+        self.assertNotIn("elements", empty_model)
+        rabbit = json.loads((assets / "butchercraft/models/meathook/rabbit_head.json").read_text(encoding="utf-8"))
+        self.assertEqual("butchercraft:meathook/brown_rabbit_head", rabbit["parent"])
+        self.assertEqual("butchercraft:block/entity/rabbit", rabbit["textures"]["0"])
+
     def test_retained_opening_items_use_original_bundled_pixel_textures(self) -> None:
         resources = REPO / "core/sbb_core/src/main/resources/assets/sbb_core"
         expected_parents = {
@@ -275,13 +437,14 @@ class PackPolicyTests(unittest.TestCase):
         self.assertIn("'minecraft:campfire'", script)
         self.assertNotIn("sbb_core:protected_campfire", script)
         recipe = json.loads((REPO / "core/sbb_core/src/main/resources/data/sbb_core/recipe/protected_campfire.json").read_text(encoding="utf-8"))
-        ingredients = {
+        ingredients = [
             ingredient["item"] if "item" in ingredient else f"#{ingredient['tag']}"
             for ingredient in recipe["ingredients"]
-        }
+        ]
+        self.assertEqual(2, ingredients.count("#sbb_core:fallen_branches"))
         self.assertEqual(
-            {"#sbb_core:fallen_branches", "sbb_core:wood_billet", "#sbb_core:plant_fibers", "sbb_core:loose_stone"},
-            ingredients,
+            {"#sbb_core:fallen_branches", "#sbb_core:plant_fibers", "sbb_core:loose_stone"},
+            set(ingredients),
         )
 
     def test_structure_loot_adapter_is_narrow_and_preserves_pools(self) -> None:

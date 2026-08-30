@@ -30,7 +30,7 @@ repository manual-results template; a launch alone is not acceptance.
 - Fresh spawn: verify loose stone/flint/fiber/sticks are obtainable, bare-hand
   log drops are denied, and the primitive cutting/wood-stump chain has no full
   plank or normal crafting-table shortcut.
-- Verify the prepared hearth is exactly one stick + wood billet + plant fiber +
+- Verify the prepared hearth is exactly two fallen branches + plant fiber +
   loose stone in a 2x2 shapeless grid. Vanilla campfire recipes must be absent.
 - Cook cod/salmon and processed carcass meat. Only `sbb_core:prepared_fish` and
   `sbb_core:cooked_meat` may result; vanilla cooked-food recipes must not race.

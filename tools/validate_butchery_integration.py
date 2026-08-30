@@ -198,8 +198,16 @@ def validate_butchery_integration(repo: Path) -> tuple[list[str], dict[str, Any]
     config = _load(errors, pack / "config/butchercraft-common.toml", _toml)
     _require(
         errors,
-        config == {"mobs": {"hoodChanceMultiplier": 0.0, "armyHoodChanceMultiplier": 0.0}},
-        "Butchercraft config must change only the two hostile hood/army chances to zero",
+        config == {
+            "mobs": {"hoodChanceMultiplier": 0.0, "armyHoodChanceMultiplier": 0.0},
+            "animals": {
+                "breeding_mulitplier": 0.1,
+                "age_multiplier": 4.0,
+                "nutrition_multiplier": 0.3,
+            },
+            "gear": {"armyHoodChanceMultiplier": 1000},
+        },
+        "Butchercraft config must pin the exact 2.6.5 schema while changing only the two hostile hood/army chances to zero",
     )
 
     knife_tag = _load(errors, pack / "kubejs/data/c/tags/item/tools/knife.json", _json)
@@ -273,9 +281,9 @@ def validate_butchery_integration(repo: Path) -> tuple[list[str], dict[str, Any]
     )
     _require(errors, "sbb_core:bedroll" not in opening_recipe_gate, "legacy bedroll proper-bed shortcut remains")
 
-    controlled = _load(errors, pack / "kubejs/data/sbb/progressivestages/stages/controlled_heat_future.toml", _toml)
-    knife = _load(errors, pack / "kubejs/data/sbb/progressivestages/stages/knife_knowledge.toml", _toml)
-    pottery = _load(errors, pack / "kubejs/data/sbb/progressivestages/stages/pottery_knowledge.toml", _toml)
+    controlled = _load(errors, pack / "config/progressivestages/stages/controlled_heat_future.toml", _toml)
+    knife = _load(errors, pack / "config/progressivestages/stages/knife_knowledge.toml", _toml)
+    pottery = _load(errors, pack / "config/progressivestages/stages/pottery_knowledge.toml", _toml)
     _require(errors, {"mod:butchercraft", "mod:butchercrafttannery"} <= set(controlled.get("items", {}).get("locked", [])), "broad butchery items lack future namespace locks")
     _require(errors, {"mod:butchercraft", "mod:butchercrafttannery"} <= set(controlled.get("blocks", {}).get("locked", [])), "broad butchery blocks lack future namespace locks")
     _require(errors, "id:butchercraft:meat_hook_item" in knife.get("items", {}).get("locked", []), "primitive meat hook is not knife-stage gated")

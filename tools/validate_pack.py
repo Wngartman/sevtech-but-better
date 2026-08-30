@@ -222,9 +222,27 @@ def validate_pack(repo: Path, *, online: bool = False) -> tuple[list[str], dict[
         "key_key.jump:key.keyboard.space:",
         "key_key.ftbquests.gui.recenter:key.keyboard.unknown:",
         "key_key.ftbquests.quests:key.keyboard.right.bracket:",
+        "key_key.jade.show_details:key.keyboard.keypad.3:",
+        "key_key.ftbquests.gui.next_chapter:key.keyboard.unknown:",
+        "key_key.ftbquests.gui.prev_chapter:key.keyboard.unknown:",
+        "key_key.ftbquests.gui.search:key.keyboard.unknown:",
+        "key_key.ftbquests.gui.player_prefs:key.keyboard.unknown:",
+        "key_key.ftbquests.gui_editor.select_all:key.keyboard.unknown:",
+        "key_key.ftbquests.gui_editor.select_none:key.keyboard.unknown:",
+        "key_key.ftbquests.gui_editor.copy:key.keyboard.unknown:",
+        "key_key.ftbquests.gui_editor.reload_theme:key.keyboard.unknown:",
+        "key_key.ftbquests.gui_editor.reward_tables:key.keyboard.unknown:",
+        "key_key.ftbquests.gui_quest_panel.edit_title:key.keyboard.unknown:",
+        "key_key.ftbquests.gui_quest_panel.edit_subtitle:key.keyboard.unknown:",
+        "key_key.ftbquests.gui_quest_panel.edit_desc:key.keyboard.unknown:",
+        "key_key.ftbquests.gui_quest_panel.add_page_break:key.keyboard.unknown:",
+        "key_key.ftbquests.gui_quest_panel.add_line:key.keyboard.unknown:",
+        "key_key.ftbquests.gui_quest_panel.edit_quest_props:key.keyboard.unknown:",
     }
     if key_defaults != expected_key_defaults:
-        errors.append("clean-instance key defaults must keep Space on Jump, unbind Recenter, and provide a safe quest key")
+        errors.append(
+            "clean-instance key defaults must preserve core actions while moving Jade details and unbinding conflicting FTB GUI/editor shortcuts"
+        )
     evidence = lootjs.get("jar_metadata_evidence", {})
     if evidence.get("sha512_verified") != lootjs.get("sha512") or set(evidence.get("declared_dependency_sides", {}).values()) != {"BOTH"}:
         errors.append("LootJS both-side override lacks matching JAR metadata evidence")
@@ -355,9 +373,9 @@ def validate_pack(repo: Path, *, online: bool = False) -> tuple[list[str], dict[
     )
     expected_hearth = sorted([
         "#sbb_core:fallen_branches",
+        "#sbb_core:fallen_branches",
         "#sbb_core:plant_fibers",
         "sbb_core:loose_stone",
-        "sbb_core:wood_billet",
     ])
     if hearth.get("type") != "minecraft:crafting_shapeless" or ingredients != expected_hearth:
         errors.append(f"canonical protected campfire is not the exact four-input 2x2 route: {ingredients}")

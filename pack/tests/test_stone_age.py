@@ -12,7 +12,13 @@ sys.path.insert(0, str(REPO / "tools"))
 
 from build_artifacts import CLIENT_NAME, CORE_NAME, SERVER_NAME, VERSION  # noqa: E402
 from generate_stone_age_content import (  # noqa: E402
+    FIBER_PLANT_NATURAL_DROP_IDS,
+    FUTURE_STAGE_ID,
     MANIFEST_REL,
+    OVERWORLD_LOG_ITEM_IDS,
+    PIT_KILN_EARTH_ITEM_IDS,
+    SPAWN_EMI_ITEM_ALLOWLIST,
+    build_emi_item_snapshots,
     build_stage_rules,
     build_outputs,
     stable_id,
@@ -40,14 +46,16 @@ class StoneAgeGeneratedContentTests(unittest.TestCase):
         self.assertEqual(8, summary["quest_chapters"])
         self.assertEqual(8, summary["ftb_chapters"])
         self.assertEqual(61, summary["ftb_quest_entries"])
-        self.assertEqual(17, summary["access_stages"])
+        self.assertEqual(18, summary["access_stages"])
         self.assertEqual(61, summary["hidden_advancements"])
+        self.assertEqual(4, summary["emi_spawn_allowlist_count"])
+        self.assertEqual(44, summary["emi_cross_stage_process_items"])
 
     def test_generator_is_byte_deterministic(self) -> None:
         first = build_outputs(REPO, self.manifest_path)
         second = build_outputs(REPO, self.manifest_path)
         self.assertEqual(first, second)
-        self.assertEqual(88, len(first))
+        self.assertEqual(89, len(first))
         self.assertEqual("6FF81E82DC9676A2", stable_id("quest", "awakened_empty_handed"))
         self.assertRegex(stable_id("task", "copper_dawn"), r"^[0-7][0-9A-F]{15}$")
 
@@ -107,12 +115,81 @@ class StoneAgeGeneratedContentTests(unittest.TestCase):
         for stage_id, rules in build_stage_rules(self.manifest).items():
             locks = {
                 resource
-                for values in rules.values()
-                for resource in values
+                for surface in ("items", "blocks", "recipe_ids", "recipe_items", "loot")
+                for resource in rules.get(surface, [])
                 if ":" in resource
             }
             with self.subTest(stage=stage_id):
                 self.assertEqual(set(), locks & MILESTONE_PROOF_RESOURCES[stage_id])
+
+    def test_emi_is_deny_by_default_with_deterministic_stage_snapshots(self) -> None:
+        rules = build_stage_rules(self.manifest)
+        future = rules[FUTURE_STAGE_ID]
+        self.assertIn("all:*", future["items"])
+        self.assertEqual(["mod:sbb_core"], future["unlocks_mods"])
+        self.assertEqual(
+            set(OVERWORLD_LOG_ITEM_IDS),
+            set(OVERWORLD_LOG_ITEM_IDS) & set(future["unlocks_items"]),
+        )
+        self.assertTrue(set(PIT_KILN_EARTH_ITEM_IDS) <= set(future["unlocks_items"]))
+        self.assertTrue(set(FIBER_PLANT_NATURAL_DROP_IDS) <= set(future["unlocks_items"]))
+
+        snapshots = build_emi_item_snapshots(self.manifest, rules)
+        self.assertEqual(
+            sorted(SPAWN_EMI_ITEM_ALLOWLIST),
+            snapshots["spawn"]["visible_items"],
+        )
+        self.assertEqual(len(self.manifest["access_stages"]) + 1, len(snapshots))
+        self.assertEqual(
+            {
+                "spawn": 4,
+                "sbb:awakened": 4,
+                "sbb:stone_knowledge": 6,
+                "sbb:fiber_knowledge": 7,
+                "sbb:edge_knowledge": 6,
+                "sbb:knife_knowledge": 53,
+                "sbb:food_knowledge": 55,
+                "sbb:hearth_knowledge": 57,
+                "sbb:night_knowledge": 58,
+                "sbb:woodcraft_knowledge": 48,
+                "sbb:stone_tool_knowledge": 52,
+                "sbb:clay_knowledge": 79,
+                "sbb:pottery_knowledge": 84,
+                "sbb:settlement_knowledge": 102,
+                "sbb:charcoal_knowledge": 86,
+                "sbb:prospecting_knowledge": 88,
+                "sbb:copperwork_knowledge": 93,
+                "sbb:age_1_dawn": 111,
+                FUTURE_STAGE_ID: 141,
+            },
+            {state: snapshot["visible_item_count"] for state, snapshot in snapshots.items()},
+        )
+        self.assertTrue(
+            set(OVERWORLD_LOG_ITEM_IDS).isdisjoint(snapshots["spawn"]["visible_items"])
+        )
+        for one_prerequisite in ("sbb:edge_knowledge", "sbb:fiber_knowledge"):
+            self.assertTrue(
+                set(OVERWORLD_LOG_ITEM_IDS).isdisjoint(
+                    snapshots[one_prerequisite]["visible_items"]
+                )
+            )
+        self.assertTrue(
+            set(OVERWORLD_LOG_ITEM_IDS)
+            <= set(snapshots["sbb:knife_knowledge"]["visible_items"])
+        )
+        self.assertNotIn("sbb_core:field_journal", snapshots["spawn"]["visible_items"])
+        for stage_id in ("sbb:fiber_knowledge", "sbb:woodcraft_knowledge"):
+            self.assertIn("sbb_core:field_journal", rules[stage_id]["items"])
+        self.assertIn("sbb_core:field_journal", rules["sbb:woodcraft_knowledge"]["recipe_ids"])
+        self.assertIn("sbb_core:bedroll", rules["sbb:night_knowledge"]["items"])
+        self.assertNotIn("sbb_core:bedroll", rules["sbb:hearth_knowledge"]["items"])
+        for hidden_copper_item in (
+            "minecraft:copper_ore",
+            "minecraft:deepslate_copper_ore",
+            "minecraft:raw_copper",
+            "minecraft:raw_copper_block",
+        ):
+            self.assertNotIn(hidden_copper_item, future["unlocks_items"])
 
     def test_registry_classification_drives_exact_new_item_locks(self) -> None:
         rules = build_stage_rules(self.manifest)

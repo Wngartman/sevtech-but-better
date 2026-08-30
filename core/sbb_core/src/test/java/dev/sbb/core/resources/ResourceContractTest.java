@@ -31,12 +31,23 @@ class ResourceContractTest {
     @Test
     void protectedCampfireRequiresTinderFuelAndStone() {
         JsonObject recipe = json("data/sbb_core/recipe/protected_campfire.json");
-        Set<String> ingredients = recipe.getAsJsonArray("ingredients").asList().stream()
+        List<String> ingredients = recipe.getAsJsonArray("ingredients").asList().stream()
                 .map(ResourceContractTest::ingredientSelector)
-                .collect(java.util.stream.Collectors.toSet());
-        assertEquals(Set.of("#sbb_core:fallen_branches", "sbb_core:wood_billet",
-                "#sbb_core:plant_fibers", "sbb_core:loose_stone"), ingredients);
+                .toList();
+        assertEquals(2, ingredients.stream().filter("#sbb_core:fallen_branches"::equals).count());
+        assertEquals(Set.of("#sbb_core:fallen_branches", "#sbb_core:plant_fibers", "sbb_core:loose_stone"),
+                Set.copyOf(ingredients));
         assertEquals("minecraft:campfire", recipe.getAsJsonObject("result").get("id").getAsString());
+
+        List<String> firestarter = json("data/sbb_core/recipe/firestarter.json")
+                .getAsJsonArray("ingredients").asList().stream()
+                .map(ResourceContractTest::ingredientSelector)
+                .toList();
+        assertEquals(2, firestarter.stream().filter("#sbb_core:fallen_branches"::equals).count());
+        assertEquals(Set.of("#sbb_core:fallen_branches", "sbb_core:cordage"), Set.copyOf(firestarter));
+        assertTrue(firestarter.stream().noneMatch(selector -> selector.equals("sbb_core:firewood")
+                        || selector.equals("sbb_core:wood_billet")),
+                "the pre-night ignition route cannot depend on post-felling wood products");
     }
 
     @Test
@@ -134,10 +145,11 @@ class ResourceContractTest {
             assertTrue(language.has("item.sbb_core." + id), id);
         }
         JsonObject recipe = json("data/sbb_core/recipe/firestarter.json");
-        Set<String> ingredients = recipe.getAsJsonArray("ingredients").asList().stream()
+        List<String> ingredients = recipe.getAsJsonArray("ingredients").asList().stream()
                 .map(ResourceContractTest::ingredientSelector)
-                .collect(java.util.stream.Collectors.toSet());
-        assertEquals(Set.of("#sbb_core:fallen_branches", "sbb_core:cordage", "sbb_core:firewood"), ingredients);
+                .toList();
+        assertEquals(2, ingredients.stream().filter("#sbb_core:fallen_branches"::equals).count());
+        assertEquals(Set.of("#sbb_core:fallen_branches", "sbb_core:cordage"), Set.copyOf(ingredients));
         assertEquals("sbb_core:firestarter", recipe.getAsJsonObject("result").get("id").getAsString());
         assertNull(ResourceContractTest.class.getClassLoader().getResourceAsStream("data/sbb_core/recipe/dried_meat.json"),
                 "dried meat must be physical fired-vessel preservation, not a free grid recipe");
@@ -294,6 +306,20 @@ class ResourceContractTest {
             assertEquals(0, nbt.readInt());
             assertEquals(0, nbt.readUnsignedByte());
         }
+    }
+
+    @Test
+    void disconnectCompatibilityMixinOnlyTargetsTheProgressiveStagesCacheClear() {
+        JsonObject mixins = json("sbb_core.mixins.json");
+        assertTrue(mixins.get("required").getAsBoolean());
+        assertEquals("dev.sbb.core.mixin", mixins.get("package").getAsString());
+        assertEquals(
+                List.of("ProgressiveStagesClientLockCacheMixin"),
+                mixins.getAsJsonArray("client").asList().stream()
+                        .map(value -> value.getAsString())
+                        .toList()
+        );
+        assertEquals(1, mixins.getAsJsonObject("injectors").get("defaultRequire").getAsInt());
     }
 
     private static void assertNamedTag(DataInputStream nbt, int expectedType, String expectedName) throws java.io.IOException {

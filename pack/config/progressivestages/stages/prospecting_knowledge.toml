@@ -19,10 +19,6 @@ encrypt_as = "minecraft:stone"
 
 [items]
 locked = [
-  "id:minecraft:copper_ore",
-  "id:minecraft:deepslate_copper_ore",
-  "id:minecraft:raw_copper",
-  "id:minecraft:raw_copper_block",
   "id:sbb_core:copper_sample",
   "id:sbb_core:prepared_copper",
 ]
@@ -31,7 +27,6 @@ locked = [
 locked = [
   "id:minecraft:copper_ore",
   "id:minecraft:deepslate_copper_ore",
-  "id:minecraft:raw_copper_block",
 ]
 
 [recipes]
@@ -41,6 +36,5 @@ locked_items = [
 
 [loot]
 locked = [
-  "id:minecraft:raw_copper",
   "id:sbb_core:copper_sample",
 ]

@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.sbb.core.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "ProgressiveStagesClientLockCacheMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

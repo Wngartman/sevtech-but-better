@@ -1,12 +1,12 @@
 # Generated from progression-spec/stone-age-v0.0.2.json. Do not edit by hand.
 [stage]
-id = "sbb:edge_knowledge"
-display_name = "Edge Knowledge"
+id = "sbb:fiber_knowledge"
+display_name = "Fiber Knowledge"
 description = "Internal progression state"
-icon = "sbb_core:sharp_flake"
+icon = "sbb_core:plant_fiber"
 category = "Age 0 — Stone and Flame"
 tags = ["sbb", "stone_age_v2", "access_token"]
-dependency = ["sbb:stone_knowledge"]
+dependency = ["sbb:awakened"]
 hidden = true
 
 [display]
@@ -17,12 +17,18 @@ show_description_on_tooltip = false
 
 [items]
 locked = [
+  "id:minecraft:sugar_cane",
+  "id:minecraft:wheat_seeds",
+  "id:sbb_core:cordage",
+  "id:sbb_core:field_journal",
   "id:sbb_core:hafted_knife",
   "id:sbb_core:primitive_axe",
+  "tag:minecraft:logs_that_burn",
 ]
 
 [recipes]
 locked_items = [
+  "id:sbb_core:cordage",
   "id:sbb_core:hafted_knife",
   "id:sbb_core:primitive_axe",
 ]

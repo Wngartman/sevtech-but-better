@@ -1,12 +1,12 @@
 # Generated from progression-spec/stone-age-v0.0.2.json. Do not edit by hand.
 [stage]
-id = "sbb:stone_tool_knowledge"
-display_name = "Stone Tool Knowledge"
+id = "sbb:stone_knowledge"
+display_name = "Stone Knowledge"
 description = "Internal progression state"
-icon = "sbb_core:stone_hammer"
+icon = "sbb_core:loose_stone"
 category = "Age 0 — Stone and Flame"
 tags = ["sbb", "stone_age_v2", "access_token"]
-dependency = ["sbb:woodcraft_knowledge"]
+dependency = ["sbb:awakened"]
 hidden = true
 
 [display]
@@ -17,14 +17,11 @@ show_description_on_tooltip = false
 
 [items]
 locked = [
-  "id:sbb_core:handstone",
-  "id:sbb_core:stone_adze",
-  "id:sbb_core:stone_hammer",
+  "id:sbb_core:loose_flint",
+  "id:sbb_core:sharp_flake",
 ]
 
-[recipes]
-locked_items = [
-  "id:sbb_core:handstone",
-  "id:sbb_core:stone_adze",
-  "id:sbb_core:stone_hammer",
+[blocks]
+locked = [
+  "id:sbb_core:knapping_surface",
 ]

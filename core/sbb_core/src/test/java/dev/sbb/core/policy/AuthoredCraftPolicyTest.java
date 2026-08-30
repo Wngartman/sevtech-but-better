@@ -11,9 +11,11 @@ class AuthoredCraftPolicyTest {
     @Test
     void protectedHearthRequiresExactTinderFuelFiberAndStone() {
         assertTrue(AuthoredCraftPolicy.isProtectedHearth(List.of(
-                "sbb_core:loose_stone", "minecraft:stick", "sbb_core:plant_fiber", "sbb_core:wood_billet")));
+                "sbb_core:loose_stone", "minecraft:stick", "sbb_core:plant_fiber", "minecraft:stick")));
         assertFalse(AuthoredCraftPolicy.isProtectedHearth(List.of(
-                "minecraft:stick", "minecraft:stick", "sbb_core:plant_fiber", "sbb_core:wood_billet")));
+                "minecraft:stick", "sbb_core:plant_fiber", "sbb_core:loose_stone")));
+        assertFalse(AuthoredCraftPolicy.isProtectedHearth(List.of(
+                "minecraft:stick", "sbb_core:wood_billet", "sbb_core:plant_fiber", "sbb_core:loose_stone")));
         assertFalse(AuthoredCraftPolicy.isProtectedHearth(List.of("minecraft:campfire")));
     }
 

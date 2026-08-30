@@ -1,12 +1,12 @@
 # Generated from progression-spec/stone-age-v0.0.2.json. Do not edit by hand.
 [stage]
-id = "sbb:stone_knowledge"
-display_name = "Stone Knowledge"
+id = "sbb:edge_knowledge"
+display_name = "Edge Knowledge"
 description = "Internal progression state"
-icon = "sbb_core:loose_stone"
+icon = "sbb_core:sharp_flake"
 category = "Age 0 — Stone and Flame"
 tags = ["sbb", "stone_age_v2", "access_token"]
-dependency = ["sbb:awakened"]
+dependency = ["sbb:stone_knowledge"]
 hidden = true
 
 [display]
@@ -17,10 +17,13 @@ show_description_on_tooltip = false
 
 [items]
 locked = [
-  "id:sbb_core:loose_flint",
+  "id:sbb_core:hafted_knife",
+  "id:sbb_core:primitive_axe",
+  "tag:minecraft:logs_that_burn",
 ]
 
-[blocks]
-locked = [
-  "id:sbb_core:knapping_surface",
+[recipes]
+locked_items = [
+  "id:sbb_core:hafted_knife",
+  "id:sbb_core:primitive_axe",
 ]

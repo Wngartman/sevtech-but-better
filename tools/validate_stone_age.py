@@ -20,12 +20,18 @@ from typing import Any, Iterable
 from generate_stone_age_content import (
     ADVANCEMENT_ROOT_REL,
     ENCRYPTED_STAGES,
+    FUTURE_STAGE_ID,
+    FIBER_PLANT_NATURAL_DROP_IDS,
     FTB_FILE_VERSION,
     MANIFEST_REL,
+    OVERWORLD_LOG_ITEM_IDS,
+    PIT_KILN_EARTH_ITEM_IDS,
     QUEST_ROOT_REL,
     QUEST_SHAPES,
+    SPAWN_EMI_ITEM_ALLOWLIST,
     STAGE_ROOT_REL,
     STAGE_RULES,
+    build_emi_item_snapshots,
     build_stage_rules,
     build_outputs,
     compare_outputs,
@@ -82,6 +88,7 @@ SBB_REGISTRY_CONTRACT = {
     "cordage",
     "dried_meat",
     "fallen_branch",
+    "field_journal",
     "firestarter",
     "firewood",
     "fired_crucible",
@@ -141,6 +148,7 @@ MILESTONE_PROOF_RESOURCES: dict[str, set[str]] = {
     "sbb:knife_knowledge": {"sbb_core:hafted_knife"},
     "sbb:food_knowledge": {"sbb_core:prepared_fish", "sbb_core:raw_cut_meat", "sbb_core:wild_roots"},
     "sbb:hearth_knowledge": {"minecraft:campfire"},
+    "sbb:night_knowledge": set(),
     "sbb:woodcraft_knowledge": {"minecraft:oak_log"},
     "sbb:stone_tool_knowledge": {"sbb_core:wood_billet"},
     "sbb:clay_knowledge": {"sbb_core:handstone"},
@@ -220,7 +228,7 @@ BYPASS_MATRIX: dict[str, tuple[tuple[str, str, str, str], ...]] = {
         ("sbb:charcoal_knowledge", "blocks", "locked", "id:sbb_core:high_heat_kiln"),
     ),
     "copper_concealment": (
-        ("sbb:prospecting_knowledge", "items", "locked", "id:minecraft:raw_copper"),
+        ("sbb:prospecting_knowledge", "items", "locked", "id:sbb_core:copper_sample"),
         ("sbb:prospecting_knowledge", "blocks", "locked", "id:minecraft:copper_ore"),
         ("sbb:prospecting_knowledge", "loot", "locked", "id:sbb_core:copper_sample"),
     ),
@@ -237,6 +245,28 @@ BYPASS_MATRIX: dict[str, tuple[tuple[str, str, str, str], ...]] = {
         ("sbb:controlled_heat_future", "items", "locked", "id:minecraft:iron_ingot"),
         ("sbb:controlled_heat_future", "blocks", "locked", "id:minecraft:iron_ore"),
         ("sbb:controlled_heat_future", "loot", "locked", "id:minecraft:raw_iron"),
+    ),
+    "emi_deny_by_default_and_current_slice_carveout": (
+        ("sbb:controlled_heat_future", "items", "locked", "all:*"),
+        ("sbb:controlled_heat_future", "unlocks", "mods", "mod:sbb_core"),
+        ("sbb:controlled_heat_future", "unlocks", "items", "id:ftbquests:book"),
+        ("sbb:controlled_heat_future", "unlocks", "items", "id:minecraft:stick"),
+        ("sbb:controlled_heat_future", "unlocks", "items", "id:minecraft:oak_log"),
+        ("sbb:stone_knowledge", "items", "locked", "id:sbb_core:sharp_flake"),
+        ("sbb:fiber_knowledge", "items", "locked", "id:sbb_core:field_journal"),
+        ("sbb:woodcraft_knowledge", "items", "locked", "id:sbb_core:field_journal"),
+        ("sbb:woodcraft_knowledge", "recipes", "locked_ids", "id:sbb_core:field_journal"),
+        ("sbb:fiber_knowledge", "items", "locked", "tag:minecraft:logs_that_burn"),
+        ("sbb:edge_knowledge", "items", "locked", "tag:minecraft:logs_that_burn"),
+        ("sbb:knife_knowledge", "items", "locked", "id:minecraft:cod"),
+        ("sbb:night_knowledge", "items", "locked", "id:sbb_core:bedroll"),
+        ("sbb:stone_tool_knowledge", "items", "locked", "id:minecraft:gravel"),
+        ("sbb:clay_knowledge", "items", "locked", "id:minecraft:dirt"),
+        ("sbb:clay_knowledge", "items", "locked", "id:minecraft:clay"),
+        ("sbb:settlement_knowledge", "items", "locked", "id:minecraft:oak_planks"),
+        ("sbb:settlement_knowledge", "items", "locked", "id:minecraft:crafting_table"),
+        ("sbb:settlement_knowledge", "recipes", "locked_items", "id:minecraft:oak_planks"),
+        ("sbb:settlement_knowledge", "recipes", "locked_items", "id:minecraft:crafting_table"),
     ),
 }
 
@@ -989,29 +1019,50 @@ def validate_stages(repo: Path, manifest: dict[str, Any]) -> tuple[list[str], di
             errors.append(f"{stage_id}: generated access token has an alternate grant/reward path")
 
         expected_rules = effective_stage_rules[stage_id]
-        comparisons = (
+        lock_comparisons = (
             ("items", "locked", "items"),
-            ("items", "always_unlocked", "items_always_unlocked"),
             ("blocks", "locked", "blocks"),
-            ("blocks", "always_unlocked", "blocks_always_unlocked"),
             ("recipes", "locked_ids", "recipe_ids"),
             ("recipes", "locked_items", "recipe_items"),
             ("loot", "locked", "loot"),
         )
+        exception_comparisons = (
+            ("items", "always_unlocked", "items_always_unlocked"),
+            ("blocks", "always_unlocked", "blocks_always_unlocked"),
+            ("unlocks", "items", "unlocks_items"),
+            ("unlocks", "mods", "unlocks_mods"),
+        )
+        comparisons = lock_comparisons + exception_comparisons
         for section, field, rule_key in comparisons:
             actual = sorted(doc.get(section, {}).get(field, []))
             expected = _selector_values(expected_rules, rule_key)
             if actual != expected:
                 errors.append(f"{stage_id}: [{section}].{field} differs from generated lock plan")
             for selector in actual:
-                allowed_namespace_lock = (
-                    stage_id == "sbb:controlled_heat_future"
+                allowed_broad_lock = (
+                    stage_id == FUTURE_STAGE_ID
                     and field == "locked"
                     and section in {"items", "blocks"}
-                    and selector in {"mod:butchercraft", "mod:butchercrafttannery"}
+                    and selector
+                    in {"all:*", "mod:butchercraft", "mod:butchercrafttannery"}
+                ) or (
+                    stage_id in {"sbb:edge_knowledge", "sbb:fiber_knowledge"}
+                    and section == "items"
+                    and field == "locked"
+                    and selector == "tag:minecraft:logs_that_burn"
                 )
-                if not selector.startswith("id:") and not allowed_namespace_lock:
-                    errors.append(f"{stage_id}: broad selector is forbidden in release locks: {selector}")
+                allowed_unlock_namespace = (
+                    stage_id == FUTURE_STAGE_ID
+                    and section == "unlocks"
+                    and field == "mods"
+                    and selector == "mod:sbb_core"
+                )
+                if not selector.startswith("id:") and not (
+                    allowed_broad_lock or allowed_unlock_namespace
+                ):
+                    errors.append(
+                        f"{stage_id}: broad selector is forbidden in release stage policy: {selector}"
+                    )
         display = doc.get("display", {})
         if display.get("display_as_unknown_item") is not True or display.get("obscure_icon") is not True:
             errors.append(f"{stage_id}: locked content is not masked")
@@ -1025,7 +1076,7 @@ def validate_stages(repo: Path, manifest: dict[str, Any]) -> tuple[list[str], di
 
         owned_locks = {
             selector.removeprefix("id:")
-            for section, field, _ in comparisons
+            for section, field, _ in lock_comparisons
             for selector in doc.get(section, {}).get(field, [])
             if selector.startswith("id:")
         }
@@ -1039,10 +1090,28 @@ def validate_stages(repo: Path, manifest: dict[str, Any]) -> tuple[list[str], di
             if resource not in values:
                 errors.append(f"bypass matrix {gate}: missing {stage_id} [{section}].{field} {resource}")
 
+    snapshots = build_emi_item_snapshots(manifest, effective_stage_rules)
+    spawn_visible = set(snapshots["spawn"]["visible_items"])
+    if spawn_visible != set(SPAWN_EMI_ITEM_ALLOWLIST):
+        errors.append(
+            "EMI spawn snapshot differs from the explicit allowlist: "
+            f"expected={sorted(SPAWN_EMI_ITEM_ALLOWLIST)} actual={sorted(spawn_visible)}"
+        )
+    expected_snapshot_count = len(manifest["access_stages"]) + 1
+    if len(snapshots) != expected_snapshot_count:
+        errors.append(
+            f"EMI snapshots cover {len(snapshots)} states, expected {expected_snapshot_count}"
+        )
+
     return errors, {
         "stage_tomls": len(parsed),
         "bypass_matrix_gates": len(BYPASS_MATRIX),
         "bypass_matrix_assertions": sum(len(checks) for checks in BYPASS_MATRIX.values()),
+        "emi_configured_item_universe": snapshots[FUTURE_STAGE_ID]["visible_item_count"],
+        "emi_item_snapshot_counts": {
+            state: snapshot["visible_item_count"] for state, snapshot in snapshots.items()
+        },
+        "emi_item_snapshots": snapshots,
     }, parsed
 
 
@@ -1076,17 +1145,25 @@ def validate_resources(
             ("recipes", "locked_ids"),
             ("recipes", "locked_items"),
             ("loot", "locked"),
+            ("unlocks", "items"),
         ):
             for selector in doc.get(section, {}).get(field, []):
                 if selector.startswith("id:"):
                     ref = selector[3:]
                     refs.add(ref)
-                    stage_selector_refs.add(ref)
+                    if (section, field) in {
+                        ("items", "locked"),
+                        ("blocks", "locked"),
+                        ("recipes", "locked_items"),
+                        ("loot", "locked"),
+                    }:
+                        stage_selector_refs.add(ref)
                     if (section, field) in {
                         ("items", "locked"),
                         ("items", "always_unlocked"),
                         ("recipes", "locked_items"),
                         ("loot", "locked"),
+                        ("unlocks", "items"),
                     }:
                         item_refs.add(ref)
                     elif (section, field) in {
@@ -1134,6 +1211,110 @@ def validate_resources(
         errors.append(f"generated item references absent from SbbItems: {sorted(unresolved_items)}")
     if unresolved_blocks:
         errors.append(f"generated block references absent from SbbBlocks: {sorted(unresolved_blocks)}")
+
+    # The future-stage all:* item gate is intentionally strict.  Its sbb_core
+    # namespace carve-out is safe only while every source-registered item is
+    # either an explicit spawn proof or protected by a current-slice item gate.
+    source_item_ids = {f"sbb_core:{name}" for name in source_items}
+    spawn_sbb_items = {
+        item_id for item_id in SPAWN_EMI_ITEM_ALLOWLIST if item_id.startswith("sbb_core:")
+    }
+    unknown_spawn_sbb_items = spawn_sbb_items - source_item_ids
+    if unknown_spawn_sbb_items:
+        errors.append(
+            f"EMI spawn allowlist references unknown sbb_core items: {sorted(unknown_spawn_sbb_items)}"
+        )
+
+    current_item_gates: set[str] = set()
+    for stage_id, doc in stages.items():
+        if stage_id == FUTURE_STAGE_ID:
+            continue
+        for section, field in (("items", "locked"), ("recipes", "locked_items")):
+            for selector in doc.get(section, {}).get(field, []):
+                if selector.startswith("id:"):
+                    current_item_gates.add(selector[3:])
+                elif selector == "tag:minecraft:logs_that_burn":
+                    current_item_gates.update(OVERWORLD_LOG_ITEM_IDS)
+
+    classified_sbb_items = {
+        item_id for item_id in current_item_gates if item_id.startswith("sbb_core:")
+    }
+    unclassified_sbb_items = source_item_ids - classified_sbb_items - spawn_sbb_items
+    if unclassified_sbb_items:
+        errors.append(
+            "sbb_core items would leak through the future namespace carve-out without a "
+            f"microstage classification: {sorted(unclassified_sbb_items)}"
+        )
+    spawn_stage_overlap = spawn_sbb_items & classified_sbb_items
+    if spawn_stage_overlap:
+        errors.append(
+            f"spawn-visible sbb_core items are also microstage-gated: {sorted(spawn_stage_overlap)}"
+        )
+
+    future_doc = stages.get(FUTURE_STAGE_ID, {})
+    future_item_locks = future_doc.get("items", {}).get("locked", [])
+    if "all:*" not in future_item_locks:
+        errors.append(f"{FUTURE_STAGE_ID}: future item gate is missing all:*")
+    future_unlocks = future_doc.get("unlocks", {})
+    if future_unlocks.get("mods", []) != ["mod:sbb_core"]:
+        errors.append(
+            f"{FUTURE_STAGE_ID}: namespace carve-out must be exactly ['mod:sbb_core']"
+        )
+    external_unlocked = {
+        selector.removeprefix("id:")
+        for selector in future_unlocks.get("items", [])
+        if selector.startswith("id:") and not selector.removeprefix("id:").startswith("sbb_core:")
+    }
+    external_spawn_items = {
+        item_id for item_id in SPAWN_EMI_ITEM_ALLOWLIST if not item_id.startswith("sbb_core:")
+    }
+    external_current_gates = {
+        item_id for item_id in current_item_gates if not item_id.startswith("sbb_core:")
+    }
+    leaked_external_carveouts = external_unlocked - external_spawn_items - external_current_gates
+    if leaked_external_carveouts:
+        errors.append(
+            "external future-stage carve-outs are neither spawn-visible nor microstage-gated: "
+            f"{sorted(leaked_external_carveouts)}"
+        )
+    missing_external_carveouts = (
+        external_spawn_items | external_current_gates
+    ) - external_unlocked
+    if missing_external_carveouts:
+        errors.append(
+            "spawn/current external items remain trapped behind all:*: "
+            f"{sorted(missing_external_carveouts)}"
+        )
+    intentionally_future_copper_items = {
+        "minecraft:copper_ore",
+        "minecraft:deepslate_copper_ore",
+        "minecraft:raw_copper",
+        "minecraft:raw_copper_block",
+    }
+    prematurely_carved_copper_items = intentionally_future_copper_items & external_unlocked
+    if prematurely_carved_copper_items:
+        errors.append(
+            "non-route copper items are prematurely carved out of all:*: "
+            f"{sorted(prematurely_carved_copper_items)}"
+        )
+    route_process_items = (
+        set(OVERWORLD_LOG_ITEM_IDS)
+        | set(PIT_KILN_EARTH_ITEM_IDS)
+        | set(FIBER_PLANT_NATURAL_DROP_IDS)
+    )
+    missing_route_process_gates = route_process_items - external_current_gates
+    if missing_route_process_gates:
+        errors.append(
+            "cross-stage natural/process inputs lack a microstage item gate: "
+            f"{sorted(missing_route_process_gates)}"
+        )
+    missing_route_process_carveouts = route_process_items - external_unlocked
+    if missing_route_process_carveouts:
+        errors.append(
+            "cross-stage natural/process inputs lack a future-stage carve-out: "
+            f"{sorted(missing_route_process_carveouts)}"
+        )
+
     unresolved = unresolved_items | unresolved_blocks
     source_confirmed = sbb_refs - unresolved
     return errors, {
@@ -1144,6 +1325,10 @@ def validate_resources(
         "unresolved_sbb_block_refs": sorted(unresolved_blocks),
         "unresolved_sbb_registry_refs": sorted(unresolved),
         "intentional_world_story_visible_refs": len(story_ids),
+        "emi_spawn_allowlist_count": len(SPAWN_EMI_ITEM_ALLOWLIST),
+        "emi_sbb_microstage_classified_items": len(classified_sbb_items),
+        "emi_external_current_slice_carveouts": len(external_unlocked),
+        "emi_cross_stage_process_items": len(route_process_items),
     }
 
 

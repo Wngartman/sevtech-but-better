@@ -12,7 +12,7 @@ class StoneAgeStagePlanTest {
     @Test
     void accessTokensAreUniqueNamespacedAndOrderedFromRootToCapstone() {
         var entries = StoneAgeStagePlan.entries();
-        assertEquals(16, entries.size());
+        assertEquals(17, entries.size());
         assertEquals(Milestone.AWAKENED, entries.getFirst().milestone());
         assertEquals("sbb:age_1_dawn", entries.getLast().stageId());
         assertEquals(entries.size(), new HashSet<>(entries.stream().map(StoneAgeStagePlan.Entry::stageId).toList()).size());
@@ -22,6 +22,7 @@ class StoneAgeStagePlanTest {
     @Test
     void mappingIsOneWayAndContainsOnlyCapabilityMilestones() {
         assertEquals("sbb:pottery_knowledge", StoneAgeStagePlan.stageFor(Milestone.PIT_KILN_BUILT).orElseThrow());
+        assertEquals("sbb:night_knowledge", StoneAgeStagePlan.stageFor(Milestone.HUNGRY_NIGHT).orElseThrow());
         assertTrue(StoneAgeStagePlan.stageFor(Milestone.FIRST_COOKED_MEAL).isEmpty());
         assertTrue(StoneAgeStagePlan.stageFor(Milestone.VILLAGE_CONTACT).isEmpty());
     }

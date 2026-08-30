@@ -11,8 +11,7 @@ public final class AuthoredCraftPolicy {
     public static boolean isProtectedHearth(List<String> slots) {
         Map<String, Integer> counts = occupiedCounts(slots);
         return counts.equals(Map.of(
-                "minecraft:stick", 1,
-                "sbb_core:wood_billet", 1,
+                "minecraft:stick", 2,
                 "sbb_core:plant_fiber", 1,
                 "sbb_core:loose_stone", 1
         ));

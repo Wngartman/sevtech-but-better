@@ -22,6 +22,7 @@ public final class StoneAgeStagePlan {
             new Entry(Milestone.PRIMITIVE_KNIFE, "sbb:knife_knowledge"),
             new Entry(Milestone.FOOD_FROM_LAND, "sbb:food_knowledge"),
             new Entry(Milestone.FIRE_BY_DESIGN, "sbb:hearth_knowledge"),
+            new Entry(Milestone.HUNGRY_NIGHT, "sbb:night_knowledge"),
             new Entry(Milestone.FIRST_TREE, "sbb:woodcraft_knowledge"),
             new Entry(Milestone.WOOD_PRODUCTS, "sbb:stone_tool_knowledge"),
             new Entry(Milestone.GRIND_AND_CRUSH, "sbb:clay_knowledge"),

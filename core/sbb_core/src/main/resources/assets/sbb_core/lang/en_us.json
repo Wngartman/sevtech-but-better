@@ -51,6 +51,7 @@
 
   "message.sbb_core.carcass.needs_hook": "Hang the carcass from a meat hook, then dress it with your hafted knife.",
   "message.sbb_core.bedroll.blocked": "The bedroll needs clear ground beside this block.",
+  "message.sbb_core.bedroll.before_night": "Survive a full night before choosing a return point.",
   "message.sbb_core.bedroll.no_sleep": "Return point set. A bedroll cannot skip the night.",
   "message.sbb_core.bed.authored": "Your bed is ready, but the settlement still needs charcoal before you can sleep through the night.",
   "message.sbb_core.expertise.kiln_sense": "You can now judge a kiln's firing more precisely.",
