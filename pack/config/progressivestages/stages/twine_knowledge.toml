@@ -1,0 +1,77 @@
+# Generated from progression-spec/stone-age-v0.0.2.json. Do not edit by hand.
+[stage]
+id = "sbb:twine_knowledge"
+display_name = "Twine Knowledge"
+description = "Internal first-hour access state"
+icon = "primitivestart:twine"
+category = "The First Hour"
+tags = ["sbb", "stone_age_v4", "access_token"]
+dependency = ["sbb:fiber_knowledge"]
+hidden = true
+
+[display]
+display_as_unknown_item = false
+obscure_icon = false
+show_tooltip = false
+show_description_on_tooltip = false
+
+[items]
+locked = [
+  "id:butchercraft:beef_ribs",
+  "id:butchercraft:black_rabbit_carcass",
+  "id:butchercraft:brown_rabbit_carcass",
+  "id:butchercraft:chicken_breast",
+  "id:butchercraft:chicken_carcass",
+  "id:butchercraft:cow_carcass",
+  "id:butchercraft:goat_carcass",
+  "id:butchercraft:goat_chop",
+  "id:butchercraft:gold_rabbit_carcass",
+  "id:butchercraft:lamb_roast",
+  "id:butchercraft:meat_hook_item",
+  "id:butchercraft:pig_carcass",
+  "id:butchercraft:pork_roast",
+  "id:butchercraft:rabbit_leg",
+  "id:butchercraft:salt_rabbit_carcass",
+  "id:butchercraft:sheep_carcass",
+  "id:butchercraft:splotched_rabbit_carcass",
+  "id:butchercraft:white_rabbit_carcass",
+  "id:minecraft:apple",
+  "id:minecraft:beetroot",
+  "id:minecraft:carrot",
+  "id:minecraft:cod",
+  "id:minecraft:fishing_rod",
+  "id:minecraft:glow_berries",
+  "id:minecraft:kelp",
+  "id:minecraft:melon_slice",
+  "id:minecraft:potato",
+  "id:minecraft:pufferfish",
+  "id:minecraft:salmon",
+  "id:minecraft:sweet_berries",
+  "id:minecraft:tropical_fish",
+]
+
+[blocks]
+locked = [
+  "id:butchercraft:meat_hook",
+]
+
+[recipes]
+locked_items = [
+  "id:butchercraft:meat_hook_item",
+  "id:minecraft:fishing_rod",
+]
+
+[loot]
+locked = [
+  "id:butchercraft:black_rabbit_carcass",
+  "id:butchercraft:brown_rabbit_carcass",
+  "id:butchercraft:chicken_carcass",
+  "id:butchercraft:cow_carcass",
+  "id:butchercraft:goat_carcass",
+  "id:butchercraft:gold_rabbit_carcass",
+  "id:butchercraft:pig_carcass",
+  "id:butchercraft:salt_rabbit_carcass",
+  "id:butchercraft:sheep_carcass",
+  "id:butchercraft:splotched_rabbit_carcass",
+  "id:butchercraft:white_rabbit_carcass",
+]

@@ -43,9 +43,9 @@ $stage = Join-Path $resolvedParent ('.sbb-manual-stage-' + [guid]::NewGuid().ToS
 New-Item -ItemType Directory -Path $stage | Out-Null
 try {
     foreach ($name in @(
-        'SevTech-But-Better-0.0.1-prealpha.mrpack',
-        'SevTech-But-Better-0.0.1-prealpha-server.zip',
-        'sbb_core-0.0.1-prealpha.jar',
+        'SevTech-But-Better-0.0.4-prealpha.mrpack',
+        'SevTech-But-Better-0.0.4-prealpha-server.zip',
+        'sbb_core-0.0.4-prealpha.jar',
         'SHA256SUMS.txt'
     )) {
         Copy-Item -LiteralPath (Join-Path $dist $name) -Destination (Join-Path $stage $name)

@@ -16,6 +16,7 @@ from build_artifacts import (
     CLIENT_NAME,
     CORE_NAME,
     SERVER_NAME,
+    VERSION,
     ZIP_TIME,
     canonical_powershell_bytes,
     source_files,
@@ -84,6 +85,8 @@ def inspect(repo: Path, dist: Path) -> tuple[list[str], dict[str, Any]]:
             client_index = json.loads(archive.read("modrinth.index.json"))
         if client_index.get("formatVersion") != 1 or client_index.get("game") != "minecraft":
             errors.append("client archive is not Modrinth pack format version 1")
+        if client_index.get("versionId") != VERSION:
+            errors.append(f"client candidate version mismatch: {client_index.get('versionId')!r} != {VERSION!r}")
         if client_index.get("dependencies") != {"minecraft": "1.21.1", "neoforge": "21.1.249"}:
             errors.append("client dependency pins mismatch")
         indexed_mods = {Path(entry["path"]).name: entry for entry in client_index.get("files", [])}
@@ -135,6 +138,8 @@ def inspect(repo: Path, dist: Path) -> tuple[list[str], dict[str, Any]]:
             if name in names and archive.read(name) != expected_bytes:
                 errors.append(f"server owner-tool bytes mismatch: {name}")
         manifest = json.loads(archive.read("server-manifest.json")) if "server-manifest.json" in names else {}
+        if manifest.get("version") != VERSION:
+            errors.append(f"server candidate version mismatch: {manifest.get('version')!r} != {VERSION!r}")
         if manifest.get("target") != lock["target"] or manifest.get("loader_installer") != lock["loader_installer"]:
             errors.append("server manifest target/loader mismatch")
         expected_server_mods = {name for name, mod in expected_mods.items() if mod["pack_environment"]["server"] != "unsupported"}

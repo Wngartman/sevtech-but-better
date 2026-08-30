@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "sbb:block/empty_compat"
+      }
+    }
+  ]
+}

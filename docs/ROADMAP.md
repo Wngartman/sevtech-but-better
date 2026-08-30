@@ -2,6 +2,8 @@
 
 The project advances by exit gates, not calendar promises. Later ages do not begin because enough time has passed; they begin when the previous layer is coherent and tested.
 
+**Current gate:** Phase 5, `0.0.4-prealpha` Primitive Foundation. The working tree has been rebuilt around focused providers; exact-current automation passes 122/122, excluding the retired 22-test v0.0.1 later-age contract. Exact provider metadata covers 24 pins/116 indexed sources, and repository validation covers 386 release-candidate files. Final inspected outputs are core `FB145F…`, MRPACK `A6EB09…`, server ZIP `69B389…`, and manifest `F84981…`. The canonical MRPACK passed fresh Prism import into `SBB v0.0.4 Canonical Artifact`, 29-mod Survival/Normal/commands-off meadow startup at `-2.5 / 110 / 6.5` in world `SBB v0.0.4 Canonical Smoke`, exact-four EMI/Read the Ground rendering, and two clean save/reloads. It ran about 3m39 in-world over about 5m02 wall time, collected nothing, and completed 0/12 quests. The exact-current matrix is 1/20 meadow startup/basic UI only. Jade/fishing/food/deadfall/snow gameplay, remaining starts/biomes, the unexecuted exact server ZIP, multiplayer, progression persistence, complete live visuals, migration, and owner acceptance remain unverified. Phase 5 has **not** exited.
+
 ## Phase 0 — Repository and legal foundation
 
 ### Deliverables
@@ -100,64 +102,66 @@ Architecture Decision Records select the stage authority, technology backbone di
 
 An intentionally unclassified item or leaking recipe fails validation, and state survives a dedicated-server restart.
 
-## Phase 5 — Vertical slice 0.0.1: The Hungry Night
+## Phase 5 — Active candidate 0.0.4: Primitive Foundation
+
+### Current evidence
+
+- `STATIC`: the working tree selects one focused owner for ground resources, knapping, primitive fiber/tools, first fire, tree felling, carcasses, livestock retaliation, and low-level village law.
+- `STATIC`: overlapping SBB player-facing systems are removed or retired, leaving state/evidence/staging/reconciliation and thin provider adapters.
+- `STATIC`: the opening contains 5 chapters, exactly 12 required quests, and 13 stage definitions (12 earned access tokens plus one never-granted future lock).
+- `AUTOMATED`: exact-current 122/122 passes: core 47 across 16 suites, pack 70, and GameTests 5. The stale 22-test v0.0.1 later-age contract is excluded. Focused dedicated seam checks pass 10/10 core and 2/2 pack in the earlier suite. Exact 24-provider metadata/116 indexed sources, 386 release-candidate repository source files, isolated Packwiz export, and six live-downloaded asset checks also pass.
+- `SERVER-RUN (GameTest only)`: all 13 stages load and 5/5 GameTests pass with no `ERROR`.
+- `CLIENT-RUN (canonical bounded smoke)`: a fresh isolated `A6EB09…` Prism import into `SBB v0.0.4 Canonical Artifact` verified core `FB145F…`, 29 mods, and world `SBB v0.0.4 Canonical Smoke` in Survival/Normal/commands-OFF at meadow `-2.5 / 110 / 6.5`. EMI Page 1 of 1 contained exactly stick, flint, cobblestone splitter, and FTB Quest book; FTB Quests exposed Read the Ground. The world saved and reloaded twice to the same view. About 3m39 in-world over about 5m02 wall time completed 0/12 quests and did not test materials or provider mechanics.
+- `SERVER-RUN (pre-cleanup disposable evidence)`: exact Simple Knapping pin `LYGihTdT` plus the dedicated-only cancellable `HEAD` mixin passed fresh/start, restart, and reload cycles with 1,638 recipes, 2 added/391 removed/0 failed, 13 stages, and zero corrections/errors.
+- `CLIENT-RUN (historical, not counted)`: the prior `47F598…` forest smoke and one dense bamboo-jungle/jungle FE484C startup predate the canonical outputs/final snow refresh. Neither contributes to the exact-current 1/20 meadow matrix.
+- `STATIC/AUTOMATED; LIVE RETEST PENDING`: pack-owned Jade config disables ProgressiveStages block/entity stage locks; the primitive fishing rod is a true 2×2 hand craft from two sticks plus two twine; corrected food IDs/kelp routes and the bounded oak-stick Overworld fallback pass the exact-current automated suite. The fallback's exact blacklist excludes every provider-owned stick biome plus oceans.
+- `UNVERIFIED`: the exact `69B389…` server ZIP has not been executed. Quest transitions, command-free route, remaining 19 starts/targeted biomes, multiplayer, quest/stage/item persistence, full live visuals, migration, and owner acceptance also remain open. Basic canonical client startup/UI/two-reload evidence is no longer in this unverified set.
+- v0.0.3 automated/r5/artifact evidence is historical and does not validate this implementation.
 
 ### Content boundary
 
-- Spawn with normal hunger.
-- Viable food discovery in supported spawn classes.
-- Loose resources and cutting edge.
-- Primitive fishing/forage/hunting.
-- Carcass processing.
-- Protected fire and first meal.
-- Temperature-only environmental pressure.
-- First night without sleeping.
-- Repeatable food.
-- Bedroll.
-- Village outsider state, hospitality, theft, consequences, restitution.
-- Pottery and pit kiln.
-- Proper bed.
-- First vanilla ruin or archaeology observation recorded in the shared archive and journal.
+- Natural This Rocks ground stone/flint and deadfall.
+- Simple Knapping knife blade, Primitive Start knife, plant fiber, and twine.
+- One of forage, fish, or Butchercraft hunting, with at least two routes live-proved during acceptance.
+- Friendly or Not adult cow/pig retaliation and one Butchercraft carcass-processing proof.
+- Physically built and primitively ignited Build Your Campfire campfire, cooked food, and one full night without a bed.
+- Simple Knapping axe head, Primitive Start flint hatchet, and the first ordinary tree felled through HT's TreeChop.
+- Stop. Pottery, charcoal, copper, permanent hearths, proper beds, and later settlement work are excluded.
 
 ### Tests
 
-- All vanilla structure shortcuts.
-- Village bed/crop/chest/golem shortcuts.
-- Loot/fishing/mob-drop paths.
-- Multiplayer handoff and crime.
-- EMI/journal leaks.
-- Dedicated restart and join-in-progress.
-- Modern Vanilla worldgen.
+- Current automated/data/KubeJS/Packwiz/build/GameTest suite.
+- Clean imported-client startup, logs, controls, quest/EMI visibility/reveal, provider interactions, save/reload, and visuals.
+- One complete command-free survival route through the first tree.
+- At least 20 fresh starts across plains, forest, jungle, taiga, savanna, swamp, snowy edge, coast, and desert edge; jungle is mandatory.
+- Exported dedicated-server startup, controlled shutdown, restart persistence, and join-in-progress.
+- Two-player shared progression, handoff, duplicate-evidence resistance, provider cooperation, and cross-team isolation.
+- GUI scales 1–4 and in-world model/texture/collision/particle/feedback review.
 
 ### Exit gate
 
-Blind players can complete the slice without an external wiki, adversarial players cannot bypass it through known official content, and multiplayer state remains coherent.
+Blind players can complete the first-tree slice without an external wiki, no accepted start class deadlocks, future content remains absent, and server/multiplayer state stays coherent.
 
-## Phase 6 — Age 0 settlement
+## Phase 6 — Age 1 controlled heat and prospecting
 
-Expand the slice into a complete settlement age:
+Begin only after the complete `0.0.4` Phase 5 acceptance matrix passes:
 
-- Farming and food preservation.
-- Textiles/hides.
-- Constructed kiln and charcoal.
-- Village contracts/specialties.
-- Shared archive.
-- Settlement capstone.
-- First controlled metalworking discovery.
+- Replace the hidden `sbb:controlled_heat_future` placeholder with accepted gameplay and projection rules.
+- Reproducible copper and tin prospecting instead of exposed vanilla ore progression.
+- Constructed masonry heat, reusable fired vessels, and improved batch production.
+- First bronze-alloy proof with explicit fuel, temperature, vessel, and recovery behavior.
 
 ### Exit gate
 
-The settlement permanently changes the player’s daily life and establishes the need for metallurgy.
+Controlled heat and alloying become reproducible without opening ordinary furnace or iron shortcuts.
 
-## Phase 7 — Age 1 metallurgy
+## Phase 7 — Age 1 bronze civilization
 
-- Prospecting and deposit model.
-- Copper/tin/bronze.
-- Casting and material quality.
-- Durable tools/fittings.
-- Regional trade and expeditions.
-- Advancement and lore layer.
-- Age 2 transition.
+- Durable bronze tools, fittings, containers, and material-quality choices.
+- Regional exchange, village contracts and specialties, and transport pressure.
+- Expeditions that reuse prospecting and settlement infrastructure.
+- Advancement, archive, and lore layers that explain the demand for mechanical scale.
+- A bounded Age 2 transition with no Create or other mechanical stack pre-admitted.
 
 ### Exit gate
 
@@ -255,7 +259,7 @@ A completed server has substantial authored objectives across building, engineer
 - Solo, LAN, and dedicated servers.
 - Join-in-progress at every age.
 - Adversarial progression breaking.
-- Randomized seeds and all official world presets.
+- Randomized seeds on the supported default Modern Vanilla world contract.
 - Save/restart/crash/migration.
 - Performance profiling.
 - Accessibility and keybinding review.

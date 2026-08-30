@@ -1,0 +1,54 @@
+{
+  always_invisible: false
+  default_quest_shape: "rsquare"
+  default_hide_dependency_lines: false
+  filename: "before_the_first_fire"
+  group: ""
+  icon: {id: "rocks:cobblestone_splitter"}
+  id: "52447FF2AE543E75"
+  order_index: 0
+  progression_mode: "linear"
+  hide_quest_details_until_startable: true
+  hide_quest_until_deps_complete: true
+  quests: [
+    {
+      id: "06D8EFDB32580B18"
+      x: 0
+      y: 0
+      shape: "rsquare"
+      icon: {id: "rocks:cobblestone_splitter"}
+      hide_lock_icon: true
+      tags: ["sbb_required", "sbb_milestone/read_the_land", "sbb_access_stage/sbb/stone_knowledge"]
+      tasks: [
+        {
+          id: "4E12DE8B0FD248DC"
+          type: "advancement"
+          icon: {id: "rocks:cobblestone_splitter"}
+          advancement: "sbb_core:stone_age/read_the_ground"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "610EB7C211E049B8"
+      x: 2
+      y: 0
+      shape: "rsquare"
+      icon: {id: "minecraft:stick"}
+      hide_lock_icon: true
+      tags: ["sbb_required", "sbb_milestone/fallen_wood"]
+      dependencies: ["06D8EFDB32580B18"]
+      tasks: [
+        {
+          id: "54389D94B2E24B23"
+          type: "advancement"
+          icon: {id: "minecraft:stick"}
+          advancement: "sbb_core:stone_age/fallen_wood"
+          criterion: "earned"
+        }
+      ]
+    }
+  ]
+  quest_links: []
+  images: []
+}

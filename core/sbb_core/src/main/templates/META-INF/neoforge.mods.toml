@@ -11,6 +11,9 @@ description='''
 Server-authoritative opening progression, physical survival interactions, and recovery tools for the SBB prototype.
 '''
 
+[[mixins]]
+config="sbb_core.mixins.json"
+
 [[dependencies.${mod_id}]]
 modId="neoforge"
 type="required"
@@ -23,6 +26,22 @@ modId="minecraft"
 type="required"
 versionRange="${minecraft_version_range}"
 ordering="NONE"
+side="BOTH"
+
+[[dependencies.${mod_id}]]
+modId="progressivestages"
+type="required"
+reason="ProgressiveStages is the canonical access-token and content-gating authority."
+versionRange="[3.0.3,3.1)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.${mod_id}]]
+modId="ftbquests"
+type="required"
+reason="FTB Quests is the canonical Stone Age guidance and display surface."
+versionRange="[2101.1.34,2101.2)"
+ordering="AFTER"
 side="BOTH"
 
 [features.${mod_id}]

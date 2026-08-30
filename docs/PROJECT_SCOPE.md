@@ -42,8 +42,8 @@ The pack must feel like its own game while remaining recognizably Minecraft.
 
 ### World and ecology
 
-- Modern vanilla world generation as default.
-- One tested legacy terrain preset.
+- Modern Vanilla world generation as the only supported campaign preset.
+- No legacy terrain preset; [ADR-0007](decisions/ADR-0007-remove-legacy-terrain-preset.md) removes that compatibility promise.
 - Mostly vanilla structures, selectively altered.
 - Mostly vanilla mobs.
 - Sparse custom ruins and lore-specific entities.

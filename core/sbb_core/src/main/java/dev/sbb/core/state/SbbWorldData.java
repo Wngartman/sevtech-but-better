@@ -45,23 +45,20 @@ public final class SbbWorldData extends SavedData {
         model.milestones().stream().map(Milestone::id).sorted().map(StringTag::valueOf).forEach(milestones::add);
         tag.put("milestones", milestones);
 
+        ListTag teamMilestones = new ListTag();
+        model.allTeamMilestones().entrySet().stream().sorted(java.util.Map.Entry.comparingByKey()).forEach(entry -> {
+            CompoundTag teamTag = new CompoundTag();
+            teamTag.putUUID("team_id", entry.getKey());
+            ListTag completed = new ListTag();
+            entry.getValue().stream().map(Milestone::id).sorted().map(StringTag::valueOf).forEach(completed::add);
+            teamTag.put("milestones", completed);
+            teamMilestones.add(teamTag);
+        });
+        tag.put("team_milestones", teamMilestones);
+
         ListTag archive = new ListTag();
         model.sharedArchive().stream().sorted().map(StringTag::valueOf).forEach(archive::add);
         tag.put("shared_archive", archive);
-
-        ListTag hearths = new ListTag();
-        model.authoredHearths().stream()
-                .sorted(java.util.Comparator.comparing(HearthLocation::dimension)
-                        .thenComparingInt(HearthLocation::x).thenComparingInt(HearthLocation::y).thenComparingInt(HearthLocation::z))
-                .forEach(hearth -> {
-                    CompoundTag hearthTag = new CompoundTag();
-                    hearthTag.putString("dimension", hearth.dimension());
-                    hearthTag.putInt("x", hearth.x());
-                    hearthTag.putInt("y", hearth.y());
-                    hearthTag.putInt("z", hearth.z());
-                    hearths.add(hearthTag);
-                });
-        tag.put("authored_hearths", hearths);
 
         ListTag players = new ListTag();
         model.players().entrySet().stream().sorted(java.util.Map.Entry.comparingByKey()).forEach(entry -> {
@@ -70,7 +67,6 @@ public final class SbbWorldData extends SavedData {
             PlayerProfile profile = entry.getValue();
             playerTag.putInt("reputation", profile.reputationPoints());
             playerTag.putBoolean("join_grace_consumed", profile.joinGraceConsumed());
-            playerTag.putInt("pending_authored_hearths", profile.pendingAuthoredHearthPlacements());
             ListTag expertise = new ListTag();
             profile.expertise().stream().map(Expertise::id).sorted().map(StringTag::valueOf).forEach(expertise::add);
             playerTag.put("expertise", expertise);
@@ -98,7 +94,7 @@ public final class SbbWorldData extends SavedData {
         return tag;
     }
 
-    private static SbbWorldData load(CompoundTag tag, HolderLookup.Provider registries) {
+    static SbbWorldData load(CompoundTag tag, HolderLookup.Provider registries) {
         WorldStateModel model = new WorldStateModel();
         int version = tag.contains("sbb_data_version", Tag.TAG_INT) ? tag.getInt("sbb_data_version") : 0;
         long revision = tag.getLong("revision");
@@ -111,17 +107,20 @@ public final class SbbWorldData extends SavedData {
         }
 
         readStrings(tag.getList("milestones", Tag.TAG_STRING), value -> Milestone.parse(value).ifPresent(model::complete));
-        readStrings(tag.getList("shared_archive", Tag.TAG_STRING), model::publishArchiveEntry);
-
-        ListTag hearths = tag.getList("authored_hearths", Tag.TAG_COMPOUND);
-        for (int index = 0; index < hearths.size(); index++) {
-            CompoundTag hearthTag = hearths.getCompound(index);
-            try {
-                model.putLoadedAuthoredHearth(new HearthLocation(hearthTag.getString("dimension"),
-                        hearthTag.getInt("x"), hearthTag.getInt("y"), hearthTag.getInt("z")));
-            } catch (IllegalArgumentException invalidHearth) {
-                SbbCore.LOGGER.error("Skipping invalid authored hearth at index {}", index, invalidHearth);
+        ListTag teamMilestones = tag.getList("team_milestones", Tag.TAG_COMPOUND);
+        for (int index = 0; index < teamMilestones.size(); index++) {
+            CompoundTag teamTag = teamMilestones.getCompound(index);
+            if (!teamTag.hasUUID("team_id")) {
+                SbbCore.LOGGER.error("Skipping team milestone state without UUID at index {}", index);
+                continue;
             }
+            UUID teamId = teamTag.getUUID("team_id");
+            readStrings(teamTag.getList("milestones", Tag.TAG_STRING), value ->
+                    Milestone.parse(value).ifPresent(milestone -> model.putLoadedTeamMilestone(teamId, milestone)));
+        }
+        readStrings(tag.getList("shared_archive", Tag.TAG_STRING), model::publishArchiveEntry);
+        if (version > 0 && version < 3 && !model.milestones().isEmpty()) {
+            model.publishArchiveEntry("migration:v2_unscoped_milestones");
         }
 
         ListTag players = tag.getList("players", Tag.TAG_COMPOUND);
@@ -135,7 +134,6 @@ public final class SbbWorldData extends SavedData {
             PlayerProfile profile = new PlayerProfile();
             profile.setReputationPoints(playerTag.getInt("reputation"));
             profile.setJoinGraceConsumed(playerTag.getBoolean("join_grace_consumed"));
-            profile.setPendingAuthoredHearthPlacements(playerTag.getInt("pending_authored_hearths"));
             readStrings(playerTag.getList("expertise", Tag.TAG_STRING), value -> Expertise.parse(value).ifPresent(profile::grantExpertise));
             readStrings(playerTag.getList("observations", Tag.TAG_STRING), profile::observe);
             model.putPlayer(id, profile);

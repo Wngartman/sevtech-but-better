@@ -1,0 +1,13 @@
+name = "Simple Knapping"
+filename = "simpleknapping-1.1.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/1BQI094J/versions/LYGihTdT/simpleknapping-1.1.0.jar"
+hash-format = "sha512"
+hash = "af46c6367d39c430b0429832e0b8642b2872419dade40668ee801ed8e3f6b84d38d3366de46ab55982ab76a33b81a77e348ee82b0b64cf2497139af8e9978013"
+
+[update]
+[update.modrinth]
+mod-id = "1BQI094J"
+version = "LYGihTdT"

@@ -1,0 +1,6 @@
+{
+  "parent": "butchercraft:meathook/brown_rabbit_head",
+  "textures": {
+    "0": "butchercraft:block/entity/rabbit"
+  }
+}

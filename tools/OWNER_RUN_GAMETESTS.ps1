@@ -25,3 +25,19 @@ Invoke-BoundedProcess -FilePath $gradle `
     -Arguments @('--no-daemon', '--no-parallel', '--max-workers=2', 'runGameTestServer') `
     -WorkingDirectory $core -LogDirectory (Join-Path $repo 'build\logs') `
     -LogName 'owner-gametest' -TimeoutSeconds $TimeoutSeconds -Environment $gradleEnvironment
+
+$gameTestLog = Join-Path $core 'build\gametest-run\logs\latest.log'
+if (-not (Test-Path -LiteralPath $gameTestLog -PathType Leaf)) {
+    throw "GameTest process returned successfully without a Minecraft log: $gameTestLog"
+}
+$gameTestOutput = Get-Content -LiteralPath $gameTestLog -Raw
+if ($gameTestOutput -notmatch '=+\s+\d+\s+GAME TESTS COMPLETE\b') {
+    throw "GameTest process returned successfully without executing the registered tests. Log: $gameTestLog"
+}
+if ($gameTestOutput -match '\brequired tests failed\b' -or $gameTestOutput -match 'Mod loading has failed') {
+    throw "GameTest log contains a required-test or mod-loading failure. Log: $gameTestLog"
+}
+if ($gameTestOutput -match 'not correct\. Correcting') {
+    throw "GameTest runtime corrected a shipped configuration instead of loading it exactly. Log: $gameTestLog"
+}
+Write-Host "GameTest execution marker PASS: $gameTestLog"

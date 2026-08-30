@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    { "item": "minecraft:stick" },
+    { "item": "minecraft:stick" },
+    { "item": "primitivestart:twine" }
+  ],
+  "result": {
+    "id": "butchercraft:meat_hook_item",
+    "count": 1
+  }
+}

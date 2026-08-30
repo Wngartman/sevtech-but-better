@@ -1,5 +1,8 @@
 # 0.0.1-prealpha Manual Test Results
 
+> [!CAUTION]
+> **Historical and superseded:** retain this only for old `0.0.1-prealpha` evidence. Use the [v0.0.4 manual test handoff](MANUAL_TEST_HANDOFF_v0.0.4.md) and record new evidence in a uniquely named folder under `build/manual-evidence/`.
+
 Return this file with the relevant logs. Do not include account tokens, launcher credentials, or unrelated personal paths.
 
 ## Build and environment

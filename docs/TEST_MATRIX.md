@@ -1,4 +1,7 @@
-# Test Matrix
+# Test Matrix — Historical 0.0.1 Snapshot
+
+> [!CAUTION]
+> **Historical and superseded:** the counts and surfaces below record the bounded `0.0.1-prealpha` snapshot, including its three compile-registered and unexecuted GameTests. They are not current v0.0.4 evidence. Use the [v0.0.4 manual test handoff](MANUAL_TEST_HANDOFF_v0.0.4.md), [v0.0.4 live test report](LIVE_TEST_REPORT_v0.0.4.md), and fresh outputs from the current validation tools.
 
 Status vocabulary:
 
@@ -29,6 +32,7 @@ Status vocabulary:
 | Multiplayer transfer | Transfer/quarantine unit tests | Single-player pure preservation assertion | Two accounts: handoff, container, death, reconnect |
 | Inventory quarantine | Pure policy tests | Stack-preservation plan assertion; no inventory world test | Verify intact ender-storage recovery and full-storage warning |
 | Information hiding | EMI/Patchouli/script/resource assertions | Not meaningful headlessly | Inspect EMI, recipe book, journal, Jade, tooltips, advancements |
+| KubeJS/LootJS load gate | All pack scripts parse under the strict Rhino ES5 subset; supplied-log scanner marker fixtures cover KubeJS, stage, registry, FTB Quests, and datapacks | No game is launched by the gate | Scan captured logs, then confirm positive script counts and adapter behavior in-game |
 | Optional expertise | Manifest/state unit tests | No player/world GameTest | Confirm precise kiln status only; no civilization advance |
 | Mob profile transition | JUnit director tests | No entity-spawn GameTest | Toggle early/settlement; inspect tactical change and fairness |
 | Join in progress | Data model tests | No connection GameTest | Join advanced world with a new player |

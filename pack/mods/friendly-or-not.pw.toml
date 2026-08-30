@@ -1,0 +1,13 @@
+name = "Friendly or Not"
+filename = "friendlyornot_1.0.4_mc1.21.1_neoforge.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "62415fd097c84e74411aee9efa8e5d33ed793cc8"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+project-id = 1522011
+file-id = 8482590

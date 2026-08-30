@@ -1,0 +1,17 @@
+#Enable plant fiber drops from short grass and tall grass.
+enable_plant_fiber_drops = false
+#Legacy master switch kept for config compatibility. The admin GUI now controls wooden/stone tiers independently.
+enableToolRecipeLocks = false
+#When true, vanilla wooden tools/weapons are disabled; normal survival sources replace them with flint equivalents.
+#This is exposed as 'Wooden tools & weapons' in /simpleknapping settings (inverted: hidden = feature disabled).
+hideWoodenToolRecipes = false
+#When true, vanilla stone tools/weapons are disabled; normal survival sources replace them with flint equivalents.
+#This is exposed as 'Stone tools & weapons' in /simpleknapping settings (inverted: hidden = feature disabled).
+hideStoneToolRecipes = false
+#Legacy combined loot switch kept for config compatibility. Loot replacement now follows the independent wooden/stone toggles.
+remove_wooden_and_stone_tools_from_loot = false
+#Require an axe to break logs.
+#This is exposed as 'Tree punching' in /simpleknapping settings (inverted: require axe = tree punching disabled).
+requireAxeForLogs = false
+#Allow leaves to drop sticks.
+enableStickDrops = false

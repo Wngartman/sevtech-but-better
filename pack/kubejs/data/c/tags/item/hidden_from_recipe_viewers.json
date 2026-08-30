@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    "butchercraft:black_rabbit_carcass",
+    "butchercraft:chicken_breast",
+    "butchercraft:cooked_chicken_breast",
+    "butchercraft:cooked_goat_chop",
+    "butchercraft:cooked_lamb_roast",
+    "butchercraft:cooked_pork_roast",
+    "butchercraft:cooked_rabbit_leg",
+    "butchercraft:goat_chop",
+    "butchercraft:gold_rabbit_carcass",
+    "butchercraft:lamb_roast",
+    "butchercraft:pork_roast",
+    "butchercraft:rabbit_leg",
+    "butchercraft:salt_rabbit_carcass",
+    "butchercraft:splotched_rabbit_carcass",
+    "butchercraft:white_rabbit_carcass",
+    "minecraft:acacia_log",
+    "minecraft:birch_log",
+    "minecraft:cherry_log",
+    "minecraft:dark_oak_log",
+    "minecraft:jungle_log",
+    "minecraft:mangrove_log",
+    "minecraft:pufferfish",
+    "minecraft:spruce_log",
+    "minecraft:tropical_fish"
+  ]
+}

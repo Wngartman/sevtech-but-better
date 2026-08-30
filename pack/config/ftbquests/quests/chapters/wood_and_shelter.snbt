@@ -1,0 +1,55 @@
+{
+  always_invisible: false
+  default_quest_shape: "rsquare"
+  default_hide_dependency_lines: false
+  filename: "wood_and_shelter"
+  group: ""
+  icon: {id: "primitivestart:flint_hatchet"}
+  id: "7B437629433F9705"
+  order_index: 4
+  progression_mode: "linear"
+  hide_quest_details_until_startable: true
+  hide_quest_until_deps_complete: true
+  quests: [
+    {
+      id: "70DD42517B5FD3BE"
+      x: 0
+      y: 0
+      shape: "rsquare"
+      icon: {id: "primitivestart:flint_hatchet"}
+      hide_lock_icon: true
+      tags: ["sbb_required", "sbb_milestone/hatchet", "sbb_access_stage/sbb/hatchet_knowledge"]
+      dependencies: ["4CA73392171B3C0E"]
+      tasks: [
+        {
+          id: "3492AF3945327D70"
+          type: "advancement"
+          icon: {id: "primitivestart:flint_hatchet"}
+          advancement: "sbb_core:stone_age/hatchet"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "6FC5DAFA5AF38F91"
+      x: 2
+      y: 0
+      shape: "rsquare"
+      icon: {id: "minecraft:oak_log"}
+      hide_lock_icon: true
+      tags: ["sbb_required", "sbb_milestone/first_tree", "sbb_access_stage/sbb/woodcraft_knowledge"]
+      dependencies: ["70DD42517B5FD3BE"]
+      tasks: [
+        {
+          id: "274F53BDF7AEDCBF"
+          type: "advancement"
+          icon: {id: "minecraft:oak_log"}
+          advancement: "sbb_core:stone_age/first_tree"
+          criterion: "earned"
+        }
+      ]
+    }
+  ]
+  quest_links: []
+  images: []
+}

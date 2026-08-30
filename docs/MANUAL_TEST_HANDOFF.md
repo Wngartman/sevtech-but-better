@@ -1,5 +1,8 @@
 # Owner Manual Test Handoff
 
+> [!CAUTION]
+> **Historical and superseded:** this handoff targets `0.0.1-prealpha`. Do not run it against the current candidate. Use the [v0.0.4 Manual Test Handoff](MANUAL_TEST_HANDOFF_v0.0.4.md).
+
 ## Acceptance state
 
 The repository is a compiled and statically validated `0.0.1-prealpha` candidate. Codex did not launch Minecraft, start a server, run the NeoForge GameTest server, accept the EULA, operate a launcher, or perform visual/gameplay acceptance. The owner must complete this document before any gameplay-verified release claim.
@@ -71,7 +74,7 @@ Complete at least two routes:
 
 Then:
 
-1. Confirm the protected campfire recipe is exactly one stick, one wood billet, one plant fiber, and one loose stone in a 2x2 shapeless grid.
+1. Confirm the protected campfire recipe is exactly two fallen branches, one plant fiber, and one loose stone in a 2x2 shapeless grid.
 2. Before crafting and placing that hearth, use a supplied SBB cooked item or a found/village campfire. It must not award the first-meal milestone.
 3. Place the authored hearth, verify light and local Hearth Warmth, and cook cod or processed meat.
 4. Cod must resolve to `sbb_core:prepared_fish`; processed meat to `sbb_core:cooked_meat`. Vanilla cooked-food recipes must not race or substitute.
@@ -145,17 +148,9 @@ Denied transferred/looted items should move intact to personal ender-storage qua
 
 Create, deployers, pipes, contraptions, and external fake players are absent. Treat them as future admission tests, not passed runtime surfaces.
 
-## 6. Mob profile and joiner protection
+## 6. Historical mob-profile prototype — removed
 
-As an operator:
-
-```text
-/sbb mobprofile test early
-/sbb mobprofile test settlement
-/sbb mobprofile test off
-```
-
-Verify the normal shared transition changes newly spawned vanilla zombies from the early profile to a modest organized-equipment chance at Settlement, without health-sponge scaling or fantasy-mob catalogs. A newly joined player should have a bounded local grace period from newly equipped threats. Confirm reconnect behavior, radius, duration, and that the toggle works without restart.
+This v0.0.1 section is not executable guidance. The former `/sbb mobprofile test` diagnostic and its later-age acceptance contract were removed from the current candidate. Do not attempt this matrix against v0.0.4; use the current handoff linked at the top.
 
 ## 7. Two-player and restart matrix
 
@@ -178,7 +173,13 @@ New-Item -ItemType Directory -Force .\build\manual-evidence | Out-Null
 Copy-Item -LiteralPath '<INSTANCE>\logs\latest.log' -Destination .\build\manual-evidence\latest.log
 Copy-Item -LiteralPath '<INSTANCE>\crash-reports' -Destination .\build\manual-evidence\crash-reports -Recurse -ErrorAction SilentlyContinue
 Copy-Item -LiteralPath .\build\logs\owner-gametest.stdout.log -Destination .\build\manual-evidence\owner-gametest.stdout.log -ErrorAction SilentlyContinue
+python .\tools\scan_runtime_log.py .\build\manual-evidence\latest.log --report .\build\manual-evidence\runtime-log-scan.json
 ```
+
+The scanner must exit zero. It flags fatal KubeJS/LootJS script-load,
+stage/manifest, registry, FTB Quests, and datapack markers without printing the
+arbitrary source log line. It supplements rather than replaces the positive
+startup, mod identity, command, and gameplay checks above.
 
 Also return the seed, exact artifact SHA-256 values, mod list, launcher/Java versions, timings, commands used, screenshots/video where presentation matters, and [`MANUAL_TEST_RESULTS_TEMPLATE.md`](MANUAL_TEST_RESULTS_TEMPLATE.md).
 

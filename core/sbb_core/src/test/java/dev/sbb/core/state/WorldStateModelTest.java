@@ -30,6 +30,19 @@ class WorldStateModelTest {
     }
 
     @Test
+    void physicalMilestonesAreRecordedPerTeamWithoutCrossTeamLeakage() {
+        WorldStateModel model = new WorldStateModel();
+        UUID firstTeam = UUID.randomUUID();
+        UUID secondTeam = UUID.randomUUID();
+        assertTrue(model.complete(Milestone.CUTTING_EDGE));
+        assertTrue(model.completeForTeam(firstTeam, Milestone.CUTTING_EDGE));
+        assertFalse(model.completeForTeam(firstTeam, Milestone.CUTTING_EDGE));
+        assertTrue(model.teamMilestones(firstTeam).contains(Milestone.CUTTING_EDGE));
+        assertFalse(model.teamMilestones(secondTeam).contains(Milestone.CUTTING_EDGE));
+        assertEquals(1, model.allTeamMilestones().size());
+    }
+
+    @Test
     void expertiseAndOneTimeGraceArePerPlayerAndRevisioned() {
         WorldStateModel model = new WorldStateModel();
         UUID first = UUID.randomUUID();
@@ -53,20 +66,6 @@ class WorldStateModelTest {
         assertFalse(model.complete(Milestone.PIT_KILN));
         assertTrue(model.grantExpertise(later, Expertise.KILN_SENSE));
         assertTrue(model.player(later).hasExpertise(Expertise.KILN_SENSE));
-    }
-
-    @Test
-    void authoredHearthProofIsActorScopedAndPositionsAreExact() {
-        WorldStateModel model = new WorldStateModel();
-        UUID crafter = UUID.randomUUID();
-        UUID teammate = UUID.randomUUID();
-        assertTrue(model.recordAuthoredHearthCraft(crafter));
-        assertFalse(model.consumeAuthoredHearthPlacement(teammate));
-        assertTrue(model.consumeAuthoredHearthPlacement(crafter));
-        HearthLocation hearth = new HearthLocation("minecraft:overworld", 4, 70, -2);
-        assertTrue(model.addAuthoredHearth(hearth));
-        assertTrue(model.authoredHearths().contains(hearth));
-        assertTrue(model.removeAuthoredHearth(hearth));
     }
 
     @Test

@@ -1,0 +1,177 @@
+# Generated from progression-spec/stone-age-v0.0.2.json. Do not edit by hand.
+[stage]
+id = "sbb:controlled_heat_future"
+display_name = "Controlled Heat Future"
+description = "Internal first-hour access state"
+icon = "minecraft:iron_ingot"
+category = "The First Hour"
+tags = ["sbb", "stone_age_v4", "access_token"]
+dependency = ["sbb:woodcraft_knowledge"]
+hidden = true
+
+[display]
+display_as_unknown_item = false
+obscure_icon = false
+show_tooltip = false
+show_description_on_tooltip = false
+
+[items]
+locked = [
+  "all:*",
+  "id:minecraft:anvil",
+  "id:minecraft:blast_furnace",
+  "id:minecraft:bucket",
+  "id:minecraft:cauldron",
+  "id:minecraft:chipped_anvil",
+  "id:minecraft:damaged_anvil",
+  "id:minecraft:deepslate_iron_ore",
+  "id:minecraft:flint_and_steel",
+  "id:minecraft:furnace",
+  "id:minecraft:hopper",
+  "id:minecraft:iron_axe",
+  "id:minecraft:iron_block",
+  "id:minecraft:iron_boots",
+  "id:minecraft:iron_chestplate",
+  "id:minecraft:iron_door",
+  "id:minecraft:iron_helmet",
+  "id:minecraft:iron_hoe",
+  "id:minecraft:iron_ingot",
+  "id:minecraft:iron_leggings",
+  "id:minecraft:iron_nugget",
+  "id:minecraft:iron_ore",
+  "id:minecraft:iron_pickaxe",
+  "id:minecraft:iron_shovel",
+  "id:minecraft:iron_sword",
+  "id:minecraft:iron_trapdoor",
+  "id:minecraft:raw_iron",
+  "id:minecraft:raw_iron_block",
+  "id:minecraft:shears",
+  "id:minecraft:shield",
+  "id:minecraft:smoker",
+]
+
+[blocks]
+locked = [
+  "id:minecraft:anvil",
+  "id:minecraft:blast_furnace",
+  "id:minecraft:cauldron",
+  "id:minecraft:chipped_anvil",
+  "id:minecraft:damaged_anvil",
+  "id:minecraft:deepslate_iron_ore",
+  "id:minecraft:furnace",
+  "id:minecraft:hopper",
+  "id:minecraft:iron_block",
+  "id:minecraft:iron_door",
+  "id:minecraft:iron_ore",
+  "id:minecraft:iron_trapdoor",
+  "id:minecraft:raw_iron_block",
+  "id:minecraft:smoker",
+]
+
+[recipes]
+locked_items = [
+  "all:*",
+  "id:minecraft:anvil",
+  "id:minecraft:blast_furnace",
+  "id:minecraft:bucket",
+  "id:minecraft:cauldron",
+  "id:minecraft:chipped_anvil",
+  "id:minecraft:damaged_anvil",
+  "id:minecraft:deepslate_iron_ore",
+  "id:minecraft:flint_and_steel",
+  "id:minecraft:furnace",
+  "id:minecraft:hopper",
+  "id:minecraft:iron_axe",
+  "id:minecraft:iron_block",
+  "id:minecraft:iron_boots",
+  "id:minecraft:iron_chestplate",
+  "id:minecraft:iron_door",
+  "id:minecraft:iron_helmet",
+  "id:minecraft:iron_hoe",
+  "id:minecraft:iron_ingot",
+  "id:minecraft:iron_leggings",
+  "id:minecraft:iron_nugget",
+  "id:minecraft:iron_ore",
+  "id:minecraft:iron_pickaxe",
+  "id:minecraft:iron_shovel",
+  "id:minecraft:iron_sword",
+  "id:minecraft:iron_trapdoor",
+  "id:minecraft:raw_iron",
+  "id:minecraft:raw_iron_block",
+  "id:minecraft:shears",
+  "id:minecraft:shield",
+  "id:minecraft:smoker",
+]
+
+[loot]
+locked = [
+  "id:minecraft:iron_ingot",
+  "id:minecraft:iron_nugget",
+  "id:minecraft:raw_iron",
+  "mod:sbb_core",
+]
+
+[unlocks]
+items = [
+  "id:better_campfires:firewood",
+  "id:butchercraft:beef_ribs",
+  "id:butchercraft:black_rabbit_carcass",
+  "id:butchercraft:brown_rabbit_carcass",
+  "id:butchercraft:chicken_breast",
+  "id:butchercraft:chicken_carcass",
+  "id:butchercraft:cooked_beef_ribs",
+  "id:butchercraft:cooked_chicken_breast",
+  "id:butchercraft:cooked_goat_chop",
+  "id:butchercraft:cooked_lamb_roast",
+  "id:butchercraft:cooked_pork_roast",
+  "id:butchercraft:cooked_rabbit_leg",
+  "id:butchercraft:cow_carcass",
+  "id:butchercraft:goat_carcass",
+  "id:butchercraft:goat_chop",
+  "id:butchercraft:gold_rabbit_carcass",
+  "id:butchercraft:lamb_roast",
+  "id:butchercraft:meat_hook_item",
+  "id:butchercraft:pig_carcass",
+  "id:butchercraft:pork_roast",
+  "id:butchercraft:rabbit_leg",
+  "id:butchercraft:salt_rabbit_carcass",
+  "id:butchercraft:sheep_carcass",
+  "id:butchercraft:splotched_rabbit_carcass",
+  "id:butchercraft:white_rabbit_carcass",
+  "id:ftbquests:book",
+  "id:minecraft:acacia_log",
+  "id:minecraft:apple",
+  "id:minecraft:baked_potato",
+  "id:minecraft:beetroot",
+  "id:minecraft:birch_log",
+  "id:minecraft:campfire",
+  "id:minecraft:carrot",
+  "id:minecraft:cherry_log",
+  "id:minecraft:cod",
+  "id:minecraft:cooked_cod",
+  "id:minecraft:cooked_salmon",
+  "id:minecraft:dark_oak_log",
+  "id:minecraft:dried_kelp",
+  "id:minecraft:fishing_rod",
+  "id:minecraft:flint",
+  "id:minecraft:glow_berries",
+  "id:minecraft:jungle_log",
+  "id:minecraft:kelp",
+  "id:minecraft:mangrove_log",
+  "id:minecraft:melon_slice",
+  "id:minecraft:oak_log",
+  "id:minecraft:potato",
+  "id:minecraft:pufferfish",
+  "id:minecraft:salmon",
+  "id:minecraft:spruce_log",
+  "id:minecraft:stick",
+  "id:minecraft:sweet_berries",
+  "id:minecraft:tropical_fish",
+  "id:primitivestart:flint_hatchet",
+  "id:primitivestart:flint_knife",
+  "id:primitivestart:plant_fiber",
+  "id:primitivestart:twine",
+  "id:rocks:cobblestone_splitter",
+  "id:simpleknapping:flint_axe_head",
+  "id:simpleknapping:flint_knife_blade",
+]

@@ -1,77 +1,19 @@
-# 0.0.1-prealpha manual acceptance
+# 0.0.4-prealpha manual acceptance entry point
 
-Import `SevTech-But-Better-0.0.1-prealpha.mrpack` into a clean, disposable
-launcher profile. Do not reuse a valued world. Record exact evidence in the
-repository manual-results template; a launch alone is not acceptance.
+The canonical procedure is [`docs/MANUAL_TEST_HANDOFF_v0.0.4.md`](../docs/MANUAL_TEST_HANDOFF_v0.0.4.md).
 
-## Client and information boundary
+Exact-current v0.0.4 automation passes 122/122: core 47 across 16 suites, pack 70, and GameTests 5. Exact provider metadata covers 24 pins and 116 indexed sources; repository validation covers 386 release-candidate source files with protected owner-untracked files excluded. Final outputs are core `FB145FD1513F39B8D13211CCFC12609211A36605C982B0BFAD1F8E0BB2EEC5D8` (137,358 bytes), MRPACK `A6EB09B4C69A4964FDB8E21DF99D9A4E6481FA1D311D879100F64308A4F576AA` (179,225 bytes), server ZIP `69B389E4E2287230AE60B6EB5521968862A6B3157841571CD16EF899F83531B1` (185,076 bytes), and manifest `F8498182E0DBCDDC5DE3C13E6E0A9A94DC87E61A9C7A32F0DCE403BDC161E50E` (312 bytes). The canonical fresh isolated client imported into `SBB v0.0.4 Canonical Artifact`; world `SBB v0.0.4 Canonical Smoke` loaded 29 mods in Survival/Normal/commands-off at meadow `-2.5 / 110 / 6.5`. Exact-four EMI/Read the Ground rendering and two clean save/reloads passed during about 3m39 in-world over about 5m02 wall time. Nothing was collected and the route remains 0/12 quests. The exact-current matrix is 1/20 meadow startup/basic UI only; prior forest/jungle evidence is historical and not counted. Continue the route, remaining 19 starts, and exact server checks before acceptance.
 
-- Confirm the title screen reaches Minecraft 1.21.1 / NeoForge 21.1.249 with
-  exactly the pinned provider files and `sbb_core-0.0.1-prealpha.jar`.
-- In a new singleplayer world, confirm the deliberately both-side LootJS file
-  loads and the integrated server applies the named structure/animal loot
-  gates; repeat those gates on the dedicated-server profile. Static JAR
-  metadata is not runtime compatibility evidence.
-- Search EMI at a new world for planks/table, proper bed, furnace family,
-  shield, buckets, iron forms, and future-age entries. Record every visible
-  result/uses/recipes. Static KubeJS hiding does not prove dynamic restoration.
-- Confirm Patchouli shows no advancement-locked future entry. Toggle no client
-  bypass settings; separately record that disabling advancement locks is a
-  known client-only presentation weakness and not an authority bypass.
-- Confirm the first-meal journal uses the SBB prepared-fish icon and that core
-  state/advancements, not Patchouli, determine completion.
+The acceptance sequence is:
 
-## Opening causal chain
+1. import the exact `A6EB09B4C69A4964FDB8E21DF99D9A4E6481FA1D311D879100F64308A4F576AA` MRPACK into a fresh isolated client and repeat the log scan;
+2. before collection, require exactly four spawn-EMI entries and no Butchercraft Blood, water, lava, or milk, then begin the command-free survival route from natural ground materials through the first HT's TreeChop tree;
+3. save/reload reconciliation;
+4. at least 20 fresh starts across the required biome set, with jungle mandatory;
+5. execute the dedicated-server start/shutdown/restart/reload cycle against the exact `69B389E4E2287230AE60B6EB5521968862A6B3157841571CD16EF899F83531B1` server ZIP and `FB145FD1513F39B8D13211CCFC12609211A36605C982B0BFAD1F8E0BB2EEC5D8` core; the exact server output has not yet been run;
+6. two-player/team/late-join smoke; and
+7. GUI scales 1–4 plus full provider visual/feedback review.
 
-- Fresh spawn: verify loose stone/flint/fiber/sticks are obtainable, bare-hand
-  log drops are denied, and the primitive cutting/wood-stump chain has no full
-  plank or normal crafting-table shortcut.
-- Verify the prepared hearth is exactly one stick + wood billet + plant fiber +
-  loose stone in a 2x2 shapeless grid. Vanilla campfire recipes must be absent.
-- Cook cod/salmon and processed carcass meat. Only `sbb_core:prepared_fish` and
-  `sbb_core:cooked_meat` may result; vanilla cooked-food recipes must not race.
-- Verify bedroll sets spawn without skipping night. Complete a first pit firing;
-  then craft planks/table and the proper bed from three bedrolls plus planks.
-- Before charcoal heat, proper-bed sleep must fail. After charcoal heat, it may
-  complete Home, Not a Hole; village discovery must not gate that bed flow.
-- Interrupt pit firing with rain/enclosure break, chunk unload, save/reload, and
-  restart. Validate thermal state, cooldown, output, and personal Kiln Sense.
+Use only uniquely named disposable instances and worlds. Never overwrite owner data, reuse a failed acceptance instance, bypass a deadlock with commands/creative, accept an EULA on the owner's behalf, expose a server publicly, or treat a build/log scan as gameplay acceptance.
 
-## Bypass matrix
-
-- Try shield, empty/filled/mob buckets, raw/ingot/nugget/block iron, furnace
-  family, wooden/stone tools, and charcoal via crafting, mining, loot, trades,
-  containers, hoppers, death drops, and a second-player transfer.
-- Generate shipwreck map/supply/treasure, ruined portal, buried treasure, trial
-  chamber, simple dungeon, abandoned mineshaft, archaeology, and fishing loot.
-  Confirm only named bypass outputs are replaced and ordinary exploration loot
-  remains. Post-stage restoration is blocking until a stage-aware adapter is
-  implemented and owner-tested.
-- Test village beds, workstations, livestock, chests, witness attribution,
-  restitution, group laundering, golem response, and reconnect persistence.
-- Exercise early and settlement mob-profile developer toggles. Validate
-  composition/equipment/roles and joiner grace without health-sponge scaling.
-
-## Multiplayer and recovery
-
-- With two players, race a shared milestone, disconnect/rejoin, add a late
-  joiner, and verify atomic stage sync plus personal Kiln Sense isolation.
-- Run status/audit/repair/unclassified commands as an authorized operator and
-  capture the full runtime registry report. Export remains blocked for any
-  unclassified player-facing entry inside the declared boundary.
-
-## Dedicated-server restart acceptance
-
-- Extract the server preparation ZIP, then deliberately run
-  `OWNER_INSTALL_SERVER.ps1 -InstanceDirectory <new-empty-path> -InstallNeoForge`.
-  Confirm it refuses an existing target and that the managed-instance marker's
-  first-party core SHA-256 matches `server-manifest.json`.
-- Review and accept Mojang's EULA independently if appropriate; none of the SBB
-  scripts writes that acceptance. Then run `OWNER_RUN_SERVER_SMOKE.ps1` against
-  only that disposable managed target with `-AllowManagedInstanceMutation`.
-- Use only a fresh disposable prologue world: cycle 1 verifies that precondition,
-  grants the controlled test stage `settlement`, runs `save-all flush`, and
-  stops. Cycle 2 must query `sbb stage inspect` from a fresh process and prove
-  the settlement state survived before stopping again. Capture both cycle logs.
-  Pointing the smoke script at an arbitrary, progressed, or valued server must
-  fail before it performs the mutation.
+The candidate has no completed survival route, completed 20-start matrix, exact-output dedicated-server execution, multiplayer, progression persistence, full live-visual, migration, or owner-acceptance gate recorded as passed. Final outputs are built/inspected, and the exact MRPACK passes bounded meadow startup/basic-UI/two-reload smoke. The exact-current matrix is 1/20 meadow startup/basic UI only; the route is 0/12 quests.

@@ -1,9 +1,0 @@
-{
-  "type": "minecraft:crafting_shapeless",
-  "category": "misc",
-  "ingredients": [
-    {"item": "sbb_core:bark"},
-    {"item": "sbb_core:cordage"}
-  ],
-  "result": {"id": "sbb_core:field_journal", "count": 1}
-}

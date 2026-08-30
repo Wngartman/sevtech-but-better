@@ -13,32 +13,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ProgressionPolicyTest {
     @Test
-    void prologueNeverAllowsDirectLogBreakingEvenWithAxe() {
-        assertFalse(ProgressionPolicy.canBreakLog(CivilizationStage.PROLOGUE, ToolKind.EMPTY_HAND).allowed());
-        assertFalse(ProgressionPolicy.canBreakLog(CivilizationStage.PROLOGUE, ToolKind.PRIMITIVE_AXE).allowed());
-    }
-
-    @Test
-    void settlementAllowsAxeButNotTreePunching() {
-        assertTrue(ProgressionPolicy.canBreakLog(CivilizationStage.SETTLEMENT, ToolKind.PRIMITIVE_AXE).allowed());
-        assertFalse(ProgressionPolicy.canBreakLog(CivilizationStage.SETTLEMENT, ToolKind.EMPTY_HAND).allowed());
-        assertFalse(ProgressionPolicy.canBreakLog(CivilizationStage.SETTLEMENT, ToolKind.VANILLA_OR_MODDED_AXE).allowed());
-    }
-
-    @Test
     void heatAndStageBothGateVanillaFurnaces() {
         assertFalse(ProgressionPolicy.canUseVanillaGate(CivilizationStage.METALLURGY, HeatTier.CHARCOAL, VanillaGate.FURNACE).allowed());
         assertFalse(ProgressionPolicy.canUseVanillaGate(CivilizationStage.SETTLEMENT, HeatTier.CONTROLLED_COPPER, VanillaGate.FURNACE).allowed());
         assertTrue(ProgressionPolicy.canUseVanillaGate(CivilizationStage.METALLURGY, HeatTier.CONTROLLED_COPPER, VanillaGate.FURNACE).allowed());
-    }
-
-    @Test
-    void bedrollBoundaryDoesNotUnlockProperBed() {
-        assertFalse(ProgressionPolicy.canUseVanillaGate(CivilizationStage.PROLOGUE, HeatTier.OPEN_FIRE, VanillaGate.PROPER_BED).allowed());
-        assertFalse(ProgressionPolicy.canUseVanillaGate(CivilizationStage.SETTLEMENT, HeatTier.PIT_FIRED, VanillaGate.PROPER_BED).allowed());
-        assertTrue(ProgressionPolicy.canUseVanillaGate(CivilizationStage.SETTLEMENT, HeatTier.CHARCOAL, VanillaGate.PROPER_BED).allowed());
-        assertFalse(ProgressionPolicy.canUseProperBed(CivilizationStage.SETTLEMENT, HeatTier.CHARCOAL, false).allowed());
-        assertTrue(ProgressionPolicy.canUseProperBed(CivilizationStage.SETTLEMENT, HeatTier.CHARCOAL, true).allowed());
     }
 
     @Test
@@ -52,19 +30,11 @@ class ProgressionPolicyTest {
     }
 
     @Test
-    void copperProofRequiresCharcoalTierChargeAndFiredCrucible() {
-        assertFalse(ProgressionPolicy.canMakeCopperProof(HeatTier.PIT_FIRED, true, true).allowed());
-        assertFalse(ProgressionPolicy.canMakeCopperProof(HeatTier.CHARCOAL, false, true).allowed());
-        assertFalse(ProgressionPolicy.canMakeCopperProof(HeatTier.CHARCOAL, true, false).allowed());
-        assertTrue(ProgressionPolicy.canMakeCopperProof(HeatTier.CHARCOAL, true, true).allowed());
-    }
-
-    @Test
-    void suppliedCookedItemCannotSkipCuttingEdgeOrProtectedHearth() {
-        assertFalse(ProgressionPolicy.canCompleteMilestone(Milestone.FIRST_COOKED_MEAL, Set.of(), false).allowed());
+    void suppliedCookedItemCannotSkipFireAndFood() {
+        assertFalse(ProgressionPolicy.canCompleteMilestone(Milestone.FIRST_COOKED_MEAL, Set.of()).allowed());
         assertFalse(ProgressionPolicy.canCompleteMilestone(Milestone.FIRST_COOKED_MEAL,
-                Set.of(Milestone.CUTTING_EDGE), false).allowed());
+                Set.of(Milestone.FIRE_BY_DESIGN)).allowed());
         assertTrue(ProgressionPolicy.canCompleteMilestone(Milestone.FIRST_COOKED_MEAL,
-                Set.of(Milestone.CUTTING_EDGE), true).allowed());
+                Set.of(Milestone.FIRE_BY_DESIGN, Milestone.FOOD_FROM_LAND)).allowed());
     }
 }

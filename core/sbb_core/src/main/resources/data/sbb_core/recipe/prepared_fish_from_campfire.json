@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:campfire_cooking",
-  "category": "food",
-  "ingredient": {"item": "minecraft:cod"},
-  "result": {"id": "sbb_core:prepared_fish"},
-  "experience": 0.2,
-  "cookingtime": 600
-}

@@ -1,0 +1,32 @@
+# v0.0.4 live-feedback evidence
+
+The first deliberately reviewed in-world packet is from the third clean integrated-client attempt, world `SBB v0.0.4 Acceptance Clean`, started 2026-08-30 at 08:32 local time. The instance used the interim `sbb_core` SHA-256 `C130A46389AA93D69F44707E1624A80C066441A3E49C662C88BBAC2806A451B5`. Captures are the full 2560x1361 Minecraft window; GUI scale remained at the isolated instance default.
+
+- `01-third-clean-world-untouched-spawn.png` — the world entered successfully with an empty hotbar and a provider ground rock immediately visible.
+- `02-third-clean-world-single-root-quest.png` — FTB Quests exposed one root node and no locked or optional placeholders.
+- `03-read-the-ground-quest-detail.png` — the root directs the physical ground-rock/flint interaction and exposes no reward shortcut.
+- `04-spawn-emi-blood-leak-before-fix.png` — untouched inventory/EMI exposed five entries instead of the generated four-item opening surface; the extra red entry was live-hover identified as Butchercraft `Blood` (`butchercraft:blood_fluid`). This is failure evidence, not acceptance evidence.
+
+The route stopped immediately at that EMI leak. The world was saved and exited without collecting items. The source-fluid presentation tag now hides `butchercraft:blood_fluid`. A later untouched fresh survival client using the pre-cleanup 147,537-byte runtime-evidence core JAR, SHA-256 `740C47EFE283976274A9CE2DB46C27D3F8EC866E3901A0D656EDC667173FCD59`, proved exactly four entries—stick, flint, cobblestone splitter, and FTB Quest book—with Blood absent. That retest also verified one FTB root and the Read the Ground prose. The 139,072-byte FE484C core was built later and used for the fifth capture, but it now predates the finalized snow-target data; the first four images remain historical pre-fix/failure evidence and do not claim a rerun for the canonical output.
+
+## Canonical exact-current runtime evidence
+
+The canonical output set is core JAR `FB145FD1513F39B8D13211CCFC12609211A36605C982B0BFAD1F8E0BB2EEC5D8` (137,358 bytes), MRPACK `A6EB09B4C69A4964FDB8E21DF99D9A4E6481FA1D311D879100F64308A4F576AA` (179,225 bytes), server ZIP `69B389E4E2287230AE60B6EB5521968862A6B3157841571CD16EF899F83531B1` (185,076 bytes), and checksum manifest `F8498182E0DBCDDC5DE3C13E6E0A9A94DC87E61A9C7A32F0DCE403BDC161E50E` (312 bytes).
+
+A fresh isolated Prism import named `SBB v0.0.4 Canonical Artifact` loaded the exact MRPACK and core with NeoForge and 29 mods. Fresh world `SBB v0.0.4 Canonical Smoke` used Survival, Normal difficulty, and Allow Commands off. The untouched player spawned in `minecraft:meadow` at XYZ `-2.500 / 110.000000 / 6.500` with full health/hunger and an empty hotbar/inventory. EMI showed Page 1 of 1 with exactly `minecraft:stick`, `minecraft:flint`, `rocks:cobblestone_splitter`, and `ftbquests:book`, before and after reload. FTB Quests exposed only the `Read the Ground` root with the prose: "Break low-profile rocks on the ground to gather a loose rock and flint."
+
+The world saved cleanly and was reloaded twice to the same bounded opening view. The three in-world intervals totaled about 3m39, spanning about 5m02 wall time from first join through final exit. No item was collected, no quest was completed, and no provider mechanic or command-free route step was exercised. This counts only as 1/20 current-output starts—meadow startup/basic UI—with the route still 0/12 quests and 19 starts remaining. The exact server ZIP has not been executed.
+
+## Historical startup screenshot
+
+- `05-exact-current-jungle-start-commands-off.png` — 2,142,937 bytes, SHA-256 `82EB5961C17134573BFAF0D4C36433000F5078966850415B6886564AF9773C32`. Despite its retained filename, this is historical. World `SBB v0.0.4 Final Acceptance 5` used the pre-final-snow FE484C core plus all 24 provider pins, Survival, Normal difficulty, Allow Commands visibly off, and the accepted modded-data warning. The clean F2 capture shows the pristine empty hotbar in a fresh dense bamboo-jungle/jungle start after the OSK overlay was closed.
+
+The pre-final-snow-refresh FE484C session ran for about 21 minutes and saved/exited cleanly. Synthetic keyboard/mouse paths could change UI and camera state but could not move the player: F3 XYZ remained exactly `0.698 / 95.000000 / 1.434`. The movement control was restored to `S` before quit. This is reviewed historical startup/setup evidence only and contributes zero starts to the exact-current matrix. It is not current-output proof, a material-availability check, completed route, snowy-start proof, full visual review, or owner acceptance. The prior `47F598…` forest smoke is likewise historical and not counted.
+
+Before this packet, the first integrated crash ultimately required moving `ButchercraftGoalPolicy` completely outside the defined mixin package to `dev.sbb.core.compat`. The second clean-world attempt crashed at 08:27:37 on `FriendlyOrNotSpeciesMixin`'s non-private static helper and was repaired through `dev.sbb.core.compat.FriendlyOrNotSpeciesPolicy`. `MixinStructureTest` source-scans every `*Mixin.java` for non-private helpers. Exact-current automation now passes 122/122 (47 core across 16 suites, 70 pack, 5 GameTests); the stale 22-test v0.0.1 later-age contract is retired and excluded. The reviewed FE484C jungle-start capture predates the final snow-target refresh and therefore remains bounded historical client evidence rather than exact-current-output proof.
+
+The bounded earlier client-menu evidence remains in `build/reports/pack/client-menu-runtime-log.json`: 179 lines scanned, zero findings. The Simple Knapping crash is resolved against exact pin `LYGihTdT` by a dedicated-only cancellable `HEAD` mixin; pre-cleanup disposable fresh/restart/reload cycles passed on the documented runtime-evidence core. Neither those historical server cycles, the pre-cleanup spawn retest, nor the fifth pre-final-snow-refresh startup image proves the canonical full route, exact server behavior, or visual acceptance.
+
+Place only deliberately reviewed evidence here. Remove account names, access tokens, server addresses, chat content, local absolute paths, and unrelated applications before committing. Each evidence set should identify the exact source/artifact hash, instance/world label, test step, GUI scale, result, and corresponding sanitized log excerpt.
+
+Historical v0.0.2/v0.0.3 images do not validate the Primitive Foundation rebuild.

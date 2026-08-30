@@ -2,7 +2,7 @@
 
 > **Working title:** a modern, multiplayer-first reconstruction of the design philosophy that made early *SevTech: Ages* exceptional—then carried with equal depth through industry, information technology, space, and a long-lived postgame.
 
-**Status:** `0.0.1-prealpha` compiled/validated candidate; awaiting owner gameplay acceptance
+**Status:** `0.0.4-prealpha` Primitive Foundation with passing current-source automation, final deterministic outputs built and inspected, and one bounded exact-final MRPACK meadow startup/UI/two-reload smoke; the command-free route and higher acceptance gates remain open<br>
 **Target:** Minecraft **1.21.1**, **NeoForge**<br>
 **Research snapshot:** 2026-08-29<br>
 **Canonical rule:** This README is the source of truth for high-level project decisions. Detailed specifications live in [`docs/`](docs/).
@@ -10,18 +10,30 @@
 > [!IMPORTANT]
 > “SevTech But Better” is an uncleared working title. This project is not affiliated with Darkosto, DarkPacks, Mojang, or Microsoft. The repository is public for transparent prototype engineering; no final gameplay release, naming clearance, or repository-wide reuse license is claimed.
 
-## Build the candidate
+## Validate the candidate
 
 On Windows with Java 21, Python 3.11+, and PowerShell 7.4+:
 
 ```powershell
-pwsh -NoProfile -ExecutionPolicy Bypass -File .\tools\BUILD_AND_EXPORT.ps1
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\tools\BUILD_AND_EXPORT.ps1 -Online
 ```
 
-The command compiles `sbb_core`, runs safe unit/static validation, validates the Packwiz lock, and produces checksummed client/server candidate artifacts. It does **not** launch Minecraft or a server. Read [`docs/MANUAL_TEST_HANDOFF.md`](docs/MANUAL_TEST_HANDOFF.md) before accepting the candidate.
+The current working tree is a substantial mod-first rebuild on top of known-good baseline `acf4c2746549dcb8a40bb59bbb9dc4570ebec45a`. Its source declares 5 FTB Quests chapters, exactly 12 required quests, and 13 ProgressiveStages definitions: 12 earned access tokens plus the never-granted `sbb:controlled_heat_future` lock. Exact-current automation passes 122/122: 47/47 core tests across 16 suites, 70/70 pack tests, and 5/5 GameTests. The final GameTest run completed at 11:32:54 in 264.3 ms and loaded all 13 stages; its marker is `core/sbb_core/build/gametest-run/logs/latest.log`. Focused snow-worldgen validation, six provider-seam tests, targeted compile/MixinStructure, exact 24-provider metadata/116 indexed sources, 386-file release-candidate repository validation, isolated Packwiz export, and six live-downloaded provider-asset checks also passed. A stale 22-test v0.0.1 progression-spec schema/snapshot/validator/test contract for retired pit-kiln/charcoal/copper, mob-profile, and transfer-policy surfaces was deleted and is not counted as v0.0.4 evidence. The current canonical progression source is `progression-spec/stone-age-v0.0.2.json`, validated by `tools/validate_stone_age.py`.
+
+Static EMI snapshots contain 4 entries at spawn/awakened, then 5 stone, 6 edge, 7 knife, 8 fiber, 27 twine, 29 food, 34 firecraft/cooking, 36 night, and 37 hatchet/woodcraft; the never-granted future snapshot is 67. The current slice tops out at 37. Twenty-four equivalent or incidental items remain usable but are permanently viewer-hidden. Four source fluids—water, lava, milk, and Butchercraft Blood—are viewer-hidden without gameplay fluid locks. Six bounded Butchercraft yield tables replace provider stock extremes. The asset scan passed the six required 16×16 item textures with zero partial-alpha pixels; the full visual matrix remains unverified.
+
+The first integrated client launch exposed a non-private static helper in `ButchercraftAngryGoalMixin`. The final repair required moving the pure policy completely outside the defined mixin package to `dev.sbb.core.compat.ButchercraftGoalPolicy`. That run also reported six `CONFIG_SCHEMA_CORRECTION` warnings; provider-generated canonical TOML formatting/comments were copied back and a focused regression was added. A later menu launch passed a 179-line runtime scan with no `Correcting`, `ERROR`, `FATAL`, or mixin-failure finding. CI then caught that Packwiz had indexed those six TOMLs from CRLF working copies while Git committed LF; the canonical index now hashes the committed LF bytes, with unchanged TOML semantics and a new reproducible artifact identity.
+
+A second clean-world attempt then crashed at 08:27:37 because `FriendlyOrNotSpeciesMixin` also retained a non-private static helper. Its policy now lives at `dev.sbb.core.compat.FriendlyOrNotSpeciesPolicy`. The third clean world entered successfully at 08:32 with an empty inventory and one FTB root, but untouched-spawn EMI exposed Butchercraft Blood as a fifth entry. Acceptance stopped immediately; the world was saved and exited. After the source hide, an untouched fresh survival client using the documented pre-cleanup runtime-evidence core started successfully and showed exactly four entries—`minecraft:stick`, `minecraft:flint`, `rocks:cobblestone_splitter`, and `ftbquests:book`—with Blood absent. Exactly one FTB root and the Read the Ground prose were also verified.
+
+Final deterministic outputs are built and inspected: core JAR 137,358 bytes, SHA-256 `FB145FD1513F39B8D13211CCFC12609211A36605C982B0BFAD1F8E0BB2EEC5D8`; MRPACK 179,225 bytes, SHA-256 `A6EB09B4C69A4964FDB8E21DF99D9A4E6481FA1D311D879100F64308A4F576AA`; server ZIP 185,076 bytes, SHA-256 `69B389E4E2287230AE60B6EB5521968862A6B3157841571CD16EF899F83531B1`. The 312-byte checksum manifest is SHA-256 `F8498182E0DBCDDC5DE3C13E6E0A9A94DC87E61A9C7A32F0DCE403BDC161E50E`. Inspection passes with 24 client entries, 21 server entries, 92 pack-owned files, no bundled third-party JARs, `eula=false`, and no server execution. A fresh isolated Prism import of exact MRPACK `A6EB09…` as `SBB v0.0.4 Canonical Artifact` verified bundled core `FB145F…`, reached NeoForge 21.1.249 with 29 mods, and created `SBB v0.0.4 Canonical Smoke` as Survival/Normal/commands OFF. The exact-final `minecraft:meadow` start at `-2.5 / 110 / 6.5` showed full health/hunger, an empty inventory/hotbar, EMI Page 1 of 1 with exactly `minecraft:stick`, `minecraft:flint`, `rocks:cobblestone_splitter`, and `ftbquests:book`, and the sole `Read the Ground` root with its exact prose. Clean save/quit and two reload/save/quit cycles passed; the canonical `latest.log` plus `debug.log` scanner passed 6,052 lines. About 3m39s was spent in-world across about 5m02s wall time. This is 1/20 current-output starts and proves basic world persistence only. The complete 0/12 route, remaining 19 starts/targeted biomes, exact-output dedicated run, multiplayer, quest/stage/item persistence, complete visuals, migration, and owner acceptance remain unverified. The earlier `47F598…` forest smoke is byte-different pre-canonical CRLF-indexed history and is not counted; FE484C/AD01F7/C228F8 remains historical.
+
+The latest live route exposed additional pack-level dead ends. ProgressiveStages' Jade stage locks are disabled, the fishing rod is a true 2×2 hand craft, corrected food milestone conditions converge through kelp and bounded wild-root potato routes, and a bounded non-overlapping oak-stick fallback covers the provider-native Overworld deadfall gap. Its exact blacklist excludes every provider-owned stick biome plus oceans, including the cherry-grove, dark-forest, and mangrove-swamp conventional tags. The corrected This Rocks snow target now covers 11 configured and 11 placed Overworld overrides while preserving Nether predicates. Packwiz covers 116 indexed sources and repository validation covers 386 release-candidate source files. The post-fix aggregate and exact-final basic client smoke pass; command-free gameplay and snowy-chunk proof remain pending.
+
+Dormant persisted legacy schema remains for migration compatibility: mob-profile override, player expertise/reputation/join-grace, and crime/restitution records still serialize/deserialize and retain low-level APIs. Normal gameplay events, the spawn director, and transfer policy do not activate those retired behaviors. Permission-2 `/sbb repair` may inspect or normalize retained legacy tombstone state—including pit-kiln/charcoal/copper tombstones implied by loaded legacy heat—but does not project current access tokens or create a normal gameplay route. This is migration/retirement debt, not active later-age gameplay.
 
 > [!NOTE]
-> The long-term rules below are design contracts, not a claim that every surface is wired in `0.0.1`. The current slice has source hooks for reputation-based villager interaction refusal and nearby golem response, but they have not run in Minecraft. It has no runtime stolen-item provenance, group-laundering logic, external hopper/pipe/fake-player transfer interception, generated custom ruin, or live stage-driven EMI refresh. EMI exclusions are static at startup.
+> The long-term rules below are design contracts, not claims about accepted v0.0.4 behavior. This milestone stops immediately after the first tree. Pottery, charcoal, copper, permanent hearths, proper beds, settlement systems, and later Stone Age content are deliberately outside the current playable boundary.
 
 ---
 
@@ -119,7 +131,14 @@ Bad grind:
 
 ### 2.6 Mods are implementation tools
 
-A mod is admitted only when it has a defined capability, entry point, long-term role, staging strategy, and reason it is preferable to a smaller custom system.
+A mod is admitted only when it has a defined capability, entry point, long-term role, staging strategy, and maintenance case. The permanent implementation order is binding:
+
+1. Focused mod.
+2. Focused mod plus configuration, datapack, or KubeJS.
+3. Focused mod plus the thinnest possible `sbb_core` adapter.
+4. Custom implementation only when no suitable focused mod can satisfy the contract.
+
+`sbb_core` is the server-authoritative orchestrator for civilization state, cross-mod evidence, access projection, team reconciliation, story state, diagnostics, migrations, leak protection, and truly unique gaps. It does not normally own generic rocks, sticks, fiber, knapping, primitive tools, campfires, tree felling, carcasses, tanning, livestock retaliation, or low-level crime. Once a provider is admitted, overlapping SBB registries, recipes, worldgen, loot, quests, creative entries, and EMI entries are removed.
 
 Popularity is not a reason. Redundant machines, complete “mod chapters,” uncontrolled loot, broad world replacement, and one-use dimensions are grounds for rejection.
 
@@ -148,29 +167,30 @@ The player spawns with normal hunger. Food is not an emergency timer at second o
 
 ### Early viable food routes
 
-- Primitive line fishing, spear fishing, or a baited fish trap.
-- Berries, mushrooms, eggs, and limited edible forage.
-- Rare wild crops that can begin a small farm.
-- Hunting after creating a proper cutting edge.
-- Village hospitality earned through a gift or service.
+- Forage accepted edible plants.
+- Catch fish with the admitted fishing route.
+- Hunt, obtain a species carcass, and process it through Butchercraft.
 
-A killed animal does not simply explode into useful steaks and leather. It creates a carcass or processing interaction. A sharp flake, knife, suitable workstation, and knowledge determine what can be recovered. Killing without preparation is wasteful rather than magically profitable.
+A killed animal should yield a Butchercraft species carcass rather than a generic SBB carcass or free finished steaks. The Primitive Start knife, Butchercraft hook/recipes, and current knowledge determine what can be recovered; this integrated live route remains unverified.
 
-The first progression rhythm is:
+The complete v0.0.4 progression rhythm is exactly:
 
 ```text
-Observe the land
-→ find a viable food route
-→ gather loose stone, branches, fiber, and tinder
-→ make a cutting edge
-→ obtain and prepare food
-→ establish protected fire
-→ cook the first meal
-→ survive the first night without sleeping
-→ establish repeatable food and fuel
-→ create a bedroll that sets spawn but does not skip night
-→ begin pottery and permanent settlement
+Read the Ground
+→ Gather Deadfall
+→ Open Knapping
+→ The First Knife
+→ Cut Plant Fiber
+→ Twist and Bind
+→ Choose a Meal (forage, fish, or Butchercraft hunt)
+→ Build Your Campfire
+→ Cook a Meal
+→ Through the Night
+→ Haft a Hatchet
+→ Fell the First Tree
 ```
+
+That is the entire current slice. The broader heat, sleep, village, and settlement sequences below remain future design only.
 
 ### Heat progression
 
@@ -200,7 +220,7 @@ The vanilla furnace remains unavailable until the player has earned reliable mas
 
 A village is somebody’s home. The player remains free to trespass or steal, but actions carry persistent consequences.
 
-This section defines the long-term village contract. The `0.0.1` implementation is deliberately narrower: witnessed crime/restitution state plus source-wired villager refusal and nearby golem anger hooks, without item provenance, group laundering, trade-price adjustment, regional ownership, or completed runtime acceptance.
+This section defines the long-term village contract. The v0.0.4 source candidate selects Thief `1.2.4` for low-level stealing, witness, and vanilla reputation behavior while `sbb_core` retains only civilization-scale narrative interpretation. Real-village behavior, restart, multiplayer attribution, restitution, and the absence of duplicate SBB law handling remain runtime-unverified.
 
 ### Reputation states
 
@@ -293,7 +313,7 @@ There is no countdown, permanent quest arrow, or required wall of dialogue.
 - Discovery order can vary without breaking the central story.
 - Villages have regional specialties and needs.
 - Food, power, transport, and settlement choices depend on geography.
-- Modern Vanilla and one supported legacy terrain preset produce different settlement problems.
+- Modern Vanilla geography produces different settlement problems without a second supported terrain contract.
 - Branch order within an age is flexible.
 - Choices change infrastructure and consequences without permanently deleting most content.
 
@@ -525,7 +545,9 @@ See [`docs/MOB_DIFFICULTY.md`](docs/MOB_DIFFICULTY.md).
 ```text
 progression-spec/       Canonical stages, capabilities, visibility, acquisition, use, and automation policy
 core/sbb_core/          Server authority, custom triggers, integrations, audits, migrations, villages, story, difficulty
-custom-only authority   One `SbbWorldData` state owner; no second staging database
+canonical authority     One `SbbWorldData` state owner; projected tokens are rebuildable, not a second authority
+ProgressiveStages       Access-token and enforcement/viewer projection only
+FTB Teams / Quests      Shared token identity and the canonical progression-map UI
 KubeJS / LootJS         Recipes, tags, loot, and rapid integration scripting
 Datapacks               Advancements, structures, loot, world features, and data-driven content
 Field journal           Pack-owned evolving documentation and shared archive
@@ -567,20 +589,21 @@ No official release ships with a known campaign-bypassing leak or future-informa
 
 ## 12. Current mod research shortlist
 
-This remains a **test bench**, not the final mod list. The prototype runtime is deliberately narrow: EMI, KubeJS, LootJS, Jade, Better Advancements, Patchouli, FerriteCore, and ModernFix, plus the required Rhino library. Exact provider files, hashes, environments, licenses, and purposes are locked in [`pack/runtime-mods.lock.json`](pack/runtime-mods.lock.json). Create and the larger survival/technology candidates are not installed.
+The v0.0.4 source lock currently declares 24 third-party entries. The primitive providers selected in this working tree are Primitive Start `1.0.0`, Simple Knapping `1.1.0`, This Rocks! `1.8.0`, HT's TreeChop `0.19.3`, Build Your Campfire `2.2.0`, Friendly or Not `1.0.4`, Thief `1.2.4`, Butchercraft `2.6.5`, and Butchercraft: Tannery provider `1.0.3` (embedded metadata still says `1.0.2`). The foundation also retains EMI, Default Options/Balm, ProgressiveStages, Architectury, FTB Library/Teams/Quests, FerriteCore, Rhino, KubeJS, LootJS, Jade, Patchouli, and ModernFix. Exact source-lock metadata lives in [`pack/runtime-mods.lock.json`](pack/runtime-mods.lock.json); Packwiz/index validation passes for 24 files across 116 indexed sources. The exact Simple Knapping pin is `LYGihTdT`; disposable dedicated fresh/restart/reload cycles passed with the documented pre-cleanup runtime-evidence core. Canonical LF deterministic outputs are built and inspected, and the exact MRPACK has bounded current startup/UI/save-reload evidence; exact-output dedicated and command-free route checks remain open.
 
 ### Foundation candidates
 
 | Candidate | Proposed purpose | Current disposition |
 |---|---|---|
 | Packwiz | Reproducible pack manifest, Git workflow, exports | Selected build layer |
-| KubeJS | Narrow recipe and viewer adapters | Installed; not stage authority |
-| LootJS | Narrow animal and structure loot rewriting | Installed adapter |
-| Patchouli | Sparse advancement-gated field journal | Installed presentation layer |
-| EMI | Recipe and item viewer | Installed with static startup exclusions; live stage-driven refresh/reveal is not implemented |
-| Better Advancements | Advancement UI presentation | Installed; beta client file remains an acceptance gate |
+| KubeJS | Narrow recipe and viewer adapters | Locked in the source pack; not stage authority |
+| LootJS | Narrow animal and structure loot rewriting | Locked adapter; live behavior unverified |
+| Patchouli | Sparse advancement-gated field journal | Locked presentation layer with exact client schema; complete journal UI/accessibility smoke pending |
+| EMI | Recipe and item viewer | Static snapshots pass; the exact-final meadow smoke showed Page 1 of 1 with exactly stick, flint, cobblestone splitter, and FTB Quest book before and after reload. Live progression refresh and quest/stage/item persistence remain unverified. |
+| Default Options / Balm | Seed conflict-free clean-instance controls without overwriting later player changes | Selected; the v0.0.4 clean-instance control check is unverified |
 | AStages | Broad restrictions and integrations | Not selected for this slice |
-| ProgressiveStages | Staged content/editor/validation | Not selected for this slice |
+| ProgressiveStages | Access-token/enforcement/viewer projection | Locked beneath `sbb_core`; canonical stages now load from native config paths without bundled showcase stages |
+| FTB Quests / Teams | Canonical progression UI and shared token identity | Source contains 5 chapters/12 quests; the exact-final meadow smoke rendered the sole Read the Ground root and exact prose at the isolated default GUI scale. Full layout, progression persistence, and two-player behavior remain unverified. |
 
 ### Survival and society candidates
 
@@ -588,10 +611,15 @@ This remains a **test bench**, not the final mod list. The prototype runtime is 
 |---|---|---|
 | Cold Sweat | Temperature only | Deferred; configuration and live restraint unproven |
 | Farmer’s Delight | Cooking workstations, knives, meals, agriculture substrate | Deferred pending full loot/recipe/trade audit |
-| Butchercraft | Data-driven carcass/butchery loop | Watchlist; opening proof replaced by custom code |
-| Fisherman’s Trap | Primitive passive fishing substrate | Replaced by narrow custom fish-trap block |
-| Thief | Witnessed village crime and vanilla reputation foundation | Watchlist; opening proof replaced by custom hooks |
-| Moderner Beta | Optional legacy terrain preset | Deferred until generation compatibility tests |
+| This Rocks! `1.8.0` | Natural ground rocks and fallen sticks | Selected owner; SBB supplies compact selection-shape mixins, narrows configured/placed worldgen, observes evidence, and admits air or thin snow at the provider's native heightmap candidate. Vanilla `SimpleBlockFeature` still calls provider `canSurvive` at that cell and replaces the thin snow, so the provider sees the actual substrate and the y=0 model remains ground-level. Density/biome ownership is unchanged; twenty-start availability, snowy-chunk behavior, and visuals are unverified. |
+| Simple Knapping `1.1.0` | Physical 5×5 tool-head shaping | Selected owner at exact provider pin `LYGihTdT`; SBB gates admitted patterns/evidence and supplies a dedicated-only cancellable `HEAD` network seam. Pre-cleanup disposable dedicated fresh/restart/reload cycles pass; exact-export repetition, physical guide/pattern gameplay, and multiplayer remain unverified. |
+| Primitive Start `1.0.0` | Plant fiber, twine, primitive knife, primitive hatchet | Selected owner; bundled shortcut recipes are replaced by the pack's knapping/hafting seams. Live vegetation and tool feel are unverified. |
+| Build Your Campfire `2.2.0` | Physical first campfire and ignition | Selected owner; SBB observes four-firewood provenance and ignition. Dual-flint RNG and survival feel are unverified. |
+| HT's TreeChop `0.19.3` | Standing-tree felling | Selected owner; SBB constrains the canonical hatchet and records completion. Timing, durability, jungle, reload, and cooperative felling are unverified. |
+| Butchercraft `2.6.5` / Tannery provider `1.0.3` | Species carcasses, hooks, and butchery; Tannery dependency disabled | Butchercraft is selected for carcasses/butchery. The Blood leak was caught, and the exact-final meadow smoke repeated the corrected four-entry spawn surface with Blood absent before and after reload. Carcass, duplication, restart, and multiplayer behavior remain unverified. Tannery embeds metadata `1.0.2`, all its recipes are disabled, and any hide-processing route requires separate admission/live testing. |
+| Friendly or Not `1.0.4` | Livestock retaliation | Selected owner with a narrow adult cow/pig SBB species adapter; live AI behavior is unverified. |
+| Thief `1.2.4` | Low-level village crime, witness, and reputation | Selected owner; `sbb_core` retains civilization-scale interpretation only. Integrated village and multiplayer behavior is unverified. |
+| Moderner Beta | Legacy terrain replacement | Removed from supported scope by ADR-0007 |
 
 ### Technology candidates
 
@@ -608,7 +636,7 @@ This remains a **test bench**, not the final mod list. The prototype runtime is 
 The current preferred spine to prototype is:
 
 ```text
-Custom primitive systems
+Focused primitive providers with thin SBB orchestration
 → Create mechanical workshops
 → Modern Industrialization industrial/electrical backbone
 → AE2 only after authored logistics overload
@@ -641,12 +669,12 @@ Full notes and official source links are in [`docs/MOD_CANDIDATES.md`](docs/MOD_
 
 The first playable target is a finished vertical slice:
 
-> Spawn → find food → make a cutting edge → prepare food → establish fire → cook → survive a night → establish repeatable food → make a bedroll → meet a village as an outsider → choose cooperation/independence/crime → begin pottery → fire a pit kiln → unlock a proper bed → record the first ruin or archaeology clue in the shared archive.
+> Ground materials → physical knapping → primitive knife → plant fiber → twine → one food route → physically built campfire → cooked meal → one sleepless night → primitive hatchet → first felled tree.
 
 ### First architecture-spike results
 
-1. **Progression authority:** custom-only `sbb_core` state is selected provisionally; AStages and ProgressiveStages failed specific ownership/automation requirements. See ADR-0002.
-2. **Opening survival:** narrow custom mechanics replaced unproven broad stacks; Cold Sweat and Farmer's Delight remain deferred.
+1. **Progression authority:** `sbb_core` remains canonical; ProgressiveStages is admitted only as a rebuildable access/enforcement projection, with FTB Quests as UI and FTB Teams as identity. See ADR-0006.
+2. **Opening survival:** focused providers own each generic primitive interaction; `sbb_core` is reduced to shared state, evidence, staging, reconciliation, and narrow adapters.
 3. **Technology spine:** Create → Modern Industrialization → AE2 remains a future isolated sandbox and is absent from this runtime.
 4. **Mob director:** one stage-aware vanilla-zombie equipment profile and a no-restart operator toggle compile in the slice.
 5. **Multiplayer state:** the server-owned model and pure transfer-policy tests exist; live two-player, restart, and join-in-progress acceptance remain owner work, and stolen provenance plus external automation transfer adapters are not implemented.
@@ -674,7 +702,7 @@ See [`docs/ROADMAP.md`](docs/ROADMAP.md) and [`NEXT_ACTIONS.md`](NEXT_ACTIONS.md
 - Continuance Era forever-world advancements.
 - Solo and cooperative shared progression.
 - Mostly vanilla terrain and mobs.
-- Modern Vanilla plus one supported legacy terrain preset.
+- Modern Vanilla as the only supported terrain preset.
 - Temperature without thirst or wetness.
 - Village ownership, law, reputation, contracts, and redemption.
 - Passive environmental story and field journal.
@@ -726,6 +754,15 @@ README.md                         Canonical high-level project specification
 NEXT_ACTIONS.md                   Immediate execution queue
 docs/PROJECT_SCOPE.md             Detailed inclusions, exclusions, and quality gates
 docs/PROGRESSION_CAUSALITY.md     Problem → capability → reward → next limitation map
+docs/STONE_AGE_DESIGN.md          Stone Age milestone contract and evidence boundary
+docs/PRIMITIVE_FOUNDATION_DESIGN_v0.0.4.md Exact 12-quest/13-stage opening contract
+docs/STONE_AGE_MOD_ADMISSION.md   Exact admitted stack and held-candidate gaps
+docs/INFORMATION_GATING.md        Viewer, loot, transfer, and automation bypass matrix
+docs/MOD_FIRST_AUDIT_v0.0.4.md    Current provider ownership and adapter boundary
+docs/PRIMITIVE_DELETION_REPORT_v0.0.4.md Removed duplicate SBB systems
+docs/LIVE_TEST_REPORT_v0.0.4.md   Current evidence and explicitly unrun matrices
+docs/MANUAL_TEST_HANDOFF_v0.0.4.md Exact remaining acceptance route
+docs/KNOWN_ISSUES_v0.0.4.md       Open source and runtime gates
 docs/MOD_CANDIDATES.md            Current mod audit and decision status
 docs/ROADMAP.md                   Development phases and exit gates
 docs/FOREVER_WORLD.md             Continuance Era achievement system

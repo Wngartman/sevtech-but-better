@@ -1,13 +1,13 @@
-# ADR-0002: Provisional Custom Progression Authority
+# ADR-0002: Custom Progression Authority with a Replaceable Access Projection
 
-- **Status:** Provisionally accepted for 0.0.1-prealpha
+- **Status:** Superseded by [ADR-0006](ADR-0006-progression-authority-and-projection.md)
 - **Decision date:** 2026-08-29
 - **Evidence date:** 2026-08-29
 - **Supersedes:** the unexecuted three-way proposal previously in this file
 
 ## Decision
 
-`sbb_core` is the **only canonical progression authority** in the prototype. AStages and ProgressiveStages are not runtime dependencies.
+`sbb_core` remains the **only canonical civilization and physical-milestone authority**. ProgressiveStages `3.0.3` is now an admitted runtime dependency, but only as a rebuildable access-token and enforcement/viewer projection. AStages is not installed.
 
 The custom model owns:
 
@@ -18,7 +18,7 @@ The custom model owns:
 - authoritative access decisions for reveal, obtain, possess/transfer, use/interact, process, loot/trade, and automation;
 - stage-aware difficulty profile selection.
 
-KubeJS, LootJS, EMI, Jade, Patchouli, and future mod integrations are stateless consumers/adapters. They may ask for a decision or render a server-provided view; they may not own or infer a parallel stage list.
+FTB Quests `2101.1.34` is the canonical progression-map UI. FTB Teams `2101.1.11` supplies shared identity for projected tokens, with FTB Library `2101.1.35` and Architectury `13.0.11+neoforge` as required libraries. KubeJS, LootJS, EMI, Jade, Patchouli, and future integrations remain consumers/adapters. No integration may originate a civilization transition or reinterpret a token as canonical world state.
 
 This decision is provisional because no Minecraft client or persistent dedicated server was launched during the Codex implementation. Compilation/static/unit evidence and later owner-run GameTests/manual multiplayer evidence must remain distinct.
 
@@ -33,7 +33,7 @@ Both projects are active and technically substantial. Neither provided sufficien
 - Neither release establishes SBB's distinct semantic split between exactly one shared civilization age and optional personal knowledge, nor the bed/sleep and village/property semantics, without a custom state and policy layer.
 - Maintaining that custom layer while also making either mod canonical would add translation/migration risk before it removed enough custom work.
 
-The rational prototype choice is therefore custom-only, with a clean seam that allows a later replacement if runtime evidence changes the result.
+The rational prototype choice remains custom authority, now with a narrow ProgressiveStages projection behind a clean seam. This gains its FTB Teams, FTB Quests, EMI, and declarative-enforcement surfaces without dual-writing civilization state.
 
 ## Exact alternatives examined
 
@@ -68,7 +68,7 @@ Those are useful mechanisms, but SBB cannot equate “no owner currently resolve
 
 ProgressiveStages is the stronger future re-evaluation candidate, particularly for its explicit validation and trade/viewer work. Its uncovered automation paths and generic identity model are nevertheless disqualifying for canonical authority in the present fail-closed slice.
 
-### Custom-only `sbb_core`
+### Canonical `sbb_core` authority
 
 The prototype domain model uses one [`WorldStateModel`](../../core/sbb_core/src/main/java/dev/sbb/core/state/WorldStateModel.java), persisted exclusively through Overworld [`SbbWorldData`](../../core/sbb_core/src/main/java/dev/sbb/core/state/SbbWorldData.java), with:
 
@@ -77,7 +77,7 @@ The prototype domain model uses one [`WorldStateModel`](../../core/sbb_core/src/
 - UUID-keyed `PlayerProfile` data for optional `KILN_SENSE`, observations and reputation;
 - witnessed crime records and restitution;
 - explicit mob-profile selection;
-- pure policy functions for logs/planks/crafting tables, furnace/smoker/blast furnace, beds and raw animal drops in [`ProgressionPolicy`](../../core/sbb_core/src/main/java/dev/sbb/core/policy/ProgressionPolicy.java), a unit-tested but runtime-unwired stolen-transfer model in [`TransferPolicy`](../../core/sbb_core/src/main/java/dev/sbb/core/policy/TransferPolicy.java), village response, pit-kiln transitions and future-namespace denial.
+- pure policy functions for logs/planks/crafting tables, furnace/smoker/blast furnace, beds and raw animal drops in [`ProgressionPolicy`](../../core/sbb_core/src/main/java/dev/sbb/core/policy/ProgressionPolicy.java), village response, pit-kiln transitions and future-namespace denial. The runtime-unwired stolen-transfer prototype described by this historical spike was removed from the Primitive Foundation candidate rather than shipping dead future code.
 
 This is a smaller surface than reproducing a general-purpose stages mod. Its contract makes the SBB-specific principal explicit: a player, the civilization, a known machine owner, or a deliberately authorized public process. The current slice has not yet wired that contract to hoppers, pipes, external machines, fake players, or stolen item stacks, so unknown attribution is a required fail-closed destination rather than a current runtime claim.
 
@@ -94,7 +94,7 @@ This is a smaller surface than reproducing a general-purpose stages mod. Its con
 | Furnace/heat process | Vanilla furnace mixin exists, but unresolved/offline owner path returns permissively. | Recipe/item/block enforcement is documented; exact ownerless furnace attribution was not established in this pass. | Specific furnace/smoker/blast and heat-tier policy; machine principal is explicit. |
 | Loot | Source-visible filtering; nearest-player fallback used in some paths. | Source-visible living/block/global loot filtering, including documented chest/fishing/archaeology intent. | Manifest loot policy plus LootJS exact adapters; custom authority evaluates final result/principal. |
 | Trades | No release-matched trade-specific source was located in the bounded audit. | Source-visible offer hiding and server result denial. | Reputation-based villager interaction warning/refusal is source-wired but unexecuted; price modification and broad modded-trade adapters remain future work. |
-| Multiplayer transfer | Inventory scans exist; offline player files and sync exist. Team/civilization semantics require adapter. | Team/server sync and inventory enforcement exist. Pipes/AE2 transfer are explicitly incomplete. | Manifest contract plus pure `TransferPolicy` tests only; no runtime stolen-origin tag, laundering call, or external-transfer adapter. |
+| Multiplayer transfer | Inventory scans exist; offline player files and sync exist. Team/civilization semantics require adapter. | Team/server sync and inventory enforcement exist. Pipes/AE2 transfer are explicitly incomplete. | Manifest contract only; the unwired prototype policy was removed, and no runtime stolen-origin tag, laundering call, or external-transfer adapter exists. |
 | Restart/reconnect/migration | Server `SavedData`, player persistence and login sync exist; SBB migration behavior untested. | Persistent team data, sync and migration code exist; SBB run record absent. | Versioned Overworld data and repair boundary; build/reload evidence must be reported separately. |
 | Fake player / unattended automation | Partial: some checks exclude fake players; furnace/crafter depends on resolvable recorded player. | Partial: Create drop claim, but pipes/AE2 uncovered and generic autocraft uses nearest player/no-player allow. | Principal-aware manifest contract only for these paths; no external automation adapter is wired or runtime-tested in `0.0.1`. |
 | Source/API maintenance | Active release/tag; plugin API; ARR. Broad mixin surface. | Active release/tag; public API, docs and many tests; ARR. Very broad feature surface. | Small SBB-owned surface; highest implementation duty, lowest semantic translation cost. |
@@ -112,7 +112,7 @@ inspect / audit / repair -> permission-gated administrative result
 
 Rules for any future replacement:
 
-1. The third-party system must implement this contract as the sole backing store or remain a stateless enforcer. There is never dual write.
+1. A third-party integration may be a discardable, rebuildable projection. To replace `sbb_core` as backing authority it must implement the full contract through a one-way migration. There is never dual canonical write.
 2. Import is a versioned, one-way migration with a backup and dry-run report.
 3. Personal expertise and civilization state remain distinct even if the replacement calls both “stages.”
 4. Unknown automation principals fail closed.
@@ -141,7 +141,9 @@ Only a complete evidence packet can supersede this ADR. Feature breadth or proje
 - The first slice can implement its exact shared/personal semantics without a second database.
 - `sbb_core` carries the burden of every selected integration and must not claim complete future-mod coverage.
 - The current transfer/provenance and external-automation rows remain design contracts until runtime adapters and two-player/machine evidence exist. Static manifest validation cannot close them.
-- Village refusal and nearby golem anger/calm are source-wired but unexecuted; stolen provenance, group laundering, trade prices, generated custom ruins, and live EMI refresh remain unimplemented.
-- ProgressiveStages remains the first third-party option to re-evaluate if maintaining custom enforcement becomes disproportionate.
+- Village refusal and nearby golem anger/calm are source-wired but unexecuted; stolen provenance, group laundering, trade prices, and a full generated multi-age ruin complex remain unimplemented. Limited r5 evidence proves only the opening EMI four-to-six reveal/rejoin seam. Current source has only the sparse, runtime-unverified `sbb_core:sealed_hearth_marker` first story layer.
+- ProgressiveStages is admitted only as the access-token/enforcement/viewer projection. Its source-visible breadth is useful, but its token data is non-canonical and must be regenerable from `sbb_core`.
+- FTB Quests is the single progression-map UI; Better Advancements was removed. FTB Teams identifies token-sharing groups but does not define civilization membership or advancement causes.
+- The exact stack and config now have static, GameTest, and limited r5 client evidence. Client launch and one natural-stone quest/token/EMI reveal/rejoin seam passed; the complete route, later-stage refresh, dedicated restart, new-process reconnect, and two-player team behavior remain owner acceptance gates.
 - AStages remains valuable comparative source, but its current attribution fallbacks conflict directly with fail-closed unattended automation.
 - The prototype is a compiled/validated candidate only when build evidence exists; gameplay and dedicated-multiplayer acceptance remain owner gates.

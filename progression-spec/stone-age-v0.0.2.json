@@ -1,0 +1,221 @@
+{
+  "schema_version": 3,
+  "milestone_version": "stone_age_v4_first_hour",
+  "chapter": {
+    "slug": "age_0_first_hour",
+    "title": "The First Hour",
+    "subtitle": [
+      "Read the ground, make an edge, survive the night, and fell your first tree."
+    ],
+    "root": "read_the_ground"
+  },
+  "quest_chapters": [
+    {
+      "slug": "before_the_first_fire",
+      "title": "Read the Ground",
+      "subtitle": ["Begin with the small things weather has already loosened."],
+      "icon": "rocks:cobblestone_splitter",
+      "quests": [
+        {"slug": "read_the_ground", "x": 0, "y": 0},
+        {"slug": "fallen_wood", "x": 2, "y": 0}
+      ]
+    },
+    {
+      "slug": "stone_and_edge",
+      "title": "Make an Edge",
+      "subtitle": ["Shape loose flint before asking it to become a tool."],
+      "icon": "simpleknapping:flint_knife_blade",
+      "quests": [
+        {"slug": "first_edge", "x": 0, "y": 0},
+        {"slug": "tool_not_a_rock", "x": 2, "y": 0}
+      ]
+    },
+    {
+      "slug": "fiber_and_food",
+      "title": "Fiber and Food",
+      "subtitle": ["A knife turns plants into binding and opens several ways to eat."],
+      "icon": "primitivestart:plant_fiber",
+      "quests": [
+        {"slug": "fibers_of_life", "x": 0, "y": 0},
+        {"slug": "twist_and_bind", "x": 2, "y": 0},
+        {"slug": "food_from_land", "x": 4, "y": 0}
+      ]
+    },
+    {
+      "slug": "the_first_night",
+      "title": "Fire and Night",
+      "subtitle": ["Prepared flame and cooked food make one sleepless night possible."],
+      "icon": "minecraft:campfire",
+      "quests": [
+        {"slug": "fire_by_design", "x": 0, "y": 0},
+        {"slug": "cooked_not_raw", "x": 2, "y": 0},
+        {"slug": "hungry_night", "x": 4, "y": 0}
+      ]
+    },
+    {
+      "slug": "wood_and_shelter",
+      "title": "The First Tree",
+      "subtitle": ["A hafted edge finally puts standing timber within reach."],
+      "icon": "primitivestart:flint_hatchet",
+      "quests": [
+        {"slug": "hatchet", "x": 0, "y": 0},
+        {"slug": "first_tree", "x": 2, "y": 0}
+      ]
+    }
+  ],
+  "registry_classification": {
+    "spawn_visible_items": [
+      "ftbquests:book",
+      "minecraft:flint",
+      "minecraft:stick",
+      "rocks:cobblestone_splitter"
+    ],
+    "spawn_world_blocks": [
+      "rocks:acacia_stick",
+      "rocks:bamboo_stick",
+      "rocks:birch_stick",
+      "rocks:cherry_stick",
+      "rocks:crimson_stick",
+      "rocks:dark_oak_stick",
+      "rocks:gravel_rock",
+      "rocks:jungle_stick",
+      "rocks:mangrove_stick",
+      "rocks:oak_stick",
+      "rocks:rock",
+      "rocks:spruce_stick",
+      "rocks:warped_stick"
+    ],
+    "intentional_world_story_visible": []
+  },
+  "access_stages": [
+    {"id": "sbb:awakened", "name": "Awakened", "milestone": "awakened", "icon": "ftbquests:book", "depends": [], "hidden": true},
+    {"id": "sbb:stone_knowledge", "name": "Stone Knowledge", "milestone": "read_the_land", "icon": "rocks:cobblestone_splitter", "depends": ["sbb:awakened"], "hidden": true},
+    {"id": "sbb:edge_knowledge", "name": "Edge Knowledge", "milestone": "cutting_edge", "icon": "simpleknapping:flint_knife_blade", "depends": ["sbb:stone_knowledge"], "hidden": true},
+    {"id": "sbb:knife_knowledge", "name": "Knife Knowledge", "milestone": "primitive_knife", "icon": "primitivestart:flint_knife", "depends": ["sbb:edge_knowledge"], "hidden": true},
+    {"id": "sbb:fiber_knowledge", "name": "Fiber Knowledge", "milestone": "fibers_of_life", "icon": "primitivestart:plant_fiber", "depends": ["sbb:knife_knowledge"], "hidden": true},
+    {"id": "sbb:twine_knowledge", "name": "Twine Knowledge", "milestone": "twist_and_bind", "icon": "primitivestart:twine", "depends": ["sbb:fiber_knowledge"], "hidden": true},
+    {"id": "sbb:food_knowledge", "name": "Food Knowledge", "milestone": "food_from_land", "icon": "minecraft:apple", "depends": ["sbb:twine_knowledge"], "hidden": true},
+    {"id": "sbb:firecraft_knowledge", "name": "Firecraft Knowledge", "milestone": "fire_by_design", "icon": "minecraft:campfire", "depends": ["sbb:food_knowledge"], "hidden": true},
+    {"id": "sbb:cooking_knowledge", "name": "Cooking Knowledge", "milestone": "first_cooked_meal", "icon": "butchercraft:cooked_beef_ribs", "depends": ["sbb:firecraft_knowledge"], "hidden": true},
+    {"id": "sbb:night_knowledge", "name": "Night Knowledge", "milestone": "hungry_night", "icon": "minecraft:campfire", "depends": ["sbb:cooking_knowledge"], "hidden": true},
+    {"id": "sbb:hatchet_knowledge", "name": "Hatchet Knowledge", "milestone": "hatchet", "icon": "primitivestart:flint_hatchet", "depends": ["sbb:night_knowledge"], "hidden": true},
+    {"id": "sbb:woodcraft_knowledge", "name": "Woodcraft Knowledge", "milestone": "first_tree", "icon": "minecraft:oak_log", "depends": ["sbb:hatchet_knowledge"], "hidden": true},
+    {"id": "sbb:controlled_heat_future", "name": "Controlled Heat Future", "milestone": null, "icon": "minecraft:iron_ingot", "depends": ["sbb:woodcraft_knowledge"], "hidden": true}
+  ],
+  "quests": [
+    {
+      "slug": "read_the_ground",
+      "title": "Read the Ground",
+      "kind": "required",
+      "icon": "rocks:cobblestone_splitter",
+      "milestone": "read_the_land",
+      "deps": [],
+      "description": "Break low-profile rocks on the ground to gather a loose rock and flint."
+    },
+    {
+      "slug": "fallen_wood",
+      "title": "Gather Deadfall",
+      "kind": "required",
+      "icon": "minecraft:stick",
+      "milestone": "fallen_wood",
+      "deps": ["read_the_ground"],
+      "description": "Break low-profile sticks on the ground to gather deadfall."
+    },
+    {
+      "slug": "first_edge",
+      "title": "Open Knapping",
+      "kind": "required",
+      "icon": "simpleknapping:flint_knife_blade",
+      "milestone": "cutting_edge",
+      "deps": ["fallen_wood"],
+      "description": "Hold a loose rock in your main hand and flint in your offhand, then use it to open Simple Knapping."
+    },
+    {
+      "slug": "tool_not_a_rock",
+      "title": "The First Knife",
+      "kind": "required",
+      "icon": "primitivestart:flint_knife",
+      "milestone": "primitive_knife",
+      "deps": ["first_edge"],
+      "description": "Combine a Simple Knapping flint knife blade with a stick to make a primitive knife."
+    },
+    {
+      "slug": "fibers_of_life",
+      "title": "Cut Plant Fiber",
+      "kind": "required",
+      "icon": "primitivestart:plant_fiber",
+      "milestone": "fibers_of_life",
+      "deps": ["tool_not_a_rock"],
+      "description": "Use the Primitive Start knife to cut plant fiber from useful plants."
+    },
+    {
+      "slug": "twist_and_bind",
+      "title": "Twist and Bind",
+      "kind": "required",
+      "icon": "primitivestart:twine",
+      "milestone": "twist_and_bind",
+      "deps": ["fibers_of_life"],
+      "description": "Twist Primitive Start plant fiber into twine."
+    },
+    {
+      "slug": "food_from_land",
+      "title": "Choose a Meal",
+      "kind": "required",
+      "icon": "minecraft:apple",
+      "milestone": "food_from_land",
+      "deps": ["twist_and_bind"],
+      "description": "Choose one route: forage edible plants, catch fish with a fishing rod, or dress a carcass on a meat hook.",
+      "one_completed": true,
+      "tasks": [
+        {"slug": "food_route_forage", "criterion": "earned", "milestone": "food_from_forage", "icon": "minecraft:apple"},
+        {"slug": "food_route_fish", "criterion": "earned", "milestone": "food_from_water", "icon": "minecraft:fishing_rod"},
+        {"slug": "food_route_hunt", "criterion": "earned", "milestone": "food_from_hunt", "icon": "butchercraft:cow_carcass"}
+      ]
+    },
+    {
+      "slug": "fire_by_design",
+      "title": "Build Your Campfire",
+      "kind": "required",
+      "icon": "minecraft:campfire",
+      "milestone": "fire_by_design",
+      "deps": ["food_from_land"],
+      "description": "Build a campfire from four large sticks, then light it by using flint in both hands."
+    },
+    {
+      "slug": "cooked_not_raw",
+      "title": "Cook a Meal",
+      "kind": "required",
+      "icon": "butchercraft:cooked_beef_ribs",
+      "milestone": "first_cooked_meal",
+      "deps": ["fire_by_design"],
+      "description": "Cook and eat one of the foods you gathered beside the campfire."
+    },
+    {
+      "slug": "hungry_night",
+      "title": "Through the Night",
+      "kind": "required",
+      "icon": "minecraft:campfire",
+      "milestone": "hungry_night",
+      "deps": ["cooked_not_raw"],
+      "description": "Stay alive from dusk until dawn without a bed."
+    },
+    {
+      "slug": "hatchet",
+      "title": "Haft a Hatchet",
+      "kind": "required",
+      "icon": "primitivestart:flint_hatchet",
+      "milestone": "hatchet",
+      "deps": ["hungry_night"],
+      "description": "Knap a flint axe head and bind it into a Primitive Start flint hatchet."
+    },
+    {
+      "slug": "first_tree",
+      "title": "Fell the First Tree",
+      "kind": "required",
+      "icon": "minecraft:oak_log",
+      "milestone": "first_tree",
+      "deps": ["hatchet"],
+      "description": "Chop one tree with the flint hatchet until HT TreeChop brings the whole trunk down."
+    }
+  ]
+}

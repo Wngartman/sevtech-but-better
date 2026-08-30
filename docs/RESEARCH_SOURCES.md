@@ -36,14 +36,21 @@ These links correspond to the candidate runtime lock rather than “latest avail
 | Component | Exact official record | Official source |
 |---|---|---|
 | EMI | [version `5sIPA1To`](https://api.modrinth.com/v2/version/5sIPA1To) · [project](https://modrinth.com/mod/emi) | [GitHub](https://github.com/emilyploszaj/emi) |
+| ProgressiveStages | [version `KxB8xxEe`](https://api.modrinth.com/v2/version/KxB8xxEe) · [project](https://modrinth.com/mod/progressivestages) | [tag `v3.0.3`](https://github.com/EnVisione/ProgressiveStages/tree/v3.0.3) |
+| Architectury API | [version `1IiqEQGl`](https://api.modrinth.com/v2/version/1IiqEQGl) · [project](https://modrinth.com/mod/architectury-api) | [GitHub](https://github.com/architectury/architectury-api) |
+| FTB Library | [CurseForge API file `8569579`](https://www.curseforge.com/api/v1/mods/404465/files/8569579) · [official Maven JAR](https://maven.ftb.dev/releases/dev/ftb/mods/ftb-library-neoforge/2101.1.35/ftb-library-neoforge-2101.1.35.jar) | [tag `v2101.1.35`](https://github.com/FTBTeam/FTB-Library/tree/v2101.1.35) |
+| FTB Teams | [CurseForge API file `8724782`](https://www.curseforge.com/api/v1/mods/404468/files/8724782) · [official Maven JAR](https://maven.ftb.dev/releases/dev/ftb/mods/ftb-teams-neoforge/2101.1.11/ftb-teams-neoforge-2101.1.11.jar) | [tag `v2101.1.11`](https://github.com/FTBTeam/FTB-Teams/tree/v2101.1.11) |
+| FTB Quests | [CurseForge API file `8730556`](https://www.curseforge.com/api/v1/mods/289412/files/8730556) · [official Maven JAR](https://maven.ftb.dev/releases/dev/ftb/mods/ftb-quests-neoforge/2101.1.34/ftb-quests-neoforge-2101.1.34.jar) | [tag `v2101.1.34`](https://github.com/FTBTeam/FTB-Quests/tree/v2101.1.34) |
 | FerriteCore | [version `x7kQWVju`](https://api.modrinth.com/v2/version/x7kQWVju) · [project](https://modrinth.com/mod/ferrite-core) | [GitHub](https://github.com/malte0811/FerriteCore) |
 | KubeJS build 368 | [version `F2nzeC19`](https://api.modrinth.com/v2/version/F2nzeC19) · [project](https://modrinth.com/mod/kubejs) | [GitHub](https://github.com/KubeJS-Mods/KubeJS) |
 | Rhino build 85 | [version `cQ4POTah`](https://api.modrinth.com/v2/version/cQ4POTah) · [project](https://modrinth.com/mod/rhino) | [GitHub](https://github.com/KubeJS-Mods/Rhino) |
 | LootJS | [version `5AZDyUSn`](https://api.modrinth.com/v2/version/5AZDyUSn) · [project](https://modrinth.com/mod/lootjs) | [GitHub](https://github.com/AlmostReliable/lootjs) |
 | Patchouli | [version `BIogJv2D`](https://api.modrinth.com/v2/version/BIogJv2D) · [project](https://modrinth.com/mod/patchouli) | [GitHub](https://github.com/VazkiiMods/Patchouli) |
 | Jade | [version `eYz2YBGT`](https://api.modrinth.com/v2/version/eYz2YBGT) · [project](https://modrinth.com/mod/jade) | [GitHub](https://github.com/Snownee/Jade) |
-| Better Advancements | [version `FjTYILOi`](https://api.modrinth.com/v2/version/FjTYILOi) · [project](https://modrinth.com/mod/better-advancements) | [GitHub](https://github.com/way2muchnoise/BetterAdvancements) |
+| Better Advancements (removed from runtime) | [version `FjTYILOi`](https://api.modrinth.com/v2/version/FjTYILOi) · [project](https://modrinth.com/mod/better-advancements) | [GitHub](https://github.com/way2muchnoise/BetterAdvancements) |
 | ModernFix | [version `VsJnrw8k`](https://api.modrinth.com/v2/version/VsJnrw8k) · [project](https://modrinth.com/mod/modernfix) | [GitHub](https://github.com/embeddedt/ModernFix) |
+| Butchercraft | [version `zv719GLo`](https://api.modrinth.com/v2/version/zv719GLo) · [project `MT2Xm0ih`](https://modrinth.com/mod/butchercraft) | [GitHub](https://github.com/Lance5057/Butchercraft) |
+| Butchercraft: Tannery | [provider version `gvBK4DPJ`](https://api.modrinth.com/v2/version/gvBK4DPJ) · [project `pJIcKIfo`](https://modrinth.com/mod/butchercraft-tannery) | [GitHub](https://github.com/Trollmonkey/butchercraft_tannery); provider `1.0.3`, embedded metadata `1.0.2` |
 
 The runtime lock intentionally pins KubeJS build 368, whose official version metadata requires only Rhino. Research-latest build 374 adds Better Advanced Tooltips as another required dependency; this is why “newest available” and “selected runtime” are recorded separately.
 
@@ -97,6 +104,16 @@ Each version link below is an official API record. Project/source URLs are repea
 | Farmer's Delight | [`wpkbWnVh`](https://api.modrinth.com/v2/version/wpkbWnVh) | [source](https://github.com/vectorwing/FarmersDelight) |
 | Butchercraft | [`zv719GLo`](https://api.modrinth.com/v2/version/zv719GLo) | [source](https://github.com/Lance5057/Butchercraft) |
 | Butchercraft: Tannery | [`gvBK4DPJ`](https://api.modrinth.com/v2/version/gvBK4DPJ) | [source](https://github.com/Trollmonkey/butchercraft_tannery) |
+| Simple Knapping | [`LYGihTdT`](https://api.modrinth.com/v2/version/LYGihTdT) | [source](https://github.com/winnetrie83/SimpleKnapping) |
+| No Tree Punching Remastered | [`iblEwsh6`](https://api.modrinth.com/v2/version/iblEwsh6) | [source](https://github.com/WoodIsDaniel/No-Tree-Punching-Remastered) |
+| Treeliable | [`TbKMMarc`](https://api.modrinth.com/v2/version/TbKMMarc) | [source](https://github.com/evanbones/Treeliable) |
+| HT's TreeChop | [`iLXWmfax`](https://api.modrinth.com/v2/version/iLXWmfax) | [source](https://github.com/hammertater/treechop) |
+| Butchery | [`NBMGfhOg`](https://api.modrinth.com/v2/version/NBMGfhOg) | No source URL published in project metadata. |
+| This Rocks! (Forge port) | [`9WI0UM3H`](https://api.modrinth.com/v2/version/9WI0UM3H) | [source](https://github.com/Mrbysco/ThisRocksForge) |
+| Ground Elements World 2 | [`J9t2EBZr`](https://api.modrinth.com/v2/version/J9t2EBZr) | No source URL published in project metadata. |
+| Passable Foliage | [`VoxaYvtZ`](https://api.modrinth.com/v2/version/VoxaYvtZ) | [source](https://github.com/Snownee/PassableFoliage) |
+| Falling Leaves (NeoForge/Forge) | [`PVzaPLSv`](https://api.modrinth.com/v2/version/PVzaPLSv) | [source](https://github.com/Cheaterpaul/fallingleaves) |
+| Herd Instinct | [`O5Ddijp5`](https://api.modrinth.com/v2/version/O5Ddijp5) | [source](https://github.com/JakobJohann/HerdInstinct); required [YACL `7TVdVtxF`](https://api.modrinth.com/v2/version/7TVdVtxF) |
 | Flint Required | [`73JYL48A`](https://api.modrinth.com/v2/version/73JYL48A) | No source URL published in project metadata. |
 | Thief | [`Zhr0tVOO`](https://api.modrinth.com/v2/version/Zhr0tVOO) | [source](https://github.com/mortuusars/Thief) |
 | Unsuspicious Block | [`6COX56h1`](https://api.modrinth.com/v2/version/6COX56h1) | [source](https://github.com/meteoritel/unsuspicious-block) |

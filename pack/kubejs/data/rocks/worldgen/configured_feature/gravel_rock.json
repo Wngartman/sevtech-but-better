@@ -1,0 +1,109 @@
+{
+  "type": "minecraft:random_patch",
+  "config": {
+    "feature": {
+      "feature": {
+        "type": "minecraft:simple_block",
+        "config": {
+          "to_place": {
+            "type": "minecraft:weighted_state_provider",
+            "entries": [
+              {
+                "data": {
+                  "Name": "rocks:gravel_rock",
+                  "Properties": {
+                    "variation": "tiny",
+                    "waterlogged": "false"
+                  }
+                },
+                "weight": 10
+              },
+              {
+                "data": {
+                  "Name": "rocks:gravel_rock",
+                  "Properties": {
+                    "variation": "small",
+                    "waterlogged": "false"
+                  }
+                },
+                "weight": 7
+              },
+              {
+                "data": {
+                  "Name": "rocks:gravel_rock",
+                  "Properties": {
+                    "variation": "medium",
+                    "waterlogged": "false"
+                  }
+                },
+                "weight": 5
+              },
+              {
+                "data": {
+                  "Name": "rocks:gravel_rock",
+                  "Properties": {
+                    "variation": "large",
+                    "waterlogged": "false"
+                  }
+                },
+                "weight": 1
+              }
+            ]
+          }
+        }
+      },
+      "placement": [
+        {
+          "type": "minecraft:block_predicate_filter",
+          "predicate": {
+            "type": "minecraft:all_of",
+            "predicates": [
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:air",
+                  "minecraft:snow"
+                ]
+              },
+              {
+                "type": "minecraft:matching_blocks",
+                "blocks": [
+                  "minecraft:grass_block",
+                  "minecraft:dirt",
+                  "minecraft:coarse_dirt",
+                  "minecraft:podzol",
+                  "minecraft:rooted_dirt",
+                  "minecraft:mycelium",
+                  "minecraft:moss_block",
+                  "minecraft:mud",
+                  "minecraft:muddy_mangrove_roots",
+                  "minecraft:sand",
+                  "minecraft:red_sand",
+                  "minecraft:gravel",
+                  "minecraft:stone",
+                  "minecraft:calcite",
+                  "minecraft:snow_block",
+                  "minecraft:ice",
+                  "minecraft:packed_ice",
+                  "minecraft:blue_ice",
+                  "minecraft:clay",
+                  "minecraft:terracotta",
+                  "minecraft:white_terracotta",
+                  "minecraft:orange_terracotta",
+                  "minecraft:yellow_terracotta",
+                  "minecraft:brown_terracotta",
+                  "minecraft:red_terracotta",
+                  "minecraft:light_gray_terracotta"
+                ],
+                "offset": [0, -1, 0]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "tries": 128,
+    "xz_spread": 0,
+    "y_spread": 0
+  }
+}

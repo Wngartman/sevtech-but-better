@@ -1,9 +1,7 @@
-// Narrow pack-layer adapter. sbb_core remains authoritative for stage state,
-// direct interaction, inventory transfer, loot, villages, and automation.
-// These removals target exact vanilla recipe IDs so later authored recipes can
-// reintroduce outputs through explicit SBB processes without broad output filters.
-ServerEvents.recipes(event => {
-  const blockedVanillaRecipes = [
+// Opening-only recipe seam. Focused mods own the interactions; this script
+// removes vanilla/future shortcuts and connects their canonical outputs.
+ServerEvents.recipes(function (event) {
+  var blockedVanillaRecipes = [
     'minecraft:oak_planks',
     'minecraft:spruce_planks',
     'minecraft:birch_planks',
@@ -26,6 +24,7 @@ ServerEvents.recipes(event => {
     'minecraft:stone_pickaxe',
     'minecraft:stone_axe',
     'minecraft:stone_hoe',
+    'minecraft:fishing_rod',
     'minecraft:campfire',
     'minecraft:soul_campfire',
     'minecraft:furnace',
@@ -64,54 +63,56 @@ ServerEvents.recipes(event => {
     'minecraft:iron_ingot_from_blasting_deepslate_iron_ore',
     'minecraft:iron_ingot_from_smelting_raw_iron',
     'minecraft:iron_ingot_from_blasting_raw_iron',
+    // Smelting and smoking stay unavailable. The matching campfire-cooking
+    // recipes are intentionally retained as the first-fire food path.
     'minecraft:cooked_cod',
     'minecraft:cooked_cod_from_smoking',
-    'minecraft:cooked_cod_from_campfire_cooking',
     'minecraft:cooked_salmon',
     'minecraft:cooked_salmon_from_smoking',
-    'minecraft:cooked_salmon_from_campfire_cooking',
     'minecraft:cooked_beef',
     'minecraft:cooked_beef_from_smoking',
-    'minecraft:cooked_beef_from_campfire_cooking',
     'minecraft:cooked_chicken',
     'minecraft:cooked_chicken_from_smoking',
-    'minecraft:cooked_chicken_from_campfire_cooking',
     'minecraft:cooked_mutton',
     'minecraft:cooked_mutton_from_smoking',
-    'minecraft:cooked_mutton_from_campfire_cooking',
     'minecraft:cooked_porkchop',
     'minecraft:cooked_porkchop_from_smoking',
-    'minecraft:cooked_porkchop_from_campfire_cooking',
     'minecraft:cooked_rabbit',
-    'minecraft:cooked_rabbit_from_smoking',
-    'minecraft:cooked_rabbit_from_campfire_cooking'
-  ]
+    'minecraft:cooked_rabbit_from_smoking'
+  ];
 
-  blockedVanillaRecipes.forEach(id => event.remove({ id }))
+  blockedVanillaRecipes.forEach(function (id) {
+    event.remove({ id: id });
+  });
 
-  // These deliberately reintroduce only the settlement outputs that core can
-  // enforce server-side. The settlement state is reached after the complete
-  // causal prologue and the first successful pit firing; premature outputs are
-  // rejected by sbb_core even if another recipe or inventory path appears.
-  event.shaped(Item.of('minecraft:oak_planks', 4), [
-    'BB',
-    'BB'
-  ], {
-    B: 'sbb_core:wood_billet'
-  }).id('sbb:settlement_oak_planks')
+  // Primitive Start's bundled recipes bypass physical knapping, so only the
+  // two pack-authored hand-crafting seams remain.
+  event.remove({ output: 'primitivestart:flint_knife' });
+  event.remove({ output: 'primitivestart:flint_hatchet' });
 
-  event.shaped('minecraft:crafting_table', [
-    'PP',
-    'PP'
-  ], {
-    P: 'minecraft:oak_planks'
-  }).id('sbb:settlement_crafting_table')
+  [
+    'simpleknapping:flint_knapping_tool',
+    'simpleknapping:flint_knife',
+    'simpleknapping:flint_axe',
+    'simpleknapping:flint_hoe',
+    'simpleknapping:flint_pickaxe',
+    'simpleknapping:flint_shovel',
+    'simpleknapping:plant_fiber',
+    'simpleknapping:plant_fiber_bundle',
+    'better_campfires:new_campfire_recipe',
+    'better_campfires:new_soul_campfire_recipe'
+  ].forEach(function (id) {
+    event.remove({ id: id });
+  });
 
-  event.shaped('minecraft:white_bed', [
-    'RRR',
-    'PPP'
-  ], {
-    R: 'sbb_core:bedroll',
-    P: 'minecraft:oak_planks'
-  }).id('sbb:settlement_proper_bed')
-})
+  event.shapeless('primitivestart:flint_knife', [
+    'simpleknapping:flint_knife_blade',
+    'minecraft:stick'
+  ]).id('sbb:primitive_flint_knife');
+
+  event.shapeless('primitivestart:flint_hatchet', [
+    'simpleknapping:flint_axe_head',
+    'minecraft:stick',
+    'primitivestart:twine'
+  ]).id('sbb:primitive_flint_hatchet');
+});

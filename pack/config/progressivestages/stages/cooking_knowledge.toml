@@ -1,0 +1,16 @@
+# Generated from progression-spec/stone-age-v0.0.2.json. Do not edit by hand.
+[stage]
+id = "sbb:cooking_knowledge"
+display_name = "Cooking Knowledge"
+description = "Internal first-hour access state"
+icon = "butchercraft:cooked_beef_ribs"
+category = "The First Hour"
+tags = ["sbb", "stone_age_v4", "access_token"]
+dependency = ["sbb:firecraft_knowledge"]
+hidden = true
+
+[display]
+display_as_unknown_item = false
+obscure_icon = false
+show_tooltip = false
+show_description_on_tooltip = false

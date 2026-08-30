@@ -1,0 +1,13 @@
+name = "ProgressiveStages"
+filename = "progressivestages-3.0.3.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/rY4mdP4Q/versions/KxB8xxEe/progressivestages-3.0.3.jar"
+hash-format = "sha512"
+hash = "2d9561af1f982d1fb1f9678df248bc240c4f2247811cd4fe7ae73a69606a8d931220c5ba07ccf01dbb1ee67efda1fdcbb8f3e967ffbeb1df6d48f70fdde6dca2"
+
+[update]
+[update.modrinth]
+mod-id = "rY4mdP4Q"
+version = "KxB8xxEe"

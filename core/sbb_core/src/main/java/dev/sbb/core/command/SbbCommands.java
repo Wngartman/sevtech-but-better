@@ -7,7 +7,6 @@ import dev.sbb.core.SbbCore;
 import dev.sbb.core.manifest.ManifestManager;
 import dev.sbb.core.manifest.ProgressionManifest;
 import dev.sbb.core.state.CivilizationStage;
-import dev.sbb.core.state.MobProfile;
 import dev.sbb.core.state.SbbStateService;
 import dev.sbb.core.state.SbbWorldData;
 import net.minecraft.commands.CommandBuildContext;
@@ -33,10 +32,7 @@ public final class SbbCommands {
                 .then(Commands.literal("audit").executes(SbbCommands::audit))
                 .then(Commands.literal("repair").executes(SbbCommands::repair))
                 .then(Commands.literal("registry")
-                        .then(Commands.literal("unclassified").executes(SbbCommands::unclassified)))
-                .then(Commands.literal("mobprofile")
-                        .then(Commands.literal("test")
-                                .then(Commands.argument("profile", StringArgumentType.word()).executes(SbbCommands::testMobProfile)))));
+                        .then(Commands.literal("unclassified").executes(SbbCommands::unclassified))));
     }
 
     private static int status(CommandContext<CommandSourceStack> context) {
@@ -53,8 +49,7 @@ public final class SbbCommands {
     private static int inspectStage(CommandContext<CommandSourceStack> context) {
         var model = SbbStateService.model(context.getSource().getServer());
         context.getSource().sendSuccess(() -> Component.literal("Civilization authority=custom:sbb_core stage="
-                + model.stage().serializedName() + " revision=" + model.revision()
-                + " mob_profile=" + model.mobProfileOverride().map(MobProfile::id).orElse("automatic")), false);
+                + model.stage().serializedName() + " revision=" + model.revision()), false);
         return model.stage().order();
     }
 
@@ -140,24 +135,4 @@ public final class SbbCommands {
                 context.getSource().sendFailure(Component.literal(label + ": " + id)));
     }
 
-    private static int testMobProfile(CommandContext<CommandSourceStack> context) {
-        String raw = StringArgumentType.getString(context, "profile");
-        SbbWorldData data = SbbStateService.data(context.getSource().getServer());
-        if (raw.equalsIgnoreCase("off") || raw.equalsIgnoreCase("automatic")) {
-            data.model().clearMobProfileOverride();
-            data.changed();
-            context.getSource().sendSuccess(() -> Component.literal("Mob profile test override cleared; automatic stage profile active."), true);
-            return 1;
-        }
-        MobProfile profile = MobProfile.parse(raw).orElse(null);
-        if (profile == null) {
-            context.getSource().sendFailure(Component.literal("Unknown profile. Valid: early, settlement, early_vulnerability, organized_threats, off"));
-            return 0;
-        }
-        data.model().setMobProfileOverride(profile);
-        data.changed();
-        SbbCore.LOGGER.warn("Operator {} set test mob profile override {}", context.getSource().getTextName(), profile.id());
-        context.getSource().sendSuccess(() -> Component.literal("Mob profile override=" + profile.id() + "; new spawns use it without restart."), true);
-        return 1;
-    }
 }
