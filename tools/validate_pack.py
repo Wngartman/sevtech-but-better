@@ -17,9 +17,9 @@ from validate_kubejs_scripts import GRAMMAR_NAME, validate_paths as validate_kub
 
 
 EXPECTED_TARGET = {"minecraft": "1.21.1", "loader": "neoforge", "loader_version": "21.1.249", "java": 21}
-EXPECTED_PACK_VERSION = "0.0.2-prealpha"
+EXPECTED_PACK_VERSION = "0.0.3-prealpha"
 EXPECTED_RUNTIME_SLUGS = {
-    "emi", "progressivestages", "architectury-api", "ftb-library", "ftb-teams", "ftb-quests",
+    "emi", "default-options", "balm", "progressivestages", "architectury-api", "ftb-library", "ftb-teams", "ftb-quests",
     "ferrite-core", "rhino", "kubejs", "lootjs", "jade", "patchouli", "butchercraft",
     "butchercraft-tannery", "modernfix",
 }
@@ -31,9 +31,10 @@ EXPECTED_PROGRESSION_CONTRACT = {
     "runtime_status": "static_integration_only_owner_client_and_multiplayer_acceptance_required",
 }
 EXPECTED_ADVANCEMENTS = {
-    "read_the_land", "cutting_edge", "food_from_water", "first_cooked_meal",
-    "hungry_night", "place_to_return", "stranger_at_gate", "fire_in_earth",
-    "charcoal", "home_not_hole", "echoes_beneath_soil",
+    "stone_age/read_the_ground", "stone_age/first_edge", "stone_age/food_route_fish",
+    "stone_age/cooked_not_raw", "stone_age/hungry_night", "stone_age/place_to_return",
+    "stone_age/village_watches", "stone_age/vessel_that_lasts", "stone_age/black_fuel",
+    "stone_age/real_bed", "stone_age/marks_beneath_soil",
 }
 NAMED_STRUCTURE_MARKERS = {
     "minecraft:chests/shipwreck_map", "minecraft:chests/shipwreck_supply",
@@ -81,6 +82,17 @@ def load_toml(path: Path) -> Any:
         return tomllib.load(stream)
 
 
+def flatten_toml_scalars(value: dict[str, Any], prefix: str = "") -> dict[str, Any]:
+    flattened: dict[str, Any] = {}
+    for key, child in value.items():
+        path = f"{prefix}.{key}" if prefix else key
+        if isinstance(child, dict):
+            flattened.update(flatten_toml_scalars(child, path))
+        else:
+            flattened[path] = child
+    return flattened
+
+
 def expected_side(environment: dict[str, str]) -> str:
     client = environment["client"] != "unsupported"
     server = environment["server"] != "unsupported"
@@ -94,7 +106,7 @@ def expected_side(environment: dict[str, str]) -> str:
 
 
 def _request_json(url: str) -> Any:
-    request = urllib.request.Request(url, headers={"User-Agent": "sbb-pack-validator/0.0.2"})
+    request = urllib.request.Request(url, headers={"User-Agent": "sbb-pack-validator/0.0.3"})
     with urllib.request.urlopen(request, timeout=12) as response:
         return json.load(response)
 
@@ -190,6 +202,29 @@ def validate_pack(repo: Path, *, online: bool = False) -> tuple[list[str], dict[
         errors.append("LootJS provider environment evidence changed unexpectedly")
     if lootjs.get("pack_environment") != {"client": "required", "server": "required"}:
         errors.append("LootJS must be installed on both sides for integrated-server loot gates")
+    default_options = lock_mods.get("default-options", {})
+    balm = lock_mods.get("balm", {})
+    if default_options.get("dependencies") != ["MBAkmtvl"] or balm.get("project_id") != "MBAkmtvl":
+        errors.append("Default Options must retain its exact Balm dependency")
+    if default_options.get("pack_environment") != {"client": "required", "server": "unsupported"}:
+        errors.append("Default Options must remain client-only")
+    key_defaults_path = pack / "config/defaultoptions/keybindings.txt"
+    try:
+        key_defaults = {
+            line.strip()
+            for line in key_defaults_path.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        }
+    except OSError as exc:
+        errors.append(f"Default Options keybindings could not be read: {exc}")
+        key_defaults = set()
+    expected_key_defaults = {
+        "key_key.jump:key.keyboard.space:",
+        "key_key.ftbquests.gui.recenter:key.keyboard.unknown:",
+        "key_key.ftbquests.quests:key.keyboard.right.bracket:",
+    }
+    if key_defaults != expected_key_defaults:
+        errors.append("clean-instance key defaults must keep Space on Jump, unbind Recenter, and provide a safe quest key")
     evidence = lootjs.get("jar_metadata_evidence", {})
     if evidence.get("sha512_verified") != lootjs.get("sha512") or set(evidence.get("declared_dependency_sides", {}).values()) != {"BOTH"}:
         errors.append("LootJS both-side override lacks matching JAR metadata evidence")
@@ -223,6 +258,11 @@ def validate_pack(repo: Path, *, online: bool = False) -> tuple[list[str], dict[
             errors.append(f"{slug}: runtime evidence boundary is not explicit")
 
     ps_config = load_toml(pack / "config/progressivestages/progressivestages.toml")
+    ps_scalars = flatten_toml_scalars(ps_config)
+    if len(ps_scalars) != 150:
+        errors.append(f"ProgressiveStages 3.0.3 config must pin all 150 settings, got {len(ps_scalars)}")
+    if set(ps_config) != {"general", "client", "enforcement", "emi", "team", "performance", "messages", "integration"}:
+        errors.append("ProgressiveStages 3.0.3 config section coverage differs from the exact-version template")
     if ps_config.get("general", {}).get("team_mode") != "ftb_teams":
         errors.append("ProgressiveStages must use FTB Teams for shared access-token identity")
     if ps_config.get("integration", {}).get("ftbteams", {}).get("enabled") is not True:
@@ -233,8 +273,21 @@ def validate_pack(repo: Path, *, online: bool = False) -> tuple[list[str], dict[
     emi_config = ps_config.get("emi", {})
     if emi_config.get("enabled") is not True or emi_config.get("show_locked_recipes") is not False:
         errors.append("ProgressiveStages EMI integration must fully hide locked recipe entries")
+    if any(emi_config.get(key) is not False for key in ("show_lock_icon", "show_highlight", "show_tooltip", "show_stage_description_on_tooltip")):
+        errors.append("ProgressiveStages EMI must not leak lock overlays, tooltips, or stage descriptions")
     if ps_config.get("client", {}).get("show_inventory_button") is not False:
         errors.append("ProgressiveStages inventory button must be hidden in favor of FTB Quests")
+    enforcement_config = ps_config.get("enforcement", {})
+    if enforcement_config.get("allow_creative_bypass") is not True:
+        errors.append("explicit creative bypass is required for isolated development worlds")
+    if enforcement_config.get("show_creative_bypass_popup") is not False:
+        errors.append("the internal ProgressiveStages creative-bypass popup must remain suppressed")
+    if ps_config.get("performance", {}).get("enable_lock_cache") is not True or ps_config.get("performance", {}).get("lock_cache_size") != 1024:
+        errors.append("ProgressiveStages exact-version lock-cache defaults changed")
+    messages = ps_config.get("messages", {})
+    for key in ("item_locked", "type_locked", "tooltip_stage_required"):
+        if "{stage}" in str(messages.get(key, "")):
+            errors.append(f"ProgressiveStages player-facing message leaks an internal stage name: {key}")
 
     indexed = {entry["file"]: entry["hash"] for entry in index.get("files", [])}
     for relative, expected_hash in indexed.items():
@@ -279,8 +332,8 @@ def validate_pack(repo: Path, *, online: bool = False) -> tuple[list[str], dict[
 
     viewer_script = (pack / "kubejs/server_scripts/sbb_recipe_viewer_gates.js").read_text(encoding="utf-8")
     for recipe in AUTHORED_RECIPE_IDS:
-        if recipe not in viewer_script:
-            errors.append(f"recipe viewer adapter does not hide {recipe} during the prologue")
+        if recipe in viewer_script:
+            errors.append(f"recipe viewer adapter permanently hides stage-varying recipe {recipe}")
 
     structure_script = (pack / "kubejs/server_scripts/sbb_structure_loot_gates.js").read_text(encoding="utf-8")
     for marker in NAMED_STRUCTURE_MARKERS:
@@ -296,8 +349,16 @@ def validate_pack(repo: Path, *, online: bool = False) -> tuple[list[str], dict[
             errors.append(f"village/structure adapter misses ready-food shortcut {ready_food}")
 
     hearth = load_json(core / "src/main/resources/data/sbb_core/recipe/protected_campfire.json")
-    ingredients = sorted(item["item"] for item in hearth.get("ingredients", []))
-    expected_hearth = sorted(["minecraft:stick", "sbb_core:loose_stone", "sbb_core:plant_fiber", "sbb_core:wood_billet"])
+    ingredients = sorted(
+        item["item"] if "item" in item else f"#{item['tag']}"
+        for item in hearth.get("ingredients", [])
+    )
+    expected_hearth = sorted([
+        "#sbb_core:fallen_branches",
+        "#sbb_core:plant_fibers",
+        "sbb_core:loose_stone",
+        "sbb_core:wood_billet",
+    ])
     if hearth.get("type") != "minecraft:crafting_shapeless" or ingredients != expected_hearth:
         errors.append(f"canonical protected campfire is not the exact four-input 2x2 route: {ingredients}")
     if hearth.get("result") != {"id": "minecraft:campfire", "count": 1}:
@@ -328,6 +389,14 @@ def validate_pack(repo: Path, *, online: bool = False) -> tuple[list[str], dict[
         errors.append("Patchouli must not generate a second field-journal item")
     if book_definition.get("custom_book_item") != "sbb_core:field_journal":
         errors.append("Patchouli field journal is not bound to the exact first-party custom item")
+    if book_definition.get("show_toasts") is not False:
+        errors.append("Patchouli must not recreate a parallel advancement toast stream")
+    if "advancements_tab" in book_definition:
+        errors.append("Patchouli must not expose a parallel advancement tab")
+    legacy_advancements = core / "src/main/resources/data/sbb_core/advancement"
+    for advancement_path in sorted(legacy_advancements.glob("*.json")):
+        if "display" in load_json(advancement_path):
+            errors.append(f"{advancement_path.name}: legacy milestone advancement must remain display-less")
     first_meal = load_json(entries_root / "first_meal.json")
     if first_meal.get("icon") not in {"sbb_core:prepared_fish", "sbb_core:cooked_meat"}:
         errors.append("first-meal journal icon implies a removed vanilla cooked-food shortcut")

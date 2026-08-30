@@ -13,7 +13,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "tools"))
 
-from validate_pack import expected_side, validate_pack  # noqa: E402
+from validate_pack import expected_side, flatten_toml_scalars, validate_pack  # noqa: E402
 from build_artifacts import CLIENT_NAME, SERVER_NAME, build as build_artifacts  # noqa: E402
 from inspect_artifacts import inspect as inspect_artifacts  # noqa: E402
 from scan_runtime_log import scan_paths as scan_runtime_logs  # noqa: E402
@@ -29,7 +29,7 @@ class PackPolicyTests(unittest.TestCase):
         errors, summary = validate_pack(REPO)
         self.assertEqual([], errors)
         self.assertEqual("PASS", summary["status"])
-        self.assertEqual(15, summary["pinned_mod_files"])
+        self.assertEqual(17, summary["pinned_mod_files"])
 
     def test_progression_stack_has_one_authority_and_exact_provider_refs(self) -> None:
         lock = json.loads((self.pack / "runtime-mods.lock.json").read_text(encoding="utf-8"))
@@ -74,12 +74,32 @@ class PackPolicyTests(unittest.TestCase):
         self.assertFalse(config["integration"]["ftbquests"]["team_mode"])
         self.assertTrue(config["emi"]["enabled"])
         self.assertFalse(config["emi"]["show_locked_recipes"])
+        self.assertFalse(config["emi"]["show_lock_icon"])
+        self.assertFalse(config["emi"]["show_highlight"])
+        self.assertFalse(config["emi"]["show_tooltip"])
         self.assertFalse(config["client"]["show_inventory_button"])
+        self.assertEqual(150, len(flatten_toml_scalars(config)))
 
     def test_environment_to_packwiz_side_mapping(self) -> None:
         self.assertEqual("client", expected_side({"client": "required", "server": "unsupported"}))
         self.assertEqual("server", expected_side({"client": "unsupported", "server": "required"}))
         self.assertEqual("both", expected_side({"client": "required", "server": "required"}))
+
+    def test_clean_instance_key_defaults_preserve_jump_without_recenter_conflict(self) -> None:
+        keybindings = (self.pack / "config/defaultoptions/keybindings.txt").read_text(encoding="utf-8").splitlines()
+        self.assertEqual(
+            [
+                "key_key.jump:key.keyboard.space:",
+                "key_key.ftbquests.gui.recenter:key.keyboard.unknown:",
+                "key_key.ftbquests.quests:key.keyboard.right.bracket:",
+            ],
+            keybindings,
+        )
+        lock = json.loads((self.pack / "runtime-mods.lock.json").read_text(encoding="utf-8"))
+        mods = {mod["slug"]: mod for mod in lock["mods"]}
+        self.assertEqual(["MBAkmtvl"], mods["default-options"]["dependencies"])
+        self.assertEqual("client", expected_side(mods["default-options"]["pack_environment"]))
+        self.assertEqual("client", expected_side(mods["balm"]["pack_environment"]))
 
     def test_lootjs_is_deliberately_installed_for_integrated_server(self) -> None:
         lock = json.loads((self.pack / "runtime-mods.lock.json").read_text(encoding="utf-8"))
@@ -223,14 +243,44 @@ class PackPolicyTests(unittest.TestCase):
         first_meal = json.loads((self.pack / "kubejs/assets/sbb/patchouli_books/field_journal/en_us/entries/first_meal.json").read_text(encoding="utf-8"))
         self.assertEqual("sbb_core:prepared_fish", first_meal["icon"])
 
+    def test_retained_opening_items_use_original_bundled_pixel_textures(self) -> None:
+        resources = REPO / "core/sbb_core/src/main/resources/assets/sbb_core"
+        expected_parents = {
+            "plant_fiber": "minecraft:item/generated",
+            "sharp_flake": "minecraft:item/generated",
+            "hafted_knife": "minecraft:item/handheld",
+            "cordage": "minecraft:item/generated",
+            "unfired_vessel": "minecraft:item/generated",
+            "fired_vessel": "minecraft:item/generated",
+        }
+        vanilla_proxy_names = ("wheat", "flint", "wooden_sword", "lead", "clay_ball", "brick")
+
+        for item_name, expected_parent in expected_parents.items():
+            with self.subTest(item=item_name):
+                model = json.loads((resources / f"models/item/{item_name}.json").read_text(encoding="utf-8"))
+                self.assertEqual(expected_parent, model["parent"])
+                self.assertEqual(f"sbb_core:item/{item_name}", model["textures"]["layer0"])
+                self.assertFalse(any(proxy in json.dumps(model) for proxy in vanilla_proxy_names))
+
+                texture = (resources / f"textures/item/{item_name}.png").read_bytes()
+                self.assertEqual(b"\x89PNG\r\n\x1a\n", texture[:8])
+                self.assertEqual(
+                    (16, 16),
+                    (int.from_bytes(texture[16:20], "big"), int.from_bytes(texture[20:24], "big")),
+                )
+                self.assertEqual(6, texture[25], f"{item_name} texture must retain a real alpha channel")
+
     def test_protected_campfire_is_core_owned_and_survives_pack_removal(self) -> None:
         script = (self.pack / "kubejs/server_scripts/sbb_opening_recipe_gates.js").read_text(encoding="utf-8")
         self.assertIn("'minecraft:campfire'", script)
         self.assertNotIn("sbb_core:protected_campfire", script)
         recipe = json.loads((REPO / "core/sbb_core/src/main/resources/data/sbb_core/recipe/protected_campfire.json").read_text(encoding="utf-8"))
-        ingredients = {ingredient["item"] for ingredient in recipe["ingredients"]}
+        ingredients = {
+            ingredient["item"] if "item" in ingredient else f"#{ingredient['tag']}"
+            for ingredient in recipe["ingredients"]
+        }
         self.assertEqual(
-            {"minecraft:stick", "sbb_core:wood_billet", "sbb_core:plant_fiber", "sbb_core:loose_stone"},
+            {"#sbb_core:fallen_branches", "sbb_core:wood_billet", "#sbb_core:plant_fibers", "sbb_core:loose_stone"},
             ingredients,
         )
 
@@ -255,11 +305,21 @@ class PackPolicyTests(unittest.TestCase):
         for path in entries.glob("*.json"):
             entry = json.loads(path.read_text(encoding="utf-8"))
             self.assertIs(entry["secret"], True, path.name)
-            self.assertTrue(entry["advancement"].startswith("sbb_core:"), path.name)
+            self.assertTrue(entry["advancement"].startswith("sbb_core:stone_age/"), path.name)
+            advancement = entry["advancement"].split(":", 1)[1]
+            self.assertTrue((REPO / f"core/sbb_core/src/main/resources/data/sbb_core/advancement/{advancement}.json").is_file(), path.name)
         book = json.loads((self.pack / "kubejs/data/sbb/patchouli_books/field_journal/book.json").read_text(encoding="utf-8"))
         self.assertIs(book["use_resource_pack"], True)
         self.assertIs(book["dont_generate_book"], True)
         self.assertEqual("sbb_core:field_journal", book["custom_book_item"])
+        self.assertIs(book["show_toasts"], False)
+        self.assertNotIn("advancements_tab", book)
+
+    def test_legacy_milestone_advancements_never_surface_a_parallel_tree(self) -> None:
+        advancements = REPO / "core/sbb_core/src/main/resources/data/sbb_core/advancement"
+        for path in advancements.glob("*.json"):
+            advancement = json.loads(path.read_text(encoding="utf-8"))
+            self.assertNotIn("display", advancement, path.name)
 
     def test_gradle_entry_points_are_project_local_and_gametest_is_owner_only(self) -> None:
         for name in ("RUN_AUTOMATED_TESTS.ps1", "BUILD_AND_EXPORT.ps1", "OWNER_RUN_GAMETESTS.ps1"):
@@ -270,6 +330,7 @@ class PackPolicyTests(unittest.TestCase):
         gametest = (REPO / "tools/OWNER_RUN_GAMETESTS.ps1").read_text(encoding="utf-8")
         self.assertIn("runGameTestServer", gametest)
         self.assertNotIn("'gameTestServer'", gametest)
+        self.assertIn("not correct\\. Correcting", gametest)
         for required in ("RUN_AUTOMATED_TESTS.ps1", "BUILD_AND_EXPORT.ps1"):
             self.assertNotIn("runGameTestServer", (REPO / "tools" / required).read_text(encoding="utf-8"), required)
 

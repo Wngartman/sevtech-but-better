@@ -37,4 +37,7 @@ if ($gameTestOutput -notmatch '=+\s+\d+\s+GAME TESTS COMPLETE\b') {
 if ($gameTestOutput -match '\brequired tests failed\b' -or $gameTestOutput -match 'Mod loading has failed') {
     throw "GameTest log contains a required-test or mod-loading failure. Log: $gameTestLog"
 }
+if ($gameTestOutput -match 'not correct\. Correcting') {
+    throw "GameTest runtime corrected a shipped configuration instead of loading it exactly. Log: $gameTestLog"
+}
 Write-Host "GameTest execution marker PASS: $gameTestLog"
