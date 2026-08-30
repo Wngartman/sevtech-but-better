@@ -1,0 +1,6 @@
+{
+  "texture": "simpleknapping:textures/gui/knapping/flint_grid.png",
+  "tool": "rocks:cobblestone_splitter",
+  "material": "minecraft:flint",
+  "material_cost": 2
+}

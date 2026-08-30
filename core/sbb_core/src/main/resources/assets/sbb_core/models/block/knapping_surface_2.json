@@ -1,8 +1,0 @@
-{
-  "textures":{"particle":"minecraft:block/deepslate","stone":"minecraft:block/deepslate"},
-  "elements":[
-    {"from":[4,0,3],"to":[9,1,11],"faces":{"up":{"texture":"#stone"},"down":{"texture":"#stone"},"north":{"texture":"#stone"},"south":{"texture":"#stone"},"west":{"texture":"#stone"},"east":{"texture":"#stone"}}},
-    {"from":[9.5,0,6],"to":[13,1,10],"rotation":{"origin":[10,1,8],"axis":"y","angle":45},"faces":{"up":{"texture":"#stone"},"down":{"texture":"#stone"},"north":{"texture":"#stone"},"south":{"texture":"#stone"},"west":{"texture":"#stone"},"east":{"texture":"#stone"}}},
-    {"from":[3,0,11.5],"to":[7,1,14],"rotation":{"origin":[5,1,12],"axis":"y","angle":-22.5},"faces":{"up":{"texture":"#stone"},"down":{"texture":"#stone"},"north":{"texture":"#stone"},"south":{"texture":"#stone"},"west":{"texture":"#stone"},"east":{"texture":"#stone"}}}
-  ]
-}

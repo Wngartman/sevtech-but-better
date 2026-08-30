@@ -1,1 +1,0 @@
-{"type":"minecraft:block","pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"sbb_core:plant_fiber","functions":[{"function":"minecraft:set_count","count":2}]}]},{"rolls":1,"entries":[{"type":"minecraft:item","name":"sbb_core:wild_roots","functions":[{"function":"minecraft:set_count","count":2}]}]}]}
