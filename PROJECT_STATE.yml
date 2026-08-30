@@ -103,7 +103,9 @@ verification:
   final_0_0_3_hashes_recorded: true
   coordinated_build_snapshot:
     exact_tested_source_commit: 84b5b81c1a6b629c9382a493418cad5857bd0bb2
-    final_documentation_commit: pending
+    final_documentation_and_evidence_snapshot: validated_in_clean_detached_worktree
+    final_snapshot_gametests: pass_15_of_15
+    final_branch_ci: pass
     build_command: pwsh -NoProfile -ExecutionPolicy Bypass -File .\tools\BUILD_AND_EXPORT.ps1 -Online
     repository_validation: pass_574_tracked_source_files
     deterministic_generated_files: pass_89

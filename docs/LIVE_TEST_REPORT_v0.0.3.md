@@ -116,7 +116,7 @@ The failed r3/r4 instances are preserved as evidence. The later r4 diagnostic re
 | Fresh r5 exact four-entry initial EMI index with no fluids | LIVE PASS |
 | Natural loose-stone discovery causes immediate quest, stage, and EMI refresh | LIVE PASS, bounded to the first transition |
 | Save/quit, same-JVM rejoin, persisted six-entry EMI and quest, second disconnect | LIVE PASS |
-| Final GameTests at the candidate source | AUTOMATED PASS: 15/15 at `84b5b81`; final documentation commit still requires exact-commit rebuild/CI |
+| Final source and documentation/evidence snapshot | AUTOMATED PASS: clean detached build/export, byte-identical artifacts, 15/15 GameTests, and final milestone-branch CI |
 | Complete survival route through first cast copper object and Age 1 reveal | UNRUN |
 | Jungle, snowy, sparse/desert-edge, village, butchery/tanning, every-tree-shape, kiln/charcoal restart, copper, and transfer worlds | UNRUN |
 | Fifty-seed start matrix | UNRUN |

@@ -569,7 +569,7 @@ No official release ships with a known campaign-bypassing leak or future-informa
 
 ## 12. Current mod research shortlist
 
-This remains a **test bench**, not the final mod list. The prototype admits 17 exact third-party files: EMI, Default Options, Balm, ProgressiveStages, Architectury, FTB Library, FTB Teams, FTB Quests, FerriteCore, Rhino, KubeJS, LootJS, Jade, Patchouli, ModernFix, Butchercraft, and Butchercraft: Tannery. Exact provider IDs, hashes, environments, licenses, dependencies, and purposes are locked in [`pack/runtime-mods.lock.json`](pack/runtime-mods.lock.json). Better Advancements was removed; XMod Compat, Create, and larger survival/technology candidates are not installed. Isolated Butchercraft/Tannery probes succeeded, but that does not replace the pending final integrated client and multiplayer acceptance.
+This remains a **test bench**, not the final mod list. The prototype admits 17 exact third-party files: EMI, Default Options, Balm, ProgressiveStages, Architectury, FTB Library, FTB Teams, FTB Quests, FerriteCore, Rhino, KubeJS, LootJS, Jade, Patchouli, ModernFix, Butchercraft, and Butchercraft: Tannery. Exact provider IDs, hashes, environments, licenses, dependencies, and purposes are locked in [`pack/runtime-mods.lock.json`](pack/runtime-mods.lock.json). Better Advancements was removed; XMod Compat, Create, and larger survival/technology candidates are not installed. Isolated Butchercraft/Tannery probes and integrated stack loading succeeded, but that does not replace the pending complete client route and multiplayer acceptance.
 
 ### Foundation candidates
 
