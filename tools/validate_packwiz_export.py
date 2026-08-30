@@ -59,7 +59,7 @@ def validate(repo: Path, staging_pack: Path, export: Path) -> tuple[list[str], d
             # Packwiz cannot encode these CurseForge-identified FTB Maven downloads as native
             # Modrinth-provider entries and falls back to embedding the exact files in its temporary
             # diagnostic export. The
-            # canonical SBB artifact builder is separately required to keep all 15 third-party
+            # canonical SBB artifact builder is separately required to keep all 17 third-party
             # files as provider references; here we verify Packwiz's three unavoidable FTB fallback
             # bytes exactly instead of mistaking the tool limitation for an unbounded bundle.
             packwiz_fallbacks = {

@@ -1,4 +1,4 @@
-# `sbb_core` 0.0.2-prealpha
+# `sbb_core` 0.0.3-prealpha
 
 Server-authoritative NeoForge core for the Hungry Night vertical slice.
 

@@ -1,7 +1,7 @@
 # Packwiz pack
 
 This is the real pinned Minecraft 1.21.1 / NeoForge 21.1.249 Packwiz project
-for the `0.0.2-prealpha` source pack. Third-party JARs are never committed or bundled; Packwiz
+for the `0.0.3-prealpha` source pack. Third-party JARs are never committed or bundled; Packwiz
 metadata and exported manifests reference provider URLs, sizes, and hashes.
 
 ## Admitted runtime

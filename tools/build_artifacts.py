@@ -14,10 +14,10 @@ from pathlib import Path
 from typing import Iterable
 
 
-VERSION = "0.0.2-prealpha"
-CLIENT_NAME = "SevTech-But-Better-0.0.2-prealpha.mrpack"
-SERVER_NAME = "SevTech-But-Better-0.0.2-prealpha-server.zip"
-CORE_NAME = "sbb_core-0.0.2-prealpha.jar"
+VERSION = "0.0.3-prealpha"
+CLIENT_NAME = "SevTech-But-Better-0.0.3-prealpha.mrpack"
+SERVER_NAME = "SevTech-But-Better-0.0.3-prealpha-server.zip"
+CORE_NAME = "sbb_core-0.0.3-prealpha.jar"
 CHECKSUM_NAME = "SHA256SUMS.txt"
 ZIP_TIME = (1980, 1, 1, 0, 0, 0)
 
@@ -135,7 +135,7 @@ def build(repo: Path, core_jar: Path, output: Path) -> dict[str, object]:
         "server_started": False,
     }
     server_readme = (
-        "SevTech But Better 0.0.2-prealpha server preparation\r\n"
+        "SevTech But Better 0.0.3-prealpha server preparation\r\n"
         "\r\n"
         "This ZIP bundles only the first-party sbb_core JAR and pack-owned config/scripts.\r\n"
         "Third-party mods and NeoForge remain provider references with pinned hashes.\r\n"

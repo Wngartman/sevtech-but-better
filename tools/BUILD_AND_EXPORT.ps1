@@ -64,7 +64,7 @@ else {
 }
 
 $core = Join-Path $repo 'core\sbb_core'
-$coreJar = Join-Path $core 'build\libs\sbb_core-0.0.2-prealpha.jar'
+$coreJar = Join-Path $core 'build\libs\sbb_core-0.0.3-prealpha.jar'
 if (-not $SkipCoreBuild) {
     $null = Assert-JavaMajorVersion -RequiredMajor 21 -Context 'Core Gradle build'
     $gradleEnvironment = @{ 'GRADLE_USER_HOME' = (Join-Path $core '.gradle-user-home') }
@@ -107,7 +107,7 @@ try {
         -Arguments @((Join-Path $PSScriptRoot 'build_artifacts.py'), '--repo', $repo, '--core-jar', $coreJar, '--output', $second, '--report', (Join-Path $reports 'second-build.json')) `
         -WorkingDirectory $repo -LogDirectory $logs -LogName 'artifact-build-second' -TimeoutSeconds 120
 
-    foreach ($name in @('SevTech-But-Better-0.0.2-prealpha.mrpack', 'SevTech-But-Better-0.0.2-prealpha-server.zip', 'sbb_core-0.0.2-prealpha.jar', 'SHA256SUMS.txt')) {
+    foreach ($name in @('SevTech-But-Better-0.0.3-prealpha.mrpack', 'SevTech-But-Better-0.0.3-prealpha-server.zip', 'sbb_core-0.0.3-prealpha.jar', 'SHA256SUMS.txt')) {
         $firstHash = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $first $name)).Hash
         $secondHash = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $second $name)).Hash
         if ($firstHash -ne $secondHash) {
@@ -134,7 +134,7 @@ try {
             -Arguments @((Join-Path $PSScriptRoot 'inspect_artifacts.py'), '--repo', $repo, '--dist', $dist, '--report', (Join-Path $reports 'inspection.json')) `
             -WorkingDirectory $repo -LogDirectory $logs -LogName 'artifact-inspection' -TimeoutSeconds 120
         $finalInspection = Get-Content -Raw -LiteralPath (Join-Path $reports 'inspection.json') | ConvertFrom-Json
-        foreach ($name in @('SevTech-But-Better-0.0.2-prealpha.mrpack', 'SevTech-But-Better-0.0.2-prealpha-server.zip', 'sbb_core-0.0.2-prealpha.jar', 'SHA256SUMS.txt')) {
+        foreach ($name in @('SevTech-But-Better-0.0.3-prealpha.mrpack', 'SevTech-But-Better-0.0.3-prealpha-server.zip', 'sbb_core-0.0.3-prealpha.jar', 'SHA256SUMS.txt')) {
             if ($verifiedInspection.artifacts.$name.sha256 -ne $finalInspection.artifacts.$name.sha256) {
                 throw "Final dist hash differs from the verified staging build: $name"
             }
@@ -169,7 +169,7 @@ finally {
 
 $inspection = Get-Content -Raw -LiteralPath (Join-Path $reports 'inspection.json') | ConvertFrom-Json
 Write-Host 'Deterministic export PASS. SHA-256:'
-foreach ($name in @('SevTech-But-Better-0.0.2-prealpha.mrpack', 'SevTech-But-Better-0.0.2-prealpha-server.zip', 'sbb_core-0.0.2-prealpha.jar')) {
+foreach ($name in @('SevTech-But-Better-0.0.3-prealpha.mrpack', 'SevTech-But-Better-0.0.3-prealpha-server.zip', 'sbb_core-0.0.3-prealpha.jar')) {
     Write-Host "  $($inspection.artifacts.$name.sha256)  $name"
 }
 Write-Host 'No third-party JAR was bundled. No client/server was launched and no EULA was accepted.'
