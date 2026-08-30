@@ -10,7 +10,6 @@ public final class PlayerProfile {
     private final Set<String> observations = new LinkedHashSet<>();
     private int reputationPoints;
     private boolean joinGraceConsumed;
-    private int pendingAuthoredHearthPlacements;
 
     public Set<Expertise> expertise() {
         return Collections.unmodifiableSet(expertise);
@@ -66,23 +65,4 @@ public final class PlayerProfile {
         joinGraceConsumed = consumed;
     }
 
-    public int pendingAuthoredHearthPlacements() {
-        return pendingAuthoredHearthPlacements;
-    }
-
-    public boolean recordAuthoredHearthCraft() {
-        if (pendingAuthoredHearthPlacements >= 64) return false;
-        pendingAuthoredHearthPlacements++;
-        return true;
-    }
-
-    public boolean consumeAuthoredHearthPlacement() {
-        if (pendingAuthoredHearthPlacements <= 0) return false;
-        pendingAuthoredHearthPlacements--;
-        return true;
-    }
-
-    public void setPendingAuthoredHearthPlacements(int count) {
-        pendingAuthoredHearthPlacements = Math.clamp(count, 0, 64);
-    }
 }

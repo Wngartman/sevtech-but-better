@@ -69,20 +69,6 @@ class WorldStateModelTest {
     }
 
     @Test
-    void authoredHearthProofIsActorScopedAndPositionsAreExact() {
-        WorldStateModel model = new WorldStateModel();
-        UUID crafter = UUID.randomUUID();
-        UUID teammate = UUID.randomUUID();
-        assertTrue(model.recordAuthoredHearthCraft(crafter));
-        assertFalse(model.consumeAuthoredHearthPlacement(teammate));
-        assertTrue(model.consumeAuthoredHearthPlacement(crafter));
-        HearthLocation hearth = new HearthLocation("minecraft:overworld", 4, 70, -2);
-        assertTrue(model.addAuthoredHearth(hearth));
-        assertTrue(model.authoredHearths().contains(hearth));
-        assertTrue(model.removeAuthoredHearth(hearth));
-    }
-
-    @Test
     void witnessedCrimeIsPersonalAndRestitutionIsBounded() {
         WorldStateModel model = new WorldStateModel();
         UUID offender = UUID.randomUUID();

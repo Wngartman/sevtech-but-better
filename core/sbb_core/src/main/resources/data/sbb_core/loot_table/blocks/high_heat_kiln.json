@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:block",
-  "pools": [{
-    "rolls": 1,
-    "entries": [{"type": "minecraft:item", "name": "sbb_core:high_heat_kiln"}],
-    "conditions": [{"condition": "minecraft:survives_explosion"}]
-  }]
-}

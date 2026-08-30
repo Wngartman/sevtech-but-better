@@ -13,7 +13,7 @@ import java.util.UUID;
 
 /** Mutable domain model persisted by the single Overworld SavedData authority. */
 public final class WorldStateModel {
-    public static final int CURRENT_DATA_VERSION = 3;
+    public static final int CURRENT_DATA_VERSION = 4;
 
     private int dataVersion = CURRENT_DATA_VERSION;
     private CivilizationStage stage = CivilizationStage.PROLOGUE;
@@ -21,7 +21,6 @@ public final class WorldStateModel {
     private final EnumSet<Milestone> milestones = EnumSet.noneOf(Milestone.class);
     private final Map<UUID, EnumSet<Milestone>> teamMilestones = new LinkedHashMap<>();
     private final Set<String> sharedArchive = new LinkedHashSet<>();
-    private final Set<HearthLocation> authoredHearths = new LinkedHashSet<>();
     private final Map<UUID, PlayerProfile> players = new LinkedHashMap<>();
     private final List<CrimeRecord> crimes = new ArrayList<>();
     private MobProfile mobProfileOverride;
@@ -42,7 +41,6 @@ public final class WorldStateModel {
         return Collections.unmodifiableMap(copy);
     }
     public Set<String> sharedArchive() { return Collections.unmodifiableSet(sharedArchive); }
-    public Set<HearthLocation> authoredHearths() { return Collections.unmodifiableSet(authoredHearths); }
     public Map<UUID, PlayerProfile> players() { return Collections.unmodifiableMap(players); }
     public List<CrimeRecord> crimes() { return Collections.unmodifiableList(crimes); }
     public Optional<MobProfile> mobProfileOverride() { return Optional.ofNullable(mobProfileOverride); }
@@ -145,34 +143,6 @@ public final class WorldStateModel {
         boolean changed = player(playerId).consumeJoinGrace();
         if (changed) revision++;
         return changed;
-    }
-
-    public boolean recordAuthoredHearthCraft(UUID playerId) {
-        boolean changed = player(playerId).recordAuthoredHearthCraft();
-        if (changed) revision++;
-        return changed;
-    }
-
-    public boolean consumeAuthoredHearthPlacement(UUID playerId) {
-        boolean changed = player(playerId).consumeAuthoredHearthPlacement();
-        if (changed) revision++;
-        return changed;
-    }
-
-    public boolean addAuthoredHearth(HearthLocation hearth) {
-        boolean changed = authoredHearths.add(hearth);
-        if (changed) revision++;
-        return changed;
-    }
-
-    public boolean removeAuthoredHearth(HearthLocation hearth) {
-        boolean changed = authoredHearths.remove(hearth);
-        if (changed) revision++;
-        return changed;
-    }
-
-    public void putLoadedAuthoredHearth(HearthLocation hearth) {
-        authoredHearths.add(hearth);
     }
 
     public void addCrime(CrimeRecord crime) {

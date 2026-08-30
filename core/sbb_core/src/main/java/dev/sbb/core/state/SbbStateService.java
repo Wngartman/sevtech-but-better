@@ -1,7 +1,6 @@
 package dev.sbb.core.state;
 
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.level.ServerPlayer;
 
 import java.util.List;
 import java.util.UUID;
@@ -27,23 +26,9 @@ public final class SbbStateService {
         return profile;
     }
 
-    public static boolean completeMilestone(ServerPlayer player, Milestone milestone) {
-        SbbWorldData data = data(player.server);
-        boolean changed = data.model().complete(milestone);
-        if (changed) data.changed();
-        return changed;
-    }
-
     public static boolean grantStage(MinecraftServer server, CivilizationStage stage) {
         SbbWorldData data = data(server);
         boolean changed = data.model().grantStage(stage);
-        if (changed) data.changed();
-        return changed;
-    }
-
-    public static boolean raiseHeat(MinecraftServer server, HeatTier tier) {
-        SbbWorldData data = data(server);
-        boolean changed = data.model().raiseHeatTier(tier);
         if (changed) data.changed();
         return changed;
     }
@@ -79,34 +64,6 @@ public final class SbbStateService {
     public static boolean consumeJoinGrace(MinecraftServer server, UUID playerId) {
         SbbWorldData data = data(server);
         boolean changed = data.model().consumeJoinGrace(playerId);
-        if (changed) data.changed();
-        return changed;
-    }
-
-    public static boolean recordAuthoredHearthCraft(MinecraftServer server, UUID playerId) {
-        SbbWorldData data = data(server);
-        boolean changed = data.model().recordAuthoredHearthCraft(playerId);
-        if (changed) data.changed();
-        return changed;
-    }
-
-    public static boolean consumeAuthoredHearthPlacement(MinecraftServer server, UUID playerId) {
-        SbbWorldData data = data(server);
-        boolean changed = data.model().consumeAuthoredHearthPlacement(playerId);
-        if (changed) data.changed();
-        return changed;
-    }
-
-    public static boolean addAuthoredHearth(MinecraftServer server, HearthLocation hearth) {
-        SbbWorldData data = data(server);
-        boolean changed = data.model().addAuthoredHearth(hearth);
-        if (changed) data.changed();
-        return changed;
-    }
-
-    public static boolean removeAuthoredHearth(MinecraftServer server, HearthLocation hearth) {
-        SbbWorldData data = data(server);
-        boolean changed = data.model().removeAuthoredHearth(hearth);
         if (changed) data.changed();
         return changed;
     }
