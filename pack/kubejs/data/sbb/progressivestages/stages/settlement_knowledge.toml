@@ -2,16 +2,17 @@
 [stage]
 id = "sbb:settlement_knowledge"
 display_name = "Settlement Knowledge"
-description = "Physical Stone Age access token: Settlement Knowledge"
+description = "Internal progression state"
 icon = "sbb_core:bedroll"
 category = "Age 0 — Stone and Flame"
 tags = ["sbb", "stone_age_v2", "access_token"]
 dependency = ["sbb:pottery_knowledge", "sbb:woodcraft_knowledge"]
+hidden = true
 
 [display]
 display_as_unknown_item = true
 obscure_icon = true
-show_tooltip = true
+show_tooltip = false
 show_description_on_tooltip = false
 
 [items]
@@ -55,6 +56,11 @@ locked = [
 ]
 
 [recipes]
+locked_ids = [
+  "id:sbb:settlement_crafting_table",
+  "id:sbb:settlement_oak_planks",
+  "id:sbb:settlement_proper_bed",
+]
 locked_items = [
   "id:minecraft:black_bed",
   "id:minecraft:blue_bed",

@@ -2,13 +2,14 @@
 [stage]
 id = "sbb:awakened"
 display_name = "Awakened"
-description = "Physical Stone Age access token: Awakened"
+description = "Internal progression state"
 icon = "ftbquests:book"
 category = "Age 0 — Stone and Flame"
 tags = ["sbb", "stone_age_v2", "access_token"]
+hidden = true
 
 [display]
 display_as_unknown_item = true
 obscure_icon = true
-show_tooltip = true
+show_tooltip = false
 show_description_on_tooltip = false

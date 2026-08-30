@@ -1,0 +1,126 @@
+{
+  always_invisible: false
+  default_quest_shape: "rsquare"
+  default_hide_dependency_lines: false
+  filename: "clay_and_hearthcraft"
+  group: ""
+  icon: {id: "sbb_core:fired_vessel"}
+  id: "2D85DB89B1D554B4"
+  order_index: 3
+  progression_mode: "linear"
+  hide_quest_details_until_startable: true
+  hide_quest_until_deps_complete: true
+  quests: [
+    {
+      id: "76BDCABBAAF53DDF"
+      x: 0
+      y: 0
+      shape: "rsquare"
+      icon: {id: "minecraft:clay_ball"}
+      tags: ["sbb_required", "sbb_milestone/clay_at_waterline"]
+      dependencies: ["06C54287971CA59B", "2828C2D810C9D64B"]
+      tasks: [
+        {
+          id: "19707390DA4C83E4"
+          type: "advancement"
+          icon: {id: "minecraft:clay_ball"}
+          advancement: "sbb_core:stone_age/clay_at_waterline"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "62C8007A9A9B3F2B"
+      x: 2
+      y: 0
+      shape: "rsquare"
+      icon: {id: "sbb_core:unfired_vessel"}
+      tags: ["sbb_required", "sbb_milestone/unfired_vessel"]
+      dependencies: ["76BDCABBAAF53DDF"]
+      tasks: [
+        {
+          id: "4C7A05BE83429169"
+          type: "advancement"
+          icon: {id: "sbb_core:unfired_vessel"}
+          advancement: "sbb_core:stone_age/shape_the_earth"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "505270CC3D63EE4B"
+      x: 4
+      y: 0
+      shape: "rsquare"
+      icon: {id: "sbb_core:pit_kiln"}
+      tags: ["sbb_required", "sbb_milestone/pit_kiln_built", "sbb_access_stage/sbb/pottery_knowledge"]
+      dependencies: ["62C8007A9A9B3F2B", "5370CB1859410740"]
+      tasks: [
+        {
+          id: "3B69AEA3DC176299"
+          type: "advancement"
+          icon: {id: "sbb_core:pit_kiln"}
+          advancement: "sbb_core:stone_age/pit_kiln"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "27D330810D976496"
+      x: 6
+      y: 0
+      shape: "rsquare"
+      icon: {id: "sbb_core:fired_vessel"}
+      tags: ["sbb_required", "sbb_milestone/pit_kiln"]
+      dependencies: ["505270CC3D63EE4B"]
+      tasks: [
+        {
+          id: "5CDABCDECD7F1C0F"
+          type: "advancement"
+          icon: {id: "sbb_core:fired_vessel"}
+          advancement: "sbb_core:stone_age/vessel_that_lasts"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "766935158E4FA928"
+      x: 8
+      y: 0
+      shape: "rsquare"
+      icon: {id: "sbb_core:fired_vessel"}
+      tags: ["sbb_required", "sbb_milestone/batch_cooking"]
+      dependencies: ["27D330810D976496", "31FFC50955955D9B"]
+      tasks: [
+        {
+          id: "6E6EEA03C3B07F95"
+          type: "advancement"
+          icon: {id: "sbb_core:fired_vessel"}
+          advancement: "sbb_core:stone_age/cook_in_batches"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "443FB17A5723E744"
+      x: 10
+      y: 2
+      shape: "circle"
+      icon: {id: "sbb_core:fired_vessel"}
+      tags: ["sbb_optional", "sbb_milestone/hearth_cook"]
+      dependencies: ["766935158E4FA928"]
+      optional: true
+      tasks: [
+        {
+          id: "7FFFF235B115C5CC"
+          type: "advancement"
+          icon: {id: "sbb_core:fired_vessel"}
+          advancement: "sbb_core:stone_age/hearth_cook"
+          criterion: "earned"
+        }
+      ]
+    }
+  ]
+  quest_links: []
+  images: []
+}

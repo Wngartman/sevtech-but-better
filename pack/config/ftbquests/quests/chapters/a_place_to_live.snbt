@@ -1,0 +1,109 @@
+{
+  always_invisible: false
+  default_quest_shape: "rsquare"
+  default_hide_dependency_lines: false
+  filename: "a_place_to_live"
+  group: ""
+  icon: {id: "sbb_core:bedroll"}
+  id: "7B0BD360C94B684E"
+  order_index: 4
+  progression_mode: "linear"
+  hide_quest_details_until_startable: true
+  hide_quest_until_deps_complete: true
+  quests: [
+    {
+      id: "200BAD5149816E4E"
+      x: 0
+      y: 0
+      shape: "rsquare"
+      icon: {id: "sbb_core:dried_meat"}
+      tags: ["sbb_required", "sbb_milestone/preservation"]
+      dependencies: ["766935158E4FA928", "4B89BAE64B4AD153"]
+      tasks: [
+        {
+          id: "2FB2D8BF15CB4BBF"
+          type: "advancement"
+          icon: {id: "sbb_core:dried_meat"}
+          advancement: "sbb_core:stone_age/keep_what_you_catch"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "03CF86CDB971A546"
+      x: 2
+      y: -2
+      shape: "circle"
+      icon: {id: "sbb_core:treated_hide"}
+      tags: ["sbb_optional", "sbb_milestone/hideworker"]
+      dependencies: ["200BAD5149816E4E", "663A9D6818DF194C", "27D330810D976496"]
+      optional: true
+      tasks: [
+        {
+          id: "7B6919A496292B45"
+          type: "advancement"
+          icon: {id: "sbb_core:treated_hide"}
+          advancement: "sbb_core:stone_age/hideworker"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "047543D57F9E1DF6"
+      x: 2
+      y: 2
+      shape: "circle"
+      icon: {id: "sbb_core:woven_basket"}
+      tags: ["sbb_optional", "sbb_milestone/safe_stores"]
+      dependencies: ["200BAD5149816E4E", "1A150931235F72E5", "27D330810D976496"]
+      optional: true
+      tasks: [
+        {
+          id: "21F8592EE57119A1"
+          type: "advancement"
+          icon: {id: "sbb_core:woven_basket"}
+          advancement: "sbb_core:stone_age/safe_stores"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "1ADEFD10F57DC92C"
+      x: 2
+      y: 0
+      shape: "rsquare"
+      icon: {id: "sbb_core:fish_trap"}
+      tags: ["sbb_required", "sbb_milestone/sustainable_food", "sbb_access_stage/sbb/settlement_knowledge"]
+      dependencies: ["200BAD5149816E4E"]
+      tasks: [
+        {
+          id: "479DB2D63C9240D4"
+          type: "advancement"
+          icon: {id: "sbb_core:fish_trap"}
+          advancement: "sbb_core:stone_age/sustainable_table"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "217770120A06080F"
+      x: 4
+      y: 0
+      shape: "rsquare"
+      icon: {id: "minecraft:white_bed"}
+      tags: ["sbb_required", "sbb_milestone/proper_bed"]
+      dependencies: ["1ADEFD10F57DC92C", "27D330810D976496", "06C54287971CA59B"]
+      tasks: [
+        {
+          id: "762D18996373EFED"
+          type: "advancement"
+          icon: {id: "minecraft:white_bed"}
+          advancement: "sbb_core:stone_age/real_bed"
+          criterion: "earned"
+        }
+      ]
+    }
+  ]
+  quest_links: []
+  images: []
+}

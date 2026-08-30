@@ -2,16 +2,17 @@
 [stage]
 id = "sbb:food_knowledge"
 display_name = "Food Knowledge"
-description = "Physical Stone Age access token: Food Knowledge"
+description = "Internal progression state"
 icon = "sbb_core:cooked_meat"
 category = "Age 0 — Stone and Flame"
 tags = ["sbb", "stone_age_v2", "access_token"]
 dependency = ["sbb:knife_knowledge"]
+hidden = true
 
 [display]
 display_as_unknown_item = true
 obscure_icon = true
-show_tooltip = true
+show_tooltip = false
 show_description_on_tooltip = false
 
 [items]

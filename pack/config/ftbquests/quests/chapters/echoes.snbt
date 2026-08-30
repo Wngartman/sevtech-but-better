@@ -1,0 +1,122 @@
+{
+  always_invisible: false
+  default_quest_shape: "rsquare"
+  default_hide_dependency_lines: false
+  filename: "echoes"
+  group: ""
+  icon: {id: "minecraft:brush"}
+  id: "4C89B5ED315889B8"
+  order_index: 7
+  progression_mode: "linear"
+  hide_quest_details_until_startable: true
+  hide_quest_until_deps_complete: true
+  quests: [
+    {
+      id: "5D48EDC8E033C9D6"
+      x: 0
+      y: 0
+      shape: "hexagon"
+      icon: {id: "minecraft:bell"}
+      tags: ["sbb_story", "sbb_milestone/village_contact"]
+      dependencies: ["06C54287971CA59B"]
+      optional: true
+      invisible: true
+      hide_dependent_lines: true
+      tasks: [
+        {
+          id: "1DAC5B13BE5F1DFD"
+          type: "advancement"
+          icon: {id: "minecraft:bell"}
+          advancement: "sbb_core:stone_age/village_watches"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "2A599486D67D148F"
+      x: 2
+      y: -2
+      shape: "hexagon"
+      icon: {id: "sbb_core:fired_vessel"}
+      tags: ["sbb_story", "sbb_milestone/village_guest"]
+      dependencies: ["5D48EDC8E033C9D6", "766935158E4FA928"]
+      optional: true
+      invisible: true
+      hide_dependent_lines: true
+      tasks: [
+        {
+          id: "38E4BBBF688C19CE"
+          type: "advancement"
+          icon: {id: "sbb_core:fired_vessel"}
+          advancement: "sbb_core:stone_age/gift_freely_given"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "04B0A6E971B937E4"
+      x: 2
+      y: 0
+      shape: "hexagon"
+      icon: {id: "minecraft:iron_golem_spawn_egg"}
+      tags: ["sbb_story", "sbb_milestone/village_crime"]
+      dependencies: ["5D48EDC8E033C9D6"]
+      optional: true
+      invisible: true
+      hide_dependent_lines: true
+      tasks: [
+        {
+          id: "69351F1CA9CB6E3B"
+          type: "advancement"
+          icon: {id: "minecraft:iron_golem_spawn_egg"}
+          advancement: "sbb_core:stone_age/price_for_taking"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "03119F5CA09A88DA"
+      x: 4
+      y: 0
+      shape: "hexagon"
+      icon: {id: "minecraft:emerald"}
+      tags: ["sbb_story", "sbb_milestone/village_restitution"]
+      dependencies: ["04B0A6E971B937E4"]
+      optional: true
+      invisible: true
+      hide_dependent_lines: true
+      tasks: [
+        {
+          id: "207B95AD95AD1070"
+          type: "advancement"
+          icon: {id: "minecraft:emerald"}
+          advancement: "sbb_core:stone_age/restitution"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "4A9C24C0DA6BDC62"
+      x: 2
+      y: 2
+      shape: "hexagon"
+      icon: {id: "minecraft:decorated_pot"}
+      tags: ["sbb_story", "sbb_milestone/ruin_discovery"]
+      dependencies: ["27D330810D976496", "06C54287971CA59B"]
+      optional: true
+      invisible: true
+      hide_dependent_lines: true
+      tasks: [
+        {
+          id: "066CF203CD2F078B"
+          type: "advancement"
+          icon: {id: "minecraft:decorated_pot"}
+          advancement: "sbb_core:stone_age/marks_beneath_soil"
+          criterion: "earned"
+        }
+      ]
+    }
+  ]
+  quest_links: []
+  images: []
+}

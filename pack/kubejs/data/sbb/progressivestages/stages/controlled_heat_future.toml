@@ -2,7 +2,7 @@
 [stage]
 id = "sbb:controlled_heat_future"
 display_name = "Controlled Heat"
-description = "Physical Stone Age access token: Controlled Heat"
+description = "Internal progression state"
 icon = "minecraft:iron_ingot"
 category = "Age 0 — Stone and Flame"
 tags = ["sbb", "stone_age_v2", "access_token"]
@@ -12,7 +12,7 @@ hidden = true
 [display]
 display_as_unknown_item = true
 obscure_icon = true
-show_tooltip = true
+show_tooltip = false
 show_description_on_tooltip = false
 encrypt_blocks = true
 encrypt_as = "minecraft:stone"

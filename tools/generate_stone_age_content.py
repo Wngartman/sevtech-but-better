@@ -134,6 +134,11 @@ STAGE_RULES: dict[str, dict[str, list[str]]] = {
             "minecraft:white_bed",
             "minecraft:yellow_bed",
         ],
+        "recipe_ids": [
+            "sbb:settlement_oak_planks",
+            "sbb:settlement_crafting_table",
+            "sbb:settlement_proper_bed",
+        ],
         "blocks": [
             "minecraft:black_bed",
             "minecraft:blue_bed",
@@ -394,7 +399,7 @@ def render_data_snbt() -> str:
   fallback_locale: \"en_us\"
   grid_scale: 0.5d
   hide_excluded_quests: false
-  lock_message: \"Complete the physical Stone Age milestone first.\"
+  lock_message: \"The way forward is still hidden.\"
   pause_game: false
   progression_mode: \"linear\"
   show_lock_icons: true
@@ -405,10 +410,10 @@ def render_data_snbt() -> str:
 """
 
 
-def render_chapter_snbt(manifest: dict[str, Any]) -> str:
-    chapter = manifest["chapter"]
+def render_chapter_snbt(manifest: dict[str, Any], chapter: dict[str, Any], order_index: int) -> str:
     chapter_id = stable_id("chapter", chapter["slug"])
     quest_ids = {quest["slug"]: stable_id("quest", quest["slug"]) for quest in manifest["quests"]}
+    quests_by_slug = {quest["slug"]: quest for quest in manifest["quests"]}
     milestone_stages = {
         stage["milestone"]: stage["id"]
         for stage in manifest["access_stages"]
@@ -422,14 +427,17 @@ def render_chapter_snbt(manifest: dict[str, Any]) -> str:
         "  default_hide_dependency_lines: false",
         f"  filename: {_string(chapter['slug'])}",
         f"  group: {_string('')}",
-        f"  icon: {{id: {_string('ftbquests:book')}}}",
+        f"  icon: {{id: {_string(chapter['icon'])}}}",
         f"  id: {_string(chapter_id)}",
-        "  order_index: 0",
+        f"  order_index: {order_index}",
         "  progression_mode: \"linear\"",
+        "  hide_quest_details_until_startable: true",
+        "  hide_quest_until_deps_complete: true",
         "  quests: [",
     ]
 
-    for index, quest in enumerate(manifest["quests"]):
+    for index, placement in enumerate(chapter["quests"]):
+        quest = quests_by_slug[placement["slug"]]
         quest_id = quest_ids[quest["slug"]]
         task_id = stable_id("task", quest["slug"])
         shape = "octagon" if quest["slug"] == "copper_dawn" else QUEST_SHAPES[quest["kind"]]
@@ -437,8 +445,8 @@ def render_chapter_snbt(manifest: dict[str, Any]) -> str:
             [
                 "    {",
                 f"      id: {_string(quest_id)}",
-                f"      x: {quest['x']}",
-                f"      y: {quest['y']}",
+                f"      x: {placement['x']}",
+                f"      y: {placement['y']}",
                 f"      shape: {_string(shape)}",
                 f"      icon: {{id: {_string(quest['icon'])}}}",
                 "      tags: ["
@@ -458,17 +466,20 @@ def render_chapter_snbt(manifest: dict[str, Any]) -> str:
             lines.append(f"      dependency_requirement: {_string(quest['dependency_requirement'])}")
         if quest["kind"] != "required":
             lines.append("      optional: true")
+        if quest["kind"] == "story":
+            lines.extend(["      invisible: true", "      hide_dependent_lines: true"])
         lines.extend(
             [
                 "      tasks: [",
                 "        {",
                 f"          id: {_string(task_id)}",
                 "          type: \"advancement\"",
+                f"          icon: {{id: {_string(quest['icon'])}}}",
                 f"          advancement: {_string('sbb_core:stone_age/' + quest['slug'])}",
                 "          criterion: \"earned\"",
                 "        }",
                 "      ]",
-                "    }" + ("," if index < len(manifest["quests"]) - 1 else ""),
+                "    }" + ("," if index < len(chapter["quests"]) - 1 else ""),
             ]
         )
 
@@ -477,20 +488,21 @@ def render_chapter_snbt(manifest: dict[str, Any]) -> str:
 
 
 def render_lang_snbt(manifest: dict[str, Any]) -> str:
-    chapter_id = stable_id("chapter", manifest["chapter"]["slug"])
     entries: dict[str, str | list[str]] = {
         "file.0000000000000001.title": "SevTech But Better",
-        f"chapter.{chapter_id}.title": manifest["chapter"]["title"],
-        f"chapter.{chapter_id}.chapter_subtitle": manifest["chapter"]["subtitle"],
     }
+    for chapter in manifest["quest_chapters"]:
+        chapter_id = stable_id("chapter", chapter["slug"])
+        entries[f"chapter.{chapter_id}.title"] = chapter["title"]
+        entries[f"chapter.{chapter_id}.chapter_subtitle"] = chapter["subtitle"]
     for quest in manifest["quests"]:
         quest_id = stable_id("quest", quest["slug"])
         entries[f"quest.{quest_id}.title"] = quest["title"]
         if quest["kind"] == "required":
             entries[f"quest.{quest_id}.quest_desc"] = [
-                "Problem: " + quest["problem"],
-                "Action: " + quest["action"],
-                "Unlock: " + quest["unlock"],
+                quest["problem"],
+                quest["action"],
+                quest["unlock"],
             ]
         else:
             entries[f"quest.{quest_id}.quest_desc"] = [quest["description"]]
@@ -530,7 +542,7 @@ def render_stage_toml(stage: dict[str, Any], stage_rules: dict[str, dict[str, li
         "[stage]",
         f"id = {_string(stage_id)}",
         f"display_name = {_string(stage['name'])}",
-        f"description = {_string('Physical Stone Age access token: ' + stage['name'])}",
+        f"description = {_string('Internal progression state')}",
         f"icon = {_string(stage['icon'])}",
         f"category = {_string('Age 0 — Stone and Flame')}",
         f"tags = [{_string('sbb')}, {_string('stone_age_v2')}, {_string('access_token')}]",
@@ -547,7 +559,7 @@ def render_stage_toml(stage: dict[str, Any], stage_rules: dict[str, dict[str, li
             "[display]",
             "display_as_unknown_item = true",
             "obscure_icon = true",
-            "show_tooltip = true",
+            "show_tooltip = false",
             "show_description_on_tooltip = false",
         ]
     )
@@ -587,9 +599,12 @@ def build_outputs(repo: Path, manifest_path: Path | None = None) -> dict[Path, b
     stage_rules = build_stage_rules(manifest)
     outputs: dict[Path, bytes] = {
         repo / QUEST_ROOT_REL / "data.snbt": render_data_snbt().encode("utf-8"),
-        repo / QUEST_ROOT_REL / "chapters" / "age_0_stone_and_flame.snbt": render_chapter_snbt(manifest).encode("utf-8"),
         repo / QUEST_ROOT_REL / "lang" / "en_us.snbt": render_lang_snbt(manifest).encode("utf-8"),
     }
+    for order_index, chapter in enumerate(manifest["quest_chapters"]):
+        outputs[repo / QUEST_ROOT_REL / "chapters" / f"{chapter['slug']}.snbt"] = render_chapter_snbt(
+            manifest, chapter, order_index
+        ).encode("utf-8")
     for quest in manifest["quests"]:
         outputs[repo / ADVANCEMENT_ROOT_REL / f"{quest['slug']}.json"] = render_advancement(quest).encode("utf-8")
     for stage in manifest["access_stages"]:
@@ -601,10 +616,13 @@ def build_outputs(repo: Path, manifest_path: Path | None = None) -> dict[Path, b
 def _owned_paths(repo: Path) -> set[Path]:
     paths: set[Path] = set()
     quest_root = repo / QUEST_ROOT_REL
-    for relative in (Path("data.snbt"), Path("chapters/age_0_stone_and_flame.snbt"), Path("lang/en_us.snbt")):
+    for relative in (Path("data.snbt"), Path("lang/en_us.snbt")):
         path = quest_root / relative
         if path.is_file():
             paths.add(path)
+    chapter_root = quest_root / "chapters"
+    if chapter_root.is_dir():
+        paths.update(path for path in chapter_root.glob("*.snbt") if path.is_file())
     advancement_root = repo / ADVANCEMENT_ROOT_REL
     if advancement_root.is_dir():
         paths.update(path for path in advancement_root.glob("*.json") if path.is_file())

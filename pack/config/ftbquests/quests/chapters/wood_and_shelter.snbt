@@ -1,0 +1,199 @@
+{
+  always_invisible: false
+  default_quest_shape: "rsquare"
+  default_hide_dependency_lines: false
+  filename: "wood_and_shelter"
+  group: ""
+  icon: {id: "sbb_core:primitive_axe"}
+  id: "7B437629433F9705"
+  order_index: 2
+  progression_mode: "linear"
+  hide_quest_details_until_startable: true
+  hide_quest_until_deps_complete: true
+  quests: [
+    {
+      id: "70DD42517B5FD3BE"
+      x: 0
+      y: 0
+      shape: "rsquare"
+      icon: {id: "sbb_core:primitive_axe"}
+      tags: ["sbb_required", "sbb_milestone/hatchet"]
+      dependencies: ["7DFEFE8611095967", "73F62B7AD862B381", "2B7DC5D747BF2A36", "610EB7C211E049B8"]
+      tasks: [
+        {
+          id: "3492AF3945327D70"
+          type: "advancement"
+          icon: {id: "sbb_core:primitive_axe"}
+          advancement: "sbb_core:stone_age/hatchet"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "6FC5DAFA5AF38F91"
+      x: 2
+      y: 0
+      shape: "rsquare"
+      icon: {id: "minecraft:oak_log"}
+      tags: ["sbb_required", "sbb_milestone/first_tree", "sbb_access_stage/sbb/woodcraft_knowledge"]
+      dependencies: ["70DD42517B5FD3BE"]
+      tasks: [
+        {
+          id: "274F53BDF7AEDCBF"
+          type: "advancement"
+          icon: {id: "minecraft:oak_log"}
+          advancement: "sbb_core:stone_age/first_tree"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "263160C24E3E2782"
+      x: 4
+      y: 0
+      shape: "rsquare"
+      icon: {id: "sbb_core:primitive_axe"}
+      tags: ["sbb_required", "sbb_milestone/working_stump"]
+      dependencies: ["6FC5DAFA5AF38F91"]
+      tasks: [
+        {
+          id: "2B0F2D3A0C8E79EF"
+          type: "advancement"
+          icon: {id: "sbb_core:primitive_axe"}
+          advancement: "sbb_core:stone_age/working_stump"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "0E9F071ED56B5C37"
+      x: 6
+      y: 0
+      shape: "rsquare"
+      icon: {id: "sbb_core:wood_billet"}
+      tags: ["sbb_required", "sbb_milestone/wood_products", "sbb_access_stage/sbb/stone_tool_knowledge"]
+      dependencies: ["263160C24E3E2782"]
+      tasks: [
+        {
+          id: "6D450540F2974BDD"
+          type: "advancement"
+          icon: {id: "sbb_core:wood_billet"}
+          advancement: "sbb_core:stone_age/billet_bark_firewood"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "2839490171FF9A5E"
+      x: 6
+      y: -3
+      shape: "rsquare"
+      icon: {id: "sbb_core:stone_hammer"}
+      tags: ["sbb_required", "sbb_milestone/stone_tools"]
+      dependencies: ["263160C24E3E2782", "73F62B7AD862B381"]
+      tasks: [
+        {
+          id: "5C64F43EB06D4AC0"
+          type: "advancement"
+          icon: {id: "sbb_core:stone_hammer"}
+          advancement: "sbb_core:stone_age/tools_for_stone"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "2828C2D810C9D64B"
+      x: 8
+      y: -3
+      shape: "rsquare"
+      icon: {id: "sbb_core:handstone"}
+      tags: ["sbb_required", "sbb_milestone/grind_and_crush", "sbb_access_stage/sbb/clay_knowledge"]
+      dependencies: ["2839490171FF9A5E"]
+      tasks: [
+        {
+          id: "49397A641C79CEF7"
+          type: "advancement"
+          icon: {id: "sbb_core:handstone"}
+          advancement: "sbb_core:stone_age/grind_and_crush"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "4FBD2BEC69C6317B"
+      x: 8
+      y: -1
+      shape: "circle"
+      icon: {id: "sbb_core:bark"}
+      tags: ["sbb_optional", "sbb_milestone/no_wasted_timber"]
+      dependencies: ["0E9F071ED56B5C37"]
+      optional: true
+      tasks: [
+        {
+          id: "76BFA902D2CA3D71"
+          type: "advancement"
+          icon: {id: "sbb_core:bark"}
+          advancement: "sbb_core:stone_age/no_wasted_timber"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "1A150931235F72E5"
+      x: 8
+      y: 1
+      shape: "rsquare"
+      icon: {id: "sbb_core:woven_basket"}
+      tags: ["sbb_required", "sbb_milestone/woven_storage"]
+      dependencies: ["0E9F071ED56B5C37", "2B7DC5D747BF2A36"]
+      tasks: [
+        {
+          id: "480C4B73E7E1FA73"
+          type: "advancement"
+          icon: {id: "sbb_core:woven_basket"}
+          advancement: "sbb_core:stone_age/woven_storage"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "06C54287971CA59B"
+      x: 10
+      y: 0
+      shape: "rsquare"
+      icon: {id: "minecraft:campfire"}
+      tags: ["sbb_required", "sbb_milestone/hearth_under_cover"]
+      dependencies: ["5370CB1859410740", "0E9F071ED56B5C37"]
+      tasks: [
+        {
+          id: "41D116C72E984797"
+          type: "advancement"
+          icon: {id: "minecraft:campfire"}
+          advancement: "sbb_core:stone_age/hearth_under_cover"
+          criterion: "earned"
+        }
+      ]
+    },
+    {
+      id: "5BA56A54ECD27EA9"
+      x: 12
+      y: 2
+      shape: "circle"
+      icon: {id: "minecraft:oak_slab"}
+      tags: ["sbb_optional", "sbb_milestone/shelter_builder"]
+      dependencies: ["06C54287971CA59B"]
+      optional: true
+      tasks: [
+        {
+          id: "4E721C387EAB1B80"
+          type: "advancement"
+          icon: {id: "minecraft:oak_slab"}
+          advancement: "sbb_core:stone_age/shelter_builder"
+          criterion: "earned"
+        }
+      ]
+    }
+  ]
+  quest_links: []
+  images: []
+}

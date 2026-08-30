@@ -37,6 +37,8 @@ class StoneAgeGeneratedContentTests(unittest.TestCase):
         self.assertEqual([], errors)
         self.assertEqual("PASS", summary["status"])
         self.assertEqual(36, summary["ftb_required_route"])
+        self.assertEqual(8, summary["quest_chapters"])
+        self.assertEqual(8, summary["ftb_chapters"])
         self.assertEqual(61, summary["ftb_quest_entries"])
         self.assertEqual(17, summary["access_stages"])
         self.assertEqual(61, summary["hidden_advancements"])
@@ -45,7 +47,7 @@ class StoneAgeGeneratedContentTests(unittest.TestCase):
         first = build_outputs(REPO, self.manifest_path)
         second = build_outputs(REPO, self.manifest_path)
         self.assertEqual(first, second)
-        self.assertEqual(81, len(first))
+        self.assertEqual(88, len(first))
         self.assertEqual("6FF81E82DC9676A2", stable_id("quest", "awakened_empty_handed"))
         self.assertRegex(stable_id("task", "copper_dawn"), r"^[0-7][0-9A-F]{15}$")
 
@@ -63,6 +65,43 @@ class StoneAgeGeneratedContentTests(unittest.TestCase):
         convergence["dependency_requirement"] = "all_completed"
         errors, _ = validate_manifest(changed)
         self.assertTrue(any("food route convergence" in error for error in errors))
+
+    def test_player_copy_gate_rejects_templates_meta_language_and_raw_ids(self) -> None:
+        changed = copy.deepcopy(self.manifest)
+        root = next(quest for quest in changed["quests"] if quest["slug"] == "awakened_empty_handed")
+        root["title"] = "Awakened"
+        root["problem"] = "Problem: Validation grants sbb:stone_knowledge progression."
+        root["unlock"] = "A" * 161 + "."
+        errors, _ = validate_manifest(changed)
+        self.assertTrue(any("two to five words" in error for error in errors))
+        self.assertTrue(any("forbidden template heading" in error for error in errors))
+        self.assertTrue(any("implementation vocabulary" in error for error in errors))
+        self.assertTrue(any("internal identifier" in error for error in errors))
+        self.assertTrue(any("maximum" in error for error in errors))
+
+    def test_core_player_language_uses_natural_tree_denial(self) -> None:
+        language = json.loads(
+            (REPO / "core/sbb_core/src/main/resources/assets/sbb_core/lang/en_us.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        self.assertEqual(
+            "You need a proper cutting tool to fell this tree.",
+            language["message.sbb_core.logs.need_cutting_tool"],
+        )
+        player_values = "\n".join(language.values()).casefold()
+        for rejected in (
+            "bare hands cannot work a trunk.",
+            "authored",
+            "validation",
+            "proof",
+            "bypass",
+            "access token",
+            "progression",
+            "visible-state",
+        ):
+            with self.subTest(rejected=rejected):
+                self.assertNotIn(rejected, player_values)
 
     def test_no_stage_locks_its_own_physical_proof(self) -> None:
         for stage_id, rules in build_stage_rules(self.manifest).items():
@@ -110,6 +149,21 @@ class StoneAgeGeneratedContentTests(unittest.TestCase):
         errors, _ = validate_manifest(changed)
         self.assertTrue(any("world-story resources must not be stage-locked" in error for error in errors))
 
+    def test_access_tokens_are_hidden_and_stage_varying_recipes_can_reappear(self) -> None:
+        self.assertTrue(all(stage.get("hidden") is True for stage in self.manifest["access_stages"]))
+        rules = build_stage_rules(self.manifest)
+        self.assertEqual(
+            {
+                "sbb:settlement_oak_planks",
+                "sbb:settlement_crafting_table",
+                "sbb:settlement_proper_bed",
+            },
+            set(rules["sbb:settlement_knowledge"]["recipe_ids"]),
+        )
+        viewer = (REPO / "pack/kubejs/server_scripts/sbb_recipe_viewer_gates.js").read_text(encoding="utf-8")
+        for recipe in rules["sbb:settlement_knowledge"]["recipe_ids"]:
+            self.assertNotIn(recipe, viewer)
+
     def test_generated_content_has_no_pseudo_hearth_registry_id(self) -> None:
         outputs = build_outputs(REPO, self.manifest_path)
         self.assertFalse(
@@ -130,10 +184,10 @@ class StoneAgeGeneratedContentTests(unittest.TestCase):
                 self.assertIn(gate, source)
         for source in (automated, export, ci):
             self.assertIn("runtime-clean.txt", source)
-        self.assertEqual("0.0.2-prealpha", VERSION)
-        self.assertEqual("SevTech-But-Better-0.0.2-prealpha.mrpack", CLIENT_NAME)
-        self.assertEqual("SevTech-But-Better-0.0.2-prealpha-server.zip", SERVER_NAME)
-        self.assertEqual("sbb_core-0.0.2-prealpha.jar", CORE_NAME)
+        self.assertEqual("0.0.3-prealpha", VERSION)
+        self.assertEqual("SevTech-But-Better-0.0.3-prealpha.mrpack", CLIENT_NAME)
+        self.assertEqual("SevTech-But-Better-0.0.3-prealpha-server.zip", SERVER_NAME)
+        self.assertEqual("sbb_core-0.0.3-prealpha.jar", CORE_NAME)
 
 
 if __name__ == "__main__":

@@ -38,6 +38,32 @@ HEX_ID = re.compile(r"^[0-7][0-9A-F]{15}$")
 RESOURCE_ID = re.compile(r"^[a-z0-9_.-]+:[a-z0-9_./-]+$")
 SLUG = re.compile(r"^[a-z0-9]+(?:_[a-z0-9]+)*$")
 STAGE_ID = re.compile(r"^sbb:[a-z0-9]+(?:_[a-z0-9]+)*$")
+CORE_LANG_REL = Path("core/sbb_core/src/main/resources/assets/sbb_core/lang/en_us.json")
+PLAYER_COPY_MAX_CHARS = 160
+PLAYER_COPY_TITLE_WORDS = re.compile(r"[A-Za-z0-9]+(?:[’'-][A-Za-z0-9]+)*")
+PLAYER_COPY_RAW_ID = re.compile(r"\b[a-z0-9_.-]+:[a-z0-9_./-]+\b|\b[a-z]+(?:_[a-z0-9]+)+\b")
+PLAYER_COPY_FORBIDDEN_HEADING = re.compile(
+    r"^\s*(?:problem|action|unlock|implementation|capability|token|projection)\s*:",
+    re.IGNORECASE,
+)
+PLAYER_COPY_FORBIDDEN_VOCABULARY = re.compile(
+    r"\b(?:authored|validation|proof|bypass(?:ed|es|ing)?|access tokens?|raw ids?|"
+    r"progression|visible[- ]state|implementation|capability|projection|token|"
+    r"registry ids?|milestones?|admitted|bounded|size[- ]scaled)\b",
+    re.IGNORECASE,
+)
+EXPECTED_LOCK_MESSAGE = "The way forward is still hidden."
+EXPECTED_CORE_FORMAT_ARGUMENTS = {
+    "message.sbb_core.knapping.strike": 2,
+    "message.sbb_core.felling.invalid_tree": 2,
+    "message.sbb_core.felling.started": 3,
+    "message.sbb_core.felling.progress": 2,
+    "message.sbb_core.felling.complete": 1,
+    "message.sbb_core.stump.progress": 2,
+    "message.sbb_core.vessel.needs_batch": 1,
+    "message.sbb_core.vessel.needs_preservation": 1,
+    "message.sbb_core.ruin.first_layer": 3,
+}
 
 
 # This is the source-level registry spelling contract for generated references.
@@ -383,12 +409,136 @@ def _ancestors(node: str, graph: dict[str, set[str]]) -> set[str]:
     return result
 
 
+def _player_copy_errors(
+    label: str,
+    value: Any,
+    *,
+    sentence: bool = False,
+    quest_title: bool = False,
+) -> list[str]:
+    if not isinstance(value, str) or not value.strip():
+        return [f"{label}: player copy is empty or not a string"]
+    text = value.strip()
+    errors: list[str] = []
+    if value != text:
+        errors.append(f"{label}: player copy has leading or trailing whitespace")
+    if len(text) > PLAYER_COPY_MAX_CHARS:
+        errors.append(
+            f"{label}: player copy is {len(text)} characters; maximum is {PLAYER_COPY_MAX_CHARS}"
+        )
+    if text[0].isalpha() and not text[0].isupper():
+        errors.append(f"{label}: player copy must begin with a capital letter")
+    if sentence and text[-1] not in ".!?":
+        errors.append(f"{label}: player-facing sentence has no closing punctuation")
+    if quest_title:
+        word_count = len(PLAYER_COPY_TITLE_WORDS.findall(text))
+        if not 2 <= word_count <= 5:
+            errors.append(f"{label}: quest title must contain two to five words, found {word_count}")
+        if text[-1] in ".!?;:":
+            errors.append(f"{label}: quest title ends with sentence punctuation")
+    if PLAYER_COPY_FORBIDDEN_HEADING.search(text):
+        errors.append(f"{label}: player copy begins with a forbidden template heading")
+    match = PLAYER_COPY_FORBIDDEN_VOCABULARY.search(text)
+    if match:
+        errors.append(f"{label}: player copy exposes implementation vocabulary {match.group(0)!r}")
+    match = PLAYER_COPY_RAW_ID.search(text)
+    if match:
+        errors.append(f"{label}: player copy exposes an internal identifier {match.group(0)!r}")
+    if "Bare hands cannot work a trunk.".lower() in text.lower():
+        errors.append(f"{label}: player copy contains the rejected tree-denial sentence")
+    return errors
+
+
+def validate_manifest_player_copy(manifest: dict[str, Any]) -> tuple[list[str], dict[str, Any]]:
+    errors: list[str] = []
+    checked: list[tuple[str, str]] = []
+
+    def check(label: str, value: Any, *, sentence: bool = False, quest_title: bool = False) -> None:
+        errors.extend(_player_copy_errors(label, value, sentence=sentence, quest_title=quest_title))
+        if isinstance(value, str) and value.strip():
+            checked.append((label, value.strip()))
+
+    chapter = manifest.get("chapter", {})
+    if isinstance(chapter, dict):
+        check("chapter.title", chapter.get("title"))
+        subtitles = chapter.get("subtitle", [])
+        if isinstance(subtitles, list):
+            for index, line in enumerate(subtitles):
+                check(f"chapter.subtitle[{index}]", line, sentence=True)
+
+    chapters = manifest.get("quest_chapters", [])
+    if isinstance(chapters, list):
+        for chapter_spec in chapters:
+            if not isinstance(chapter_spec, dict):
+                continue
+            slug = chapter_spec.get("slug", "unknown")
+            check(f"chapter {slug}.title", chapter_spec.get("title"))
+            subtitles = chapter_spec.get("subtitle", [])
+            if isinstance(subtitles, list):
+                for index, line in enumerate(subtitles):
+                    check(f"chapter {slug}.subtitle[{index}]", line, sentence=True)
+
+    quests = manifest.get("quests", [])
+    if isinstance(quests, list):
+        for quest in quests:
+            if not isinstance(quest, dict):
+                continue
+            slug = quest.get("slug", "unknown")
+            check(f"quest {slug}.title", quest.get("title"), quest_title=True)
+            if quest.get("kind") == "required":
+                for field in ("problem", "action", "unlock"):
+                    check(f"quest {slug}.{field}", quest.get(field), sentence=True)
+            else:
+                check(f"quest {slug}.description", quest.get("description"), sentence=True)
+            for field in ("reward_text", "reward_description"):
+                if field in quest:
+                    check(f"quest {slug}.{field}", quest.get(field), sentence=True)
+
+    duplicate_labels: dict[str, list[str]] = {}
+    for label, value in checked:
+        duplicate_labels.setdefault(value.casefold(), []).append(label)
+    for labels in duplicate_labels.values():
+        quest_labels = [label for label in labels if label.startswith("quest ")]
+        if len(quest_labels) > 1:
+            errors.append(f"duplicate player wording across quests: {quest_labels}")
+    return errors, {"manifest_player_copy_lines": len(checked)}
+
+
+def validate_core_language(repo: Path) -> tuple[list[str], dict[str, Any]]:
+    errors: list[str] = []
+    path = repo / CORE_LANG_REL
+    try:
+        language = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return [f"cannot load SBB Core English language file: {exc}"], {"core_player_copy_entries": 0}
+    if not isinstance(language, dict):
+        return ["SBB Core English language file is not an object"], {"core_player_copy_entries": 0}
+
+    for key, value in language.items():
+        sentence = key.startswith("message.") or key.endswith(".description")
+        errors.extend(_player_copy_errors(f"core language {key}", value, sentence=sentence))
+        if isinstance(value, str):
+            expected_arguments = EXPECTED_CORE_FORMAT_ARGUMENTS.get(key, 0)
+            actual_arguments = value.count("%s")
+            if actual_arguments != expected_arguments:
+                errors.append(
+                    f"core language {key}: expected {expected_arguments} format arguments, found {actual_arguments}"
+                )
+    if language.get("message.sbb_core.logs.need_cutting_tool") != (
+        "You need a proper cutting tool to fell this tree."
+    ):
+        errors.append("tree-denial copy differs from the owner-approved natural sentence")
+    return errors, {"core_player_copy_entries": len(language)}
+
+
 def validate_manifest(manifest: dict[str, Any]) -> tuple[list[str], dict[str, Any]]:
     errors: list[str] = []
     if manifest.get("schema_version") != 2:
         errors.append("manifest schema_version must be 2")
     if manifest.get("milestone_version") != "stone_age_v2":
         errors.append("manifest milestone_version must be stone_age_v2")
+    copy_errors, copy_summary = validate_manifest_player_copy(manifest)
+    errors.extend(copy_errors)
 
     classification = manifest.get("registry_classification", {})
     if not isinstance(classification, dict) or set(classification) != {
@@ -485,6 +635,60 @@ def validate_manifest(manifest: dict[str, Any]) -> tuple[list[str], dict[str, An
         if any(name in title for name in ("ftb quests", "progressivestages", "kubejs", "butchercraft", "tannery")):
             errors.append(f"quest title exposes a mod name: {quest.get('title')!r}")
 
+    quest_chapters = manifest.get("quest_chapters", [])
+    if not isinstance(quest_chapters, list) or len(quest_chapters) < 6:
+        errors.append("quest_chapters must contain at least six readable chapters")
+        quest_chapters = []
+    chapter_slugs: list[str] = []
+    placed_quests: list[str] = []
+    placement_by_quest: dict[str, dict[str, Any]] = {}
+    for chapter in quest_chapters:
+        if not isinstance(chapter, dict):
+            errors.append("quest chapter is not an object")
+            continue
+        chapter_slug = chapter.get("slug", "")
+        chapter_slugs.append(chapter_slug)
+        if not SLUG.fullmatch(chapter_slug):
+            errors.append(f"invalid quest chapter slug: {chapter_slug!r}")
+        if not isinstance(chapter.get("title"), str) or not chapter["title"].strip():
+            errors.append(f"quest chapter has no title: {chapter_slug!r}")
+        if not isinstance(chapter.get("subtitle"), list) or not chapter["subtitle"]:
+            errors.append(f"quest chapter has no subtitle: {chapter_slug!r}")
+        if not isinstance(chapter.get("icon"), str) or not RESOURCE_ID.fullmatch(chapter["icon"]):
+            errors.append(f"quest chapter has invalid icon: {chapter_slug!r}")
+        placements = chapter.get("quests", [])
+        if not isinstance(placements, list) or not placements:
+            errors.append(f"quest chapter is empty: {chapter_slug!r}")
+            continue
+        if len(placements) > 16:
+            errors.append(f"quest chapter exceeds the 16-node readability cap: {chapter_slug}")
+        occupied: set[tuple[int | float, int | float]] = set()
+        for placement in placements:
+            if not isinstance(placement, dict) or set(placement) != {"slug", "x", "y"}:
+                errors.append(f"quest chapter placement has invalid fields: {chapter_slug}")
+                continue
+            slug = placement["slug"]
+            placed_quests.append(slug)
+            placement_by_quest[slug] = placement
+            if not isinstance(placement["x"], (int, float)) or not isinstance(placement["y"], (int, float)):
+                errors.append(f"quest chapter placement is not numeric: {slug}")
+            coordinate = (placement["x"], placement["y"])
+            if coordinate in occupied:
+                errors.append(f"quest chapter has overlapping nodes at {coordinate}: {chapter_slug}")
+            occupied.add(coordinate)
+            quest = next((candidate for candidate in quests if candidate.get("slug") == slug), None)
+            if quest is not None and bool(chapter.get("story")) != (quest.get("kind") == "story"):
+                errors.append(f"story visibility boundary differs for quest {slug}")
+    for duplicate in sorted(_duplicates(chapter_slugs)):
+        errors.append(f"duplicate quest chapter slug: {duplicate}")
+    for duplicate in sorted(_duplicates(placed_quests)):
+        errors.append(f"quest appears in multiple chapters: {duplicate}")
+    if set(placed_quests) != set(slugs):
+        errors.append(
+            f"quest chapter coverage differs: missing={sorted(set(slugs)-set(placed_quests))}, "
+            f"extra={sorted(set(placed_quests)-set(slugs))}"
+        )
+
     graph = {quest["slug"]: set(quest.get("deps", [])) for quest in quests if "slug" in quest}
     errors.extend(_graph_errors(graph, "quest"))
     root = manifest.get("chapter", {}).get("root")
@@ -535,7 +739,7 @@ def validate_manifest(manifest: dict[str, Any]) -> tuple[list[str], dict[str, An
     if set(MILESTONE_PROOF_RESOURCES) != set(stage_graph):
         errors.append("milestone proof resource coverage differs from access stages")
 
-    all_ids = [stable_id("chapter", manifest["chapter"]["slug"])]
+    all_ids = [stable_id("chapter", chapter["slug"]) for chapter in quest_chapters]
     all_ids.extend(stable_id("quest", slug) for slug in slugs)
     all_ids.extend(stable_id("task", slug) for slug in slugs)
     for value in all_ids:
@@ -545,8 +749,10 @@ def validate_manifest(manifest: dict[str, Any]) -> tuple[list[str], dict[str, An
         errors.append(f"deterministic ID collision: {duplicate}")
 
     summary = {
+        **copy_summary,
         "quest_counts": dict(counts),
         "quests": len(quests),
+        "quest_chapters": len(quest_chapters),
         "access_stages": len(stages),
         "deterministic_ids": len(all_ids),
         "staged_registry_classifications": len(stage_classifications),
@@ -560,7 +766,6 @@ def validate_ftb_quests(repo: Path, manifest: dict[str, Any]) -> tuple[list[str]
     root = repo / QUEST_ROOT_REL
     try:
         data = parse_snbt(root / "data.snbt")
-        chapter = parse_snbt(root / "chapters/age_0_stone_and_flame.snbt")
         lang = parse_snbt(root / "lang/en_us.snbt")
     except (OSError, SnbtError) as exc:
         return [f"FTB Quests SNBT parse failed: {exc}"], {"ftb_quest_entries": 0}
@@ -575,24 +780,51 @@ def validate_ftb_quests(repo: Path, manifest: dict[str, Any]) -> tuple[list[str]
         errors.append("quest book recovery and normal FTB GUI/key access are not configured")
     if data.get("verify_on_load") is not True:
         errors.append("FTB Quests must verify advancement tasks on load")
+    if data.get("lock_message") != EXPECTED_LOCK_MESSAGE:
+        errors.append("FTB locked-quest message differs from the natural hidden-path copy")
     if any(key in data for key in ("rewards", "commands", "command")):
         errors.append("FTB data file contains a command or reward authority")
 
-    chapter_id = stable_id("chapter", manifest["chapter"]["slug"])
-    if not isinstance(chapter, dict) or chapter.get("id") != chapter_id:
-        errors.append("FTB chapter ID differs from deterministic manifest ID")
-        quest_entries: list[Any] = []
-    else:
-        quest_entries = chapter.get("quests", [])
-    if chapter.get("filename") != manifest["chapter"]["slug"] or chapter.get("always_invisible") is not False:
-        errors.append("FTB chapter filename/visibility differs from manifest")
-    if chapter.get("group") != "" or chapter.get("order_index") != 0:
-        errors.append("Stone Age chapter must be first in the default chapter group")
-    if chapter.get("quest_links") != [] or chapter.get("images") != []:
-        errors.append("generated chapter contains an unexpected link or image object")
-    if not isinstance(quest_entries, list) or len(quest_entries) != len(manifest["quests"]):
-        errors.append(f"FTB chapter quest count differs: {len(quest_entries) if isinstance(quest_entries, list) else 'invalid'}")
-        quest_entries = []
+    quest_entries: list[Any] = []
+    placement_by_id: dict[str, dict[str, Any]] = {}
+    parsed_chapter_count = 0
+    for order_index, chapter_spec in enumerate(manifest["quest_chapters"]):
+        chapter_path = root / "chapters" / f"{chapter_spec['slug']}.snbt"
+        try:
+            chapter = parse_snbt(chapter_path)
+        except (OSError, SnbtError) as exc:
+            errors.append(f"FTB Quests chapter parse failed: {exc}")
+            continue
+        parsed_chapter_count += 1
+        chapter_id = stable_id("chapter", chapter_spec["slug"])
+        if not isinstance(chapter, dict) or chapter.get("id") != chapter_id:
+            errors.append(f"FTB chapter ID differs from deterministic manifest ID: {chapter_spec['slug']}")
+            continue
+        if chapter.get("filename") != chapter_spec["slug"] or chapter.get("always_invisible") is not False:
+            errors.append(f"FTB chapter filename/visibility differs from manifest: {chapter_spec['slug']}")
+        if chapter.get("group") != "" or chapter.get("order_index") != order_index:
+            errors.append(f"FTB chapter group/order differs: {chapter_spec['slug']}")
+        if chapter.get("icon") != {"id": chapter_spec["icon"]}:
+            errors.append(f"FTB chapter icon differs: {chapter_spec['slug']}")
+        if chapter.get("hide_quest_details_until_startable") is not True:
+            errors.append(f"FTB chapter exposes locked quest details: {chapter_spec['slug']}")
+        if chapter.get("hide_quest_until_deps_complete") is not True:
+            errors.append(f"FTB chapter exposes quests before direct dependencies complete: {chapter_spec['slug']}")
+        if chapter.get("quest_links") != [] or chapter.get("images") != []:
+            errors.append(f"generated chapter contains an unexpected link or image object: {chapter_spec['slug']}")
+        entries = chapter.get("quests", [])
+        if not isinstance(entries, list) or len(entries) != len(chapter_spec["quests"]):
+            errors.append(
+                f"FTB chapter quest count differs for {chapter_spec['slug']}: "
+                f"{len(entries) if isinstance(entries, list) else 'invalid'}"
+            )
+            continue
+        quest_entries.extend(entries)
+        for placement in chapter_spec["quests"]:
+            placement_by_id[stable_id("quest", placement["slug"])] = placement
+
+    if len(quest_entries) != len(manifest["quests"]):
+        errors.append(f"FTB total quest count differs: {len(quest_entries)}")
 
     manifest_by_id = {
         stable_id("quest", quest["slug"]): quest for quest in manifest["quests"]
@@ -617,7 +849,8 @@ def validate_ftb_quests(repo: Path, manifest: dict[str, Any]) -> tuple[list[str]
             errors.append(f"{quest['slug']}: FTB quest shape differs ({entry.get('shape')!r})")
         if entry.get("icon") != {"id": quest["icon"]}:
             errors.append(f"{quest['slug']}: FTB icon differs from manifest")
-        if entry.get("x") != quest["x"] or entry.get("y") != quest["y"]:
+        placement = placement_by_id.get(quest_id, {})
+        if entry.get("x") != placement.get("x") or entry.get("y") != placement.get("y"):
             errors.append(f"{quest['slug']}: FTB coordinates differ from manifest")
         if quest["kind"] == "required":
             required_count += 1
@@ -625,6 +858,11 @@ def validate_ftb_quests(repo: Path, manifest: dict[str, Any]) -> tuple[list[str]
                 errors.append(f"required quest is marked optional: {quest['slug']}")
         elif entry.get("optional") is not True:
             errors.append(f"non-required branch can gate chapter completion: {quest['slug']}")
+        if quest["kind"] == "story":
+            if entry.get("invisible") is not True or entry.get("hide_dependent_lines") is not True:
+                errors.append(f"story quest is visible before discovery: {quest['slug']}")
+        elif entry.get("invisible", False):
+            errors.append(f"ordinary quest is unexpectedly invisible: {quest['slug']}")
         if quest.get("dependency_requirement"):
             if entry.get("dependency_requirement") != quest["dependency_requirement"]:
                 errors.append(f"{quest['slug']}: dependency requirement differs")
@@ -638,6 +876,7 @@ def validate_ftb_quests(repo: Path, manifest: dict[str, Any]) -> tuple[list[str]
             expected_task = {
                 "id": stable_id("task", quest["slug"]),
                 "type": "advancement",
+                "icon": {"id": quest["icon"]},
                 "advancement": "sbb_core:stone_age/" + quest["slug"],
                 "criterion": "earned",
             }
@@ -669,17 +908,37 @@ def validate_ftb_quests(repo: Path, manifest: dict[str, Any]) -> tuple[list[str]
     if not isinstance(lang, dict):
         errors.append("FTB language table is not a compound")
         lang = {}
-    expected_lang_keys = {
-        "file.0000000000000001.title",
-        f"chapter.{chapter_id}.title",
-        f"chapter.{chapter_id}.chapter_subtitle",
-    }
+    expected_lang_keys = {"file.0000000000000001.title"}
+    if lang.get("file.0000000000000001.title") != "SevTech But Better":
+        errors.append("FTB quest-file title differs from the pack title")
+    for chapter_spec in manifest["quest_chapters"]:
+        chapter_id = stable_id("chapter", chapter_spec["slug"])
+        title_key = f"chapter.{chapter_id}.title"
+        subtitle_key = f"chapter.{chapter_id}.chapter_subtitle"
+        expected_lang_keys.update(
+            {
+                title_key,
+                subtitle_key,
+            }
+        )
+        if lang.get(title_key) != chapter_spec["title"]:
+            errors.append(f"{chapter_spec['slug']}: generated chapter title differs from manifest")
+        if lang.get(subtitle_key) != chapter_spec["subtitle"]:
+            errors.append(f"{chapter_spec['slug']}: generated chapter subtitle differs from manifest")
     for quest in manifest["quests"]:
         quest_id = stable_id("quest", quest["slug"])
-        expected_lang_keys.update({f"quest.{quest_id}.title", f"quest.{quest_id}.quest_desc"})
-        desc = lang.get(f"quest.{quest_id}.quest_desc")
-        if quest["kind"] == "required" and (not isinstance(desc, list) or len(desc) != 3):
-            errors.append(f"{quest['slug']}: required Problem/Action/Unlock text is not three lines")
+        title_key = f"quest.{quest_id}.title"
+        description_key = f"quest.{quest_id}.quest_desc"
+        expected_lang_keys.update({title_key, description_key})
+        if lang.get(title_key) != quest["title"]:
+            errors.append(f"{quest['slug']}: generated quest title differs from manifest")
+        desc = lang.get(description_key)
+        if quest["kind"] == "required":
+            expected_desc = [quest["problem"], quest["action"], quest["unlock"]]
+        else:
+            expected_desc = [quest["description"]]
+        if desc != expected_desc:
+            errors.append(f"{quest['slug']}: generated quest description differs from manifest")
     if set(lang) != expected_lang_keys:
         errors.append(
             f"FTB translation coverage differs: missing={sorted(expected_lang_keys-set(lang))}, "
@@ -687,6 +946,7 @@ def validate_ftb_quests(repo: Path, manifest: dict[str, Any]) -> tuple[list[str]
         )
 
     return errors, {
+        "ftb_chapters": parsed_chapter_count,
         "ftb_quest_entries": len(quest_entries),
         "ftb_required_route": required_count,
         "ftb_translation_entries": len(lang),
@@ -723,6 +983,8 @@ def validate_stages(repo: Path, manifest: dict[str, Any]) -> tuple[list[str], di
             errors.append(f"{stage_id}: stage dependencies differ from manifest")
         if bool(metadata.get("hidden", False)) != bool(stage.get("hidden", False)):
             errors.append(f"{stage_id}: hidden flag differs from manifest")
+        if metadata.get("description") != "Internal progression state":
+            errors.append(f"{stage_id}: player-facing stage description leaks implementation detail")
         if any(key in doc for key in ("rewards", "cost", "triggers", "revokes")):
             errors.append(f"{stage_id}: generated access token has an alternate grant/reward path")
 
@@ -753,6 +1015,8 @@ def validate_stages(repo: Path, manifest: dict[str, Any]) -> tuple[list[str], di
         display = doc.get("display", {})
         if display.get("display_as_unknown_item") is not True or display.get("obscure_icon") is not True:
             errors.append(f"{stage_id}: locked content is not masked")
+        if display.get("show_tooltip") is not False or display.get("show_description_on_tooltip") is not False:
+            errors.append(f"{stage_id}: access-token tooltip leaks progression internals")
         should_encrypt = stage_id in ENCRYPTED_STAGES
         if bool(display.get("encrypt_blocks", False)) != should_encrypt:
             errors.append(f"{stage_id}: encrypted-block policy differs from concealment plan")
@@ -940,6 +1204,8 @@ def validate(repo: Path, manifest_path: Path) -> tuple[list[str], dict[str, Any]
 
     manifest_errors, manifest_summary = validate_manifest(manifest)
     errors.extend(manifest_errors)
+    language_errors, language_summary = validate_core_language(repo)
+    errors.extend(language_errors)
     parity_errors, parity_summary = validate_generated_parity(repo, manifest_path)
     errors.extend(parity_errors)
     quest_errors, quest_summary = validate_ftb_quests(repo, manifest)
@@ -953,6 +1219,7 @@ def validate(repo: Path, manifest_path: Path) -> tuple[list[str], dict[str, Any]
 
     summary = {
         **manifest_summary,
+        **language_summary,
         **parity_summary,
         **quest_summary,
         **stage_summary,

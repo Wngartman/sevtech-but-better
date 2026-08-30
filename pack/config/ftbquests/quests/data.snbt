@@ -13,7 +13,7 @@
   fallback_locale: "en_us"
   grid_scale: 0.5d
   hide_excluded_quests: false
-  lock_message: "Complete the physical Stone Age milestone first."
+  lock_message: "The way forward is still hidden."
   pause_game: false
   progression_mode: "linear"
   show_lock_icons: true
