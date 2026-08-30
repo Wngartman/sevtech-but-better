@@ -97,6 +97,8 @@ class ResourceContractTest {
     @Test
     void earlySurvivalOutputsAreVisibleAndFirestarterIsAuthored() {
         JsonObject language = json("assets/sbb_core/lang/en_us.json");
+        assertTrue(language.get("message.sbb_core.quest_book.delivered").getAsString().contains("Emergency Items"),
+                "the first-join message must name the configured command-free quest-book recovery route");
         for (String id : List.of("firestarter", "prepared_roots", "dried_meat", "treated_hide")) {
             assertNotNull(json("assets/sbb_core/models/item/" + id + ".json"), id);
             assertTrue(language.has("item.sbb_core." + id), id);

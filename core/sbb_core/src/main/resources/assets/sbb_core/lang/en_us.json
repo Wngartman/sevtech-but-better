@@ -88,7 +88,7 @@
   "message.sbb_core.vessel.batch_cooked": "The fired vessel cooks three cuts as one physical batch.",
   "message.sbb_core.vessel.needs_preservation": "Sneak-use with %s cooked cuts and a hafted knife in your inventory.",
   "message.sbb_core.vessel.preserved": "The fired vessel and knife produce a durable batch of dried meat.",
-  "message.sbb_core.quest_book.delivered": "Your physical quest book has been delivered. If it is lost, use the pack recovery recipe.",
+  "message.sbb_core.quest_book.delivered": "Your physical quest book has been delivered. If it is lost, open FTB Quests and use Emergency Items.",
   "message.sbb_core.meal.needs_hearth": "Eat the first cooked meal beside the lit authored hearth that made it possible.",
   "message.sbb_core.ruin.first_layer": "Shared archive: ruined hearth at %s, %s, %s. Its soot marks point toward buried heat, but the sealed symbol has no Stone Age interface.",
 
