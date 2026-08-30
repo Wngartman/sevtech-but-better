@@ -29,7 +29,7 @@ class PackPolicyTests(unittest.TestCase):
         errors, summary = validate_pack(REPO)
         self.assertEqual([], errors)
         self.assertEqual("PASS", summary["status"])
-        self.assertEqual(13, summary["pinned_mod_files"])
+        self.assertEqual(15, summary["pinned_mod_files"])
 
     def test_progression_stack_has_one_authority_and_exact_provider_refs(self) -> None:
         lock = json.loads((self.pack / "runtime-mods.lock.json").read_text(encoding="utf-8"))
@@ -97,7 +97,7 @@ class PackPolicyTests(unittest.TestCase):
 
     def test_all_pack_scripts_parse_with_conservative_rhino_grammar(self) -> None:
         diagnostics, script_count = validate_kubejs_paths([self.pack / "kubejs"], display_root=REPO)
-        self.assertEqual(4, script_count)
+        self.assertEqual(5, script_count)
         self.assertEqual([], diagnostics)
         for path in (self.pack / "kubejs").rglob("*.js"):
             source = path.read_text(encoding="utf-8")
@@ -135,7 +135,7 @@ class PackPolicyTests(unittest.TestCase):
             "Failed to load datapacks, cannot proceed with server load",
         ))
         clean_lines = "\n".join((
-            "[INFO] KubeJS: Loaded 4/4 server scripts in 0.2 s",
+            "[INFO] KubeJS: Loaded 5/5 server scripts in 0.2 s",
             "Civilization authority=custom:sbb_core stage=prologue revision=0",
             "Registry classification totals: boundary-unlisted=0 outside-boundary=4 future-denied=0",
         ))
@@ -191,7 +191,7 @@ class PackPolicyTests(unittest.TestCase):
         errors, summary = validate_pack(REPO)
         self.assertEqual([], errors)
         self.assertEqual(GRAMMAR_NAME, summary["kubejs_grammar"])
-        self.assertEqual(4, summary["kubejs_script_files"])
+        self.assertEqual(5, summary["kubejs_script_files"])
 
     def test_settlement_outputs_have_authored_replacements(self) -> None:
         script = (self.pack / "kubejs/server_scripts/sbb_opening_recipe_gates.js").read_text(encoding="utf-8")
@@ -201,7 +201,17 @@ class PackPolicyTests(unittest.TestCase):
             "sbb:settlement_proper_bed",
         ):
             self.assertIn(recipe, script)
-        self.assertIn("sbb_core:bedroll", script)
+        for ingredient in (
+            "sbb_core:treated_hide",
+            "sbb_core:cordage",
+            "sbb_core:fired_vessel",
+            "minecraft:oak_planks",
+        ):
+            self.assertIn(ingredient, script)
+        self.assertIn("'HHH'", script)
+        self.assertIn("'CVC'", script)
+        self.assertIn("'PPP'", script)
+        self.assertNotIn("sbb_core:bedroll", script)
         self.assertIn("sbb_core:wood_billet", script)
 
     def test_vanilla_ready_food_recipes_do_not_compete_with_owned_outputs(self) -> None:

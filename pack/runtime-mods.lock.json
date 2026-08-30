@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "snapshot_utc": "2026-08-29T23:40:18Z",
+  "snapshot_utc": "2026-08-30T00:12:26Z",
   "target": {
     "minecraft": "1.21.1",
     "loader": "neoforge",
@@ -331,6 +331,83 @@
       "redistribution": "Referenced by provider URL and hashes; the third-party JAR is not committed or bundled."
     },
     {
+      "name": "Butchercraft",
+      "slug": "butchercraft",
+      "provider": "modrinth",
+      "project_id": "MT2Xm0ih",
+      "version": "2.6.5",
+      "version_id": "zv719GLo",
+      "filename": "butchercraft-2.6.5.jar",
+      "size": 1981194,
+      "sha1": "6e58dfdf94c997ba288dd12460d2746852147eba",
+      "sha512": "85d761f865e39d80a1746f1e75d26da75bc7ff5f3b647555877adadd65acbd75f4577d731208a72bd7846796e0bde515e1612f824d034a96d3c26d43bba572ee",
+      "url": "https://cdn.modrinth.com/data/MT2Xm0ih/versions/zv719GLo/butchercraft-2.6.5.jar",
+      "project_url": "https://modrinth.com/mod/butchercraft",
+      "version_api": "https://api.modrinth.com/v2/version/zv719GLo",
+      "source_url": "https://github.com/Lance5057/Butchercraft/commit/4f6506db1e3aae51d530c202d1826662b5b36443",
+      "license": "CC-BY-NC-SA-4.0",
+      "provider_environment": {"client": "required", "server": "required"},
+      "pack_environment": {"client": "required", "server": "required"},
+      "jar_metadata_evidence": {
+        "sha512_verified": "85d761f865e39d80a1746f1e75d26da75bc7ff5f3b647555877adadd65acbd75f4577d731208a72bd7846796e0bde515e1612f824d034a96d3c26d43bba572ee",
+        "path": "META-INF/neoforge.mods.toml",
+        "mod_id": "butchercraft",
+        "mod_version": "2.6.5",
+        "declared_dependencies": {
+          "neoforge": {"type": "required", "version_range": "[21.0.0,)", "side": "BOTH"},
+          "minecraft": {"type": "required", "version_range": "[1.21.1,)", "side": "BOTH"},
+          "jei": {"type": "optional", "version_range": "[19.0.0.0,)", "side": "CLIENT"},
+          "emi": {"type": "optional", "version_range": "[1.1.12,)", "side": "CLIENT"}
+        },
+        "nested_jars": [],
+        "runtime_status": "static_metadata_and_codec_shape_validation_only_owner_client_server_and_multiplayer_acceptance_required"
+      },
+      "dependencies": [],
+      "optional_integrations": ["fRiHVvU7"],
+      "integration_scope": "sbb_core carcass input to one primitive meat-hook recipe; all upstream recipes and non-whitelisted items/blocks remain unavailable in this candidate",
+      "purpose": "Narrow physical presentation for the sbb_core-owned carcass process; it does not originate animal drops, milestones, stages, or civilization progress.",
+      "redistribution": "Referenced by the official Modrinth URL and hashes; the CC-BY-NC-SA-4.0 third-party JAR is not committed or bundled."
+    },
+    {
+      "name": "Butchercraft: Tannery",
+      "slug": "butchercraft-tannery",
+      "provider": "modrinth",
+      "project_id": "pJIcKIfo",
+      "version": "1.0.3",
+      "version_id": "gvBK4DPJ",
+      "filename": "butchercrafttannery-1.0.3.jar",
+      "size": 65934,
+      "sha1": "e4d0f093d12db6e51f0d6e1276013ae6a30b1dda",
+      "sha512": "c1714811900a724a171f17fa5040fc1fb6dcbefc8536f050de8ecdca2a7de590871bb269e4ddaaa1f6a1afb7b74d6f540ca35514c6dd2e725484e301ac1c200c",
+      "url": "https://cdn.modrinth.com/data/pJIcKIfo/versions/gvBK4DPJ/butchercrafttannery-1.0.3.jar",
+      "project_url": "https://modrinth.com/mod/butchercraft-tannery",
+      "version_api": "https://api.modrinth.com/v2/version/gvBK4DPJ",
+      "source_url": "https://github.com/Trollmonkey/butchercraft_tannery/commit/e9f3a3945dc7b08fc202904dfadf36a6007acbfc",
+      "license": "CC-BY-NC-SA-4.0",
+      "provider_environment": {"client": "required", "server": "required"},
+      "pack_environment": {"client": "required", "server": "required"},
+      "jar_metadata_evidence": {
+        "sha512_verified": "c1714811900a724a171f17fa5040fc1fb6dcbefc8536f050de8ecdca2a7de590871bb269e4ddaaa1f6a1afb7b74d6f540ca35514c6dd2e725484e301ac1c200c",
+        "path": "META-INF/neoforge.mods.toml",
+        "mod_id": "butchercrafttannery",
+        "provider_version": "1.0.3",
+        "embedded_mod_version": "1.0.2",
+        "version_mismatch_policy": "provider_version_filename_and_hash_are_pinned; embedded_1.0.2_mismatch_requires_owner_runtime_acceptance",
+        "declared_dependencies": {
+          "neoforge": {"type": "required", "version_range": "[21.1,)", "side": "BOTH"},
+          "minecraft": {"type": "required", "version_range": "[1.21.1]", "side": "BOTH"},
+          "butchercraft": {"type": "required", "version_range": "[2.6.4,)", "side": "BOTH"}
+        },
+        "nested_jars": [],
+        "runtime_status": "static_metadata_and_codec_shape_validation_only_owner_client_server_and_multiplayer_acceptance_required"
+      },
+      "dependencies": ["MT2Xm0ih"],
+      "integration_scope": "raw hide, scraping, outdoor campfire tanning, one primitive rack recipe, and one late leather-plus-cordage treated-hide finish only; all upstream recipes and non-whitelisted items/blocks remain unavailable in this candidate",
+      "treated_hide_proof_policy": "raw_hide_to_scraped_hide_to_tanning_rack_to_minecraft_leather_then_cordage_finishing_recipe; minecraft_leather_has_no_origin_component_so_runtime_bypass_acceptance_is_required",
+      "purpose": "Narrow hide-processing continuation for the sbb_core-owned carcass route; it does not own animal drops, milestones, stages, or civilization progress.",
+      "redistribution": "Referenced by the official Modrinth URL and hashes; the CC-BY-NC-SA-4.0 third-party JAR is not committed or bundled."
+    },
+    {
       "name": "ModernFix",
       "slug": "modernfix",
       "project_id": "nmDcB62a",
@@ -376,16 +453,6 @@
       "slug": "ftb-xmod-compat",
       "status": "omitted_optional",
       "reason": "FTB Quests declares it optional and the admitted ProgressiveStages/FTB Teams/FTB Quests integration does not require it."
-    },
-    {
-      "slug": "butchercraft",
-      "status": "deferred",
-      "reason": "Open multiplayer-rendering and duplication reports plus overlap with authoritative animal-loot policy require an isolated runtime spike."
-    },
-    {
-      "slug": "butchercraft-tannery",
-      "status": "deferred",
-      "reason": "Its current source/provider version metadata disagree and its required Butchercraft integration has not passed multiplayer acceptance."
     }
   ]
 }

@@ -1,4 +1,4 @@
-[00:00:00] [main/INFO] [KubeJS]: Loaded 4/4 server scripts in 0.2 s
+[00:00:00] [main/INFO] [KubeJS]: Loaded 5/5 server scripts in 0.2 s
 [00:00:01] [Server thread/INFO] [sbb_core]: Initializing sbb_core 0.0.2-prealpha with canonical milestone authority
 [00:00:02] [Server thread/INFO] [minecraft]: Civilization authority=custom:sbb_core stage=prologue revision=0
 [00:00:03] [Server thread/INFO] [minecraft]: Registry classification totals: boundary-unlisted=0 outside-boundary=4 future-denied=0

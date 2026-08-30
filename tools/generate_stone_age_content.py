@@ -46,6 +46,9 @@ STAGE_RULES: dict[str, dict[str, list[str]]] = {
     },
     "sbb:knife_knowledge": {
         "items": [
+            "butchercraft:meat_hook_item",
+            "butchercrafttannery:raw_hide",
+            "butchercrafttannery:scraped_hide",
             "sbb_core:carcass",
             "sbb_core:dried_meat",
             "sbb_core:prepared_fish",
@@ -53,8 +56,10 @@ STAGE_RULES: dict[str, dict[str, list[str]]] = {
             "sbb_core:treated_hide",
             "sbb_core:wild_roots",
         ],
-        "blocks": ["sbb_core:fish_trap"],
+        "blocks": ["butchercraft:meat_hook", "sbb_core:fish_trap"],
         "recipe_items": [
+            "butchercraft:meat_hook_item",
+            "butchercrafttannery:scraped_hide",
             "sbb_core:dried_meat",
             "sbb_core:fish_trap",
             "sbb_core:prepared_fish",
@@ -94,8 +99,21 @@ STAGE_RULES: dict[str, dict[str, list[str]]] = {
         "recipe_items": ["sbb_core:pit_kiln", "sbb_core:unfired_vessel"],
     },
     "sbb:pottery_knowledge": {
-        "items": ["sbb_core:dried_meat", "sbb_core:fired_vessel"],
-        "recipe_items": ["sbb_core:dried_meat", "sbb_core:fired_vessel"],
+        "items": [
+            "butchercrafttannery:tanning_rack",
+            "minecraft:leather",
+            "sbb_core:dried_meat",
+            "sbb_core:fired_vessel",
+            "sbb_core:treated_hide",
+        ],
+        "blocks": ["butchercrafttannery:tanning_rack"],
+        "recipe_items": [
+            "butchercrafttannery:tanning_rack",
+            "minecraft:leather",
+            "sbb_core:dried_meat",
+            "sbb_core:fired_vessel",
+            "sbb_core:treated_hide",
+        ],
     },
     "sbb:settlement_knowledge": {
         "items": [
@@ -193,6 +211,8 @@ STAGE_RULES: dict[str, dict[str, list[str]]] = {
     "sbb:age_1_dawn": {},
     "sbb:controlled_heat_future": {
         "items": [
+            "mod:butchercraft",
+            "mod:butchercrafttannery",
             "minecraft:anvil",
             "minecraft:blast_furnace",
             "minecraft:bucket",
@@ -224,7 +244,15 @@ STAGE_RULES: dict[str, dict[str, list[str]]] = {
             "minecraft:shield",
             "minecraft:smoker",
         ],
+        "items_always_unlocked": [
+            "butchercraft:meat_hook_item",
+            "butchercrafttannery:raw_hide",
+            "butchercrafttannery:scraped_hide",
+            "butchercrafttannery:tanning_rack",
+        ],
         "blocks": [
+            "mod:butchercraft",
+            "mod:butchercrafttannery",
             "minecraft:anvil",
             "minecraft:blast_furnace",
             "minecraft:cauldron",
@@ -239,6 +267,10 @@ STAGE_RULES: dict[str, dict[str, list[str]]] = {
             "minecraft:iron_trapdoor",
             "minecraft:raw_iron_block",
             "minecraft:smoker",
+        ],
+        "blocks_always_unlocked": [
+            "butchercraft:meat_hook",
+            "butchercrafttannery:tanning_rack",
         ],
         "recipe_items": [
             "minecraft:anvil",
@@ -496,20 +528,22 @@ def render_stage_toml(stage: dict[str, Any]) -> str:
     if stage_id in ENCRYPTED_STAGES:
         lines.extend(["encrypt_blocks = true", "encrypt_as = \"minecraft:stone\""])
 
-    for rule_key, toml_section, toml_key in (
-        ("items", "items", "locked"),
-        ("blocks", "blocks", "locked"),
-        ("recipe_ids", "recipes", "locked_ids"),
-        ("recipe_items", "recipes", "locked_items"),
-        ("loot", "loot", "locked"),
+    for toml_section, fields in (
+        ("items", (("locked", "items"), ("always_unlocked", "items_always_unlocked"))),
+        ("blocks", (("locked", "blocks"), ("always_unlocked", "blocks_always_unlocked"))),
+        ("recipes", (("locked_ids", "recipe_ids"), ("locked_items", "recipe_items"))),
+        ("loot", (("locked", "loot"),)),
     ):
-        values = sorted({_selector(value) for value in rules.get(rule_key, [])})
-        if not values:
+        rendered_fields = []
+        for toml_key, rule_key in fields:
+            values = sorted({_selector(value) for value in rules.get(rule_key, [])})
+            if values:
+                rendered_fields.append((toml_key, values))
+        if not rendered_fields:
             continue
-        lines.extend(["", f"[{toml_section}]", f"{toml_key} = " + _toml_array(values)[0]])
-        if len(values) > 0:
-            # Replace the opening-line shorthand above with a stable multiline list.
-            lines[-1] = f"{toml_key} = ["
+        lines.extend(["", f"[{toml_section}]"])
+        for toml_key, values in rendered_fields:
+            lines.append(f"{toml_key} = [")
             lines.extend(f"  {_string(value)}," for value in values)
             lines.append("]")
 

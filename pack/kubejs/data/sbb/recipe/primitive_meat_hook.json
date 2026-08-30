@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "C C",
+    " B ",
+    " F "
+  ],
+  "key": {
+    "B": { "item": "sbb_core:wood_billet" },
+    "C": { "item": "sbb_core:cordage" },
+    "F": { "item": "sbb_core:sharp_flake" }
+  },
+  "result": {
+    "id": "butchercraft:meat_hook_item",
+    "count": 1
+  }
+}

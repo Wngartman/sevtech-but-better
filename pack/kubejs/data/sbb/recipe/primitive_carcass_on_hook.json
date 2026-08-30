@@ -1,0 +1,19 @@
+{
+  "type": "butchercraft:meat_hook",
+  "carcass": { "item": "sbb_core:carcass" },
+  "jei": [
+    { "item": "sbb_core:raw_cut_meat" },
+    { "item": "butchercrafttannery:raw_hide" }
+  ],
+  "tools": [
+    {
+      "uses": 4,
+      "tool": { "tag": "c:tools/knife" },
+      "count": 1,
+      "damage": true,
+      "loot_table": "sbb:butchery/primitive_carcass",
+      "effects": [],
+      "models": []
+    }
+  ]
+}

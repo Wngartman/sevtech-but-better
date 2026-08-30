@@ -1,0 +1,13 @@
+name = "Butchercraft: Tannery"
+filename = "butchercrafttannery-1.0.3.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/pJIcKIfo/versions/gvBK4DPJ/butchercrafttannery-1.0.3.jar"
+hash-format = "sha512"
+hash = "c1714811900a724a171f17fa5040fc1fb6dcbefc8536f050de8ecdca2a7de590871bb269e4ddaaa1f6a1afb7b74d6f540ca35514c6dd2e725484e301ac1c200c"
+
+[update]
+[update.modrinth]
+mod-id = "pJIcKIfo"
+version = "gvBK4DPJ"

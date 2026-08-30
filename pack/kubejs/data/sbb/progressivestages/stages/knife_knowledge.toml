@@ -16,6 +16,9 @@ show_description_on_tooltip = false
 
 [items]
 locked = [
+  "id:butchercraft:meat_hook_item",
+  "id:butchercrafttannery:raw_hide",
+  "id:butchercrafttannery:scraped_hide",
   "id:sbb_core:carcass",
   "id:sbb_core:dried_meat",
   "id:sbb_core:prepared_fish",
@@ -26,11 +29,14 @@ locked = [
 
 [blocks]
 locked = [
+  "id:butchercraft:meat_hook",
   "id:sbb_core:fish_trap",
 ]
 
 [recipes]
 locked_items = [
+  "id:butchercraft:meat_hook_item",
+  "id:butchercrafttannery:scraped_hide",
   "id:sbb_core:dried_meat",
   "id:sbb_core:fish_trap",
   "id:sbb_core:prepared_fish",

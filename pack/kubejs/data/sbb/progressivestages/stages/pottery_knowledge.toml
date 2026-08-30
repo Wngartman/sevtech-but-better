@@ -16,12 +16,23 @@ show_description_on_tooltip = false
 
 [items]
 locked = [
+  "id:butchercrafttannery:tanning_rack",
+  "id:minecraft:leather",
   "id:sbb_core:dried_meat",
   "id:sbb_core:fired_vessel",
+  "id:sbb_core:treated_hide",
+]
+
+[blocks]
+locked = [
+  "id:butchercrafttannery:tanning_rack",
 ]
 
 [recipes]
 locked_items = [
+  "id:butchercrafttannery:tanning_rack",
+  "id:minecraft:leather",
   "id:sbb_core:dried_meat",
   "id:sbb_core:fired_vessel",
+  "id:sbb_core:treated_hide",
 ]

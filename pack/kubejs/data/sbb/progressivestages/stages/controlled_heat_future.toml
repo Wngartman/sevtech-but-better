@@ -49,6 +49,14 @@ locked = [
   "id:minecraft:shears",
   "id:minecraft:shield",
   "id:minecraft:smoker",
+  "mod:butchercraft",
+  "mod:butchercrafttannery",
+]
+always_unlocked = [
+  "id:butchercraft:meat_hook_item",
+  "id:butchercrafttannery:raw_hide",
+  "id:butchercrafttannery:scraped_hide",
+  "id:butchercrafttannery:tanning_rack",
 ]
 
 [blocks]
@@ -67,6 +75,12 @@ locked = [
   "id:minecraft:iron_trapdoor",
   "id:minecraft:raw_iron_block",
   "id:minecraft:smoker",
+  "mod:butchercraft",
+  "mod:butchercrafttannery",
+]
+always_unlocked = [
+  "id:butchercraft:meat_hook",
+  "id:butchercrafttannery:tanning_rack",
 ]
 
 [recipes]

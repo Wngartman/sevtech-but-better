@@ -1,0 +1,5 @@
+# Butchercraft's optional hostile/fantasy spawn behavior is outside SBB's
+# ordinary-world Stone Age contract. Preserve every unrelated upstream default.
+[mobs]
+hoodChanceMultiplier = 0.0
+armyHoodChanceMultiplier = 0.0

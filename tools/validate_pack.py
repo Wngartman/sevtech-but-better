@@ -12,6 +12,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
+from validate_butchery_integration import validate_butchery_integration
 from validate_kubejs_scripts import GRAMMAR_NAME, validate_paths as validate_kubejs_paths
 
 
@@ -19,7 +20,8 @@ EXPECTED_TARGET = {"minecraft": "1.21.1", "loader": "neoforge", "loader_version"
 EXPECTED_PACK_VERSION = "0.0.2-prealpha"
 EXPECTED_RUNTIME_SLUGS = {
     "emi", "progressivestages", "architectury-api", "ftb-library", "ftb-teams", "ftb-quests",
-    "ferrite-core", "rhino", "kubejs", "lootjs", "jade", "patchouli", "modernfix",
+    "ferrite-core", "rhino", "kubejs", "lootjs", "jade", "patchouli", "butchercraft",
+    "butchercraft-tannery", "modernfix",
 }
 EXPECTED_PROGRESSION_CONTRACT = {
     "civilization_authority": "sbb_core",
@@ -199,8 +201,6 @@ def validate_pack(repo: Path, *, online: bool = False) -> tuple[list[str], dict[
     expected_exclusions = {
         "better-advancements": "removed",
         "ftb-xmod-compat": "omitted_optional",
-        "butchercraft": "deferred",
-        "butchercraft-tannery": "deferred",
     }
     for slug, status in expected_exclusions.items():
         if excluded.get(slug) != status:
@@ -332,6 +332,9 @@ def validate_pack(repo: Path, *, online: bool = False) -> tuple[list[str], dict[
     if first_meal.get("icon") not in {"sbb_core:prepared_fish", "sbb_core:cooked_meat"}:
         errors.append("first-meal journal icon implies a removed vanilla cooked-food shortcut")
 
+    butchery_errors, butchery_summary = validate_butchery_integration(repo)
+    errors.extend(f"Butchercraft/Tannery: {error}" for error in butchery_errors)
+
     if online:
         for mod in lock_mods.values():
             try:
@@ -376,6 +379,8 @@ def validate_pack(repo: Path, *, online: bool = False) -> tuple[list[str], dict[
         "packwiz_index_files": len(indexed),
         "kubejs_grammar": GRAMMAR_NAME,
         "kubejs_script_files": kubejs_script_count,
+        "butchery_authored_recipes": butchery_summary["authored_recipes"],
+        "butchery_runtime_status": butchery_summary["runtime_status"],
         "online": online,
         "status": "PASS" if not errors else "FAIL",
     }

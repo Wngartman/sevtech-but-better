@@ -128,6 +128,20 @@ BYPASS_MATRIX: dict[str, tuple[tuple[str, str, str, str], ...]] = {
         ("sbb:knife_knowledge", "loot", "locked", "id:sbb_core:carcass"),
         ("sbb:knife_knowledge", "blocks", "locked", "id:sbb_core:fish_trap"),
     ),
+    "butchery_tannery_adapter": (
+        ("sbb:knife_knowledge", "items", "locked", "id:butchercraft:meat_hook_item"),
+        ("sbb:knife_knowledge", "blocks", "locked", "id:butchercraft:meat_hook"),
+        ("sbb:knife_knowledge", "items", "locked", "id:butchercrafttannery:raw_hide"),
+        ("sbb:pottery_knowledge", "items", "locked", "id:butchercrafttannery:tanning_rack"),
+        ("sbb:pottery_knowledge", "blocks", "locked", "id:butchercrafttannery:tanning_rack"),
+        ("sbb:pottery_knowledge", "items", "locked", "id:minecraft:leather"),
+        ("sbb:pottery_knowledge", "items", "locked", "id:sbb_core:treated_hide"),
+        ("sbb:pottery_knowledge", "recipes", "locked_items", "id:sbb_core:treated_hide"),
+        ("sbb:controlled_heat_future", "items", "locked", "mod:butchercraft"),
+        ("sbb:controlled_heat_future", "items", "locked", "mod:butchercrafttannery"),
+        ("sbb:controlled_heat_future", "items", "always_unlocked", "id:butchercraft:meat_hook_item"),
+        ("sbb:controlled_heat_future", "blocks", "always_unlocked", "id:butchercrafttannery:tanning_rack"),
+    ),
     "designed_hearth": (
         ("sbb:food_knowledge", "items", "locked", "id:minecraft:campfire"),
         ("sbb:food_knowledge", "blocks", "locked", "id:minecraft:campfire"),
@@ -617,7 +631,9 @@ def validate_stages(repo: Path, manifest: dict[str, Any]) -> tuple[list[str], di
         expected_rules = STAGE_RULES[stage_id]
         comparisons = (
             ("items", "locked", "items"),
+            ("items", "always_unlocked", "items_always_unlocked"),
             ("blocks", "locked", "blocks"),
+            ("blocks", "always_unlocked", "blocks_always_unlocked"),
             ("recipes", "locked_ids", "recipe_ids"),
             ("recipes", "locked_items", "recipe_items"),
             ("loot", "locked", "loot"),
@@ -628,7 +644,13 @@ def validate_stages(repo: Path, manifest: dict[str, Any]) -> tuple[list[str], di
             if actual != expected:
                 errors.append(f"{stage_id}: [{section}].{field} differs from generated lock plan")
             for selector in actual:
-                if not selector.startswith("id:"):
+                allowed_namespace_lock = (
+                    stage_id == "sbb:controlled_heat_future"
+                    and field == "locked"
+                    and section in {"items", "blocks"}
+                    and selector in {"mod:butchercraft", "mod:butchercrafttannery"}
+                )
+                if not selector.startswith("id:") and not allowed_namespace_lock:
                     errors.append(f"{stage_id}: broad selector is forbidden in release locks: {selector}")
         display = doc.get("display", {})
         if display.get("display_as_unknown_item") is not True or display.get("obscure_icon") is not True:
@@ -685,7 +707,9 @@ def validate_resources(
     for doc in stages.values():
         for section, field in (
             ("items", "locked"),
+            ("items", "always_unlocked"),
             ("blocks", "locked"),
+            ("blocks", "always_unlocked"),
             ("recipes", "locked_ids"),
             ("recipes", "locked_items"),
             ("loot", "locked"),
@@ -696,11 +720,15 @@ def validate_resources(
                     refs.add(ref)
                     if (section, field) in {
                         ("items", "locked"),
+                        ("items", "always_unlocked"),
                         ("recipes", "locked_items"),
                         ("loot", "locked"),
                     }:
                         item_refs.add(ref)
-                    elif (section, field) == ("blocks", "locked"):
+                    elif (section, field) in {
+                        ("blocks", "locked"),
+                        ("blocks", "always_unlocked"),
+                    }:
                         block_refs.add(ref)
     for ref in sorted(refs):
         if not RESOURCE_ID.fullmatch(ref):

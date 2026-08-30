@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "B B",
+    "CCC",
+    "B B"
+  ],
+  "key": {
+    "B": { "item": "sbb_core:wood_billet" },
+    "C": { "item": "sbb_core:cordage" }
+  },
+  "result": {
+    "id": "butchercrafttannery:tanning_rack",
+    "count": 1
+  }
+}

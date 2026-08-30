@@ -110,10 +110,13 @@ ServerEvents.recipes(function (event) {
   }).id('sbb:settlement_crafting_table');
 
   event.shaped('minecraft:white_bed', [
-    'RRR',
+    'HHH',
+    'CVC',
     'PPP'
   ], {
-    R: 'sbb_core:bedroll',
+    H: 'sbb_core:treated_hide',
+    C: 'sbb_core:cordage',
+    V: 'sbb_core:fired_vessel',
     P: 'minecraft:oak_planks'
   }).id('sbb:settlement_proper_bed');
 });
