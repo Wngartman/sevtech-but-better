@@ -128,14 +128,33 @@ class ResourceContractTest {
     void everyGroundResourceHasVisiblePickupAndWorldgenContracts() {
         JsonObject language = json("assets/sbb_core/lang/en_us.json");
         for (String id : GROUND_RESOURCES) {
-            assertTrue(json("assets/sbb_core/blockstates/" + id + ".json").has("variants"), id);
+            JsonObject variants = json("assets/sbb_core/blockstates/" + id + ".json").getAsJsonObject("variants");
+            assertEquals(Set.of("facing=north", "facing=east", "facing=south", "facing=west"),
+                    variants.keySet(), id + " persistent presentation state");
+            assertTrue(!variants.getAsJsonObject("facing=north").has("y"), id + " north model");
+            assertEquals(90, variants.getAsJsonObject("facing=east").get("y").getAsInt(), id + " east model");
+            assertEquals(180, variants.getAsJsonObject("facing=south").get("y").getAsInt(), id + " south model");
+            assertEquals(270, variants.getAsJsonObject("facing=west").get("y").getAsInt(), id + " west model");
             assertTrue(json("assets/sbb_core/models/block/" + id + ".json")
                     .getAsJsonArray("elements").size() > 0, id);
             assertTrue(json("data/sbb_core/loot_table/blocks/" + id + ".json")
                     .getAsJsonArray("pools").size() > 0, id);
-            assertEquals("sbb_core:" + id, json("data/sbb_core/worldgen/configured_feature/" + id + ".json")
-                    .getAsJsonObject("config").getAsJsonObject("to_place").getAsJsonObject("state")
-                    .get("Name").getAsString(), id);
+            JsonObject provider = json("data/sbb_core/worldgen/configured_feature/" + id + ".json")
+                    .getAsJsonObject("config").getAsJsonObject("to_place");
+            assertEquals("minecraft:weighted_state_provider", provider.get("type").getAsString(), id);
+            JsonArray states = provider.getAsJsonArray("entries");
+            assertEquals(4, states.size(), id + " worldgen orientation count");
+            Set<String> configuredStates = states.asList().stream()
+                    .map(entry -> entry.getAsJsonObject().getAsJsonObject("data").get("Name").getAsString())
+                    .collect(java.util.stream.Collectors.toSet());
+            assertEquals(Set.of("sbb_core:" + id), configuredStates, id);
+            assertEquals(Set.of("north", "east", "south", "west"), states.asList().stream()
+                    .map(entry -> entry.getAsJsonObject().getAsJsonObject("data")
+                            .getAsJsonObject("Properties").get("facing").getAsString())
+                    .collect(java.util.stream.Collectors.toSet()), id + " worldgen orientations");
+            for (var entry : states) {
+                assertEquals(1, entry.getAsJsonObject().get("weight").getAsInt(), id + " orientation weight");
+            }
             JsonObject placed = json("data/sbb_core/worldgen/placed_feature/" + id + ".json");
             assertEquals("sbb_core:" + id, placed.get("feature").getAsString(), id);
             Set<String> placementTypes = placed.getAsJsonArray("placement").asList().stream()
@@ -149,6 +168,36 @@ class ResourceContractTest {
             assertEquals("vegetal_decoration", modifier.get("step").getAsString(), id);
             assertTrue(language.has("block.sbb_core." + id), id);
         }
+    }
+
+    @Test
+    void groundPickupItemsUseValidBoundedThreeDimensionalModels() {
+        JsonObject pebbleItem = json("assets/sbb_core/models/item/loose_stone.json");
+        assertEquals("sbb_core:block/loose_stone", pebbleItem.get("parent").getAsString(),
+                "the dropped loose stone must use its low world geometry, not an upright generated card");
+        JsonObject pebbleBlock = json("assets/sbb_core/models/block/loose_stone.json");
+        assertEquals("minecraft:block/block", pebbleBlock.get("parent").getAsString());
+        assertTrue(pebbleBlock.getAsJsonArray("elements").asList().stream()
+                        .allMatch(element -> element.getAsJsonObject().getAsJsonArray("to").get(1).getAsDouble() <= 3.0D),
+                "loose-stone item geometry must remain a low pebble cluster");
+
+        JsonObject branch = json("assets/sbb_core/models/block/fallen_branch.json");
+        JsonObject branchElement = branch.getAsJsonArray("elements").get(0).getAsJsonObject();
+        assertNull(branchElement.get("rotation"),
+                "branch orientation belongs to persistent block state, not an untracked element rotation");
+        assertEquals(List.of(1, 0, 7), branchElement.getAsJsonArray("from").asList().stream()
+                .map(value -> value.getAsInt()).toList());
+        assertEquals(List.of(15, 2, 9), branchElement.getAsJsonArray("to").asList().stream()
+                .map(value -> value.getAsInt()).toList());
+
+        JsonObject bedroll = json("assets/sbb_core/models/item/bedroll.json");
+        assertEquals("minecraft:block/block", bedroll.get("parent").getAsString());
+        assertEquals(3, bedroll.getAsJsonArray("elements").size(),
+                "bedroll must have a visible rolled form and two straps");
+        assertEquals("minecraft:block/white_wool", bedroll.getAsJsonObject("textures").get("roll").getAsString());
+        assertEquals("minecraft:block/brown_wool", bedroll.getAsJsonObject("textures").get("strap").getAsString());
+        assertTrue(bedroll.toString().indexOf("minecraft:item/white_bed") < 0,
+                "white_bed is a model/special renderer, not a valid layer texture for this custom item");
     }
 
     @Test

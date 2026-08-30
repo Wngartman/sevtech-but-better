@@ -1,1 +1,14 @@
-{"type":"minecraft:simple_block","config":{"to_place":{"type":"minecraft:simple_state_provider","state":{"Name":"sbb_core:loose_stone"}}}}
+{
+  "type": "minecraft:simple_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {"weight": 1, "data": {"Name": "sbb_core:loose_stone", "Properties": {"facing": "north"}}},
+        {"weight": 1, "data": {"Name": "sbb_core:loose_stone", "Properties": {"facing": "east"}}},
+        {"weight": 1, "data": {"Name": "sbb_core:loose_stone", "Properties": {"facing": "south"}}},
+        {"weight": 1, "data": {"Name": "sbb_core:loose_stone", "Properties": {"facing": "west"}}}
+      ]
+    }
+  }
+}

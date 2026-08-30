@@ -1,1 +1,46 @@
-{"parent":"minecraft:item/generated","textures":{"layer0":"minecraft:item/white_bed"}}
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "roll": "minecraft:block/white_wool",
+    "strap": "minecraft:block/brown_wool",
+    "particle": "minecraft:block/white_wool"
+  },
+  "elements": [
+    {
+      "from": [2, 4, 5],
+      "to": [14, 12, 11],
+      "faces": {
+        "down": {"texture": "#roll"},
+        "up": {"texture": "#roll"},
+        "north": {"texture": "#roll"},
+        "south": {"texture": "#roll"},
+        "west": {"texture": "#roll"},
+        "east": {"texture": "#roll"}
+      }
+    },
+    {
+      "from": [4, 3.75, 4.75],
+      "to": [5, 12.25, 11.25],
+      "faces": {
+        "down": {"texture": "#strap"},
+        "up": {"texture": "#strap"},
+        "north": {"texture": "#strap"},
+        "south": {"texture": "#strap"},
+        "west": {"texture": "#strap"},
+        "east": {"texture": "#strap"}
+      }
+    },
+    {
+      "from": [11, 3.75, 4.75],
+      "to": [12, 12.25, 11.25],
+      "faces": {
+        "down": {"texture": "#strap"},
+        "up": {"texture": "#strap"},
+        "north": {"texture": "#strap"},
+        "south": {"texture": "#strap"},
+        "west": {"texture": "#strap"},
+        "east": {"texture": "#strap"}
+      }
+    }
+  ]
+}

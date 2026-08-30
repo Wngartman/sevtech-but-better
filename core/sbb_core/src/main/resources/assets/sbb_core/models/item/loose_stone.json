@@ -1,1 +1,1 @@
-{"parent":"minecraft:item/generated","textures":{"layer0":"minecraft:block/cobblestone"}}
+{"parent":"sbb_core:block/loose_stone"}

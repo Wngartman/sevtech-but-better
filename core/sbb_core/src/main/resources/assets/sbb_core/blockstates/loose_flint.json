@@ -1,1 +1,8 @@
-{"variants":{"": [{"model":"sbb_core:block/loose_flint"},{"model":"sbb_core:block/loose_flint","y":90},{"model":"sbb_core:block/loose_flint","y":180},{"model":"sbb_core:block/loose_flint","y":270}]}}
+{
+  "variants": {
+    "facing=north": {"model": "sbb_core:block/loose_flint"},
+    "facing=east": {"model": "sbb_core:block/loose_flint", "y": 90},
+    "facing=south": {"model": "sbb_core:block/loose_flint", "y": 180},
+    "facing=west": {"model": "sbb_core:block/loose_flint", "y": 270}
+  }
+}

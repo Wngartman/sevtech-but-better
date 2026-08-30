@@ -1,1 +1,14 @@
-{"type":"minecraft:simple_block","config":{"to_place":{"type":"minecraft:simple_state_provider","state":{"Name":"sbb_core:clay_lump"}}}}
+{
+  "type": "minecraft:simple_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {"weight": 1, "data": {"Name": "sbb_core:clay_lump", "Properties": {"facing": "north"}}},
+        {"weight": 1, "data": {"Name": "sbb_core:clay_lump", "Properties": {"facing": "east"}}},
+        {"weight": 1, "data": {"Name": "sbb_core:clay_lump", "Properties": {"facing": "south"}}},
+        {"weight": 1, "data": {"Name": "sbb_core:clay_lump", "Properties": {"facing": "west"}}}
+      ]
+    }
+  }
+}

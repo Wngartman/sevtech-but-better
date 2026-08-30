@@ -18,31 +18,54 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** A small, non-colliding world resource that can be picked up empty-handed or broken for loot. */
 public final class GroundResourceBlock extends Block {
+    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+
     public enum Profile {
         PEBBLES(Shapes.or(box(2, 0, 3, 7, 2, 8), box(8, 0, 7, 14, 3, 13), box(5, 0, 11, 9, 2, 15))),
         FLINT(Shapes.or(box(3, 0, 4, 12, 1, 10), box(8, 0, 8, 14, 2, 14))),
-        BRANCH(box(1, 0, 6, 15, 2, 10)),
+        BRANCH(box(1, 0, 7, 15, 2, 9)),
         TUFT(box(3, 0, 3, 13, 9, 13)),
         LUMP(Shapes.or(box(3, 0, 4, 10, 3, 11), box(8, 0, 7, 14, 2, 14)));
 
-        private final VoxelShape shape;
+        private final VoxelShape[] shapes;
 
         Profile(VoxelShape shape) {
-            this.shape = shape;
+            this.shapes = new VoxelShape[4];
+            this.shapes[0] = shape;
+            for (int index = 1; index < this.shapes.length; index++) {
+                this.shapes[index] = rotateClockwise(this.shapes[index - 1]);
+            }
+        }
+
+        VoxelShape shapeFor(Direction facing) {
+            return switch (facing) {
+                case NORTH -> shapes[0];
+                case EAST -> shapes[1];
+                case SOUTH -> shapes[2];
+                case WEST -> shapes[3];
+                default -> throw new IllegalArgumentException("ground resource facing must be horizontal");
+            };
         }
     }
 
@@ -73,11 +96,32 @@ public final class GroundResourceBlock extends Block {
         this.secondaryPickupCount = secondaryPickupCount;
         this.profile = profile;
         this.pickupMilestone = pickupMilestone;
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return profile.shape;
+        return profile.shapeFor(state.getValue(FACING));
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        return defaultBlockState().setValue(FACING, context.getHorizontalDirection());
+    }
+
+    @Override
+    protected BlockState rotate(BlockState state, Rotation rotation) {
+        return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+    }
+
+    @Override
+    protected BlockState mirror(BlockState state, Mirror mirror) {
+        return state.rotate(mirror.getRotation(state.getValue(FACING)));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(FACING);
     }
 
     @Override
@@ -136,5 +180,15 @@ public final class GroundResourceBlock extends Block {
                 SbbMilestones.complete(serverPlayer.server, pickupMilestone, serverPlayer);
             }
         }
+    }
+
+    private static VoxelShape rotateClockwise(VoxelShape shape) {
+        VoxelShape rotated = Shapes.empty();
+        for (AABB box : shape.toAabbs()) {
+            rotated = Shapes.or(rotated, Shapes.create(
+                    1.0D - box.maxZ, box.minY, box.minX,
+                    1.0D - box.minZ, box.maxY, box.maxX));
+        }
+        return rotated.optimize();
     }
 }

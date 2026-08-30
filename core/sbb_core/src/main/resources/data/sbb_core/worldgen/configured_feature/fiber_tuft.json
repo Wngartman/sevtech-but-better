@@ -1,1 +1,14 @@
-{"type":"minecraft:simple_block","config":{"to_place":{"type":"minecraft:simple_state_provider","state":{"Name":"sbb_core:fiber_tuft"}}}}
+{
+  "type": "minecraft:simple_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {"weight": 1, "data": {"Name": "sbb_core:fiber_tuft", "Properties": {"facing": "north"}}},
+        {"weight": 1, "data": {"Name": "sbb_core:fiber_tuft", "Properties": {"facing": "east"}}},
+        {"weight": 1, "data": {"Name": "sbb_core:fiber_tuft", "Properties": {"facing": "south"}}},
+        {"weight": 1, "data": {"Name": "sbb_core:fiber_tuft", "Properties": {"facing": "west"}}}
+      ]
+    }
+  }
+}
