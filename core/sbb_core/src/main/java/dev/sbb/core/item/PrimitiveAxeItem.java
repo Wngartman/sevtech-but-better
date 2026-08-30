@@ -49,12 +49,12 @@ public final class PrimitiveAxeItem extends Item {
             return InteractionResult.FAIL;
         }
         if (context.getLevel().isClientSide) return InteractionResult.SUCCESS;
-        if (!(context.getLevel() instanceof ServerLevel level) || !(player instanceof ServerPlayer serverPlayer)) {
+        if (!(context.getLevel() instanceof ServerLevel level)) {
             return InteractionResult.FAIL;
         }
         var plan = TreeFellingScanner.plan(level, context.getClickedPos());
         if (plan.isEmpty()) {
-            serverPlayer.displayClientMessage(Component.translatable("message.sbb_core.felling.invalid_tree",
+            player.displayClientMessage(Component.translatable("message.sbb_core.felling.invalid_tree",
                     TreeFellingPolicy.MIN_TRUNK_PARTS, TreeFellingPolicy.MAX_TRUNK_PARTS), true);
             return InteractionResult.FAIL;
         }
@@ -71,7 +71,7 @@ public final class PrimitiveAxeItem extends Item {
         ItemTransfer.damageOne(context.getItemInHand());
         level.playSound(null, context.getClickedPos(), SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.9F, 0.82F);
         level.levelEvent(2001, context.getClickedPos(), Block.getId(original));
-        serverPlayer.displayClientMessage(Component.translatable("message.sbb_core.felling.started",
+        player.displayClientMessage(Component.translatable("message.sbb_core.felling.started",
                 1, plan.get().requiredStrikes(), plan.get().logs().size()), true);
         return InteractionResult.CONSUME;
     }

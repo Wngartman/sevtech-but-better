@@ -18,6 +18,34 @@ sourceSets.main.resources {
 }
 
 def gameTestResources = layout.buildDirectory.dir('generated/sbbGameTestResources')
+def gameTestRunDirectory = layout.buildDirectory.dir('gametest-run')
+def packDirectory = rootProject.layout.projectDirectory.dir('../../pack')
+
+def prepareSbbGameTestRuntime = tasks.register('prepareSbbGameTestRuntime') {
+    def stagedConfig = gameTestRunDirectory.map { it.dir('config/progressivestages') }
+    inputs.file packDirectory.file('config/progressivestages/progressivestages.toml')
+    inputs.dir packDirectory.dir('kubejs/data/sbb/progressivestages/stages')
+    outputs.dir stagedConfig
+    outputs.upToDateWhen { false }
+    doLast {
+        def runDirectory = gameTestRunDirectory.get().asFile
+        delete runDirectory
+        new File(runDirectory, 'server.properties').with {
+            parentFile.mkdirs()
+            setText('online-mode=false\nmotd=SBB isolated GameTest\n', 'UTF-8')
+        }
+        copy {
+            from packDirectory.file('config/progressivestages/progressivestages.toml')
+            into new File(runDirectory, 'config/progressivestages')
+        }
+        copy {
+            from packDirectory.dir('kubejs/data/sbb/progressivestages/stages')
+            include '**/*.toml'
+            into new File(runDirectory, 'config/progressivestages/stages')
+        }
+    }
+}
+
 def generateGameTestStructure = tasks.register('generateGameTestStructure') {
     def structureFile = gameTestResources.map { it.file('data/sbb_core/structure/empty.nbt') }
     inputs.property 'structureSchema', 2
@@ -90,8 +118,10 @@ neoForge {
     runs {
         gameTestServer {
             type = 'gameTestServer'
+            gameDirectory = gameTestRunDirectory.get().asFile
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
             programArgument '--nogui'
+            taskBefore prepareSbbGameTestRuntime
         }
     }
 
@@ -106,6 +136,16 @@ neoForge {
 repositories {
     mavenCentral()
     maven {
+        name = 'Architectury'
+        url = 'https://maven.architectury.dev/'
+        content { includeGroup 'dev.architectury' }
+    }
+    maven {
+        name = 'FTB'
+        url = 'https://maven.ftb.dev/releases'
+        content { includeGroup 'dev.ftb.mods' }
+    }
+    maven {
         name = 'BlameJared'
         url = 'https://maven.blamejared.com'
     }
@@ -119,6 +159,11 @@ repositories {
 dependencies {
     compileOnly 'vazkii.patchouli:Patchouli:1.21.1-93-NEOFORGE:api'
     compileOnly 'maven.modrinth:progressivestages:3.0.3'
+    runtimeOnly 'maven.modrinth:progressivestages:3.0.3'
+    runtimeOnly 'dev.architectury:architectury-neoforge:13.0.11'
+    runtimeOnly 'dev.ftb.mods:ftb-library-neoforge:2101.1.35'
+    runtimeOnly 'dev.ftb.mods:ftb-teams-neoforge:2101.1.11'
+    runtimeOnly 'dev.ftb.mods:ftb-quests-neoforge:2101.1.34'
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testImplementation 'com.google.code.gson:gson:2.11.0'

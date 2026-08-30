@@ -62,7 +62,7 @@ public final class FellingLogBlock extends Block implements EntityBlock {
             return ItemInteractionResult.FAIL;
         }
         if (level.isClientSide) return ItemInteractionResult.SUCCESS;
-        if (!(level instanceof ServerLevel serverLevel) || !(player instanceof ServerPlayer serverPlayer)
+        if (!(level instanceof ServerLevel serverLevel)
                 || !(level.getBlockEntity(pos) instanceof FellingLogBlockEntity workpiece) || !workpiece.initialized()) {
             SbbCore.LOGGER.error("Cannot continue invalid felling workpiece at {}", pos);
             return ItemInteractionResult.FAIL;
@@ -76,15 +76,15 @@ public final class FellingLogBlock extends Block implements EntityBlock {
         level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
         if (!result.complete()) {
             level.setBlock(pos, state.setValue(STAGE, result.visualStage()), Block.UPDATE_ALL);
-            serverPlayer.displayClientMessage(Component.translatable("message.sbb_core.felling.progress",
+            player.displayClientMessage(Component.translatable("message.sbb_core.felling.progress",
                     result.completedStrikes(), workpiece.requiredStrikes()), true);
             return ItemInteractionResult.CONSUME;
         }
-        finishPlan(serverLevel, pos, serverPlayer, workpiece.plannedLogs());
+        finishPlan(serverLevel, pos, player, workpiece.plannedLogs());
         return ItemInteractionResult.CONSUME;
     }
 
-    private static void finishPlan(ServerLevel level, BlockPos base, ServerPlayer player,
+    private static void finishPlan(ServerLevel level, BlockPos base, Player player,
                                    List<FellingLogBlockEntity.StoredLog> plan) {
         level.setBlock(base, SbbBlocks.PROCESSING_STUMP.get().defaultBlockState(), Block.UPDATE_ALL);
         int recovered = 0;
@@ -109,8 +109,10 @@ public final class FellingLogBlock extends Block implements EntityBlock {
             }
             level.removeBlock(target, false);
         }
-        SbbMilestones.complete(player.server, Milestone.FIRST_TREE, player);
-        SbbMilestones.complete(player.server, Milestone.WORKING_STUMP, player);
+        if (player instanceof ServerPlayer serverPlayer) {
+            SbbMilestones.complete(serverPlayer.server, Milestone.FIRST_TREE, serverPlayer);
+            SbbMilestones.complete(serverPlayer.server, Milestone.WORKING_STUMP, serverPlayer);
+        }
         player.displayClientMessage(Component.translatable("message.sbb_core.felling.complete", recovered), true);
     }
 

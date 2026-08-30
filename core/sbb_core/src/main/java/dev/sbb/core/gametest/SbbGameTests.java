@@ -25,6 +25,7 @@ import dev.sbb.core.world.WovenBasketBlockEntity;
 import dev.sbb.core.state.CivilizationStage;
 import dev.sbb.core.state.HeatTier;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.player.Player;
@@ -34,6 +35,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -184,7 +188,13 @@ public final class SbbGameTests {
         ItemStack axe = new ItemStack(SbbItems.PRIMITIVE_AXE.get());
         woodworker.setItemInHand(InteractionHand.MAIN_HAND, axe);
         woodworker.setShiftKeyDown(true);
-        helper.useBlock(base, woodworker);
+        BlockPos absoluteBase = helper.absolutePos(base);
+        var firstStrike = SbbItems.PRIMITIVE_AXE.get().useOn(new UseOnContext(
+                woodworker,
+                InteractionHand.MAIN_HAND,
+                new BlockHitResult(Vec3.atCenterOf(absoluteBase), Direction.UP, absoluteBase, false)));
+        helper.assertTrue(firstStrike.consumesAction(),
+                "the first felling strike must execute the primitive-axe item interaction");
         helper.assertBlockPresent(SbbBlocks.FELLING_LOG.get(), base);
         int remaining = TreeFellingPolicy.requiredStrikes(3) - 1;
         for (int strike = 0; strike < remaining; strike++) helper.useBlock(base, woodworker);
